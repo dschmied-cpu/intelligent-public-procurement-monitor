@@ -8,7 +8,7 @@ test('HTML is Czech and has mobile viewport',()=>{assert.match(html,/<html lang=
 test('no external framework or CDN',()=>{assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import and export workflows exist',()=>{for(const token of ['parseCSV','parseXML','parseText','function backup','function csv','function ics'])assert.ok(html.includes(token),token)});
-test('source connectors are honestly documented',()=>{assert.match(html,/Živé konektory zatím nejsou v této verzi implementovány/);assert.match(readme,/nejsou implementovány ani ověřeny/);assert.doesNotMatch(html,/AbortSignal/)});
+test('source connectors are honestly documented',()=>{assert.match(html,/Živé konektory zatím nejsou v této verzi implementovány/);assert.match(readme,/nejsou v této verzi implementovány ani ověřeny/);assert.doesNotMatch(html,/AbortSignal/)});
 test('user content is escaped before HTML rendering',()=>{assert.match(html,/const esc=/);assert.match(html,/function card\(/)});
 test('PWA shell is referenced',()=>{assert.match(html,/manifest\.webmanifest/);assert.match(html,/serviceWorker\.register/)});
 test('inline JavaScript parses',()=>{const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1])});
