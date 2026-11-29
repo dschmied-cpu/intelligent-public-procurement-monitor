@@ -1,1 +1,16 @@
-{"name":"intelligent-public-procurement-monitor","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test"},"engines":{"node":">=20"}}
+{
+  "name": "intelligent-public-procurement-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
