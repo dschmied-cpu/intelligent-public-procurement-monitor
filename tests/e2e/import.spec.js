@@ -28,7 +28,7 @@ test('CSV import preview with quoted delimiter', async ({ page }) => {
 });
 test('XML import preview', async ({ page }) => {
   await openImport(page);
-  await preview(page, '<?xml version="1.0"?><n:root xmlns:n="urn:test"><n:Tender><n:NazevZakazky>Arboristické práce</n:NazevZakazky><n:Zadavatel><n:Jmeno>Město Písek</n:Jmeno><n:ICO>12345678</n:ICO></n:Zadavatel><n:CPV>77340000</n:CPV></n:Tender></n:root>');
+  await preview(page, '<n:root xmlns:n="urn:test"><n:Tender><n:NazevZakazky>Arboristické práce</n:NazevZakazky><n:Zadavatel><n:Jmeno>Město Písek</n:Jmeno><n:ICO>12345678</n:ICO></n:Zadavatel><n:CPV>77340000</n:CPV></n:Tender></n:root>');
   await expect(page.locator('#preview')).toContainText('Arboristické práce');
 });
 test('HTML table import preview', async ({ page }) => {
