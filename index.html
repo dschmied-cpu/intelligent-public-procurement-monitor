@@ -70,11 +70,13 @@ function mapImportObject(obj){
   if(key==='zadavatel'&&v&&typeof v==='object'){flat.authority=String(v.Jmeno||v.Nazev||v.Name||v.nazev||'');if(v.ICO||v.ico)flat.ico=String(v.ICO||v.ico);continue}
   for(const [target,aliases] of Object.entries(FIELD_ALIASES)){
    if(!aliases.some(a=>fieldKey(a)===key)||v==null)continue;
+   if(target==='valueCzk'&&key==='konecnahodnotabezdph'&&flat.valueCzk!=null)continue;
    if(target==='cpv'&&Array.isArray(v)){flat.cpv=v.map(x=>typeof x==='object'?(x.Kod||x.Code||x.value||''):String(x)).filter(Boolean);break}
    if(typeof v!=='object'){flat[target]=String(v);break}
   }
  }
  if(flat.cpv&&!Array.isArray(flat.cpv))flat.cpv=flat.cpv.split(/[;,|\s]+/).filter(Boolean);
+ if(flat.currency&&!['czk','kc','kč'].includes(norm(flat.currency)))delete flat.valueCzk;
  if(flat.valueCzk){const raw=String(flat.valueCzk).replace(/\s/g,'').replace(/[^\d,.-]/g,'');const normalized=raw.includes(',')&&!raw.includes('.')?raw.replace(',','.'):raw.replace(/,(?=\d{3}(?:\D|$))/g,'');const n=Number(normalized);flat.valueCzk=Number.isFinite(n)?Math.round(n):null}
  if(flat.deadline){const d=flat.deadline.trim();let m=d.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);if(m)flat.deadline=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');else if(/^\d{4}-\d{2}-\d{2}/.test(d))flat.deadline=d.slice(0,10);else delete flat.deadline}
  if(flat.url&&!/^https:\/\//i.test(flat.url))delete flat.url;
@@ -101,7 +103,7 @@ function parseCSV(text){
 function parseXML(text){
  if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('XML s DOCTYPE nebo ENTITY není povoleno.');
  const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('XML není validní.');
- const out=[];for(const node of Array.from(doc.getElementsByTagName('*'))){if(!node.children.length)continue;const obj={};for(const child of Array.from(node.children)){if(child.children.length){if(fieldKey(child.tagName).includes('cpv'))obj[child.tagName]=Array.from(child.children).map(x=>x.textContent.trim()).join(',')}else obj[child.tagName]=child.textContent.trim()}const mapped=mapImportObject(obj);if(mapped.title)out.push(mapped)}
+ const out=[];for(const node of Array.from(doc.getElementsByTagName('*'))){if(!node.children.length)continue;const obj={};for(const child of Array.from(node.children)){if(child.children.length){if(fieldKey(child.tagName).includes('cpv'))obj[child.tagName]=Array.from(child.children).map(x=>x.textContent.trim()).join(',');else if(fieldKey(child.tagName)==='zadavatel')obj[child.tagName]=Object.fromEntries(Array.from(child.children).map(x=>[x.localName||x.tagName,x.textContent.trim()]))}else obj[child.tagName]=child.textContent.trim()}const mapped=mapImportObject(obj);if(mapped.title)out.push(mapped)}
  const unique=new Map(out.map(x=>[x.title+'|'+(x.authority||'')+'|'+(x.deadline||''),x]));return Array.from(unique.values());
 }
 function parseHTMLTable(text){
