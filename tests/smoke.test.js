@@ -12,3 +12,6 @@ test('source connectors are honestly documented',()=>{assert.match(html,/Živé 
 test('user content is escaped before HTML rendering',()=>{assert.match(html,/const esc=/);assert.match(html,/function card\(/)});
 test('PWA shell is referenced',()=>{assert.match(html,/manifest\.webmanifest/);assert.match(html,/serviceWorker\.register/)});
 test('inline JavaScript parses',()=>{const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1])});
+
+test('CSP omezuje zdroje a zakazuje formulářové odesílání',()=>{assert.match(html,/Content-Security-Policy/);for(const token of ["default-src 'none'","script-src 'unsafe-inline'","style-src 'unsafe-inline'","connect-src https:\/\/api\.hlidacstatu\.cz https:\/\/nen\.nipez\.cz","base-uri 'none'","form-action 'none'"])assert.ok(html.includes(token),token)});
+test('jednosouborová aplikace zůstává pod limitem 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
