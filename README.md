@@ -23,13 +23,17 @@ Otevřete `index.html` lokálně pro základní vyzkoušení. Pro trvalé úlož
 Zakázky a nastavení zůstávají v lokálním prohlížeči. Aplikace nemá vlastní backend a nic nesynchronizuje mezi zařízeními. JSON záloha může obsahovat obchodní informace. Pravidelně ji exportujte a bezpečně uchovávejte. Veřejné HTML neumí bezpečně skrýt tajný API token; žádný token nevkládejte do zdrojového kódu.
 
 ## Zdroje a limity
-Odkazy na NEN a Hlídač státu slouží k otevření vyhledávání. Přímé automatické API konektory nejsou v této verzi implementovány ani ověřeny. Zakázky získávejte importem oficiálních exportů nebo ručním záznamem. Skóre relevance je pomocné třídění, nikoli právní nebo zadávací posouzení. Termíny, stav řízení, CPV a hodnoty vždy ověřte v původním profilu zadavatele.
+- Hlídač státu: veřejná dokumentace popisuje REST API v2, ale Swagger/API contract nebyl v tomto prostředí možné načíst a ověřit pro konkrétní endpoint vyhledávání veřejných zakázek. Proto zde není zapojen odhadnutý endpoint ani neověřené mapování odpovědí. Uživatelský token se nesmí commitovat ani vložit do veřejného HTML. API dokumentace: https://www.hlidacstatu.cz/api/v2/swagger/index a https://mcp.api.hlidacstatu.cz/doc.
+- NEN: automatizované dotazy do frontendového API nejsou povolenou cestou pro strojový sběr. NIPEZ výslovně určuje pro strojové zpracování XML rozhraní profilu zadavatele a otevřená data ISVZ: https://isvz.nipez.cz/opendata. Automatizovaný scraping UI/API může vést k blokaci. Viz https://podpora.nipez.cz/cs/pravidla-pouziti-sluzeb-nipez/latest/pravidla-pro-pouzivani-api-systemu-nipez.
+- Aplikace zatím neprovádí automatické živé dotazy na tyto zdroje. Import podporuje lokální JSON, CSV, XML, HTML tabulky a strukturovaný text; zdrojová data je nutné získávat přes oprávněné rozhraní/export.
+- Skóre relevance je pomocné třídění, nikoli právní nebo zadávací posouzení. Termíny, stav řízení, CPV a hodnoty vždy ověřte v původním profilu zadavatele.
 
 ## Testy a CI
-- `npm test` spouští statické smoke testy bez externích závislostí.
-- GitHub Actions spouští test při push a pull requestu.
-- Integrované autotesty v aplikaci kontrolují normalizaci, skóre, jistotu, urgenci a CSV parser.
-- iOS Safari, živá data NEN/Hlídače, přístupnost s VoiceOver a produkční hosting vyžadují ruční ověření; nejsou deklarovány jako otestované.
+- `npm test` spouští Node.js smoke testy.
+- `npm run test:e2e` spouští Playwright testy v Chromium a WebKit.
+- GitHub Actions instaluje oba browser enginy a spouští oba testovací kroky při push a pull requestu.
+- E2E scénáře kontrolují náhled importu JSON, CSV, XML, HTML a strukturovaného textu a odmítnutí XML s DTD/ENTITY.
+- Reálné iOS Safari (iPhone), VoiceOver, živé API a produkční hosting vyžadují fyzické/účtové ověření; jsou NOT TESTED.
 
 ## Nasazení GitHub Pages
 V repozitáři otevřete Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save. Po publikaci otestujte HTTPS URL na iPhonu. Pro nasazení z PR nejprve zkontrolujte CI a změny.
