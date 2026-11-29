@@ -49,27 +49,35 @@ function confidence(t){let n=0;[['title',10],['authority',15],['cpv',15],['value
 function cleanTender(x){const t={...x};t.id=String(t.id||id());t.title=String(t.title||t.name||t.nazev||'Bez názvu').trim();t.authority=String(t.authority||t.contracting_authority||t.zadavatel||'').trim();t.description=String(t.description||t.subject||t.predmet||'').trim();t.cpv=Array.isArray(t.cpv)?t.cpv.map(String):String(t.cpv||'').split(/[;,|]/).map(x=>x.trim()).filter(Boolean);let val=t.valueCzk??t.valueczk??t.value_czk??t.estimated_value??t.hodnota;t.valueCzk=val==null||val===''?null:Number(String(val).replace(/[^0-9,.-]/g,'').replace(',','.'));if(!Number.isFinite(t.valueCzk))t.valueCzk=null;t.deadline=String(t.deadline||t.submission_deadline||t.lhuta||'').slice(0,10);t.location=String(t.location||t.region||t.misto||'').trim();t.url=String(t.url||t.source_url||'').trim();t.source=String(t.source||'Import');t.status=String(t.status||'Neověřeno');t.seen=Boolean(t.seen);t.archived=Boolean(t.archived);t.createdAt=t.createdAt||new Date().toISOString();return t}
 function dedupeKey(t){return norm(t.title)+'|'+norm(t.authority)+'|'+String(t.deadline||'')}
 function upsertMany(items){let added=0,updated=0,duplicates=0;items.forEach(raw=>{const t=cleanTender(raw);if(!t.title||t.title==='Bez názvu'){duplicates++;return}const old=db.tenders.find(x=>x.id===t.id||dedupeKey(x)===dedupeKey(t));if(old){if(old.id!==t.id){duplicates++;return}Object.assign(old,t);updated++}else{db.tenders.unshift(t);added++}});log('import','Přidáno '+added+', aktualizováno '+updated+', duplicity '+duplicates);persist();return{added,updated,duplicates}}
-function fieldKey(v){return norm(v).replace(/[^a-z0-9]/g,'')}
+function fieldKey(v){return norm(String(v).split(':').pop()).replace(/[^a-z0-9]/g,'')}
 const FIELD_ALIASES={
- title:['nazev','title','nazevzakazky','predmet','name','nazevverejnezakazky'],
- description:['popis','description','predmetplneni','subject'],
+ title:['nazev','title','nazevzakazky','nazevverejnezakazky','predmet','name'],
+ description:['popis','description','popiszakazky','predmetplneni','subject'],
  authority:['zadavatel','authority','zadavatelnazev','zadavateljmeno','zadavatelname','contractingauthority','organizace'],
  ico:['ico','icozadavatele','zadavatelico'],
  cpv:['cpv','cpvkod','hlavnicpv','cpvkody'],
  valueCzk:['hodnota','predpokladanahodnota','cena','value','valueczk','value_czk','estimatedvalue','konecnahodnotabezdph','predpokladanahodnotabezdph','odhadovanahodnotabezdph','hodnotabezdph'],
- currency:['mena','currency','currencyoriginal'],
+ currency:['mena','currency','currencyoriginal','odhadovanahodnotamena'],
  deadline:['deadline','termin','lhuta','lhutapropodaninabidek','lhutaprodoruceni','terminpodani','lhutadoruceni','lhutaprodoruceninabidek','lhutapropodani'],
  location:['misto','mistoplneni','lokalita','location','kraj','obec'],
- url:['url','odkaz','link','detail','detailurl','sourceurl'],
- system_number:['evidencnicislo','cislozakazky','systemnumber','evcislo','cislo','id','zakazkaid']
+ url:['url','odkaz','link','detail','detailurl','sourceurl','source_url'],
+ system_number:['evidencnicislo','evidencnicislozakazky','cislozakazky','systemnumber','evcislo','cislo','id','zakazkaid']
 };
 function mapImportObject(obj){
  const flat={};if(!obj||typeof obj!=='object'||Array.isArray(obj))return flat;
- for(const [k,v] of Object.entries(obj)){const key=fieldKey(k);for(const [target,aliases] of Object.entries(FIELD_ALIASES)){if(aliases.some(a=>fieldKey(a)===key)&&v!=null&&typeof v!=='object'){flat[target]=String(v);break}}}
- if(flat.cpv)flat.cpv=flat.cpv.split(/[;,|\s]+/).filter(Boolean);
- if(flat.valueCzk){const raw=flat.valueCzk.replace(/\s/g,'').replace(/[^\d,.-]/g,'');const normalized=raw.includes(',')&&!raw.includes('.')?raw.replace(',','.'):raw.replace(/,(?=\d{3}(?:\D|$))/g,'');const n=Number(normalized);flat.valueCzk=Number.isFinite(n)?Math.round(n):null}
- if(flat.deadline){const d=flat.deadline.trim();let m=d.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);if(m)flat.deadline=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');else if(/^\d{4}-\d{2}-\d{2}/.test(d))flat.deadline=d.slice(0,10);else delete flat.deadline}
- if(flat.url&&!/^https:\/\//i.test(flat.url))delete flat.url;
+ for(const [k,v] of Object.entries(obj)){
+  const key=fieldKey(k);
+  if(key==='zadavatel'&&v&&typeof v==='object'){flat.authority=String(v.Jmeno||v.Nazev||v.Name||v.nazev||'');if(v.ICO||v.ico)flat.ico=String(v.ICO||v.ico);continue}
+  for(const [target,aliases] of Object.entries(FIELD_ALIASES)){
+   if(!aliases.some(a=>fieldKey(a)===key)||v==null)continue;
+   if(target==='cpv'&&Array.isArray(v)){flat.cpv=v.map(x=>typeof x==='object'?(x.Kod||x.Code||x.value||''):String(x)).filter(Boolean);break}
+   if(typeof v!=='object'){flat[target]=String(v);break}
+  }
+ }
+ if(flat.cpv&&!Array.isArray(flat.cpv))flat.cpv=flat.cpv.split(/[;,|\\s]+/).filter(Boolean);
+ if(flat.valueCzk){const raw=String(flat.valueCzk).replace(/\\s/g,'').replace(/[^\\d,.-]/g,'');const normalized=raw.includes(',')&&!raw.includes('.')?raw.replace(',','.'):raw.replace(/,(?=\\d{3}(?:\\D|$))/g,'');const n=Number(normalized);flat.valueCzk=Number.isFinite(n)?Math.round(n):null}
+ if(flat.deadline){const d=flat.deadline.trim();let m=d.match(/^(\\d{1,2})\\.\\s*(\\d{1,2})\\.\\s*(\\d{4})/);if(m)flat.deadline=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');else if(/^\\d{4}-\\d{2}-\\d{2}/.test(d))flat.deadline=d.slice(0,10);else delete flat.deadline}
+ if(flat.url&&!/^https:\\/\\//i.test(flat.url))delete flat.url;
  return flat;
 }
 function collectJsonRecords(value,out,depth=0){
