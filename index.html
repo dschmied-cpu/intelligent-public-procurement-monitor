@@ -93,11 +93,8 @@ function parseCSV(text){
 function parseXML(text){
  if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('XML s DOCTYPE nebo ENTITY není povoleno.');
  const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('XML není validní.');
- const counts=new Map();for(const el of Array.from(doc.getElementsByTagName('*'))){if(el.children.length){const n=el.children.length;counts.set(el.tagName,Math.max(counts.get(el.tagName)||0,n))}}
- const recordTag=[...counts.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0];
- let nodes=recordTag?Array.from(doc.getElementsByTagName(recordTag)):Array.from(doc.documentElement.children);
- if(!nodes.length)nodes=[doc.documentElement];
- return nodes.map(node=>{const obj={};for(const child of Array.from(node.children)){if(child.children.length){if(fieldKey(child.tagName).includes('cpv'))obj[child.tagName]=Array.from(child.children).map(x=>x.textContent.trim()).join(',')}else obj[child.tagName]=child.textContent.trim()}return mapImportObject(obj)}).filter(x=>x.title);
+ const out=[];for(const node of Array.from(doc.getElementsByTagName('*'))){if(!node.children.length)continue;const obj={};for(const child of Array.from(node.children)){if(child.children.length){if(fieldKey(child.tagName).includes('cpv'))obj[child.tagName]=Array.from(child.children).map(x=>x.textContent.trim()).join(',')}else obj[child.tagName]=child.textContent.trim()}const mapped=mapImportObject(obj);if(mapped.title)out.push(mapped)}
+ const unique=new Map(out.map(x=>[x.title+'|'+(x.authority||'')+'|'+(x.deadline||''),x]));return Array.from(unique.values());
 }
 function parseHTMLTable(text){
  const doc=new DOMParser().parseFromString(text,'text/html');const table=doc.querySelector('table');if(!table)return[];
