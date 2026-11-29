@@ -33,7 +33,7 @@ test('XML import preview', async ({ page }) => {
 });
 test('HTML table import preview', async ({ page }) => {
   await openImport(page);
-  await preview(page, '<table><thead><tr><th>Název</th><th>Zadavatel</th></tr></thead><tbody><tr><td>Údržba parků</td><td>Město Tábor</td></tr></tbody></table>');
+  await preview(page, '<html><body><table><thead><tr><th>Název</th><th>Zadavatel</th></tr></thead><tbody><tr><td>Údržba parků</td><td>Město Tábor</td></tr></tbody></table></body></html>');
   await expect(page.locator('#preview')).toContainText('Údržba parků');
 });
 test('structured text import preview', async ({ page }) => {
