@@ -8,8 +8,7 @@ export default defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
-    { name: 'webkit-iphone', use: { ...devices['iPhone 13'] } },
-    { name: 'webkit-iphone-emulation', use: { ...devices['iPhone 13'] } }
+    { name: 'webkit-iphone', use: { ...devices['iPhone 13'] } }
   ],
   webServer: {
     command: 'python3 -m http.server 4173 --bind 127.0.0.1',
