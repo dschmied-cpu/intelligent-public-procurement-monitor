@@ -125,8 +125,8 @@ function parseImport(text,name){
  const s=text.trim();if(s.startsWith('{')||s.startsWith('[')){const v=JSON.parse(s);if(v?.app==='IPPM')throw Error('Záloha IPPM se obnovuje v Nastavení, nikoli přes import zakázek.');const out=[];collectJsonRecords(v,out);if(out.length)return out;throw Error('JSON neobsahuje rozpoznatelné zakázky.')}
  if(/<!DOCTYPE|<!ENTITY/i.test(s))throw Error('XML s DOCTYPE nebo ENTITY není povoleno.');
  const ext=(name||'').split('.').pop().toLowerCase();
- if(ext==='xml'||/^<\?xml/i.test(s)||(/^<[A-Za-z_][\w:.-]*[\s>]/.test(s)&&!/^<table[\s>]/i.test(s)))return parseXML(s);
  if(ext==='html'||/<table[\s>]/i.test(s))return parseHTMLTable(s);
+ if(ext==='xml'||/^<\?xml/i.test(s)||(/^<[A-Za-z_][\w:.-]*[\s>]/.test(s)&&!/^<table[\s>]/i.test(s)))return parseXML(s);
  if(ext==='csv'||(s.includes('\n')&&/[;,\t]/.test(s.split(/\r?\n/)[0])))return parseCSV(s);
  const out=parseText(s);if(!out.length)throw Error('Nebyla rozpoznána žádná zakázka.');return out;
 }
