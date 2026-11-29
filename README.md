@@ -30,10 +30,10 @@ Zakázky a nastavení zůstávají v lokálním prohlížeči. Aplikace nemá vl
 
 ## Testy a CI
 - `npm test` spouští Node.js smoke testy.
-- `npm run test:e2e` spouští Playwright testy v Chromium a WebKit.
+- `npm run test:e2e` spouští Playwright testy v Chromium a WebKit v desktopové i mobilní emulaci iPhonu.
 - GitHub Actions instaluje oba browser enginy a spouští oba testovací kroky při push a pull requestu.
 - E2E scénáře kontrolují náhled importu JSON, CSV, XML, HTML a strukturovaného textu a odmítnutí XML s DTD/ENTITY.
-- Reálné iOS Safari (iPhone), VoiceOver, živé API a produkční hosting vyžadují fyzické/účtové ověření; jsou NOT TESTED.
+- Reálné iOS Safari (iPhone), VoiceOver, živé API a produkční hosting vyžadují fyzické/účtové ověření; jsou NOT TESTED. Emulace iPhonu v Playwright WebKit není skutečné iOS Safari.
 
 ## Nasazení GitHub Pages
 V repozitáři otevřete Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save. Po publikaci otestujte HTTPS URL na iPhonu. Pro nasazení z PR nejprve zkontrolujte CI a změny.
