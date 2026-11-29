@@ -15,6 +15,12 @@ test('JSON import preview', async ({ page }) => {
   await preview(page, JSON.stringify([{ title: 'Sečení zeleně', authority: 'Město Tábor', cpv: ['77310000'] }]));
   await expect(page.locator('#preview')).toContainText('Sečení zeleně');
 });
+test('Hlídač státu public tender JSON schema mapping', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ Id: 'vz-123', NazevZakazky: 'Sečení městských trávníků', Zadavatel: { ICO: '00234567', Jmeno: 'Město Tábor' }, CPV: ['77310000', '77314000'], LhutaDoruceni: '2026-12-17T10:00:00', OdhadovanaHodnotaBezDPH: 125000 }]));
+  await expect(page.locator('#preview')).toContainText('Sečení městských trávníků');
+  await expect(page.locator('#preview')).toContainText('Město Tábor');
+});
 test('CSV import preview with quoted delimiter', async ({ page }) => {
   await openImport(page);
   await preview(page, 'Název;Zadavatel;CPV;Předpokládaná hodnota\n"Sečení; mulčování";"Město Tábor";77310000;125000');
@@ -22,7 +28,7 @@ test('CSV import preview with quoted delimiter', async ({ page }) => {
 });
 test('XML import preview', async ({ page }) => {
   await openImport(page);
-  await preview(page, '<?xml version="1.0"?><root><Tender><Title>Arboristické práce</Title><ContractingAuthority>Město Písek</ContractingAuthority><CPV>77340000</CPV></Tender></root>');
+  await preview(page, '<?xml version="1.0"?><n:root xmlns:n="urn:test"><n:Tender><n:NazevZakazky>Arboristické práce</n:NazevZakazky><n:Zadavatel><n:Jmeno>Město Písek</n:Jmeno><n:ICO>12345678</n:ICO></n:Zadavatel><n:CPV>77340000</n:CPV></n:Tender></n:root>');
   await expect(page.locator('#preview')).toContainText('Arboristické práce');
 });
 test('HTML table import preview', async ({ page }) => {
