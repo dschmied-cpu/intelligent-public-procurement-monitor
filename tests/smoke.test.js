@@ -215,3 +215,25 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
  assert.equal(records[3].archived,undefined);
  assert.equal(records[4].archived,true);
 });
+
+
+test('procurement values preserve currency and never present unknown zero as a real price',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ assert.ok(script,'inline application script must exist');
+ const parse=script.match(/function parseCzkNumber\(value\)\{[\s\S]*?\n\}/)?.[0];
+ const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
+ const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
+ assert.ok(parse&&clean&&valueText,'value normalization helpers must exist');
+ const context={id:()=> 'test-id',parseCzkNumber:null,money:v=>v==null?'Neuvedeno':String(v)+' Kč',Intl};
+ const api=vm.runInNewContext('(()=>{'+parse+';'+clean+';'+valueText+';return {cleanTender,tenderValueText}})()',context);
+ const zero=api.cleanTender({title:'Neznámá cena',valueCzk:0});
+ assert.equal(zero.valueCzk,null);
+ assert.match(api.tenderValueText(zero),/nejednoznačná/);
+ const foreign=api.cleanTender({title:'EUR zakázka',estimatedValue:1250,estimatedCurrency:'EUR',currency:'EUR'});
+ assert.equal(foreign.valueCzk,null);
+ assert.equal(foreign.estimatedValue,1250);
+ assert.ok(api.tenderValueText(foreign).includes('EUR'));
+ const czk=api.cleanTender({title:'CZK zakázka',estimatedValue:2500,estimatedCurrency:'CZK'});
+ assert.equal(czk.valueCzk,2500);
+ assert.ok(api.tenderValueText(czk).includes('CZK'));
+});
