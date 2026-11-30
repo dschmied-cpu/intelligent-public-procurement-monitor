@@ -214,3 +214,94 @@ test('restored backup cannot inject javascript URLs into external source links',
   await expect(page.locator('#app a').filter({ hasText: 'Otevřít NEN' })).toHaveAttribute('href', '#');
   await expect(page.locator('#app a').filter({ hasText: 'Hlídač státu' })).toHaveAttribute('href', '#');
 });
+
+
+function makeStoredZip(filename, content) {
+  const name = Buffer.from(filename, 'utf8');
+  const data = Buffer.from(content, 'utf8');
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    return c >>> 0;
+  });
+  let crc = 0xffffffff;
+  for (const byte of data) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  crc = (crc ^ 0xffffffff) >>> 0;
+
+  const local = Buffer.alloc(30 + name.length);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt16LE(0, 6);
+  local.writeUInt16LE(0, 8);
+  local.writeUInt32LE(crc, 14);
+  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(name.length, 26);
+  name.copy(local, 30);
+
+  const central = Buffer.alloc(46 + name.length);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(20, 4);
+  central.writeUInt16LE(20, 6);
+  central.writeUInt32LE(crc, 16);
+  central.writeUInt32LE(data.length, 20);
+  central.writeUInt32LE(data.length, 24);
+  central.writeUInt16LE(name.length, 28);
+  name.copy(central, 46);
+
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(1, 8);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(central.length, 12);
+  end.writeUInt32LE(local.length + data.length, 16);
+  return Buffer.concat([local, data, central, end]);
+}
+
+test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page }) => {
+  await openImport(page);
+  page.once('dialog', dialog => dialog.accept());
+  const zip = makeStoredZip('VZ-2025.json', JSON.stringify({
+    metadata: { title: 'ISVZ test archive' },
+    data: [{
+      NazevZakazky: 'ISVZ – údržba zeleně Tábor',
+      Zadavatel: { Jmeno: 'Město Tábor', ICO: '00234567' },
+      CPV: ['77310000'],
+      LhutaDoruceni: '2026-12-17'
+    }]
+  }));
+  await page.locator('#file').setInputFiles({
+    name: 'VZ-2025.zip',
+    mimeType: 'application/zip',
+    buffer: zip
+  });
+  await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
+});
+
+test('CSV export uses Czech headers and normalized text', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'Údržba  zeleně v Táboře', authority: 'Město Tábor' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export CSV' }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const csvText = Buffer.concat(chunks).toString('utf8');
+  expect(csvText).toContain('Název zakázky');
+  expect(csvText).toContain('Údržba zeleně v Táboře');
+  expect(csvText).toContain('sep=;');
+});
+
+test('print/PDF creates a tender-only print document', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'Tisková zakázka – sečení trávy', authority: 'Město Písek' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.getByRole('button', { name: 'Tisk / PDF' }).click();
+  await expect(page.locator('#printRoot')).toContainText('Tisková zakázka – sečení trávy');
+  await expect(page.locator('#printRoot')).not.toContainText('Import zakázek');
+});
