@@ -57,9 +57,9 @@ test('live feed status distinguishes eligible records from expired API results',
 });
 
 test('Hlídač feed removes duplicate source IDs and URLs before local upsert',()=>{
- const script=html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
  assert.ok(script,'inline application script must exist');
- const match=script.match(/function uniqueFeedRecords\\(records\\)\\{[\\s\\S]*?\\n\\}/);
+ const match=script.match(/function uniqueFeedRecords\(records\)\{[\s\S]*?\n\}/);
  assert.ok(match,'feed deduplication helper must exist');
  const uniqueFeedRecords=vm.runInNewContext('('+match[0]+')');
  const result=uniqueFeedRecords([
