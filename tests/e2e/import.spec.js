@@ -160,7 +160,10 @@ test('restored backup cannot inject javascript URLs into external source links',
     },
     events: []
   };
-  await page.locator('#restore').setInputFiles({
+  await expect(page.locator('#paste')).toBeVisible();
+  const backupInput = page.locator('input[type="file"]').last();
+  await expect(backupInput).toBeAttached();
+  await backupInput.setInputFiles({
     name: 'malicious-backup.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(backup))
