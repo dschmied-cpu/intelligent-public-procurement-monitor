@@ -266,8 +266,9 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
   const deadline=String(selected?.datum_a_cas_konce_lhuty||'').slice(0,10);
   const closed=/^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(String(procedure.stav||'').trim());
   const current=Boolean(deadline&&deadline>=today&&!closed);
-  const rawValue=part?.predpokladana_hodnota_casti_bez_DPH_v_CZK??part?.predpokladana_hodnota_casti_bez_DPH??vz.predpokladana_hodnota_bez_DPH_v_CZK??vz.predpokladana_hodnota_bez_DPH;
-  const currency=String(part?.predpokladana_hodnota_casti_bez_DPH_mena||vz.predpokladana_hodnota_bez_DPH_mena||'CZK').toUpperCase();
+  const czkValue=part?.predpokladana_hodnota_casti_bez_DPH_v_CZK??vz.predpokladana_hodnota_bez_DPH_v_CZK;
+  const rawValue=czkValue??part?.predpokladana_hodnota_casti_bez_DPH??vz.predpokladana_hodnota_bez_DPH;
+  const currency=String(part?.predpokladana_hodnota_casti_bez_DPH_mena||vz.predpokladana_hodnota_bez_DPH_mena||(czkValue!=null?'CZK':'')).toUpperCase();
   const value=rawValue==null?NaN:Number(rawValue);
   const places=Array.isArray(subject.mista_plneni)?subject.mista_plneni:[];
   const nuts=[...new Set(places.map(x=>String(x?.nuts||'').trim()).filter(Boolean))];
