@@ -220,7 +220,7 @@ function parseText(text){
 }
 function parseImport(text,name){
  if(typeof text!=='string'||!text.trim())throw Error('Vstup je prázdný.');
- if(new Blob([text]).size>2*1024*1024)throw Error('Textový vstup překračuje limit 2 MB.');
+ if(new Blob([text]).size>5*1024*1024)throw Error('Textový vstup překračuje limit 5 MB. Pro větší ISVZ archiv použijte samostatný ZIP import.');
  const s=text.trim();if(s.startsWith('{')||s.startsWith('[')){const v=JSON.parse(s);if(v?.app==='IPPM')throw Error('Záloha IPPM se obnovuje v Nastavení, nikoli přes import zakázek.');const out=[];collectJsonRecords(v,out);if(out.length)return out;throw Error('JSON neobsahuje rozpoznatelné zakázky.')}
  if(/<!DOCTYPE|<!ENTITY/i.test(s))throw Error('XML s DOCTYPE nebo ENTITY není povoleno.');
  const ext=(name||'').split('.').pop().toLowerCase();
