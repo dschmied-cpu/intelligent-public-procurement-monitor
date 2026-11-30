@@ -291,6 +291,21 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
         nazev_verejne_zakazky: 'Nesouvisející zakázka',
         predmet: { hlavni_kod_CPV: '50100000' },
         casti_verejne_zakazky: []
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST003',
+        nazev_verejne_zakazky: 'Historická zakázka na údržbu zeleně',
+        zadavaci_postupy: [{ zadavatel_zadavaciho_postupu: { zadavatele: [{ subjekt: { nazev_subjektu: 'Město Písek' } }] } }],
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST003/001',
+          nazev_casti_verejne_zakazky: 'Historická zakázka na údržbu zeleně',
+          predmet: { hlavni_kod_CPV: '77310000' },
+          zadavaci_postup_pro_cast: {
+            stav: 'Dokončen/Zadán',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání nabídky', datum_a_cas_konce_lhuty: '2026-10-10T10:00:00', aktivni: false }]
+          }
+        }]
       } }
     ]
   }));
@@ -304,6 +319,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
+  await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
 });
 
 test('CSV export uses Czech headers and normalized text', async ({ page }) => {
