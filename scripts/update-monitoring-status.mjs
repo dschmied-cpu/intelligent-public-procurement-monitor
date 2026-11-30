@@ -45,10 +45,10 @@ let feed = null;
 let feedError = null;
 try { feed = await readJson(config.path, null); }
 catch (error) { feedError = error; }
-if (outcome === 'success' && (!feed || !Array.isArray(feed.records) || !validDate(feed.fetchedAt))) {
-  throw new Error('Fetch krok skončil úspěšně, ale feed nemá platný fetchedAt a records; stav nebude označen jako úspěšný.');
-}
-const success = outcome === 'success' && !feedError;
+const validationError = outcome === 'success' && (!feed || !Array.isArray(feed.records) || !validDate(feed.fetchedAt))
+  ? 'Fetch krok skončil úspěšně, ale feed nemá platný fetchedAt a records.'
+  : null;
+const success = outcome === 'success' && !feedError && !validationError;
 const lastSuccessAt = success ? validDate(feed.fetchedAt) : validDate(previous.lastSuccessAt);
 const state = freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
 status.schemaVersion = 1;
@@ -65,11 +65,13 @@ status.source = {
   workflowRunUrl: runUrl || previous.workflowRunUrl || '',
   message: success
     ? 'Zdroj byl načten a feed prošel základní kontrolou struktury.'
-    : feedError
-      ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
-      : outcome === 'failure'
-        ? 'Poslední pokus selhal; poslední platná data zůstávají zachována.'
-        : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
+    : validationError
+      ? validationError + ' Poslední platná data zůstávají zachována.'
+      : feedError
+        ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
+        : outcome === 'failure'
+          ? 'Poslední pokus selhal; poslední platná data zůstávají zachována.'
+          : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
 };
 status.updatedAt = new Date().toISOString();
 await mkdir(dirname(new URL(STATUS_PATH).pathname), { recursive: true });
