@@ -49,12 +49,12 @@ test('TED estimated values are labelled as estimates and non-CZK currencies rema
   assert.ok(app.includes('odhadovaná hodnota'));
 });
 
-\ntest('TED NUTS 3 place-of-performance codes are rendered as verified Czech regions', async () => {
+test('TED NUTS 3 place-of-performance codes are rendered as verified Czech regions', async () => {
   const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
   assert.ok(app.includes("'CZ031':'Jihočeský kraj'"));
   assert.ok(app.includes("'CZ010':'Hlavní město Praha'"));
   assert.ok(app.includes('function tenderLocationText(t)'));
   assert.ok(app.includes("return unresolved.length?'Územní kód TED: '+unresolved.join(', '):''"));
-  assert.ok(app.includes("tenderLocationText(t)||'Neuvedeno'"));
+  assert.ok(app.includes("esc(tenderLocationText(t)||'Neuvedeno')"));
   assert.ok(app.includes('Boolean(tenderLocationText(t))'));
 });
