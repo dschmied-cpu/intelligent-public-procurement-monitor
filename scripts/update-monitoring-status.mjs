@@ -1,8 +1,6 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 
-const ROOT = new URL('../', import.meta.url);
-const STATUS_PATH = new URL('../data/monitoring-status.json', import.meta.url);
 const FEEDS = {
   hlidac: { path: new URL('../data/live-tenders.json', import.meta.url), label: 'Hlídač státu', freshnessHours: 8 * 24 },
   ted: { path: new URL('../data/ted-tenders.json', import.meta.url), label: 'TED – EU', freshnessHours: 48 }
@@ -34,16 +32,15 @@ async function readJson(path, fallback) {
   }
 }
 function emptySource(label, freshnessHours) {
-  return { label, freshnessHours, lastAttemptAt: null, lastSuccessAt: null, feedFetchedAt: null, recordCount: 0, reportedTotal: null, state: 'unknown', outcome: 'never_run', message: 'Zatím nebyl zaznamenán žádný běh.' };
+  return { label, freshnessHours, lastAttemptAt: null, lastSuccessAt: null, feedFetchedAt: null, recordCount: 0, reportedTotal: null, state: 'unknown', outcome: 'never_run', workflowRunUrl: '', message: 'Zatím nebyl zaznamenán žádný běh.' };
 }
 
 if (!Object.hasOwn(FEEDS, source)) throw new Error('IPP_MONITOR_SOURCE musí být hlidac nebo ted.');
 
-const status = await readJson(STATUS_PATH, { schemaVersion: 1, updatedAt: null, sources: {} });
-status.schemaVersion = 1;
-status.sources ||= {};
 const config = FEEDS[source];
-const previous = status.sources[source] || emptySource(config.label, config.freshnessHours);
+const STATUS_PATH = new URL(`../data/monitoring-status-${source}.json`, import.meta.url);
+const status = await readJson(STATUS_PATH, { schemaVersion: 1, updatedAt: null, source: emptySource(config.label, config.freshnessHours) });
+const previous = status.source || emptySource(config.label, config.freshnessHours);
 let feed = null;
 let feedError = null;
 try { feed = await readJson(config.path, null); }
@@ -54,7 +51,8 @@ if (outcome === 'success' && (!feed || !Array.isArray(feed.records) || !validDat
 const success = outcome === 'success' && !feedError;
 const lastSuccessAt = success ? validDate(feed.fetchedAt) : validDate(previous.lastSuccessAt);
 const state = freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
-status.sources[source] = {
+status.schemaVersion = 1;
+status.source = {
   label: config.label,
   freshnessHours: config.freshnessHours,
   lastAttemptAt: validDate(attemptedAt) || new Date().toISOString(),
@@ -73,20 +71,7 @@ status.sources[source] = {
         ? 'Poslední pokus selhal nebo byl odmítnut kvůli kvótě; poslední platná data zůstávají zachována.'
         : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
 };
-status.sources.isvz ||= {
-  label: 'ISVZ – česká Open Data',
-  freshnessHours: 45 * 24,
-  lastAttemptAt: null,
-  lastSuccessAt: null,
-  feedFetchedAt: null,
-  recordCount: 0,
-  reportedTotal: null,
-  state: 'manual',
-  outcome: 'manual_import_required',
-  workflowRunUrl: '',
-  message: 'Automatické stahování není aktivní. Oficiální měsíční ZIP lze zatím importovat ručně; přístup GitHub Actions k hostiteli ISVZ musí být nejprve spolehlivě ověřen.'
-};
 status.updatedAt = new Date().toISOString();
 await mkdir(dirname(new URL(STATUS_PATH).pathname), { recursive: true });
 await writeFile(STATUS_PATH, JSON.stringify(status, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ source, outcome: status.sources[source].outcome, state, lastSuccessAt, recordCount: status.sources[source].recordCount }));
+console.log(JSON.stringify({ source, outcome: status.source.outcome, state, lastSuccessAt, recordCount: status.source.recordCount }));
