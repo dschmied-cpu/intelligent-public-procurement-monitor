@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Hlídač státu MCP",
   "license": "CC BY 4.0 unless a record states otherwise",
-  "fetchedAt": "2026-11-30T01:45:27.453Z",
+  "fetchedAt": "2026-11-30T01:53:42.507Z",
   "query": {
     "cpvCodes": [
       "77310000-6",
@@ -16,8 +16,9 @@
     ],
     "publishedFromDate": "2026-06-03",
     "openTendersOnly": true,
-    "page": 1,
-    "pageSize": 50
+    "pageSize": 50,
+    "pagesFetched": 1,
+    "maxPages": 3
   },
   "count": 0,
   "reportedTotal": 1,
