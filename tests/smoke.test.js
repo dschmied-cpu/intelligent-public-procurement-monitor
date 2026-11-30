@@ -187,3 +187,13 @@ test('cross-source grouping merges only unique exact title and authority matches
  ]);
  assert.equal(nonUnique.length,3,'ambiguous many-to-one matches must remain separate');
 });
+
+
+test('production smoke checker covers the deployed shell, PWA assets and both public feeds',async()=>{
+ const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+ const workflow=await readFile(new URL('../.github/workflows/production-smoke.yml',import.meta.url),'utf8');
+ new vm.Script(checker);
+ for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed']) assert.ok(checker.includes(token),token);
+ assert.match(workflow,/branches: \\[main\\]/);
+ assert.match(workflow,/node scripts\\/production-smoke\\.mjs/);
+});
