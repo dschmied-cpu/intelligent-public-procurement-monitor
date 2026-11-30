@@ -155,13 +155,13 @@ test('service worker completes feed fetch only after the successful response is 
 
 
 test('cross-source grouping merges only unique exact title and authority matches',()=>{
- const script=html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
  assert.ok(script,'inline application script must exist');
  const normSource=script.match(/const norm=v=>[^;]+;/)?.[0];
  assert.ok(normSource,'normalization helper must exist');
- const helperSource=script.match(/function crossSourceTitleKey\\(t\\)[\\s\\S]*?function crossSourceRecordsFor\\(record\\)[\\s\\S]*?\\n\\}/)?.[0];
+ const helperSource=script.match(/function crossSourceTitleKey\(t\)[\s\S]*?function crossSourceRecordsFor\(record\)[\s\S]*?\n\}/)?.[0];
  assert.ok(helperSource,'cross-source grouping helpers must exist');
- const context={norm:v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
+ const context={norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
  const helpers=vm.runInNewContext('(()=>{'+helperSource+';return displayTenderRecords})()',context);
  const exact=helpers([
   {id:'hlidac-1',source:'Hlídač státu',sourceId:'1',title:'Kácení dřevin – lokalita A',authority:'Město Písek',url:'https://hlidac.test/1'},
