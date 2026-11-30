@@ -9,7 +9,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))
+      Promise.all(keys.filter(key => key.startsWith('ippm-') && key !== CACHE).map(key => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -29,7 +29,8 @@ self.addEventListener('fetch', event => {
         }
         return response;
       }).catch(async () => {
-        const cached = await caches.match(event.request);
+        const cache = await caches.open(CACHE);
+        const cached = await cache.match(event.request);
         if (cached) {
           const headers = new Headers(cached.headers);
           headers.set('X-IPPM-Offline', 'cached');
@@ -56,14 +57,14 @@ self.addEventListener('fetch', event => {
   }
 
   event.respondWith(
-    caches.match(event.request).then(hit =>
+    caches.open(CACHE).then(cache => cache.match(event.request).then(hit =>
       hit || fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+          cache.put(event.request, copy);
         }
         return response;
-      }).catch(() => caches.match('./index.html'))
-    )
+      }).catch(() => cache.match('./index.html'))
+    ))
   );
 });
