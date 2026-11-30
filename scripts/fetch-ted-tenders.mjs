@@ -1,0 +1,133 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
+
+const ENDPOINT = 'https://api.ted.europa.eu/v3/notices/search';
+const OUTPUT = process.env.IPPM_TED_OUTPUT || 'data/ted-tenders.json';
+const CPV_PREFIXES = ['7730','7731','7734','7721'];
+const PAGE_SIZE = 50;
+const MAX_PAGES = Number.parseInt(process.env.IPP_TED_MAX_PAGES || '3', 10);
+const DAYS = 180;
+if (!Number.isInteger(MAX_PAGES) || MAX_PAGES < 1 || MAX_PAGES > 3) throw new Error('IPP_TED_MAX_PAGES musí být celé číslo 1 až 3.');
+
+const dateFrom = (() => { const d = new Date(); d.setUTCDate(d.getUTCDate() - DAYS); return d.toISOString().slice(0,10).replaceAll('-',''); })();
+const today = new Date().toISOString().slice(0,10);
+const cpvQuery = CPV_PREFIXES.map(prefix => `classification-cpv = ${prefix}*`).join(' OR ');
+const query = `(${cpvQuery}) AND buyer-country = CZE AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
+const fields = [
+  'publication-number','notice-title','buyer-name','buyer-country','publication-date',
+  'deadline-receipt-tender-date-lot','classification-cpv','total-value','total-value-cur',
+  'place-of-performance-city-proc','place-of-performance-city-lot','place-of-performance-city-part',
+  'place-of-performance-country-proc','place-of-performance-country-lot'
+];
+
+async function request(body) {
+  const response = await fetch(ENDPOINT, {
+    method:'POST',
+    headers:{'content-type':'application/json',accept:'application/json'},
+    body:JSON.stringify(body),
+    signal:AbortSignal.timeout(60000)
+  });
+  const raw=await response.text();
+  let data;
+  try { data=JSON.parse(raw); } catch { throw new Error(`TED API v3 vrátilo neplatný JSON (HTTP ${response.status}).`); }
+  if(!response.ok) throw new Error(`TED API v3 HTTP ${response.status}: ${JSON.stringify(data).slice(0,1200)}`);
+  if(data?.error) throw new Error('TED API v3: '+JSON.stringify(data.error).slice(0,1200));
+  return data;
+}
+function asArray(value){ if(value==null)return[];return Array.isArray(value)?value:[value]; }
+function pick(value){
+  if(value==null)return '';
+  if(typeof value==='string'||typeof value==='number')return String(value).trim();
+  if(Array.isArray(value))return value.map(pick).filter(Boolean).join(', ');
+  if(typeof value==='object'){
+    for(const lang of ['ces','cze','eng','slk','deu']) if(value[lang]!=null){const v=pick(value[lang]);if(v)return v;}
+    for(const v of Object.values(value)){const s=pick(v);if(s)return s;}
+  }
+  return '';
+}
+function numberValue(value){
+  if(value==null||value==='')return null;
+  if(typeof value==='number')return Number.isFinite(value)?value:null;
+  const n=Number(String(value).replace(/[\s\u00a0]/g,'').replace(',','.'));
+  return Number.isFinite(n)?n:null;
+}
+function dateValue(value){
+  const raw=pick(value);
+  const match=raw.match(/^(\d{4}-\d{2}-\d{2})/);
+  if(match)return match[1];
+  const compact=raw.match(/^(\d{4})(\d{2})(\d{2})$/);
+  return compact?`${compact[1]}-${compact[2]}-${compact[3]}`:'';
+}
+function normalize(notice){
+  const publicationNumber=pick(notice['publication-number']||notice['notice-identifier']);
+  const title=pick(notice['notice-title']);
+  if(!publicationNumber||!title)return null;
+  const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
+  const deadlineValues=asArray(notice['deadline-receipt-tender-date-lot']).map(dateValue).filter(Boolean).sort();
+  const deadline=deadlineValues[0]||'';
+  const currency=pick(notice['total-value-cur']);
+  const rawValue=numberValue(notice['total-value']);
+  const valueCzk=currency.toUpperCase()==='CZK'?rawValue:null;
+  const cities=[
+    ...asArray(notice['place-of-performance-city-proc']),
+    ...asArray(notice['place-of-performance-city-lot']),
+    ...asArray(notice['place-of-performance-city-part'])
+  ].map(pick).filter(Boolean);
+  const location=[...new Set(cities)].join(', ');
+  const publishedAt=dateValue(notice['publication-date']);
+  const url='https://ted.europa.eu/en/notice/-/detail/'+encodeURIComponent(publicationNumber);
+  return {
+    id:'ted-'+publicationNumber,
+    title,
+    authority:pick(notice['buyer-name']),
+    description:'',
+    cpv:[...new Set(cpv)],
+    valueCzk,
+    currency:currency||'Neuvedena',
+    deadline,
+    deadlineVerification:deadline?'verified_from_search_result':'missing_in_search_result',
+    location,
+    url,
+    source:'TED – Tenders Electronic Daily',
+    sourceLicense:'EU Publications Office – reuse with source attribution; check notice-specific rights',
+    status:deadline?'Aktivní dle TED scope ACTIVE':'Aktivní dle TED scope ACTIVE – termín podání neověřen',
+    publishedAt,
+    fetchedAt:new Date().toISOString()
+  };
+}
+
+console.log('TED query:',query);
+const validation=await request({query,fields:['publication-number'],limit:1,page:1,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',checkQuerySyntax:true});
+console.log('TED query syntax check:',JSON.stringify({keys:Object.keys(validation),valid:validation.valid??validation.isValid??validation.queryValid??'API accepted request'}));
+const first=await request({query,fields,limit:PAGE_SIZE,page:1,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',onlyLatestVersions:true});
+const total=Number(first.totalNoticeCount);
+if(!Number.isFinite(total)||total<0)throw new Error('TED API nevrátilo validní totalNoticeCount; stávající feed zůstává zachován.');
+const pageCount=Math.max(1,Math.ceil(total/PAGE_SIZE));
+if(pageCount>MAX_PAGES)throw new Error(`TED API oznámilo ${total} výsledků, což překračuje bezpečný limit ${MAX_PAGES} × ${PAGE_SIZE}. Feed nebyl přepsán.`);
+const pages=[first];
+for(let page=2;page<=pageCount;page++){
+  const data=await request({query,fields,limit:PAGE_SIZE,page,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',onlyLatestVersions:true});
+  pages.push(data);
+}
+const notices=pages.flatMap(page=>Array.isArray(page.notices)?page.notices:[]);
+if(notices.length<total)throw new Error(`TED API oznámilo ${total} oznámení, ale vrátilo ${notices.length}. Feed nebyl přepsán.`);
+const normalized=notices.map(normalize).filter(Boolean);
+if(notices.length>0&&normalized.length===0)throw new Error('TED API vrátilo oznámení, ale žádné nemá ověřitelné číslo publikace a název. Feed nebyl přepsán.');
+const expired=normalized.filter(t=>t.deadline&&t.deadline<today);
+const records=[...new Map(normalized.filter(t=>!t.deadline||t.deadline>=today).map(t=>[t.id,t])).values()];
+const output={
+  schemaVersion:1,
+  source:'TED Search API v3',
+  sourceScope:'ACTIVE – published TED notices; not a complete Czech procurement register',
+  license:'EU Publications Office – attribute TED as source and check notice-specific rights',
+  fetchedAt:new Date().toISOString(),
+  query:{cpvPrefixes:CPV_PREFIXES,buyerCountry:'CZE',publicationDateFrom:dateFrom,scope:'ACTIVE',onlyLatestVersions:true,pageSize:PAGE_SIZE,pagesFetched:pages.length,maxPages:MAX_PAGES},
+  count:records.length,
+  reportedTotal:total,
+  excludedExpiredCount:expired.length,
+  records
+};
+await mkdir(dirname(OUTPUT),{recursive:true});
+await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
+console.log(`TED: nalezeno ${total}, staženo ${notices.length}, validních ${normalized.length}, aktuálních ${records.length}, po termínu vyřazeno ${expired.length}; stránky ${pages.length}/${MAX_PAGES}.`);
+console.log('Datový soubor:',OUTPUT);
