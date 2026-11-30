@@ -52,5 +52,6 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - Výstup se publikuje do \`data/live-tenders.json\` a workflow jej commitne do \`main\`, pouze pokud se obsah změnil. GitHub Pages pak publikuje aktualizovaný feed.
 - V PWA otevřete Import → Živé zakázky → Načíst živé zakázky. Načtení je výslovné; existující lokální evidence se nepřepisuje a stav „viděno/archivováno“ se zachovává.
 - Záznam bez ověřitelného \`source_Url\` se nezveřejní. U každé zakázky musí zůstat odkaz na původní zdroj. Licence je CC BY 4.0, pokud konkrétní záznam nestanoví jinak.
+- Po načtení živého feedu aplikace zobrazí datovou kvalitu jednotlivých polí: ověřené/chybějící termíny, dostupnost ceny a lokality. Chybějící údaje se nedoplňují odhadem a záznamy bez ceny či lokality zůstávají dohledatelné přes původní zdroj.
 - Rozsah jednoho běhu: nejvýše 3 stránky (150 výsledků). Pokud API oznámí více výsledků, než dovoluje nastavený limit, běh skončí chybou a předchozí feed zůstane zachován; aplikace tak nebude vydávat neúplný výběr za úplná data. API kvótu je nutné sledovat. Nástroj detailu zakázky se nevolá.
 - Pokud MCP změní strukturu odpovědi, workflow skončí chybou nebo upozorní na nerozpoznané záznamy; prázdný/nesprávný feed se nemá vydávat za důkaz, že žádné zakázky neexistují.
