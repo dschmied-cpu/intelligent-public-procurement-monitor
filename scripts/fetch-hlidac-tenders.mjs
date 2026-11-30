@@ -1,4 +1,4 @@
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, mkdir, appendFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { PAGE_SIZE, resolvePageCount } from './tender-pagination.mjs';
 import { isQuotaExhaustion } from './hlidac-errors.mjs';
@@ -200,6 +200,9 @@ async function searchPage(page) {
       const message = 'Hlídač státu odmítl dotaz: vyčerpaný limit placené databáze. Stávající data/live-tenders.json zůstávají beze změny; další pokus má smysl až po obnovení kvóty nebo aktivaci předplatného.';
       console.warn(`::warning::${message}`);
       console.warn(message);
+      if (process.env.GITHUB_OUTPUT) {
+        await appendFile(process.env.GITHUB_OUTPUT, 'failure_reason=quota_exhausted\\n', 'utf8');
+      }
       return { unavailable: true, rows: [], total: null };
     }
     throw new Error('Hlídač státu MCP označil tools/call jako isError=true: ' + errorText.slice(0,1200));
