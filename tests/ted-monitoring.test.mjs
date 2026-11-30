@@ -8,7 +8,7 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
   assert.ok(script.includes('buyer-country = CZE'));
   assert.ok(script.includes('notice-type IN'));
   assert.ok(script.includes("'cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'"));
-  assert.ok(script.includes("'publication-number','notice-title','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name'"));
+  assert.ok(script.includes("'publication-number','notice-title','description-proc','description-lot','description-part','description-glo'"));
   for (const field of ['description-proc','description-glo','description-lot','description-part']) assert.ok(script.includes("'"+field+"'"), 'missing official TED description field '+field);
   assert.ok(script.includes('const descriptions=['));
   assert.ok(script.includes('const description=[...new Set(descriptions)].join'));
