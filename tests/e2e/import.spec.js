@@ -370,6 +370,8 @@ test('CSV export uses Czech headers and normalized text', async ({ page }) => {
   for await (const chunk of stream) chunks.push(chunk);
   const csvText = Buffer.concat(chunks).toString('utf8');
   expect(csvText).toContain('Název zakázky');
+  expect(csvText).toContain('Předpokládaná hodnota (zdrojová)');
+  expect(csvText).toContain('ID ISVZ');
   expect(csvText).toContain('Údržba zeleně v Táboře');
   expect(csvText).toContain('sep=;');
 });
