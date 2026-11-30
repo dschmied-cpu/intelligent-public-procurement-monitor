@@ -51,16 +51,31 @@ jobs:
           IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
           IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/update-monitoring-status.mjs
-      - name: Publikovat stav monitoringu
+      - name: Publikovat stav monitoringu bez ztráty paralelních aktualizací
         if: always() && github.ref == 'refs/heads/main'
+        env:
+          IPP_MONITOR_SOURCE: ted
+          IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
+          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
+          IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          git add data/monitoring-status.json
-          if git diff --cached --quiet -- data/monitoring-status.json; then
-            echo "Stav monitoringu se nezměnil."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(monitoring): update TED source health"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/update-monitoring-status.mjs
+            git add data/monitoring-status.json
+            if git diff --cached --quiet -- data/monitoring-status.json; then
+              echo "Stav monitoringu se nezměnil."
+              exit 0
+            fi
+            git commit -m "chore(monitoring): update ted source health"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Konkurentní změna main; opakuji aktualizaci stavu (pokus $attempt/3)."
+            sleep $((attempt * 2))
+          done
+          echo "Stav monitoringu se nepodařilo bezpečně publikovat." >&2
+          exit 1
