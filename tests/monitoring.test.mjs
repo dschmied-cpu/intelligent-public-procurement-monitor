@@ -88,6 +88,9 @@ test('both scheduled source workflows publish a health result even when a fetch 
     assert.match(workflow, /update-monitoring-status\.mjs/);
     assert.match(workflow, /monitoring-status\.json/);
     assert.match(workflow, /ippm-data-feed-publish/);
+    assert.match(workflow, /git reset --hard origin\/main/);
+    assert.match(workflow, /for attempt in 1 2 3/);
+    assert.match(workflow, /node scripts\/update-monitoring-status\.mjs/);
   }
   assert.match(hlidac, /17 5 \* \* 0/);
   assert.match(ted, /41 6 \* \* \*/);
