@@ -476,3 +476,35 @@ test('switching tabs returns the view to the top while keeping the header sticky
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('header.app-header')).toBeVisible();
 });
+
+
+test('region filter narrows tenders and keeps the selected region after rerender', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([
+    { title: 'E2E – kraj Jihočeský', authority: 'Město Tábor', location: 'Jihočeský kraj', cpv: ['77310000'] },
+    { title: 'E2E – kraj Plzeňský', authority: 'Město Plzeň', location: 'Plzeňský kraj', cpv: ['77310000'] }
+  ]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  const region = page.locator('#regionFilter');
+  await expect(region).toBeVisible();
+  await region.selectOption({ label: 'Jihočeský kraj' });
+  await expect(page.getByRole('button', { name: 'E2E – kraj Jihočeský', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'E2E – kraj Plzeňský', exact: true })).toHaveCount(0);
+  await page.locator('#search').fill('Tábor');
+  await expect(page.locator('#regionFilter')).toHaveValue('Jihočeský kraj');
+  await expect(page.getByRole('button', { name: 'E2E – kraj Jihočeský', exact: true })).toBeVisible();
+});
+
+test('opening a tender detail always starts at the top of the dialog', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'E2E – detail od začátku', authority: 'Město Tábor', description: 'Popis zakázky pro kontrolu pozice detailu.', location: 'Jihočeský kraj' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  const dialog = page.locator('#modal');
+  await dialog.evaluate(element => { element.scrollTop = 500; });
+  await page.getByRole('button', { name: 'E2E – detail od začátku', exact: true }).click();
+  await expect(dialog).toBeVisible();
+  await expect.poll(() => dialog.evaluate(element => element.scrollTop)).toBe(0);
+  await expect(dialog.locator('h2').first()).toBeInViewport();
+});

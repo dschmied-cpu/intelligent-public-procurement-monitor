@@ -309,3 +309,27 @@ test('print export isolates the tender report and restores the application after
  assert.match(html,/requestAnimationFrame\(\(\)=>window\.print\(\)\)/);
  assert.match(html,/document\.body\.classList\.remove\('printing'\)/);
 });
+
+
+test('header counters use the same cross-source deduplicated opportunity model as the lists',()=>{
+ assert.match(html,/function updateStatus\(\)\{const active=displayTenderRecords\(db\.tenders\.filter\(t=>!t\.archived\)\),archived=displayTenderRecords\(db\.tenders\.filter\(t=>t\.archived\)\)/);
+ assert.doesNotMatch(html,/function updateStatus\(\)\{const total=db\.tenders\.length/);
+});
+test('region filter covers all Czech NUTS3 regions and is retained after rerender',()=>{
+ assert.match(html,/const REGION_NAMES=Object\.freeze\(Object\.values\(NUTS3_NAMES\)\)/);
+ assert.match(html,/function regionForTender\(t\)/);
+ assert.match(html,/id="regionFilter"/);
+ assert.match(html,/regionFilter==='all'\|\|regionForTender\(t\)===regionFilter/);
+ assert.match(html,/a\.querySelectorAll\('#regionFilter'\)\.forEach\(x=>x\.value=regionFilter\)/);
+ assert.match(html,/e\.target\.id==='regionFilter'/);
+});
+test('tender cards have distinct urgency treatment and tab changes use a restrained flip transition',()=>{
+ assert.match(html,/class="card tender-card" data-priority=/);
+ for(const priority of ['normal','soon','urgent','expired'])assert.ok(html.includes('data-priority="'+priority+'"')||html.includes('data-priority=\\"'+priority+'\\"'));
+ assert.match(html,/@keyframes ippm-page-flip/);
+ assert.match(html,/prefers-reduced-motion:reduce\)\{#app\.page-enter\{animation:none\}\}/);
+});
+test('tender detail dialog always resets its scroll position and respects iPhone safe areas',()=>{
+ assert.match(html,/function showModal\(html\)\{const m=\$\('#modal'\);m\.innerHTML=html;m\.scrollTop=0;m\.showModal\(\);requestAnimationFrame\(\(\)=>\{m\.scrollTop=0/);
+ assert.match(html,/dialog#modal\{position:fixed;inset-block-start:max\(12px,env\(safe-area-inset-top\)\)/);
+});
