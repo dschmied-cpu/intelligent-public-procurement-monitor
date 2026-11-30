@@ -5,7 +5,7 @@ if (!token) throw new Error('Chybí GitHub Actions secret HLIDAC_STATU_API_TOKEN
 const response = await fetch(endpoint, {
   method: 'POST',
   headers: {
-    authorization: `Bearer ${token}`,
+    authorization: \`Bearer \${token}\`,
     'content-type': 'application/json',
     accept: 'application/json, text/event-stream'
   },
@@ -18,19 +18,19 @@ if (!response.ok) {
   // Show enough server diagnostics to identify the cause, while never exposing credentials.
   const safeBody = body
     .replaceAll(token, '[REDACTED]')
-    .replace(/(Bearer|Token)\\s+[^\\s"'<>]+/gi, '$1 [REDACTED]')
-    .replace(/[\\r\\n\\t]+/g, ' ')
+    .replace(/(Bearer|Token)\s+[^\s"'<>]+/gi, '$1 [REDACTED]')
+    .replace(/[\r\n\t]+/g, ' ')
     .slice(0, 1200);
   const contentType = response.headers.get('content-type') || '(neuveden)';
   throw new Error(
-    `Hlídač státu MCP vrátil HTTP ${response.status}; Content-Type: ${contentType}; odpověď serveru: ${safeBody || '(prázdná odpověď)'}`
+    \`Hlídač státu MCP vrátil HTTP \${response.status}; Content-Type: \${contentType}; odpověď serveru: \${safeBody || '(prázdná odpověď)'}\`
   );
 }
 
 let payload;
 try {
   if (body.trim().startsWith('data:')) {
-    const data = body.split(/\\r?\\n/).filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\\n');
+    const data = body.split(/\r?\n/).filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
     payload = JSON.parse(data);
   } else {
     payload = JSON.parse(body);
@@ -38,7 +38,7 @@ try {
 } catch {
   throw new Error('MCP odpověď není platný JSON/JSON-RPC. Obsah úspěšné odpovědi nebyl vypsán.');
 }
-if (payload.error) throw new Error(`MCP JSON-RPC chyba: ${payload.error.message || 'neznámá chyba'}`);
+if (payload.error) throw new Error(\`MCP JSON-RPC chyba: \${payload.error.message || 'neznámá chyba'}\`);
 const tools = payload.result?.tools;
 if (!Array.isArray(tools)) throw new Error('Odpověď tools/list neobsahuje očekávané pole result.tools.');
 const target = tools.find(tool => tool.name === 'search_public_tenders');
