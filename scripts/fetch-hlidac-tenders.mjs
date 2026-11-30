@@ -209,95 +209,6 @@ async function searchPage(page) {
 }
 
 
-function summarizeDetailShape(value, depth = 0, seen = new WeakSet()) {
-  if (value == null) return null;
-  if (typeof value === 'string') return { type: 'string', length: value.length };
-  if (typeof value !== 'object') return { type: typeof value };
-  if (seen.has(value)) return { type: 'circular' };
-  seen.add(value);
-  if (Array.isArray(value)) {
-    return { type: 'array', length: value.length, sample: depth < 3 ? value.slice(0, 2).map(item => summarizeDetailShape(item, depth + 1, seen)) : undefined };
-  }
-  const entries = Object.entries(value);
-  const fields = {};
-  for (const [name, child] of entries.slice(0, 30)) {
-    fields[name] = depth < 3 ? summarizeDetailShape(child, depth + 1, seen) : (child == null ? null : typeof child);
-  }
-  return { type: 'object', keys: entries.map(([name]) => name).slice(0, 60), fields };
-}
-
-function findTextByAliases(value, aliases, seen = new WeakSet()) {
-  if (value == null || typeof value !== 'object' || seen.has(value)) return '';
-  seen.add(value);
-  const direct = asText(get(value, aliases));
-  if (direct) return direct;
-  for (const child of Object.values(value)) {
-    const found = findTextByAliases(child, aliases, seen);
-    if (found) return found;
-  }
-  return '';
-}
-
-async function enrichMissingDescriptions(records) {
-  const detailTool = listed.data?.result?.tools?.find(tool => tool.name === 'get_public_tender_detail');
-  if (!detailTool) {
-    console.warn('MCP neposkytuje get_public_tender_detail; popisy zůstávají pouze podle výsledků vyhledávání.');
-    return records;
-  }
-  const detailProperties = detailTool.inputSchema?.properties || {};
-  if (!('public_tender_id' in detailProperties)) {
-    console.warn('Detailní nástroj nemá očekávaný parametr public_tender_id; doplnění popisů přeskočeno.');
-    return records;
-  }
-  const missing = records.filter(record => !record.description && /^hlidac-[0-9a-f-]{36}$/i.test(record.id)).slice(0, 15);
-  let enriched = 0, failed = 0;
-  let diagnosticLogged = false;
-  for (const record of missing) {
-    const publicTenderId = record.id.slice('hlidac-'.length);
-    try {
-      const called = await rpc({
-        jsonrpc:'2.0', id:1000 + enriched + failed, method:'tools/call',
-        params:{
-          name:'get_public_tender_detail',
-          arguments:{public_tender_id:publicTenderId,include_documents_content:false}
-        }
-      },headers);
-      if (called.data?.error) throw new Error(called.data.error.message || 'Detail API vrátilo chybu.');
-      const rawDetail = called.data?.result;
-      const detail = parseToolPayload(rawDetail);
-      const description = findTextByAliases(detail, [
-        'tender_Description','Tender_Description','tenderDescription',
-        'Description','Popis','Subject','Predmet'
-      ]);
-      if (!diagnosticLogged || !description) {
-        diagnosticLogged = true;
-        console.log('Hlídač detail field diagnostic:', JSON.stringify({
-          tenderId:publicTenderId,
-          resultKeys:Object.keys(rawDetail || {}),
-          structuredKeys:rawDetail?.structuredContent && typeof rawDetail.structuredContent === 'object' ? Object.keys(rawDetail.structuredContent) : [],
-          contentTypes:Array.isArray(rawDetail?.content) ? rawDetail.content.map(item => item?.type || typeof item) : [],
-          detailKeys:detail && typeof detail === 'object' ? Object.keys(detail) : [],
-          nestedDetailShape: detail && typeof detail === 'object' ? Object.fromEntries(['forms','originals','documents','source_Urls','source_Url'].filter(key => key in detail).map(key => [key, summarizeDetailShape(detail[key])])) : {},
-          hasDescription:Boolean(description),
-          descriptionLength:description.length
-        }));
-      }
-      if (description) {
-        record.description = description;
-        record.descriptionVerification = 'verified_from_detail';
-        enriched++;
-      }
-    } catch (error) {
-      failed++;
-      console.warn('Detail zakázky se nepodařilo načíst:', publicTenderId, String(error.message || error).slice(0,240));
-    }
-  }
-  console.log('Doplnění popisů z detailů:', JSON.stringify({
-    candidates:missing.length, enriched, failed,
-    stillMissing:records.filter(record => !record.description).length
-  }));
-  return records;
-}
 
 const firstPage = await searchPage(1);
 const reportedTotal = firstPage.total;
@@ -318,7 +229,7 @@ const normalized = rows.map(normalize).filter(Boolean);
 if (rows.length > 0 && normalized.length === 0) {
   throw new Error('MCP vrátil záznamy, ale žádný neprošel validací názvu a source_Url. Feed nebyl přepsán.');
 }
-await enrichMissingDescriptions(normalized);
+// Detail endpoint consumes the limited paid-database quota; search results remain the sole feed source.
 const today = new Date().toISOString().slice(0,10);
 const expired = normalized.filter(t => t.deadline && t.deadline < today);
 const tenders = normalized.filter(t => !t.deadline || t.deadline >= today);
