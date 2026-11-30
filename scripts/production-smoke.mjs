@@ -39,8 +39,9 @@ for (const target of targets) {
   } else {
     const body = await response.text();
     if (target.kind === 'html' &&
-        !body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>')) {
-      throw new Error('Production HTML does not contain the expected IPPM title.');
+        (!body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>') ||
+         !body.includes('apple-mobile-web-app-capable') || !body.includes('apple-touch-icon.png'))) {
+      throw new Error('Production HTML is missing the IPPM title or iOS installation metadata.');
     }
     if (target.kind === 'manifest') {
       const manifest = JSON.parse(body);
