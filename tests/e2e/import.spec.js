@@ -516,8 +516,40 @@ test('settings controls remain directly interactive without forced page scrollin
   await page.locator('nav button[data-page="settings"]').click();
   const cpv = page.locator('#cpv');
   await expect(cpv).toBeVisible();
+  await page.evaluate(() => {
+    window.__ippmFocusTrace = [];
+    for (const type of ['pointerdown', 'mousedown', 'click', 'focusin', 'focusout']) {
+      document.addEventListener(type, event => {
+        const target = event.target;
+        window.__ippmFocusTrace.push({
+          type,
+          target: target?.id || target?.tagName || 'unknown',
+          active: document.activeElement?.id || document.activeElement?.tagName || 'unknown'
+        });
+      }, true);
+    }
+  });
   await cpv.click();
-  await expect(cpv).toBeFocused();
+  const diagnostics = await cpv.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const top = document.elementFromPoint(x, y);
+    const style = getComputedStyle(el);
+    return {
+      activeElement: document.activeElement?.id || document.activeElement?.tagName,
+      hitTarget: top?.id || top?.tagName,
+      hitTargetIsField: top === el,
+      disabled: el.disabled,
+      readOnly: el.readOnly,
+      pointerEvents: style.pointerEvents,
+      visibility: style.visibility,
+      display: style.display,
+      rect: { x, y, width: rect.width, height: rect.height },
+      trace: window.__ippmFocusTrace
+    };
+  });
+  expect(diagnostics.activeElement, 'CPV click diagnostics: ' + JSON.stringify(diagnostics)).toBe('cpv');
   await cpv.pressSequentially('77310000, 77300000, 77340000');
   await expect(cpv).toHaveValue('77310000, 77300000, 77340000');
   await page.locator('#theme').selectOption('dark');
