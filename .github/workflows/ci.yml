@@ -17,6 +17,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node --check scripts/inspect-hlidac-mcp.mjs
       - run: node --check scripts/fetch-hlidac-tenders.mjs
+      - run: node --check scripts/fetch-ted-tenders.mjs
       - run: npm test
   browsers:
     runs-on: ubuntu-latest
