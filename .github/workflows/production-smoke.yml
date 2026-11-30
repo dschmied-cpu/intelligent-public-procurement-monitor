@@ -1,9 +1,8 @@
 name: IPPM Production Smoke
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
@@ -17,9 +16,8 @@ concurrency:
 
 jobs:
   production:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,5 +25,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Wait for GitHub Pages deployment and CDN propagation
+        run: sleep 90
       - name: Verify the deployed GitHub Pages application and public feeds
         run: node scripts/production-smoke.mjs
