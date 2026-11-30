@@ -147,3 +147,15 @@ Ve 303 importovaných částech bylo:
 Vzorek je měsíční výřez za říjen 2026, nikoli automaticky živý seznam otevřených soutěží. Při kontrole k 30. 11. 2026 měla jedna odpovídající část budoucí lhůtu pro podání nabídky (2. 12. 2026); u ní nebyl ve vzorku vyplněn příznak `aktivni` ani stav řízení, proto se označí `Vyžaduje kontrolu`. Další dvě části v postupu `Užší řízení` mají budoucí lhůtu pro podání žádosti o účast (3. 12. 2026); ty se ponechají v aktivním přehledu podle této účastnické lhůty, odděleně od lhůty pro nabídku. Celkem se tak tři části ponechají v aktivním přehledu a 300 historických, zrušených, dokončených nebo bez aktuální doložené lhůty se uloží do archivu.
 
 Tato analýza potvrzuje formát a mapování pouze pro konkrétní poskytnutý archiv VZ-10-2026. Neprokazuje, že všechny roční archivy, ostatní kategorie ISVZ nebo budoucí verze schématu mají totožnou strukturu. Z 303 importovaných částí se k 30. 11. 2026 tři ponechají v aktivním přehledu (jedna vyžaduje kontrolu, dvě mají budoucí lhůtu pro žádost o účast v užším řízení) a 300 se uloží do přístupného archivu; tím se historické položky nezobrazují jako aktuální soutěže. Automatické stahování ani produkční synchronizace ISVZ se tímto krokem nezapíná.
+
+
+## Síťová diagnostika GitHub Actions – 30. 11. 2026
+
+V rámci PR #86 byl proveden omezený požadavek na prvních 1 024 bajtů ověřeného oficiálního archivu `VZ-2025_rocni.zip` přímo z GitHub-hosted runneru:
+
+- DNS IPv4 překládá `isvz.nipez.cz` na `212.24.148.44`.
+- IPv4 TCP spojení z runneru v oblasti Azure `westus2` skončilo timeoutem po 10 sekundách ještě před přijetím HTTP odpovědi.
+- IPv6 záznam nebyl dostupný.
+- Diagnostika tak potvrzuje síťovou nedostupnost cílového hostitele z tohoto typu runneru; nejde o chybu ZIP parseru ani o neplatný formát archivu.
+
+Dokud správce hostitele nepovolí egress rozsahy GitHub Actions, nebo nebude k dispozici důvěryhodný runner/prostředí s povoleným přístupem, automatický import z GitHub-hosted runneru nelze spolehlivě zapnout. Nesmí se to maskovat jako úspěšný běh ani obcházet neoficiálním API. V aplikaci proto zůstává ruční import oficiálního ZIP a stav ISVZ je výslovně označen jako neautomatizovaný.
