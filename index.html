@@ -148,6 +148,8 @@ async function loadLiveTenders(){
  const status=$('#liveStatus');if(status)status.textContent='Načítám aktuální datový feed…';
  try{
   const response=await fetch('./data/live-tenders.json',{cache:'no-store'});
+  const offlineState=response.headers.get('X-IPPM-Offline');
+  if(offlineState==='unavailable')throw new Error('Jste offline a v zařízení není uložen žádný předchozí feed. Připojte se k internetu a načtení opakujte.');
   if(!response.ok)throw new Error(response.status===404?'Zatím není publikován žádný datový feed. Spusťte workflow „Hlídač státu – živé zakázky“ v GitHub Actions.':'HTTP '+response.status);
   const feed=await response.json();
   if(feed.schemaVersion!==1||!Array.isArray(feed.records))throw new Error('Datový feed má neplatnou strukturu.');
@@ -164,7 +166,7 @@ async function loadLiveTenders(){
   const stamp=feed.fetchedAt?new Date(feed.fetchedAt).toLocaleString('cs-CZ'):'neuvedeno';
   render();
   const finalStatus=$('#liveStatus');
-  if(finalStatus)finalStatus.textContent='Aktualizováno '+stamp+' · '+valid.length+' záznamů ve feedu · '+added+' nových, '+updated+' aktualizovaných. Licence: '+(feed.license||'viz zdroj');
+  if(finalStatus)finalStatus.textContent=(offlineState==='cached'?'OFFLINE · zobrazen poslední uložený feed z ':'Aktualizováno ')+stamp+' · '+valid.length+' záznamů ve feedu · '+added+' nových, '+updated+' aktualizovaných. Licence: '+(feed.license||'viz zdroj');
  }catch(error){if(status)status.textContent='Načtení se nezdařilo: '+error.message}
 }
 function demo(){const today=new Date(),day=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const data=[{title:'Sečení travních porostů a údržba příkopů – demonstrační zakázka',authority:'Demo – Jihočeský kraj',description:'Ukázkový záznam pro ověření filtrování a relevance.',valueCzk:850000,deadline:day(9),cpv:['77310000','77314000'],location:'Jihočeský kraj',source:'DEMO',status:'DEMO',demo:true},{title:'Arboristické ošetření stromů – demonstrační zakázka',authority:'Demo – město',description:'Ukázka arboristiky, řezu a bezpečnostního ošetření stromů.',valueCzk:240000,deadline:day(3),cpv:['77340000'],location:'Vysočina',source:'DEMO',status:'DEMO',demo:true},{title:'Mulčování a údržba silniční vegetace – demonstrační zakázka',authority:'Demo – správce komunikace',description:'Ukázkový záznam pro test termínů a CPV.',valueCzk:4200000,deadline:day(-2),cpv:['77310000','77300000'],location:'Středočeský kraj',source:'DEMO',status:'DEMO',demo:true}];const r=upsertMany(data);alert('Demo data vložena. Nové záznamy: '+r.added);render()}
