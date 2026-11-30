@@ -5,7 +5,7 @@ if (!token) throw new Error('Chybí GitHub Actions secret HLIDAC_STATU_API_TOKEN
 const response = await fetch(endpoint, {
   method: 'POST',
   headers: {
-    authorization: \`Bearer \${token}\`,
+    authorization: `Bearer ${token}`,
     'content-type': 'application/json',
     accept: 'application/json, text/event-stream'
   },
@@ -23,7 +23,7 @@ if (!response.ok) {
     .slice(0, 1200);
   const contentType = response.headers.get('content-type') || '(neuveden)';
   throw new Error(
-    \`Hlídač státu MCP vrátil HTTP \${response.status}; Content-Type: \${contentType}; odpověď serveru: \${safeBody || '(prázdná odpověď)'}\`
+    `Hlídač státu MCP vrátil HTTP ${response.status}; Content-Type: ${contentType}; odpověď serveru: ${safeBody || '(prázdná odpověď)'}`
   );
 }
 
@@ -38,7 +38,7 @@ try {
 } catch {
   throw new Error('MCP odpověď není platný JSON/JSON-RPC. Obsah úspěšné odpovědi nebyl vypsán.');
 }
-if (payload.error) throw new Error(\`MCP JSON-RPC chyba: \${payload.error.message || 'neznámá chyba'}\`);
+if (payload.error) throw new Error(`MCP JSON-RPC chyba: ${payload.error.message || 'neznámá chyba'}`);
 const tools = payload.result?.tools;
 if (!Array.isArray(tools)) throw new Error('Odpověď tools/list neobsahuje očekávané pole result.tools.');
 const target = tools.find(tool => tool.name === 'search_public_tenders');
