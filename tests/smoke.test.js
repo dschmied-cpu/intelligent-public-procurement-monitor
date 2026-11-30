@@ -264,5 +264,6 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  new vm.Script('(async()=>{'+checker+'})()');
  for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed']) assert.ok(checker.includes(token),token);
  assert.match(workflow,/branches: \[main\]/);
+ assert.match(workflow,/workflow_dispatch:/);
  assert.match(workflow,/node scripts\/production-smoke\.mjs/);
 });
