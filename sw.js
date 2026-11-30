@@ -1,5 +1,5 @@
 const CACHE = 'ippm-shell-v2';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './data/tender-details.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
