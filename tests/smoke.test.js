@@ -340,3 +340,16 @@ test('tender detail dialog resets scroll position, respects iPhone safe areas an
  assert.match(html,/\.dialog-close\{[^}]*width:42px/);
  assert.match(html,/dialog#modal\{position:fixed;inset-block-start:max\(12px,env\(safe-area-inset-top\)\)/);
 });
+
+test('Supabase cloud sync uses authenticated per-user workspace and optimistic revision control',()=>{
+ assert.match(html,/SUPABASE_URL='https:\/\/frwzuqwcugghpiysxfbo\.supabase\.co'/);
+ assert.match(html,/sb_publishable_/);
+ assert.match(html,/sync_user_workspace/);
+ assert.match(html,/p_expected_revision:cloudRevision/);
+ assert.match(html,/workspace_revision_conflict/);
+ assert.match(html,/cloudEnabled/);
+ assert.match(html,/setInterval\(pollCloud,30000\)/);
+ assert.match(html,/data-action=\"cloudPull\"/);
+ assert.match(html,/data-action=\"cloudEnable\"/);
+ assert.doesNotMatch(html,/service_role|sb_secret_/i);
+});
