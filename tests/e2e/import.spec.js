@@ -149,8 +149,8 @@ test('TED live feed can be imported without mixing source IDs', async ({ page })
 
 
 test('restored backup cannot inject javascript URLs into external source links', async ({ page }) => {
-  await page.goto('/');
-  page.once('dialog', dialog => dialog.accept());
+  await openImport(page);
+  page.on('dialog', dialog => dialog.accept());
   const backup = {
     version: 3,
     tenders: [],
@@ -165,7 +165,7 @@ test('restored backup cannot inject javascript URLs into external source links',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(backup))
   });
-  await expect(page.locator('#app')).toContainText('Nastavení monitoringu');
+  await expect(page.locator('#app')).toContainText('Import zakázek');
   await page.locator('nav button[data-page="overview"]').click();
   await expect(page.locator('#app a').filter({ hasText: 'Otevřít NEN' })).toHaveAttribute('href', '#');
   await expect(page.locator('#app a').filter({ hasText: 'Hlídač státu' })).toHaveAttribute('href', '#');
