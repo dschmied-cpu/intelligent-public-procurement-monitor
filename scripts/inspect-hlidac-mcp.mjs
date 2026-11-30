@@ -79,12 +79,16 @@ if (listed.payload?.error) {
 }
 const tools = listed.payload?.result?.tools;
 if (!Array.isArray(tools)) throw new Error('Odpověď tools/list neobsahuje očekávané pole result.tools.');
-const target = tools.find(tool => tool.name === 'search_public_tenders');
-if (!target) throw new Error('MCP server nepublikuje nástroj search_public_tenders.');
+const searchTool = tools.find(tool => tool.name === 'search_public_tenders');
+const detailTool = tools.find(tool => tool.name === 'get_public_tender_detail');
+if (!searchTool) throw new Error('MCP server nepublikuje nástroj search_public_tenders.');
+if (!detailTool) throw new Error('MCP server nepublikuje nástroj get_public_tender_detail.');
 console.log('MCP autentizace, initialize a tools/list: OK');
 console.log('Vyjednaná verze protokolu:', negotiatedVersion);
 console.log('Stavová relace:', 'OK (ID nezobrazeno)');
-console.log('Nalezen nástroj:', target.name);
-console.log('Popis:', target.description || '(bez popisu)');
-console.log('Vstupní schéma:');
-console.log(JSON.stringify(target.inputSchema || {}, null, 2));
+for (const tool of [searchTool, detailTool]) {
+  console.log(`Nalezen nástroj: ${tool.name}`);
+  console.log('Popis:', tool.description || '(bez popisu)');
+  console.log('Vstupní schéma:');
+  console.log(JSON.stringify(tool.inputSchema || {}, null, 2));
+}
