@@ -65,6 +65,11 @@ for (const target of targets) {
           Number(feed.count) !== feed.records.length || !feed.fetchedAt) {
         throw new Error(target.path + ': invalid feed schema or count.');
       }
+      const fetchedAt = Date.parse(feed.fetchedAt);
+      if (!Number.isFinite(fetchedAt)) throw new Error(target.path + ': invalid fetchedAt timestamp.');
+      if (Date.now() - fetchedAt > 5 * 24 * 60 * 60 * 1000) {
+        console.warn('::warning::' + target.path + ' feed is older than five days: ' + feed.fetchedAt);
+      }
       for (const record of feed.records) {
         if (!record.id || !record.title || !/^https:\/\//i.test(String(record.url || ''))) {
           throw new Error(target.path + ': record is missing a source ID, title or HTTPS URL.');
