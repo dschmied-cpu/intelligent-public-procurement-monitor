@@ -27,7 +27,7 @@ Zakázky a nastavení zůstávají v lokálním prohlížeči. Aplikace nemá vl
 ## Zdroje a limity
 - Hlídač státu: aplikace používá serverový MCP klient v GitHub Actions; token je pouze v Actions secret a není součástí veřejného HTML. Workflow volá `search_public_tenders` přes Streamable HTTP a publikuje ověřený feed. Prohlížeč pouze načítá statický JSON feed z GitHub Pages. Integrace je závislá na dostupnosti MCP, oprávnění/kvótě účtu a platném schématu odpovědi. Dokumentace: https://mcp.api.hlidacstatu.cz/doc.
 - NEN: automatizované dotazy do frontendového API nejsou povolenou cestou pro strojový sběr. NIPEZ výslovně určuje pro strojové zpracování XML rozhraní profilu zadavatele a otevřená data ISVZ: https://isvz.nipez.cz/opendata. Automatizovaný scraping UI/API může vést k blokaci. Viz https://podpora.nipez.cz/cs/pravidla-pouziti-sluzeb-nipez/latest/pravidla-pro-pouzivani-api-systemu-nipez.
-- Automatické živé dotazy jsou implementovány pouze pro Hlídač státu prostřednictvím serverového workflow. NEN se automaticky nescrapuje; import podporuje lokální JSON, CSV, XML, HTML tabulky a strukturovaný text a data NEN je nutné získávat přes oprávněné XML rozhraní nebo otevřená data ISVZ.
+- Automatické živé konektory jsou implementovány pro Hlídač státu (serverový MCP workflow) a TED (oficiální Search API v3). Česká Open Data ISVZ lze importovat z oficiálního ZIP; automatické stahování zůstává vypnuté kvůli prokázanému síťovému timeoutu z GitHub-hosted runneru. NEN se automaticky nescrapuje; import podporuje také lokální JSON, CSV, XML, HTML tabulky a strukturovaný text.
 - Skóre relevance je pomocné třídění, nikoli právní nebo zadávací posouzení. Termíny, stav řízení, CPV a hodnoty vždy ověřte v původním profilu zadavatele.
 
 ## Testy a CI
