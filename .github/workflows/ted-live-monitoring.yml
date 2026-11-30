@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/fetch-ted-tenders.mjs'
       - 'scripts/tender-deadlines.mjs'
+      - 'scripts/update-monitoring-status.mjs'
       - '.github/workflows/ted-live-monitoring.yml'
       - 'tests/ted-monitoring.test.mjs'
   workflow_dispatch:
@@ -16,29 +17,30 @@ on:
         type: choice
         options: ['1', '2', '3']
   schedule:
-    - cron: '41 5 * * 2,4,6'
+    - cron: '41 6 * * *'
 permissions:
   contents: write
 concurrency:
-  group: ted-live-monitor
+  group: ippm-data-feed-publish
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Ověřit syntaxi konektoru
-        run: node --check scripts/fetch-ted-tenders.mjs
+        run: node --check scripts/fetch-ted-tenders.mjs && node --check scripts/update-monitoring-status.mjs
       - name: Načíst aktivní oznámení TED
+        id: fetch
         env:
           IPP_TED_MAX_PAGES: ${{ inputs.max_pages || '3' }}
         run: node scripts/fetch-ted-tenders.mjs
       - name: Publikovat změněná data
-        if: github.ref == 'refs/heads/main'
+        if: steps.fetch.outcome == 'success' && github.ref == 'refs/heads/main'
         run: |
           git add data/ted-tenders.json
           if git diff --cached --quiet -- data/ted-tenders.json; then
@@ -48,4 +50,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh TED procurement notices"
+          git pull --rebase origin main
+          git push
+      - name: Zaznamenat stav zdroje
+        if: always()
+        env:
+          IPP_MONITOR_SOURCE: ted
+          IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
+          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
+          IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/update-monitoring-status.mjs
+      - name: Publikovat stav monitoringu
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git add data/monitoring-status.json
+          if git diff --cached --quiet -- data/monitoring-status.json; then
+            echo "Stav monitoringu se nezměnil."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(monitoring): update TED source health"
+          git pull --rebase origin main
           git push
