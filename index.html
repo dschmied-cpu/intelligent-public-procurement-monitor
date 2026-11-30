@@ -46,6 +46,9 @@ label{font-size:.88rem;color:#354b3d}
 .badge.bad{background:#fff0ee;color:#a23a32;border-color:#f0d0cc}
 .progress{height:6px;background:#e8eee9;border-radius:99px;margin:10px 0}
 .progress span{background:linear-gradient(90deg,#23865a,#73bd8d);border-radius:99px}
+#importProgress.indeterminate span{width:32%;animation:ippm-progress-indeterminate 1.6s ease-in-out infinite}
+@keyframes ippm-progress-indeterminate{0%{transform:translateX(-110%)}50%{transform:translateX(110%)}100%{transform:translateX(320%)}}
+@media(prefers-reduced-motion:reduce){#importProgress.indeterminate span{animation:none;transform:none;width:100%;opacity:.45}}
 .tabs{background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1px solid #dce7df;box-shadow:0 -8px 26px rgba(19,52,34,.06);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .tabs button{font-size:.75rem;border-radius:10px;font-weight:650}
 .tabs button[aria-current=page]{background:#eaf5ee;color:#176b46}
@@ -320,7 +323,7 @@ async function readIsvzZip(file){
  let worker;
  try{worker=new Worker('./scripts/isvz-import-worker.js')}catch(error){target.textContent='Importní modul nelze spustit: '+error.message;return}
  const totals={added:0,updated:0,duplicates:0,parsed:0,matched:0};const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
- target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress" id="importProgress"><span style="width:0%"></span></div><p class="small muted">Nezavírejte tuto stránku, dokud import neskončí. Při přerušení zůstane již uložená evidence zachována.</p>';
+ target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress indeterminate" id="importProgress" role="progressbar" aria-label="Probíhá zpracování archivu" aria-valuetext="Průběh importu se zobrazuje bez odhadovaného procenta"><span></span></div><p class="small muted">Nezavírejte tuto stránku, dokud import neskončí. Při přerušení zůstane již uložená evidence zachována.</p>';
  const status=$('#isvzStatus'),bar=$('#importProgress span');
  let settled=false;
  const finish=async(message,isError=false)=>{
