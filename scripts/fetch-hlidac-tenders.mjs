@@ -18,7 +18,7 @@ async function rpc(payload, headers = {}) {
   const response = await fetch(ENDPOINT, {
     method: 'POST',
     headers: {
-      authorization: \`Bearer \${token}\`,
+      authorization: `Bearer ${token}`,
       'content-type': 'application/json',
       accept: 'application/json, text/event-stream',
       ...headers
@@ -29,7 +29,7 @@ async function rpc(payload, headers = {}) {
   const body = await response.text();
   if (!response.ok) {
     const safe = body.replaceAll(token, '[REDACTED]').replace(/[\r\n\t]+/g, ' ').slice(0, 900);
-    throw new Error(\`Hlídač státu MCP HTTP \${response.status}: \${safe}\`);
+    throw new Error(`Hlídač státu MCP HTTP ${response.status}: ${safe}`);
   }
   return { response, data: parseBody(body) };
 }
@@ -57,7 +57,7 @@ function asDate(value) {
   const iso = raw.match(/^(\d{4}-\d{2}-\d{2})/);
   if (iso) return iso[1];
   const cz = raw.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
-  if (cz) return \`\${cz[3]}-\${cz[2].padStart(2,'0')}-\${cz[1].padStart(2,'0')}\`;
+  if (cz) return `${cz[3]}-${cz[2].padStart(2,'0')}-${cz[1].padStart(2,'0')}`;
   const d = new Date(raw);
   return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0,10);
 }
@@ -108,7 +108,7 @@ function normalize(row) {
   const title = asText(get(row, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky']));
   if (!title) return null;
   return {
-    id: idValue ? \`hlidac-\${idValue}\` : \`hlidac-\${Buffer.from(sourceUrl).toString('base64url').slice(0,32)}\`,
+    id: idValue ? `hlidac-${idValue}` : `hlidac-${Buffer.from(sourceUrl).toString('base64url').slice(0,32)}`,
     title,
     authority,
     description: asText(get(row, ['Description','Popis','Subject','Predmet','TenderDescription'])),
@@ -172,6 +172,6 @@ const output = {
 };
 await mkdir(dirname(OUTPUT),{recursive:true});
 await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
-console.log(\`Hlídač státu: načteno \${rows.length} kandidátů, publikovatelných \${unique.length} záznamů se zdrojovým URL.\`);
-console.log(\`Datový soubor: \${OUTPUT}; MCP protokol \${protocol}; stránka 1/50.\`);
+console.log(`Hlídač státu: načteno ${rows.length} kandidátů, publikovatelných ${unique.length} záznamů se zdrojovým URL.`);
+console.log(`Datový soubor: ${OUTPUT}; MCP protokol ${protocol}; stránka 1/50.`);
 if (rows.length && !unique.length) console.log('UPOZORNĚNÍ: odpověď MCP měla záznamy, ale nepodařilo se bezpečně rozpoznat název a source_Url; prázdný dataset nebude použit jako důkaz nulových zakázek.');
