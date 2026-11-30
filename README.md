@@ -59,9 +59,9 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 ## Evropské zakázky z TED
 - Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
-- Workflow `.github/workflows/ted-live-monitoring.yml` běží v úterý, čtvrtek a sobotu v 05:41 UTC; ruční běh má limit 1 stránka a lze jej zvýšit na 2 nebo 3. Každá stránka má 50 oznámení.
+- Workflow `.github/workflows/ted-live-monitoring.yml` běží v úterý, čtvrtek a sobotu v 05:41 UTC; ruční běh má výchozí limit 3 stránky a lze jej snížit na 1 nebo 2. Každá stránka má až 250 oznámení (oficiální maximum TED Search API v3).
 - Dotaz omezuje zadavatele na Česko (`buyer-country=CZE`), CPV prefixy 7730, 7731, 7734 a 7721, posledních 180 dní a rozsah `ACTIVE`. Používají se pouze nejnovější verze oznámení.
 - Výsledek se ukládá odděleně do `data/ted-tenders.json`; při chybě API, neúplné stránkované odpovědi nebo překročení limitu se předchozí feed nepřepíše. ID začínají `ted-`, aby se oddělila od Hlídače státu.
 - V aplikaci otevřete Import → Živé zakázky · TED (EU) → Načíst evropské zakázky TED. Import do lokální evidence je výslovný a zachovává stav viděno/archivováno.
-- TED obsahuje publikovaná oznámení v evropském Věstníku veřejných zakázek; nejde o úplný registr českých zakázek, zejména ne o všechny podlimitní a malé zakázky. Chybějící cena, termín nebo místo se nedoplňují odhadem. Hodnota se převádí na `valueCzk` pouze tehdy, když zdroj výslovně uvádí CZK.
+- TED obsahuje publikovaná oznámení v evropském Věstníku veřejných zakázek; nejde o úplný registr českých zakázek, zejména ne o všechny podlimitní a malé zakázky. Chybějící cena, termín nebo místo se nedoplňují odhadem. Hodnota se převádí na `valueCzk` pouze tehdy, když zdroj výslovně uvádí CZK. Aktuální kontrolní běh 30. 11. 2026 načetl 349 oznámení ve 2 stránkách, ponechal 285 záznamů s neuplynulým termínem nebo neověřenou lhůtou a 64 prošlých vyřadil. V tomto běhu mělo 17 z 285 záznamů termín a žádný neměl lokalitu; dostupnost těchto polí závisí na datech publikovaných v TED.
 - U každého záznamu je odkaz na oficiální TED detail. Respektujte podmínky opětovného použití a případná práva vztahující se ke konkrétním oznámením.
