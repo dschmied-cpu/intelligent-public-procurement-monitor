@@ -48,3 +48,10 @@ test('service worker cache cleanup and lookups stay inside the IPPM namespace',a
  assert.match(serviceWorker,/caches\.open\(CACHE\)\.then\(cache => cache\.match\(event\.request\)/);
  assert.doesNotMatch(serviceWorker,/caches\.match\(event\.request\)/);
 });
+
+
+test('live feed status distinguishes eligible records from expired API results',()=>{
+ assert.match(html,/Žádné aktuálně způsobilé zakázky ve feedu/);
+ assert.match(html,/API nalezeno/);
+ assert.match(html,/po lhůtě vyřazeno/);
+});
