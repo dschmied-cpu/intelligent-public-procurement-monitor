@@ -8,9 +8,9 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
   assert.ok(script.includes('buyer-country = CZE'));
   assert.ok(script.includes('notice-type IN'));
   assert.ok(script.includes("'cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'"));
-  assert.ok(script.includes("'publication-number','notice-title','notice-type','buyer-name'"));
+  assert.ok(script.includes("'publication-number','notice-title','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name'"));
   assert.ok(script.includes('classification-cpv = ${prefix}*'));
-  assert.ok(script.includes("'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv'"));
+  for (const field of ['deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','deadline-receipt-request','deadline-receipt-request-date-lot','classification-cpv']) assert.ok(script.includes("'"+field+"'"), 'missing deadline field '+field);
   assert.ok(script.includes("notice['deadline-date-lot']"));
   assert.ok(script.includes("notice['deadline-date-part']"));
   assert.ok(script.includes("notice['deadline']"));
@@ -101,4 +101,18 @@ test('TED connector limits active opportunity feed to official competition notic
   assert.ok(script.includes("noticeTypes:COMPETITION_NOTICE_TYPES"));
   assert.ok(!script.includes("'can-standard'"));
   assert.ok(!script.includes("'can-social'"));
+});
+
+
+test('TED connector retains procedure, DPS and separate participation deadline metadata', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  for (const field of ['notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','deadline-receipt-request','deadline-receipt-request-date-lot']) {
+    assert.ok(script.includes("'"+field+"'"), 'missing official TED field '+field);
+  }
+  assert.ok(script.includes('participationDeadline'));
+  assert.ok(script.includes('participationDeadlineVerification'));
+  assert.ok(script.includes('noticeSubtype'));
+  assert.ok(script.includes('procedureType'));
+  assert.ok(script.includes('dpsUsage'));
+  assert.ok(script.includes('Participation-request deadlines (BT-630 / BT-1311) are distinct from tender-submission deadlines.'));
 });
