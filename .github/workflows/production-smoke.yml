@@ -28,8 +28,8 @@ jobs:
             { path: '/', kind: 'html' },
             { path: '/manifest.webmanifest', kind: 'json' },
             { path: '/sw.js', kind: 'text' },
-    { path: '/icons/icon.svg', kind: 'svg' },
-    { path: '/icons/apple-touch-icon.png', kind: 'png' },
+            { path: '/icons/icon.svg', kind: 'svg' },
+            { path: '/icons/apple-touch-icon.png', kind: 'png' },
             { path: '/data/live-tenders.json', kind: 'feed' },
             { path: '/data/ted-tenders.json', kind: 'feed' }
           ];
