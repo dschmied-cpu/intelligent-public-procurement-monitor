@@ -46,11 +46,11 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 
 ## Živé zakázky z Hlídače státu
-- GitHub Actions workflow \`.github/workflows/hlidac-live-monitoring.yml\` běží denně v 05:17 UTC a lze jej spustit ručně.
+- GitHub Actions workflow \`.github/workflows/hlidac-live-monitoring.yml\` běží v pondělí, středu a pátek v 05:17 UTC a lze jej spustit ručně.
 - Tajný klíč je čten pouze z GitHub Actions secret \`HLIDAC_STATU_API_TOKEN\`; nikdy se neposílá do prohlížeče ani neukládá do repozitáře.
-- Jeden běh provede jedno vyhledávání MCP (stránka 1, nejvýše 50 záznamů) pro CPV kódy údržby zeleně a pouze otevřená řízení. Denní plán ponechává rezervu vůči bezplatnému limitu 50 požadavků/měsíc; ruční běhy limit dále spotřebovávají.
+- Jeden běh prohledá až 3 stránky po 50 výsledcích (max. 150 záznamů) a automaticky načte všechny stránky podle `total_Found_Results`. Plán 3× týdně znamená nejvýše přibližně 42 vyhledávacích požadavků za měsíc při maximálním zaplnění všech tří stránek; skutečný počet bývá nižší, protože další stránky se volají jen při potřebě. Ruční běh má bezpečný výchozí limit 1 stránka; lze jej zvýšit na 2 nebo 3. Každý požadavek spotřebovává kvótu účtu.
 - Výstup se publikuje do \`data/live-tenders.json\` a workflow jej commitne do \`main\`, pouze pokud se obsah změnil. GitHub Pages pak publikuje aktualizovaný feed.
 - V PWA otevřete Import → Živé zakázky → Načíst živé zakázky. Načtení je výslovné; existující lokální evidence se nepřepisuje a stav „viděno/archivováno“ se zachovává.
 - Záznam bez ověřitelného \`source_Url\` se nezveřejní. U každé zakázky musí zůstat odkaz na původní zdroj. Licence je CC BY 4.0, pokud konkrétní záznam nestanoví jinak.
-- Rozsah první verze: jedna stránka do 50 výsledků za běh; není to úplné prohledání celé databáze. API kvótu je nutné sledovat. Nástroj detailu zakázky ani automatické doplňování dalších stránek se záměrně nevolají.
+- Rozsah jednoho běhu: nejvýše 3 stránky (150 výsledků). Pokud API oznámí více výsledků, než dovoluje nastavený limit, běh skončí chybou a předchozí feed zůstane zachován; aplikace tak nebude vydávat neúplný výběr za úplná data. API kvótu je nutné sledovat. Nástroj detailu zakázky se nevolá.
 - Pokud MCP změní strukturu odpovědi, workflow skončí chybou nebo upozorní na nerozpoznané záznamy; prázdný/nesprávný feed se nemá vydávat za důkaz, že žádné zakázky neexistují.
