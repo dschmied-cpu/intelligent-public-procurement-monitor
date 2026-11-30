@@ -152,3 +152,38 @@ test('service worker completes feed fetch only after the successful response is 
  assert.equal(await response.text(),'{"count":1}');
  assert.ok(stored.has('https://app.test/data/live-tenders.json'));
 });
+
+
+test('cross-source grouping merges only unique exact title and authority matches',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ assert.ok(script,'inline application script must exist');
+ const normSource=script.match(/const norm=v=>[^;]+;/)?.[0];
+ assert.ok(normSource,'normalization helper must exist');
+ const helperSource=script.match(/function crossSourceTitleKey\(t\)[\s\S]*?function crossSourceRecordsFor\(record\)[\s\S]*?\n\}/)?.[0];
+ assert.ok(helperSource,'cross-source grouping helpers must exist');
+ const context={norm:v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()};
+ const helpers=vm.runInNewContext('(()=>{'+helperSource+';return displayTenderRecords})()',context);
+ const exact=helpers([
+  {id:'hlidac-1',source:'Hlídač státu',sourceId:'1',title:'Kácení dřevin – lokalita A',authority:'Město Písek',url:'https://hlidac.test/1'},
+  {id:'ted-1',source:'TED – Tenders Electronic Daily',title:'Česko – Kácení stromů – Kácení dřevin – lokalita A',authority:'Město Písek',url:'https://ted.test/1'}
+ ]);
+ assert.equal(exact.length,1);
+ assert.equal(exact[0].crossSourceRecords.length,2);
+ assert.deepEqual(Array.from(exact[0].crossSourceRecords,x=>x.url),['https://hlidac.test/1','https://ted.test/1']);
+ const differentAuthority=helpers([
+  {id:'hlidac-2',source:'Hlídač státu',title:'Kácení dřevin – lokalita A',authority:'Město Písek'},
+  {id:'ted-2',source:'TED – Tenders Electronic Daily',title:'Česko – Kácení stromů – Kácení dřevin – lokalita A',authority:'Město Tábor'}
+ ]);
+ assert.equal(differentAuthority.length,2);
+ const ambiguous=helpers([
+  {id:'hlidac-3',source:'Hlídač státu',title:'Kácení dřevin – lokalita A',authority:'Město Písek'},
+  {id:'ted-3',source:'TED – Tenders Electronic Daily',title:'Česko – Kácení stromů – Kácení dřevin – lokalita B',authority:'Město Písek'}
+ ]);
+ assert.equal(ambiguous.length,2);
+ const nonUnique=helpers([
+  {id:'hlidac-4a',source:'Hlídač státu',title:'Kácení dřevin – lokalita A',authority:'Město Písek'},
+  {id:'hlidac-4b',source:'Hlídač státu',title:'Kácení dřevin – lokalita A',authority:'Město Písek'},
+  {id:'ted-4',source:'TED – Tenders Electronic Daily',title:'Česko – Kácení stromů – Kácení dřevin – lokalita A',authority:'Město Písek'}
+ ]);
+ assert.equal(nonUnique.length,3,'ambiguous many-to-one matches must remain separate');
+});
