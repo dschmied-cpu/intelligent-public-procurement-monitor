@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-30T14:14:00.000Z",
+  "source": {
+    "label": "ISVZ – česká Open Data",
+    "freshnessHours": 1080,
+    "lastAttemptAt": null,
+    "lastSuccessAt": null,
+    "feedFetchedAt": null,
+    "recordCount": 0,
+    "reportedTotal": null,
+    "state": "manual",
+    "outcome": "manual_import_required",
+    "workflowRunUrl": "",
+    "message": "Automatické stahování není aktivní. Oficiální měsíční ZIP lze importovat ručně; GitHub-hosted runner nedokáže navázat TCP spojení s isvz.nipez.cz."
+  }
+}
