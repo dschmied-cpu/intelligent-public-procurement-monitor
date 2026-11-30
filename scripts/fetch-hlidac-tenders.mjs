@@ -208,6 +208,65 @@ async function searchPage(page) {
   return { rows: pageRows, total };
 }
 
+
+function findTextByAliases(value, aliases, seen = new WeakSet()) {
+  if (value == null || typeof value !== 'object' || seen.has(value)) return '';
+  seen.add(value);
+  const direct = asText(get(value, aliases));
+  if (direct) return direct;
+  for (const child of Object.values(value)) {
+    const found = findTextByAliases(child, aliases, seen);
+    if (found) return found;
+  }
+  return '';
+}
+
+async function enrichMissingDescriptions(records) {
+  const detailTool = listed.data?.result?.tools?.find(tool => tool.name === 'get_public_tender_detail');
+  if (!detailTool) {
+    console.warn('MCP neposkytuje get_public_tender_detail; popisy zůstávají pouze podle výsledků vyhledávání.');
+    return records;
+  }
+  const detailProperties = detailTool.inputSchema?.properties || {};
+  if (!('public_tender_id' in detailProperties)) {
+    console.warn('Detailní nástroj nemá očekávaný parametr public_tender_id; doplnění popisů přeskočeno.');
+    return records;
+  }
+  const missing = records.filter(record => !record.description && /^hlidac-[0-9a-f-]{36}$/i.test(record.id)).slice(0, 15);
+  let enriched = 0, failed = 0;
+  for (const record of missing) {
+    const publicTenderId = record.id.slice('hlidac-'.length);
+    try {
+      const called = await rpc({
+        jsonrpc:'2.0', id:1000 + enriched + failed, method:'tools/call',
+        params:{
+          name:'get_public_tender_detail',
+          arguments:{public_tender_id:publicTenderId,include_documents_content:false}
+        }
+      },headers);
+      if (called.data?.error) throw new Error(called.data.error.message || 'Detail API vrátilo chybu.');
+      const detail = parseToolPayload(called.data?.result);
+      const description = findTextByAliases(detail, [
+        'tender_Description','Tender_Description','tenderDescription',
+        'Description','Popis','Subject','Predmet'
+      ]);
+      if (description) {
+        record.description = description;
+        record.descriptionVerification = 'verified_from_detail';
+        enriched++;
+      }
+    } catch (error) {
+      failed++;
+      console.warn('Detail zakázky se nepodařilo načíst:', publicTenderId, String(error.message || error).slice(0,240));
+    }
+  }
+  console.log('Doplnění popisů z detailů:', JSON.stringify({
+    candidates:missing.length, enriched, failed,
+    stillMissing:records.filter(record => !record.description).length
+  }));
+  return records;
+}
+
 const firstPage = await searchPage(1);
 const reportedTotal = firstPage.total;
 const pageCount = resolvePageCount(reportedTotal, PAGE_SIZE, maxPages);
@@ -227,6 +286,7 @@ const normalized = rows.map(normalize).filter(Boolean);
 if (rows.length > 0 && normalized.length === 0) {
   throw new Error('MCP vrátil záznamy, ale žádný neprošel validací názvu a source_Url. Feed nebyl přepsán.');
 }
+await enrichMissingDescriptions(normalized);
 const today = new Date().toISOString().slice(0,10);
 const expired = normalized.filter(t => t.deadline && t.deadline < today);
 const tenders = normalized.filter(t => !t.deadline || t.deadline >= today);
