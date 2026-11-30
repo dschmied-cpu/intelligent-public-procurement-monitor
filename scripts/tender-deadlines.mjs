@@ -8,3 +8,15 @@ export function selectTenderDeadline(values, today) {
   const active = dates.find(value => value >= today);
   return active || dates[0] || '';
 }
+
+// A restricted procedure without a tender-submission deadline can remain open
+// for applications only until its separately published participation deadline.
+export function isTenderCurrent(tender, today) {
+  if (tender?.deadline) return tender.deadline >= today;
+  if (tender?.procedureType === 'restricted' && tender?.participationDeadline) {
+    return tender.participationDeadline >= today;
+  }
+  // Preserve records whose relevant deadline is genuinely missing, but keep
+  // them visibly unverified instead of silently inventing an expiry date.
+  return true;
+}

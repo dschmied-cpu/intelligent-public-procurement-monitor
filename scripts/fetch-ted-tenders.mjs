@@ -1,5 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { selectTenderDeadline } from './tender-deadlines.mjs';
+import { isTenderCurrent, selectTenderDeadline } from './tender-deadlines.mjs';
 import { dirname } from 'node:path';
 
 const ENDPOINT = 'https://api.ted.europa.eu/v3/notices/search';
@@ -148,7 +148,7 @@ function normalize(notice){
     url,
     source:'TED – Tenders Electronic Daily',
     sourceLicense:'EU Publications Office – reuse with source attribution; check notice-specific rights',
-    status:deadline?'Aktivní dle TED scope ACTIVE':'Aktivní dle TED scope ACTIVE – termín podání neověřen',
+    status:deadline?'Aktivní dle TED scope ACTIVE':procedureType==='restricted'&&participationDeadline?'Užší řízení – žádosti o účast do '+participationDeadline:'Aktivní dle TED scope ACTIVE – termín podání neověřen',
     publishedAt,
     fetchedAt:new Date().toISOString()
   };
@@ -169,8 +169,8 @@ const notices=pages.flatMap(page=>Array.isArray(page.notices)?page.notices:[]);
 if(notices.length<total)throw new Error(`TED API oznámilo ${total} oznámení, ale vrátilo ${notices.length}. Feed nebyl přepsán.`);
 const normalized=notices.map(normalize).filter(Boolean);
 if(notices.length>0&&normalized.length===0)throw new Error('TED API vrátilo oznámení, ale žádné nemá ověřitelné číslo publikace a název. Feed nebyl přepsán.');
-const expired=normalized.filter(t=>t.deadline&&t.deadline<today);
-const records=[...new Map(normalized.filter(t=>!t.deadline||t.deadline>=today).map(t=>[t.id,t])).values()];
+const expired=normalized.filter(t=>!isTenderCurrent(t,today));
+const records=[...new Map(normalized.filter(t=>isTenderCurrent(t,today)).map(t=>[t.id,t])).values()];
 const output={
   schemaVersion:1,
   source:'TED Search API v3',

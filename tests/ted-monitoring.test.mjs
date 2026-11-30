@@ -128,3 +128,23 @@ test('TED UI displays participation deadlines and explicit DPS metadata separate
  assert.ok(app.includes("'Dynamický nákupní systém'"));
  assert.ok(app.includes('lhůta pro účast'));
 });
+
+
+test('TED active feed expires restricted procedures by participation deadline only when offer deadline is absent', async () => {
+  const { isTenderCurrent } = await import('../scripts/tender-deadlines.mjs');
+  const today='2026-11-30';
+  assert.equal(isTenderCurrent({procedureType:'restricted',participationDeadline:'2026-12-03'},today),true);
+  assert.equal(isTenderCurrent({procedureType:'restricted',participationDeadline:'2026-11-29'},today),false);
+  assert.equal(isTenderCurrent({procedureType:'restricted',deadline:'2026-12-10',participationDeadline:'2026-11-20'},today),true);
+  assert.equal(isTenderCurrent({procedureType:'restricted',deadline:'2026-11-20',participationDeadline:'2026-12-10'},today),false);
+  assert.equal(isTenderCurrent({procedureType:'open',participationDeadline:'2026-11-20'},today),true);
+  assert.equal(isTenderCurrent({procedureType:'restricted'},today),true);
+});
+
+test('TED fetcher applies the distinct participation deadline to restricted notices missing offer deadlines', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  assert.ok(script.includes('import { isTenderCurrent, selectTenderDeadline }'));
+  assert.ok(script.includes('const expired=normalized.filter(t=>!isTenderCurrent(t,today))'));
+  assert.ok(script.includes('normalized.filter(t=>isTenderCurrent(t,today))'));
+  assert.ok(script.includes('Užší řízení – žádosti o účast do '));
+});
