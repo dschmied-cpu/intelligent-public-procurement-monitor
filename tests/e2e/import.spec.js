@@ -590,7 +590,7 @@ test('changing tabs returns the page to the top without applying a 3D transform'
 });
 
 test('Supabase account sign-in and first cloud backup use the authenticated revision RPC', async ({ page }) => {
-  await page.route('**/auth/v1/token?grant_type=password', route => route.fulfill({
+  await page.route('**/auth/v1/token**', route => route.fulfill({
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify({
