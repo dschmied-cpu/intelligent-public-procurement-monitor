@@ -71,7 +71,7 @@ test('live monitoring UI describes the actual connectors, schedules and health s
  assert.match(html,/Automatický živý konektor je implementován pro Hlídač státu/);
  assert.match(html,/Stav datového monitoringu/);
  assert.match(html,/monitoring-status\.json/);
- assert.match(html,/Automatické stahování není aktivní/);
+ assert.match(readme,/Automatické stahování měsíčního archivu se nezapne/);
  assert.doesNotMatch(html,/v pondělí, středu a pátek v 05:17 UTC/);
  assert.doesNotMatch(html,/Živé konektory zatím nejsou v této verzi implementovány/);
 });
