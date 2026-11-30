@@ -1,11 +1,14 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
+import { PAGE_SIZE, resolvePageCount } from './tender-pagination.mjs';
 
 const ENDPOINT = 'https://mcp.api.hlidacstatu.cz';
 const OUTPUT = process.env.IPPM_OUTPUT || 'data/live-tenders.json';
 const CPV_CODES = ['77310000-6','77300000-3','77340000-5','77211600-8','77314000-4','77312000-0','77211400-6','77211500-5'];
 const publishedFromDate = (() => { const date = new Date(); date.setUTCDate(date.getUTCDate() - 180); return date.toISOString().slice(0,10); })();
 const token = process.env.HLIDAC_STATU_API_TOKEN;
+const maxPages = Number.parseInt(process.env.IPP_MAX_PAGES || '3', 10);
+if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 3) throw new Error('IPP_MAX_PAGES musí být celé číslo 1 až 3.');
 if (!token) throw new Error('Chybí GitHub Actions secret HLIDAC_STATU_API_TOKEN.');
 
 function parseBody(body) {
@@ -151,37 +154,51 @@ if (!protocol || !session) throw new Error('MCP initialize nevrátil platnou ver
 const headers = {'mcp-session-id':session,'mcp-protocol-version':protocol};
 const ready = await rpc({jsonrpc:'2.0',method:'notifications/initialized'},headers);
 if (ready.data?.error) throw new Error(ready.data.error.message || 'MCP initialized selhal.');
-const called = await rpc({
-  jsonrpc:'2.0',id:2,method:'tools/call',
-  params:{
-    name:'search_public_tenders',
-    arguments:{
-      cpv_codes:CPV_CODES,
-      published_from_date:publishedFromDate,
-      open_tenders_only:true,
-      number_of_results:50,
-      page:1,
-      order_result:'DateAddedDesc'
+async function searchPage(page) {
+  const called = await rpc({
+    jsonrpc:'2.0',id:page+1,method:'tools/call',
+    params:{
+      name:'search_public_tenders',
+      arguments:{
+        cpv_codes:CPV_CODES,
+        published_from_date:publishedFromDate,
+        open_tenders_only:true,
+        number_of_results:PAGE_SIZE,
+        page,
+        order_result:'DateAddedDesc'
+      }
     }
-  }
-},headers);
-if (called.data?.error) throw new Error(called.data.error.message || 'Vyhledávání zakázek selhalo.');
-const result = called.data?.result;
-if (!result) throw new Error('MCP tools/call nevrátilo pole result.');
-const payload = parseToolPayload(result);
-const rows = unwrap(payload);
-const resultKeys = Object.keys(result || {});
-const structuredKeys = result?.structuredContent && typeof result.structuredContent === 'object' ? Object.keys(result.structuredContent) : [];
-const contentPreview = Array.isArray(result?.content)
-  ? result.content.filter(x => x?.type === 'text').map(x => String(x.text || '').slice(0,1800)).join('\\n---\\n').slice(0,3600)
-  : '';
-console.log('MCP diagnostika:', JSON.stringify({
-  isError: result?.isError === true,
-  resultKeys,
-  structuredKeys,
-  contentTypes: Array.isArray(result?.content) ? result.content.map(x => x?.type || typeof x) : [],
-  contentPreview
-}));
+  },headers);
+  if (called.data?.error) throw new Error(called.data.error.message || `Vyhledávání zakázek na stránce ${page} selhalo.`);
+  const result = called.data?.result;
+  if (!result) throw new Error(`MCP tools/call nevrátilo pole result pro stránku ${page}.`);
+  const payload = parseToolPayload(result);
+  const pageRows = unwrap(payload);
+  const total = asNumber(get(payload, ['total_Found_Results','totalFoundResults','total','totalCount','total_count','TotalCount','count','Count','totalResults','TotalResults']));
+  console.log('MCP stránka:', JSON.stringify({
+    page,
+    isError: result?.isError === true,
+    resultKeys: Object.keys(result || {}),
+    structuredKeys: result?.structuredContent && typeof result.structuredContent === 'object' ? Object.keys(result.structuredContent) : [],
+    contentTypes: Array.isArray(result?.content) ? result.content.map(x => x?.type || typeof x) : [],
+    records: pageRows.length,
+    reportedTotal: total
+  }));
+  return { rows: pageRows, total };
+}
+
+const firstPage = await searchPage(1);
+const reportedTotal = firstPage.total;
+const pageCount = resolvePageCount(reportedTotal, PAGE_SIZE, maxPages);
+const pages = [firstPage];
+for (let page = 2; page <= pageCount; page++) pages.push(await searchPage(page));
+const rows = pages.flatMap(page => page.rows);
+if (reportedTotal == null && pages.at(-1).rows.length === PAGE_SIZE && pages.length === maxPages) {
+  throw new Error(`MCP neposkytl celkový počet a limit ${maxPages} stránek byl vyčerpán. Úplnost výsledků nelze potvrdit; feed nebyl přepsán.`);
+}
+if (reportedTotal != null && rows.length < reportedTotal) {
+  throw new Error(`MCP oznámil ${reportedTotal} výsledků, ale v ${pages.length} stránkách vrátil jen ${rows.length}. Výsledky jsou neúplné; feed nebyl přepsán.`);
+}
 const normalized = rows.map(normalize).filter(Boolean);
 if (rows.length > 0 && normalized.length === 0) {
   throw new Error('MCP vrátil záznamy, ale žádný neprošel validací názvu a source_Url. Feed nebyl přepsán.');
@@ -190,7 +207,6 @@ const today = new Date().toISOString().slice(0,10);
 const expired = normalized.filter(t => t.deadline && t.deadline < today);
 const tenders = normalized.filter(t => !t.deadline || t.deadline >= today);
 const unique = [...new Map(tenders.map(t => [t.url,t])).values()];
-const reportedTotal = asNumber(get(payload, ['total','totalCount','total_count','TotalCount','count','Count','totalResults','TotalResults']));
 if (rows.length === 0 && reportedTotal !== 0) {
   throw new Error('MCP vrátil prázdnou nebo nerozpoznanou odpověď bez explicitního potvrzení nulového počtu. Feed nebyl přepsán.');
 }
@@ -199,7 +215,7 @@ const output = {
   source:'Hlídač státu MCP',
   license:'CC BY 4.0 unless a record states otherwise',
   fetchedAt:new Date().toISOString(),
-  query:{cpvCodes:CPV_CODES,publishedFromDate,openTendersOnly:true,page:1,pageSize:50},
+  query:{cpvCodes:CPV_CODES,publishedFromDate,openTendersOnly:true,pageSize:PAGE_SIZE,pagesFetched:pages.length,maxPages},
   count:unique.length,
   reportedTotal:reportedTotal ?? rows.length,
   excludedExpiredCount:expired.length,
@@ -207,6 +223,6 @@ const output = {
 };
 await mkdir(dirname(OUTPUT),{recursive:true});
 await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
-console.log(`Hlídač státu: MCP vrátil ${rows.length} záznamů; validních ${normalized.length}; s neuplynulou lhůtou ${unique.length}; po lhůtě vyřazeno ${expired.length}; API total: ${reportedTotal ?? 'neuvedeno'}.`);
-console.log(`Datový soubor: ${OUTPUT}; MCP protokol ${protocol}; stránka 1/50.`);
+console.log(`Hlídač státu: MCP vrátil ${rows.length} záznamů z ${pages.length} stránek; validních ${normalized.length}; s neuplynulou lhůtou ${unique.length}; po lhůtě vyřazeno ${expired.length}; API total: ${reportedTotal ?? 'neuvedeno'}.`);
+console.log(`Datový soubor: ${OUTPUT}; MCP protokol ${protocol}; rozsah stránek 1–${pages.length}, ${PAGE_SIZE} záznamů/stránku.`);
 
