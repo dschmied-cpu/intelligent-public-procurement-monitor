@@ -55,7 +55,7 @@ test('TED estimated values are labelled as estimates and non-CZK currencies rema
   const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
   assert.ok(app.includes('function tenderValueText(t)'));
   assert.ok(app.includes('Předpokládaná hodnota'));
-  assert.ok(app.includes('Odhad: neuvedeno / nejednoznačné'));
+  assert.ok(app.includes('Hodnota neuvedena / nejednoznačná'));
   assert.ok(app.includes("t.valueType==='estimated'&&Number.isFinite(Number(t.estimatedValue))"));
   assert.ok(app.includes('odhadovaná hodnota'));
 });
