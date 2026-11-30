@@ -215,3 +215,15 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
  assert.equal(records[3].archived,undefined);
  assert.equal(records[4].archived,true);
 });
+
+
+test('PWA manifest exposes a scalable icon and an iOS home-screen PNG icon',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ const appIcon=await readFile(new URL('../icons/apple-touch-icon.png',import.meta.url));
+ const svg=await readFile(new URL('../icons/icon.svg',import.meta.url),'utf8');
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/icon.svg'&&icon.type==='image/svg+xml'));
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/apple-touch-icon.png'&&icon.sizes==='180x180'));
+ assert.deepEqual(Array.from(appIcon.subarray(0,8)),[137,80,78,71,13,10,26,10]);
+ assert.match(svg,/<svg[^>]+viewBox="0 0 180 180"/);
+ assert.match(html,/rel="apple-touch-icon"[^>]+apple-touch-icon\.png/);
+});
