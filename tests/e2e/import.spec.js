@@ -1,3 +1,4 @@
+import { deflateRawSync } from 'node:zlib';
 import { test, expect } from '@playwright/test';
 
 async function openImport(page) {
@@ -213,4 +214,175 @@ test('restored backup cannot inject javascript URLs into external source links',
   await page.reload();
   await expect(page.locator('#app a').filter({ hasText: 'Otevřít NEN' })).toHaveAttribute('href', '#');
   await expect(page.locator('#app a').filter({ hasText: 'Hlídač státu' })).toHaveAttribute('href', '#');
+});
+
+
+function makeDeflatedZip(filename, content) {
+  const name = Buffer.from(filename, 'utf8');
+  const data = Buffer.from(content, 'utf8');
+  const compressed = deflateRawSync(data);
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    return c >>> 0;
+  });
+  let crc = 0xffffffff;
+  for (const byte of data) crc = crcTable[(crc ^ byte) & 0xff] ^ (crc >>> 8);
+  crc = (crc ^ 0xffffffff) >>> 0;
+
+  const local = Buffer.alloc(30 + name.length);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt16LE(0, 6);
+  local.writeUInt16LE(8, 8);
+  local.writeUInt32LE(crc, 14);
+  local.writeUInt32LE(compressed.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(name.length, 26);
+  name.copy(local, 30);
+
+  const central = Buffer.alloc(46 + name.length);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(20, 4);
+  central.writeUInt16LE(20, 6);
+  central.writeUInt16LE(8, 10);
+  central.writeUInt32LE(crc, 16);
+  central.writeUInt32LE(compressed.length, 20);
+  central.writeUInt32LE(data.length, 24);
+  central.writeUInt16LE(name.length, 28);
+  name.copy(central, 46);
+
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(1, 8);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(central.length, 12);
+  end.writeUInt32LE(local.length + compressed.length, 16);
+  return Buffer.concat([local, compressed, central, end]);
+}
+
+test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page }) => {
+  await openImport(page);
+  page.once('dialog', dialog => dialog.accept());
+  const zip = makeDeflatedZip('VZ-10-2026.json', JSON.stringify({
+    obdobi_od: '2026-10-01T00:00:00',
+    obdobi_do: '2026-10-31T23:59:59',
+    verze: '2.10.2',
+    data: [
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST001',
+        nazev_verejne_zakazky: 'ISVZ – údržba zeleně Tábor',
+        zadavaci_postupy: [{ zadavatel_zadavaciho_postupu: { zadavatele: [{
+          zadava_zadavaci_postup: true,
+          subjekt: { nazev_subjektu: 'Město Tábor', ico: '00234567' }
+        }] } }],
+        predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST001/001',
+          nazev_casti_verejne_zakazky: 'ISVZ – údržba zeleně Tábor',
+          predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
+          predpokladana_hodnota_casti_bez_DPH_v_CZK: 125000,
+          zadavaci_postup_pro_cast: {
+            stav: 'Aktivní/Neukončen',
+            odkaz_na_profil: 'https://nen.nipez.cz/Zadavaci_postup/RVZTEST001',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání nabídky', datum_a_cas_konce_lhuty: '2026-12-17T10:00:00', aktivni: true }]
+          }
+        }]
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST002',
+        nazev_verejne_zakazky: 'Nesouvisející zakázka',
+        predmet: { hlavni_kod_CPV: '50100000' },
+        casti_verejne_zakazky: []
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST003',
+        nazev_verejne_zakazky: 'Historická zakázka na údržbu zeleně',
+        zadavaci_postupy: [{ zadavatel_zadavaciho_postupu: { zadavatele: [{ subjekt: { nazev_subjektu: 'Město Písek' } }] } }],
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST003/001',
+          nazev_casti_verejne_zakazky: 'Historická zakázka na údržbu zeleně',
+          predmet: { hlavni_kod_CPV: '77310000' },
+          zadavaci_postup_pro_cast: {
+            stav: 'Dokončen/Zadán',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání nabídky', datum_a_cas_konce_lhuty: '2026-10-10T10:00:00', aktivni: false }]
+          }
+        }]
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST004',
+        nazev_verejne_zakazky: 'Zakázka s CPV pouze na úrovni celku',
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST004/001',
+          nazev_casti_verejne_zakazky: 'Část s jiným hlavním CPV',
+          predmet: { hlavni_kod_CPV: '50100000' },
+          zadavaci_postup_pro_cast: { stav: 'Dokončen/Zadán' }
+        }]
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST005',
+        nazev_verejne_zakazky: 'Zeleň – užší řízení',
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST005/001',
+          nazev_casti_verejne_zakazky: 'Zeleň – žádosti o účast',
+          predmet: { hlavni_kod_CPV: '77310000' },
+          zadavaci_postup_pro_cast: {
+            druh_zadavaciho_postupu: 'Užší řízení',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání žádosti o účast', datum_a_cas_konce_lhuty: '2026-12-03T09:00:00' }]
+          }
+        }]
+      } }
+    ]
+  }));
+  await page.locator('#file').setInputFiles({
+    name: 'VZ-2025.zip',
+    mimeType: 'application/zip',
+    buffer: zip
+  });
+  await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Zeleň – žádosti o účast' })).toBeVisible();
+  await expect(page.locator('#app')).toContainText('Žádosti o účast do 3. 12. 2026');
+  await expect(page.locator('#app')).toContainText('Město Tábor');
+  await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
+  await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
+  await page.locator('nav button[data-page="archive"]').click();
+  await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Část s jiným hlavním CPV' })).toBeVisible();
+  await page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' }).click();
+  await page.getByRole('button', { name: 'Obnovit z archivu' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
+});
+
+test('CSV export uses Czech headers and normalized text', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'Údržba  zeleně v Táboře', authority: 'Město Tábor' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export CSV' }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks = [];
+  for await (const chunk of stream) chunks.push(chunk);
+  const csvText = Buffer.concat(chunks).toString('utf8');
+  expect(csvText).toContain('Název zakázky');
+  expect(csvText).toContain('Předpokládaná hodnota (zdrojová)');
+  expect(csvText).toContain('ID ISVZ');
+  expect(csvText).toContain('Údržba zeleně v Táboře');
+  expect(csvText).toContain('sep=;');
+});
+
+test('print/PDF creates a tender-only print document', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'Tisková zakázka – sečení trávy', authority: 'Město Písek' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.evaluate(() => { window.print = () => {}; });
+  await page.getByRole('button', { name: 'Tisk / PDF' }).click();
+  await expect(page.locator('#printRoot')).toContainText('Tisková zakázka – sečení trávy');
+  await expect(page.locator('#printRoot')).not.toContainText('Import zakázek');
 });

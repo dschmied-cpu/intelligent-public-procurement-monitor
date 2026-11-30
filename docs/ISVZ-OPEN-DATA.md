@@ -104,3 +104,46 @@ Tento výsledek prokazuje nedostupnost archivu z konkrétního běhového prost�
 - Při timeoutu se nesmí vytvářet prázdný feed, měnit předchozí data ani automaticky přecházet na nedokumentované frontendové API.
 - Další pokus má smysl až po potvrzení dostupnosti distribuce správcem NIPEZ nebo po ověření jiného oficiálního způsobu stažení.
 - Jakmile bude archiv získán, nejprve se ověří ZIP inventář, JSON metadata, verze schématu, identifikátory a licence; teprve poté se navrhne produkční import.
+
+
+## Ověření uživatelem poskytnutého archivu VZ-10-2026.zip
+
+**Datum kontroly: 30. 11. 2026.** Byl přímo analyzován soubor `VZ-10-2026.zip`, přiložený uživatelem ke konverzaci. Tento vzorek umožňuje ověřit konkrétní datovou strukturu, nikoli obecnou dostupnost portálu ani podobu všech ostatních kategorií/období.
+
+| Vlastnost | Naměřená hodnota |
+|---|---:|
+| ZIP | 27 619 653 B (cca 27,6 MB) |
+| Jediný soubor v ZIP | `VZ-10-2026.json` |
+| Rozbalený JSON | 185 585 390 B (cca 185,6 MB) |
+| Verze schématu | `2.10.2` |
+| `obdobi_od` | `2026-10-01T00:00:00` |
+| `obdobi_do` | `2026-10-31T23:59:59` |
+| Záznamy v kořenovém poli `data` | 13 596 |
+| Zakázky s odpovídajícím CPV na úrovni zakázky nebo části | 233 |
+| Importované části odpovídajících zakázek | 303 |
+
+### Skutečná struktura
+
+JSON má metadata v kořeni (`obdobi_od`, `obdobi_do`, `verze`) a pole `data`. Každý prvek `data` obsahuje obálku `verejna_zakazka` a další související data. Podstatná pole jsou vnořená:
+
+- Název a identifikátor zakázky: `verejna_zakazka.nazev_verejne_zakazky`, `identifikator_NIPEZ`.
+- CPV, popis a místa plnění: `verejna_zakazka.predmet` nebo `casti_verejne_zakazky[].predmet`; CPV je v `hlavni_kod_CPV` a `vedlejsi_kod_CPV[]`.
+- Zadavatel: `verejna_zakazka.zadavaci_postupy[].zadavatel_zadavaciho_postupu.zadavatele[].subjekt`.
+- Identita části: `casti_verejne_zakazky[].identifikator_NIPEZ`.
+- Stav, odkaz a lhůty: `casti_verejne_zakazky[].zadavaci_postup_pro_cast`, zejména `stav`, `odkaz_na_profil` a `lhuty[]`.
+- Předpokládaná hodnota může být na úrovni zakázky nebo části a její měna je samostatné pole.
+
+Původní obecné mapování polí proto nestačilo: název bylo možné najít v obálce, ale CPV, popis, zadavatele, lhůty a odkaz jsou v dalších vnořených objektech. Import musí mapovat strukturu výslovně a zachovat identifikátor každé části. Importuje se pouze sledovaný CPV rozsah 7730, 7731, 7734 a 7721; dodavatelé a kontaktní osoby z archivu se do přehledu zakázek nekopírují.
+
+### Kvalita a časová použitelnost vzorku
+
+Ve 303 importovaných částech bylo:
+- 303 s popisem předmětu;
+- 297 s uvedeným místem plnění;
+- 303 s identifikovatelným zadavatelem;
+- 164 s dostupnou předpokládanou hodnotou;
+- 153 s odkazem na profil zadavatele.
+
+Vzorek je měsíční výřez za říjen 2026, nikoli automaticky živý seznam otevřených soutěží. Při kontrole k 30. 11. 2026 měla jedna odpovídající část budoucí lhůtu pro podání nabídky (2. 12. 2026); u ní nebyl ve vzorku vyplněn příznak `aktivni` ani stav řízení, proto se označí `Vyžaduje kontrolu`. Další dvě části v postupu `Užší řízení` mají budoucí lhůtu pro podání žádosti o účast (3. 12. 2026); ty se ponechají v aktivním přehledu podle této účastnické lhůty, odděleně od lhůty pro nabídku. Celkem se tak tři části ponechají v aktivním přehledu a 300 historických, zrušených, dokončených nebo bez aktuální doložené lhůty se uloží do archivu.
+
+Tato analýza potvrzuje formát a mapování pouze pro konkrétní poskytnutý archiv VZ-10-2026. Neprokazuje, že všechny roční archivy, ostatní kategorie ISVZ nebo budoucí verze schématu mají totožnou strukturu. Z 303 importovaných částí se k 30. 11. 2026 tři ponechají v aktivním přehledu (jedna vyžaduje kontrolu, dvě mají budoucí lhůtu pro žádost o účast v užším řízení) a 300 se uloží do přístupného archivu; tím se historické položky nezobrazují jako aktuální soutěže. Automatické stahování ani produkční synchronizace ISVZ se tímto krokem nezapíná.
