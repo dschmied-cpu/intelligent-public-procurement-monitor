@@ -591,18 +591,18 @@ function selftest(){const tests=[['normalizace diakritiky',norm('sečení zelen�
 async function restore(file){try{const v=JSON.parse(await file.text());if(!v||!Array.isArray(v.tenders))throw Error('Soubor neobsahuje pole tenders.');if(!confirm('Obnovit zálohu? Aktuální lokální databáze bude nahrazena.'))return;db={...fresh(),...v};db.settings={...DEFAULTS,...(v.settings||{})};db.settings.nenUrl=safeUrl(db.settings.nenUrl);db.settings.hlidarUrl=safeUrl(db.settings.hlidarUrl);log('restore','Obnovena JSON záloha');await persist();alert('Záloha obnovena.');render()}catch(e){alert('Obnova selhala: '+e.message)}}
 function clearAll(){if(!confirm('Opravdu trvale smazat všechny lokální zakázky a nastavení? Nejprve vytvořte zálohu.'))return;db=fresh();persist();render()}
 $('#app').addEventListener('input',e=>{if(e.target.id==='search'){filter=e.target.value;const pos=e.target.selectionStart;render();const x=$('#search');x.focus();x.setSelectionRange(pos,pos)}});
-// iOS Safari can occasionally miss the native focus handoff after dynamic page rendering.
-// Focus editable controls synchronously during the trusted pointer/touch gesture.
-$('#app').addEventListener('pointerdown',e=>{
- const field=e.target.closest('input:not([type="file"]),textarea,select');
+// Keep native editing activation at document capture level so dynamic page
+// rendering or an intermediate wrapper cannot swallow the trusted user gesture.
+function focusEditableControl(e){
+ const target=e.target;
+ const field=target&&target.closest?target.closest('input:not([type="file"]),textarea,select'):null;
  if(!field||field.disabled||field.readOnly)return;
  try{field.focus({preventScroll:true})}catch{field.focus()}
-},true);
-$('#app').addEventListener('touchstart',e=>{
- const field=e.target.closest('input:not([type="file"]),textarea,select');
- if(!field||field.disabled||field.readOnly)return;
- try{field.focus({preventScroll:true})}catch{field.focus()}
-},{capture:true,passive:true});
+}
+document.addEventListener('pointerdown',focusEditableControl,true);
+document.addEventListener('mousedown',focusEditableControl,true);
+document.addEventListener('touchstart',focusEditableControl,{capture:true,passive:true});
+document.addEventListener('click',focusEditableControl,true);
 $('#app').addEventListener('change',e=>{if(e.target.id==='sort'){sort=e.target.value;render()}if(e.target.id==='regionFilter'){regionFilter=e.target.value;render()}if(e.target.id==='file'&&e.target.files[0])readFile(e.target.files[0]);if(e.target.id==='restore'&&e.target.files[0])restore(e.target.files[0])});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-action],[data-page]');if(!b)return;if(b.dataset.page){setPage(b.dataset.page);return}const act=b.dataset.action,tid=b.dataset.id,t=db.tenders.find(x=>x.id===tid);if(act==='close')$('#modal').close();else if(act==='page')setPage(b.dataset.page);else if(act==='detail')detail(tid);else if(act==='manual')form();else if(act==='edit'&&t)form(t);else if(act==='saveTender'){const formEl=$('#tenderForm');if(!formEl||!formEl.reportValidity())return;const f=new FormData(formEl),v=Object.fromEntries(f.entries()),old=v.id?db.tenders.find(x=>x.id===v.id):null;v.cpv=v.cpv.split(/[;,]/).map(x=>x.trim()).filter(Boolean);v.valueCzk=v.valueCzk===''?null:Number(v.valueCzk);v.source=v.source||'Ruční zadání';v.createdAt=old?.createdAt||new Date().toISOString();const tender=cleanTender({...old,...v});if(old)Object.assign(old,tender);else db.tenders.unshift(tender);log('manual',(old?'Upraveno: ':'Přidáno: ')+tender.title);await persist();$('#modal').close();render()}else if(act==='seen'&&t){t.seen=!t.seen;await persist();$('#modal').close();render()}else if(act==='archive'&&t){t.archived=true;t.archiveReason='manual';t.archivedAt=new Date().toISOString();log('archive','Archivováno: '+t.title);await persist();$('#modal').close();render()}else if(act==='unarchive'&&t){t.archived=false;t.archiveReason='';t.archivedAt='';t.manualRestoredDeadline=effectiveTenderDeadline(t);log('archive','Obnoveno z archivu: '+t.title);await persist();$('#modal').close();render()}else if(act==='loadLive')loadLiveTenders();else if(act==='loadTed')loadTedTenders();else if(act==='preview')preview();else if(act==='confirmImport')confirmImport();else if(act==='cancelImport'){pending=[];$('#preview').textContent='Import zrušen.'}else if(act==='backup')backup();else if(act==='csv')csv();else if(act==='ics')ics();else if(act==='print')print();else if(act==='demo')demo();else if(act==='deleteDemo')deleteDemo();else if(act==='saveSettings')saveSettings();else if(act==='selftest')selftest();else if(act==='clear')clearAll()});
 document.addEventListener('submit',async e=>{if(e.target.id!=='tenderForm')return;e.preventDefault();const f=new FormData(e.target),v=Object.fromEntries(f.entries()),old=v.id?db.tenders.find(x=>x.id===v.id):null;v.cpv=v.cpv.split(/[;,]/).map(x=>x.trim()).filter(Boolean);v.valueCzk=v.valueCzk===''?null:Number(v.valueCzk);v.source=v.source||'Ruční zadání';v.createdAt=old?.createdAt||new Date().toISOString();const t=cleanTender({...old,...v});if(old)Object.assign(old,t);else db.tenders.unshift(t);log('manual',(old?'Upraveno: ':'Přidáno: ')+t.title);await persist();$('#modal').close();render()});
