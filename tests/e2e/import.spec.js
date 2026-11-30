@@ -47,3 +47,12 @@ test('malicious XML is rejected', async ({ page }) => {
   await page.getByRole('button', { name: 'Zkontrolovat import' }).click();
   await expect(page.locator('#preview')).toContainText('DOCTYPE nebo ENTITY');
 });
+
+test('Czech thousands and decimal separators are parsed as a numeric tender value', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'Kontrola české částky', authority: 'Město Tábor', valueCzk: '1.234.567,89' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: 'Kontrola české částky' }).click();
+  await expect(page.locator('#modal')).toContainText('1 234 568 Kč');
+});
