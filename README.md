@@ -5,7 +5,7 @@
 ## Co aplikace umí
 - Jednosouborové uživatelské rozhraní v `index.html`, bez frameworků a CDN.
 - Lokální databáze IndexedDB s fallbackem do localStorage.
-- Ruční zadávání, editace, označení jako viděné, archivace a detail zakázky.
+- Ruční zadávání, editace, označení jako viděné, archivace, samostatný přehled archivu a obnovení zakázky z archivu.
 - Import JSON, CSV, XML a strukturovaného textu s náhledem před uložením.
 - Import ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON. Ověřené mapování schématu 2.10.2: kořenové `data[]` → `verejna_zakazka` → `casti_verejne_zakazky` / `zadavaci_postup_pro_cast`. Importují se pouze části s CPV prefixy 7730, 7731, 7734 a 7721; identita části se zachovává podle `identifikator_NIPEZ`. ZIP64 a šifrované archivy nejsou podporovány.
 - Deduplikace podle názvu, zadavatele a termínu.
