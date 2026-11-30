@@ -93,3 +93,16 @@ test('manual tender lifecycle: create, edit, persist after reload, and archive',
   await page.locator('nav button[data-page="tenders"]').click();
   await expect(page.getByRole('button', { name: 'E2E – údržba zeleně Tábor – upraveno', exact: true })).toHaveCount(0);
 });
+
+test('Hlídač tender detail exposes verified procurement document links', async ({ page }) => {
+  await openImport(page);
+  await page.getByRole('button', { name: 'Načíst živé zakázky' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  const tender = page.getByRole('button', { name: 'Rekonstrukce vybraných alejí na Novoborsku - komunikace č. II/263 Kravaře', exact: true });
+  await expect(tender).toBeVisible();
+  await tender.click();
+  const dialog = page.locator('#modal');
+  await expect(dialog.getByRole('link', { name: 'Otevřít profil zadavatele' })).toHaveAttribute('href', 'https://profily.proebiz.com/profile/70946078');
+  await expect(dialog.getByRole('link', { name: 'Příloha č. 9 - Požadavky na elektronickou komunikaci Josephine' })).toHaveAttribute('href', 'https://profily.proebiz.com/tender/6337/attachments/download/48761');
+  await expect(dialog).toContainText('1 z 10 evidovaných dokumentů');
+});
