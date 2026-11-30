@@ -151,3 +151,15 @@ test('TED fetcher applies the distinct participation deadline to restricted noti
   assert.ok(script.includes('normalized.filter(t=>isTenderCurrent(t,today))'));
   assert.ok(script.includes('Užší řízení – žádosti o účast do '));
 });
+
+
+test('TED connector uses cursor iteration, detects incomplete responses and retries transient failures', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  assert.ok(script.includes("paginationMode:'ITERATION'"));
+  assert.ok(script.includes('iterationNextToken'));
+  assert.ok(script.includes('seenTokens'));
+  assert.ok(script.includes('data?.timedOut===true'));
+  assert.ok(script.includes('const MAX_PAGES = 100'));
+  assert.ok(script.includes('[429,502,503,504]'));
+  assert.ok(script.includes('notices.length<total'));
+});

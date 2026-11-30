@@ -1,5 +1,5 @@
-const CACHE = 'ippm-shell-v5';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json'];
+const CACHE = 'ippm-shell-v6';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
 // Files that make up the application itself. They are fetched network-first so a deployed release
 // reaches installed PWAs on the next launch; the cache is only the offline fallback.
 const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
@@ -74,7 +74,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
 
-  if (url.pathname.endsWith('/data/live-tenders.json') || url.pathname.endsWith('/data/ted-tenders.json')) {
+  if (url.pathname.endsWith('/data/live-tenders.json') || url.pathname.endsWith('/data/ted-tenders.json') || url.pathname.endsWith('/data/monitoring-status.json')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).then(async response => {
         const cache = await caches.open(CACHE);

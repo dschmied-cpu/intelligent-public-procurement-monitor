@@ -65,6 +65,30 @@ test('Hlídač paid-database quota exhaustion is a safe skip, not a feed overwri
   assert.equal(isQuotaExhaustion('MCP server unavailable'), false);
   const fetcher = await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs', import.meta.url), 'utf8');
   assert.match(fetcher, /if \(firstPage\.unavailable\)/);
-  assert.match(fetcher, /process\.exit\(0\)/);
+  assert.match(fetcher, /process\.exit\(2\)/);
   assert.match(fetcher, /data\/live-tenders\.json zůstávají beze změny/);
+});
+
+
+test('source health monitor records stale and failed fetches without changing the last successful timestamp', async () => {
+  const healthScript = await readFile(new URL('../scripts/update-monitoring-status.mjs', import.meta.url), 'utf8');
+  assert.match(healthScript, /lastSuccessAt/);
+  assert.match(healthScript, /outcome === 'failure'/);
+  assert.match(healthScript, /feedFetchedAt/);
+  assert.match(healthScript, /manual_import_required/);
+  assert.match(healthScript, /freshnessHours/);
+});
+
+test('both scheduled source workflows publish a health result even when a fetch fails', async () => {
+  const hlidac = await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml', import.meta.url), 'utf8');
+  const ted = await readFile(new URL('../.github/workflows/ted-live-monitoring.yml', import.meta.url), 'utf8');
+  for (const workflow of [hlidac, ted]) {
+    assert.match(workflow, /id: fetch/);
+    assert.match(workflow, /if: always\(\)/);
+    assert.match(workflow, /update-monitoring-status\.mjs/);
+    assert.match(workflow, /monitoring-status\.json/);
+    assert.match(workflow, /ippm-data-feed-publish/);
+  }
+  assert.match(hlidac, /17 5 \* \* 0/);
+  assert.match(ted, /41 6 \* \* \*/);
 });

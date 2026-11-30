@@ -224,7 +224,7 @@ async function searchPage(page) {
 const firstPage = await searchPage(1);
 if (firstPage.unavailable) {
   console.log('Monitoring Hlídače byl bezpečně přeskočen. Poslední platný feed nebyl přepsán.');
-  process.exit(0);
+  process.exit(2);
 }
 const reportedTotal = firstPage.total;
 const pageCount = resolvePageCount(reportedTotal, PAGE_SIZE, maxPages);

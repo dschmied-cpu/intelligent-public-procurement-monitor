@@ -65,10 +65,14 @@ test('PWA manifest and service worker registration are present',()=>{
 });
 test('one-file application stays below 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
 
-test('live monitoring UI describes the actual connector and schedule accurately',()=>{
- assert.match(html,/Výběr otevřených řízení aktualizovaný v pondělí, středu a pátek v 05:17 UTC/);
- assert.match(html,/Automatický živý konektor je implementován pro Hlídač státu/);
- assert.doesNotMatch(html,/Denně aktualizovaný výběr/);
+test('live monitoring UI describes the actual connectors, schedules and health status accurately',()=>{
+ assert.match(html,/automatickou týdenní aktualizací v neděli v 05:17 UTC/);
+ assert.match(html,/automatická aktualizace probíhá denně v 06:41 UTC/i);
+ assert.match(html,/Automatické živé konektory jsou implementovány pro Hlídač státu a TED/);
+ assert.match(html,/Stav datového monitoringu/);
+ assert.match(html,/monitoring-status\.json/);
+ assert.match(readme,/Automatické stahování měsíčního archivu se nezapne/);
+ assert.doesNotMatch(html,/v pondělí, středu a pátek v 05:17 UTC/);
  assert.doesNotMatch(html,/Živé konektory zatím nejsou v této verzi implementovány/);
 });
 

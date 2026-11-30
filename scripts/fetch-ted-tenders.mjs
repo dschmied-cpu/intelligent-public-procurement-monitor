@@ -6,9 +6,8 @@ const ENDPOINT = 'https://api.ted.europa.eu/v3/notices/search';
 const OUTPUT = process.env.IPPM_TED_OUTPUT || 'data/ted-tenders.json';
 const CPV_PREFIXES = ['7730','7731','7734','7721'];
 const PAGE_SIZE = 250;
-const MAX_PAGES = Number.parseInt(process.env.IPP_TED_MAX_PAGES || '3', 10);
+const MAX_PAGES = 100; // safety cap; ITERATION mode itself has no total-result cap.
 const DAYS = 180;
-if (!Number.isInteger(MAX_PAGES) || MAX_PAGES < 1 || MAX_PAGES > 3) throw new Error('IPP_TED_MAX_PAGES musí být celé číslo 1 až 3.');
 
 const dateFrom = (() => { const d = new Date(); d.setUTCDate(d.getUTCDate() - DAYS); return d.toISOString().slice(0,10).replaceAll('-',''); })();
 const today = new Date().toISOString().slice(0,10);
@@ -29,18 +28,36 @@ const fields = [
 ];
 
 async function request(body) {
-  const response = await fetch(ENDPOINT, {
-    method:'POST',
-    headers:{'content-type':'application/json',accept:'application/json'},
-    body:JSON.stringify(body),
-    signal:AbortSignal.timeout(60000)
-  });
-  const raw=await response.text();
-  let data;
-  try { data=JSON.parse(raw); } catch { throw new Error(`TED API v3 vrátilo neplatný JSON (HTTP ${response.status}).`); }
-  if(!response.ok) throw new Error(`TED API v3 HTTP ${response.status}: ${JSON.stringify(data).slice(0,1200)}`);
-  if(data?.error) throw new Error('TED API v3: '+JSON.stringify(data.error).slice(0,1200));
-  return data;
+  let lastError;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const response = await fetch(ENDPOINT, {
+        method:'POST',
+        headers:{'content-type':'application/json',accept:'application/json'},
+        body:JSON.stringify(body),
+        signal:AbortSignal.timeout(60000)
+      });
+      const raw=await response.text();
+      if(!response.ok) {
+        const error=new Error(`TED API v3 HTTP ${response.status}: ${raw.slice(0,1200)}`);
+        error.status=response.status;
+        throw error;
+      }
+      let data;
+      try { data=JSON.parse(raw); } catch { throw new Error(`TED API v3 vrátilo neplatný JSON (HTTP ${response.status}).`); }
+      if(data?.error) throw new Error('TED API v3: '+JSON.stringify(data.error).slice(0,1200));
+      if(data?.timedOut===true) throw new Error('TED API v3 označilo odpověď timedOut=true; částečná data nebudou publikována.');
+      return data;
+    } catch (error) {
+      lastError=error;
+      const retryable=[429,502,503,504].includes(error.status)||error.name==='TimeoutError'||error.name==='AbortError';
+      if(!retryable||attempt===3)throw error;
+      const delay=1000*(2**attempt);
+      console.warn(`TED API dočasná chyba; opakování ${attempt+1}/3 za ${delay} ms: ${error.message}`);
+      await new Promise(resolve=>setTimeout(resolve,delay));
+    }
+  }
+  throw lastError;
 }
 function asArray(value){ if(value==null)return[];return Array.isArray(value)?value:[value]; }
 function pick(value){
@@ -157,18 +174,33 @@ function normalize(notice){
 }
 
 console.log('TED query:',query);
-const first=await request({query,fields,limit:PAGE_SIZE,page:1,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',onlyLatestVersions:true});
-const total=Number(first.totalNoticeCount);
-if(!Number.isFinite(total)||total<0)throw new Error('TED API nevrátilo validní totalNoticeCount; stávající feed zůstává zachován.');
-const pageCount=Math.max(1,Math.ceil(total/PAGE_SIZE));
-if(pageCount>MAX_PAGES)throw new Error(`TED API oznámilo ${total} výsledků, což překračuje bezpečný limit ${MAX_PAGES} × ${PAGE_SIZE}. Feed nebyl přepsán.`);
-const pages=[first];
-for(let page=2;page<=pageCount;page++){
-  const data=await request({query,fields,limit:PAGE_SIZE,page,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',onlyLatestVersions:true});
-  pages.push(data);
+const baseBody={query,fields,limit:PAGE_SIZE,scope:'ACTIVE',paginationMode:'ITERATION',onlyLatestVersions:true};
+const notices=[];
+const seenTokens=new Set();
+let iterationNextToken=null;
+let total=null;
+let pagesFetched=0;
+while(pagesFetched<MAX_PAGES){
+  const body={...baseBody};
+  if(iterationNextToken)body.iterationNextToken=iterationNextToken;
+  const data=await request(body);
+  if(!Array.isArray(data.notices))throw new Error('TED API v3 nevrátilo pole notices; stávající feed zůstává zachován.');
+  const reported=Number(data.totalNoticeCount);
+  if(!Number.isFinite(reported)||reported<0)throw new Error('TED API nevrátilo validní totalNoticeCount; stávající feed zůstává zachován.');
+  if(total===null)total=reported;
+  else if(reported!==total)throw new Error(`TED API změnilo totalNoticeCount z ${total} na ${reported} během iterace; feed nebyl přepsán.`);
+  notices.push(...data.notices);
+  pagesFetched++;
+  console.log(`TED iterace ${pagesFetched}: ${data.notices.length} oznámení; staženo ${notices.length}/${total}.`);
+  const next=data.iterationNextToken||null;
+  if(!next)break;
+  if(seenTokens.has(next))throw new Error('TED API vrátilo opakovaný iterationNextToken; feed nebyl přepsán.');
+  seenTokens.add(next);
+  iterationNextToken=next;
 }
-const notices=pages.flatMap(page=>Array.isArray(page.notices)?page.notices:[]);
-if(notices.length<total)throw new Error(`TED API oznámilo ${total} oznámení, ale vrátilo ${notices.length}. Feed nebyl přepsán.`);
+if(iterationNextToken)throw new Error(`TED API překročilo bezpečnostní limit ${MAX_PAGES} stránek. Feed nebyl přepsán.`);
+if(notices.length<total)throw new Error(`TED API oznámilo ${total} oznámení, ale iterace vrátila ${notices.length}. Feed nebyl přepsán.`);
+if(notices.length>total)throw new Error(`TED API oznámilo ${total} oznámení, ale iterace vrátila ${notices.length}. Feed nebyl přepsán.`);
 const normalized=notices.map(normalize).filter(Boolean);
 if(notices.length>0&&normalized.length===0)throw new Error('TED API vrátilo oznámení, ale žádné nemá ověřitelné číslo publikace a název. Feed nebyl přepsán.');
 const expired=normalized.filter(t=>!isTenderCurrent(t,today));
@@ -179,7 +211,7 @@ const output={
   sourceScope:'ACTIVE – published TED notices; not a complete Czech procurement register',
   license:'EU Publications Office – attribute TED as source and check notice-specific rights',
   fetchedAt:new Date().toISOString(),
-  query:{cpvPrefixes:CPV_PREFIXES,buyerCountry:'CZE',noticeTypes:COMPETITION_NOTICE_TYPES,publicationDateFrom:dateFrom,scope:'ACTIVE',onlyLatestVersions:true,pageSize:PAGE_SIZE,pagesFetched:pages.length,maxPages:MAX_PAGES},
+  query:{cpvPrefixes:CPV_PREFIXES,buyerCountry:'CZE',noticeTypes:COMPETITION_NOTICE_TYPES,publicationDateFrom:dateFrom,scope:'ACTIVE',onlyLatestVersions:true,pageSize:PAGE_SIZE,paginationMode:'ITERATION',pagesFetched,maxPages:MAX_PAGES},
   count:records.length,
   reportedTotal:total,
   excludedExpiredCount:expired.length,
@@ -187,5 +219,5 @@ const output={
 };
 await mkdir(dirname(OUTPUT),{recursive:true});
 await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
-console.log(`TED: nalezeno ${total}, staženo ${notices.length}, validních ${normalized.length}, aktuálních ${records.length}, po termínu vyřazeno ${expired.length}; stránky ${pages.length}/${MAX_PAGES}.`);
+console.log(`TED: nalezeno ${total}, staženo ${notices.length}, validních ${normalized.length}, aktuálních ${records.length}, po termínu vyřazeno ${expired.length}; iterace ${pagesFetched}/${MAX_PAGES}.`);
 console.log('Datový soubor:',OUTPUT);

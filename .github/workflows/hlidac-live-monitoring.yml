@@ -5,6 +5,8 @@ on:
     paths:
       - 'scripts/fetch-hlidac-tenders.mjs'
       - 'scripts/tender-pagination.mjs'
+      - 'scripts/hlidac-errors.mjs'
+      - 'scripts/update-monitoring-status.mjs'
       - '.github/workflows/hlidac-live-monitoring.yml'
   workflow_dispatch:
     inputs:
@@ -15,29 +17,31 @@ on:
         type: choice
         options: ['1', '2', '3']
   schedule:
-    - cron: '17 5 * * 1,3,5'
+    - cron: '17 5 * * 0'
 permissions:
   contents: write
 concurrency:
-  group: hlidac-live-monitor
+  group: ippm-data-feed-publish
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Ověřit syntaxi monitoringu
-        run: node --check scripts/fetch-hlidac-tenders.mjs
+        run: node --check scripts/fetch-hlidac-tenders.mjs && node --check scripts/update-monitoring-status.mjs
       - name: Načíst aktuální otevřené zakázky
+        id: fetch
         env:
           HLIDAC_STATU_API_TOKEN: ${{ secrets.HLIDAC_STATU_API_TOKEN }}
           IPP_MAX_PAGES: ${{ inputs.max_pages || '3' }}
         run: node scripts/fetch-hlidac-tenders.mjs
       - name: Publikovat změněná data
+        if: steps.fetch.outcome == 'success' && github.ref == 'refs/heads/main'
         run: |
           git add data/live-tenders.json
           if git diff --cached --quiet -- data/live-tenders.json; then
@@ -47,4 +51,26 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh Hlídač státu tenders"
+          git pull --rebase origin main
+          git push
+      - name: Zaznamenat stav zdroje
+        if: always()
+        env:
+          IPP_MONITOR_SOURCE: hlidac
+          IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
+          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
+          IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/update-monitoring-status.mjs
+      - name: Publikovat stav monitoringu
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          git add data/monitoring-status.json
+          if git diff --cached --quiet -- data/monitoring-status.json; then
+            echo "Stav monitoringu se nezměnil."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(monitoring): update Hlídač source health"
+          git pull --rebase origin main
           git push
