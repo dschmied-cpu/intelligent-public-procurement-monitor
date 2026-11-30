@@ -22,7 +22,7 @@
 Otevřete `index.html` lokálně pro základní vyzkoušení. Pro trvalé úložiště, service worker a instalaci na iPhone publikujte repozitář přes GitHub Pages nebo jiný HTTPS hosting. Na iPhonu otevřete HTTPS adresu v Safari → Sdílet → Přidat na plochu.
 
 ## Data a soukromí
-Zakázky a nastavení zůstávají v lokálním prohlížeči. Aplikace nemá vlastní backend a nic nesynchronizuje mezi zařízeními. JSON záloha může obsahovat obchodní informace. Pravidelně ji exportujte a bezpečně uchovávejte. Veřejné HTML neumí bezpečně skrýt tajný API token; žádný token nevkládejte do zdrojového kódu.
+Zakázky a nastavení se primárně ukládají lokálně v IndexedDB (s fallbackem do localStorage). Volitelná cloudová synchronizace pracovního prostoru používá Supabase Auth a tabulku chráněnou Row Level Security; každý přihlášený uživatel smí číst a měnit pouze vlastní řádek. Veřejná aplikace obsahuje pouze publishable klíč, nikdy `service_role` ani tajný API token. Přístupové a obnovovací tokeny přihlášené relace jsou uloženy v lokálním úložišti prohlížeče; synchronizaci proto nezapínejte na sdíleném zařízení a po použití se odhlaste. JSON záloha může obsahovat obchodní informace, proto ji bezpečně uchovávejte. Cloudová synchronizace je volitelná a její skutečné přihlášení i přenos mezi dvěma fyzickými zařízeními je nutné ověřit s vlastním účtem.
 
 ## Zdroje a limity
 - Hlídač státu: aplikace používá serverový MCP klient v GitHub Actions; token je pouze v Actions secret a není součástí veřejného HTML. Workflow volá `search_public_tenders` přes Streamable HTTP a publikuje ověřený feed. Prohlížeč pouze načítá statický JSON feed z GitHub Pages. Integrace je závislá na dostupnosti MCP, oprávnění/kvótě účtu a platném schématu odpovědi. Dokumentace: https://mcp.api.hlidacstatu.cz/doc.
@@ -35,7 +35,7 @@ Zakázky a nastavení zůstávají v lokálním prohlížeči. Aplikace nemá vl
 - `npm run test:e2e` spouští Playwright testy v Chromium a WebKit v desktopové i mobilní emulaci iPhonu.
 - GitHub Actions instaluje oba browser enginy a spouští oba testovací kroky při push a pull requestu.
 - E2E scénáře kontrolují náhled importu JSON, CSV, XML, HTML a strukturovaného textu a odmítnutí XML s DTD/ENTITY.
-- Reálné iOS Safari (iPhone), VoiceOver, živé API a produkční hosting vyžadují fyzické/účtové ověření; jsou NOT TESTED. Emulace iPhonu v Playwright WebKit není skutečné iOS Safari.
+- Production Smoke po nasazení ověřuje publikovanou GitHub Pages aplikaci a veřejné JSON feedy. Reálné iOS Safari, VoiceOver a přihlášení/synchronizace mezi dvěma fyzickými zařízeními vyžadují samostatné ověření; emulace iPhonu v Playwright WebKit není skutečné iOS Safari.
 
 ## Nasazení GitHub Pages
 V repozitáři otevřete Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save. Po publikaci otestujte HTTPS URL na iPhonu. Pro nasazení z PR nejprve zkontrolujte CI a změny.
