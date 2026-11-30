@@ -33,3 +33,18 @@ test('PWA manifest and service worker registration are present',()=>{
  assert.match(html,/serviceWorker\.register/);
 });
 test('one-file application stays below 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
+
+test('live monitoring UI describes the actual connector and schedule accurately',()=>{
+ assert.match(html,/Výběr otevřených řízení aktualizovaný v pondělí, středu a pátek v 05:17 UTC/);
+ assert.match(html,/Automatický živý konektor je implementován pro Hlídač státu/);
+ assert.doesNotMatch(html,/Denně aktualizovaný výběr/);
+ assert.doesNotMatch(html,/Živé konektory zatím nejsou v této verzi implementovány/);
+});
+
+test('service worker cache cleanup and lookups stay inside the IPPM namespace',async()=>{
+ const serviceWorker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ assert.match(serviceWorker,/key\.startsWith\('ippm-'\)\s*&&\s*key !== CACHE/);
+ assert.match(serviceWorker,/const cache = await caches\.open\(CACHE\);\s*const cached = await cache\.match\(event\.request\)/);
+ assert.match(serviceWorker,/caches\.open\(CACHE\)\.then\(cache => cache\.match\(event\.request\)/);
+ assert.doesNotMatch(serviceWorker,/caches\.match\(event\.request\)/);
+});
