@@ -8,7 +8,7 @@ test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/)
 test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
-test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\\*1024\\*1024/);assert.doesNotMatch(html,/2\\*1024\\*1024/)});
+test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/2\*1024\*1024/)});
 test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()=>{
  const worker=await readFile(new URL('../scripts/isvz-import-worker.js',import.meta.url),'utf8');
  assert.match(html,/new Worker\('\.\/scripts\/isvz-import-worker\.js'\)/);
