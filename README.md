@@ -64,7 +64,7 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 ## Evropské zakázky z TED
 - Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
-- Workflow `.github/workflows/ted-live-monitoring.yml` běží denně v 06:41 UTC; ruční běh má výchozí limit 3 stránky a lze jej snížit na 1 nebo 2. Každá stránka má až 250 oznámení (oficiální maximum TED Search API v3).
+- Workflow `.github/workflows/ted-live-monitoring.yml` běží denně v 06:41 UTC; ruční i plánovaný běh používá oficiální cursor pagination (`ITERATION`) až do vyčerpání výsledků; každá stránka má až 250 oznámení. Je nastaven bezpečnostní strop 100 iterací a neúplná odpověď se nikdy nepublikuje.
 - Dotaz omezuje zadavatele na Česko (`buyer-country=CZE`), CPV prefixy 7730, 7731, 7734 a 7721, posledních 180 dní a rozsah `ACTIVE`. Používají se pouze nejnovější verze oznámení.
 - Výsledek se ukládá odděleně do `data/ted-tenders.json`; při chybě API, neúplné stránkované odpovědi nebo překročení limitu se předchozí feed nepřepíše. ID začínají `ted-`, aby se oddělila od Hlídače státu.
 - V aplikaci otevřete Import → Živé zakázky · TED (EU) → Načíst evropské zakázky TED. Import do lokální evidence je výslovný a zachovává stav viděno/archivováno.
