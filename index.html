@@ -255,10 +255,14 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
  const procedures=Array.isArray(vz.zadavaci_postupy)?vz.zadavaci_postupy:[];
  const authorityRows=procedures.flatMap(p=>p?.zadavatel_zadavaciho_postupu?.zadavatele||[]);const authorityRow=authorityRows.find(x=>x?.zadava_zadavaci_postup===true&&x?.subjekt?.nazev_subjektu)||authorityRows.find(x=>x?.subjekt?.nazev_subjektu);
  const authority=authorityRow?.subjekt||{};const out=[];const today=new Date().toISOString().slice(0,10);
+ const parentSubject=vz.predmet||{};
+ const parentCpv=[parentSubject.hlavni_kod_CPV,...(parentSubject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
+ const parentRelevant=parentCpv.some(code=>/^(7730|7731|7734|7721)/.test(code));
  for(const part of parts){
-  const subject=part?.predmet||vz.predmet||{};
-  const cpv=[subject.hlavni_kod_CPV,...(subject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
-  if(!cpv.some(code=>/^(7730|7731|7734|7721)/.test(code)))continue;
+  const subject=part?.predmet||parentSubject;
+  const partCpv=[subject.hlavni_kod_CPV,...(subject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
+  if(!parentRelevant&&!partCpv.some(code=>/^(7730|7731|7734|7721)/.test(code)))continue;
+  const cpv=[...new Set([...parentCpv,...partCpv])];
   const procedure=part?.zadavaci_postup_pro_cast||{};
   const deadlines=Array.isArray(procedure.lhuty)?procedure.lhuty:[];
   const offers=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodaninabidky');
