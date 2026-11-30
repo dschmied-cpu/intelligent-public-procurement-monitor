@@ -11,7 +11,7 @@ const targets = [
 
 async function request(path) {
   let lastError;
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 8; attempt++) {
     try {
       const response = await fetch(BASE_URL + path, {
         cache: 'no-store',
@@ -21,7 +21,7 @@ async function request(path) {
       if (response.ok) return response;
       lastError = new Error(path + ': HTTP ' + response.status);
       // A missing deployment asset is a deterministic failure, not a transient condition.
-      if (response.status !== 429 && response.status < 500) throw lastError;
+      if (response.status !== 429 && response.status !== 404 && response.status < 500) throw lastError;
     } catch (error) {
       if (error === lastError) throw error;
       lastError = error;
