@@ -43,3 +43,14 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - NIPEZ určuje pro strojové zpracování XML rozhraní profilu zadavatele a otevřená data ISVZ. Je nutné respektovat limity a podmínky provozovatele; nepovolený automatizovaný přístup k NEN může vést k blokaci.
 - Hlídač státu poskytuje API s kvótami a licenčními podmínkami. Komerční licence a vyšší limity mohou být zpoplatněny.
 - Tato verze proto neprovádí skryté scrapování ani neodesílá API tokeny z klientské aplikace. Integrace vyžaduje ověření právního titulu, API kontraktu, autentizace, limitů a vhodné serverové architektury.
+
+
+## Živé zakázky z Hlídače státu
+- GitHub Actions workflow \`.github/workflows/hlidac-live-monitoring.yml\` běží denně v 05:17 UTC a lze jej spustit ručně.
+- Tajný klíč je čten pouze z GitHub Actions secret \`HLIDAC_STATU_API_TOKEN\`; nikdy se neposílá do prohlížeče ani neukládá do repozitáře.
+- Jeden běh provede jedno vyhledávání MCP (stránka 1, nejvýše 50 záznamů) pro CPV kódy údržby zeleně a pouze otevřená řízení. Denní plán ponechává rezervu vůči bezplatnému limitu 50 požadavků/měsíc; ruční běhy limit dále spotřebovávají.
+- Výstup se publikuje do \`data/live-tenders.json\` a workflow jej commitne do \`main\`, pouze pokud se obsah změnil. GitHub Pages pak publikuje aktualizovaný feed.
+- V PWA otevřete Import → Živé zakázky → Načíst živé zakázky. Načtení je výslovné; existující lokální evidence se nepřepisuje a stav „viděno/archivováno“ se zachovává.
+- Záznam bez ověřitelného \`source_Url\` se nezveřejní. U každé zakázky musí zůstat odkaz na původní zdroj. Licence je CC BY 4.0, pokud konkrétní záznam nestanoví jinak.
+- Rozsah první verze: jedna stránka do 50 výsledků za běh; není to úplné prohledání celé databáze. API kvótu je nutné sledovat. Nástroj detailu zakázky ani automatické doplňování dalších stránek se záměrně nevolají.
+- Pokud MCP změní strukturu odpovědi, workflow skončí chybou nebo upozorní na nerozpoznané záznamy; prázdný/nesprávný feed se nemá vydávat za důkaz, že žádné zakázky neexistují.
