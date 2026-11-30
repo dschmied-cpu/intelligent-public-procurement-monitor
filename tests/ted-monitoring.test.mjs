@@ -16,7 +16,11 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
 test('TED normalizer keeps its source namespace and never labels foreign currency as CZK', async () => {
   const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
   assert.ok(script.includes("id:'ted-'+publicationNumber"));
-  assert.ok(script.includes("currency.toUpperCase()==='CZK'?rawValue:null"));
+  assert.ok(script.includes("estimatedCurrency==='CZK'?estimatedValue:null"));
+  assert.ok(script.includes("valueType:estimate?'estimated':'missing_or_ambiguous'"));
+  assert.ok(script.includes("'estimated-value-proc','estimated-value-cur-proc'"));
+  assert.ok(!script.includes("notice['total-value']"));
+  assert.ok(script.includes("'place-of-performance'"));
   assert.ok(script.includes('TED – Tenders Electronic Daily'));
   assert.ok(script.includes("deadlineVerification:deadline?'verified_from_search_result':'missing_in_search_result'"));
 });
