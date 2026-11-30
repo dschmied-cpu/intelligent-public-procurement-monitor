@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/fetch-hlidac-tenders.mjs'
+      - 'scripts/tender-pagination.mjs'
       - '.github/workflows/hlidac-live-monitoring.yml'
   workflow_dispatch:
     inputs:
