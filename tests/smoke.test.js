@@ -50,7 +50,7 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
   "default-src 'none'",
   "script-src 'unsafe-inline'",
   "style-src 'unsafe-inline'",
-  "img-src data:",
+  "img-src 'self' data:",
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -198,7 +198,8 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
   {id:'future',deadline:'2026-12-10'},
   {id:'missing',deadline:''},
   {id:'restored',deadline:'2026-11-29',manualRestoredDeadline:'2026-11-29'},
-  {id:'already',deadline:'2026-11-29',archived:true}
+  {id:'already',deadline:'2026-11-29',archived:true},
+  {id:'archived-status',deadline:'2026-11-29',archived:true,archiveReason:'deadline_expired',status:'Zahájen'}
  ];
  const context={
   db:{tenders:records},
@@ -214,6 +215,7 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
  assert.equal(records[2].archived,undefined);
  assert.equal(records[3].archived,undefined);
  assert.equal(records[4].archived,true);
+ assert.equal(records[5].status,'Po termínu');
 });
 
 
@@ -236,4 +238,51 @@ test('procurement values preserve currency and never present unknown zero as a r
  const czk=api.cleanTender({title:'CZK zakázka',estimatedValue:2500,estimatedCurrency:'CZK'});
  assert.equal(czk.valueCzk,2500);
  assert.ok(api.tenderValueText(czk).includes('CZK'));
+});
+
+
+test('PWA manifest exposes a scalable icon and an iOS home-screen PNG icon',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ const appIcon=await readFile(new URL('../icons/apple-touch-icon.png',import.meta.url));
+ const svg=await readFile(new URL('../icons/icon.svg',import.meta.url),'utf8');
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/icon.svg'&&icon.type==='image/svg+xml'));
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/apple-touch-icon.png'&&icon.sizes==='180x180'));
+ assert.deepEqual(Array.from(appIcon.subarray(0,8)),[137,80,78,71,13,10,26,10]);
+ assert.match(svg,/<svg[^>]+viewBox="0 0 180 180"/);
+ assert.match(html,/rel="apple-touch-icon"[^>]+apple-touch-icon\.png/);
+ assert.match(html,/apple-mobile-web-app-capable" content="yes"/);
+ assert.match(html,/apple-mobile-web-app-title" content="IPPM"/);
+});
+
+test('service worker precaches both PWA icon assets',async()=>{
+ const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ assert.match(worker,/\.\/icons\/icon\.svg/);
+ assert.match(worker,/\.\/icons\/apple-touch-icon\.png/);
+});
+
+test('production smoke checker covers the deployed shell, PWA assets and both public feeds',async()=>{
+ const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+ const workflow=await readFile(new URL('../.github/workflows/production-smoke.yml',import.meta.url),'utf8');
+ new vm.Script('(async()=>{'+checker+'})()');
+ for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed',"img-src 'self' data:"]) assert.ok(checker.includes(token),token);
+ assert.match(checker,/attempt <= 3/);
+ assert.match(checker,/response\.status !== 404/);
+ assert.match(workflow,/workflow_run:/);
+ assert.match(workflow,/pages build and deployment/);
+ assert.match(workflow,/workflow_dispatch:/);
+ assert.match(workflow,/conclusion == 'success'/);
+ assert.match(workflow,/node scripts\/production-smoke\.mjs/);
+});
+
+
+test('restricted TED procedures use their participation deadline when no offer deadline exists',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ const helper=script.match(/function effectiveTenderDeadline\(t\)\{[^\n]*\}/)?.[0];
+ assert.ok(helper,'effective deadline helper must exist');
+ const fieldKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const deadline=vm.runInNewContext('('+helper+')',{fieldKey});
+ assert.equal(deadline({procedureType:'restricted',participationDeadline:'2026-12-03'}),'2026-12-03');
+ assert.equal(deadline({procedureType:'užší řízení',participationDeadline:'2026-12-03'}),'2026-12-03');
+ assert.equal(deadline({procedureType:'open',participationDeadline:'2026-12-03'}),'');
+ assert.equal(deadline({procedureType:'restricted',deadline:'2026-12-10',participationDeadline:'2026-12-03'}),'2026-12-10');
 });

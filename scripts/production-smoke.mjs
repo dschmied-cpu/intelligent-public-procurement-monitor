@@ -1,0 +1,86 @@
+const BASE_URL = (process.env.IPPM_BASE_URL || 'https://dschmied-cpu.github.io/intelligent-public-procurement-monitor').replace(/\/+$/, '');
+const targets = [
+  { path: '/', kind: 'html' },
+  { path: '/manifest.webmanifest', kind: 'manifest' },
+  { path: '/sw.js', kind: 'worker' },
+  { path: '/icons/icon.svg', kind: 'svg' },
+  { path: '/icons/apple-touch-icon.png', kind: 'png' },
+  { path: '/data/live-tenders.json', kind: 'feed' },
+  { path: '/data/ted-tenders.json', kind: 'feed' }
+];
+
+async function request(path) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(BASE_URL + path, {
+        cache: 'no-store',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(15000)
+      });
+      if (response.ok) return response;
+      lastError = new Error(path + ': HTTP ' + response.status);
+      // A just-published Pages asset can briefly return 404 while the CDN propagates.
+      if (response.status !== 404 && response.status !== 429 && response.status < 500) throw lastError;
+    } catch (error) {
+      if (error === lastError) throw error;
+      lastError = error;
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 5000));
+  }
+  throw lastError || new Error(path + ': endpoint unavailable');
+}
+
+for (const target of targets) {
+  const response = await request(target.path);
+  if (target.kind === 'png') {
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+    if (signature.some((value, index) => bytes[index] !== value)) {
+      throw new Error('Production iOS home-screen icon is not a valid PNG.');
+    }
+  } else {
+    const body = await response.text();
+    if (target.kind === 'html' &&
+        (!body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>') ||
+         !body.includes('apple-mobile-web-app-capable') || !body.includes('apple-touch-icon.png') || !body.includes("img-src 'self' data:"))) {
+      throw new Error('Production HTML is missing the IPPM title or iOS installation metadata.');
+    }
+    if (target.kind === 'manifest') {
+      const manifest = JSON.parse(body);
+      if (!manifest.name || !manifest.start_url ||
+          !manifest.icons?.some(icon => icon.src === './icons/icon.svg') ||
+          !manifest.icons?.some(icon => icon.src === './icons/apple-touch-icon.png')) {
+        throw new Error('Production PWA manifest is incomplete.');
+      }
+    }
+    if (target.kind === 'worker' &&
+        (!body.includes('ippm-shell-v5') || !body.includes("addEventListener('fetch'"))) {
+      throw new Error('Production service worker is missing expected runtime handlers.');
+    }
+    if (target.kind === 'svg' &&
+        (!body.includes('<svg') || !body.includes('viewBox="0 0 180 180"'))) {
+      throw new Error('Production SVG application icon is invalid.');
+    }
+    if (target.kind === 'feed') {
+      const feed = JSON.parse(body);
+      if (feed.schemaVersion !== 1 || !Array.isArray(feed.records) ||
+          Number(feed.count) !== feed.records.length || !feed.fetchedAt) {
+        throw new Error(target.path + ': invalid feed schema or count.');
+      }
+      const fetchedAt = Date.parse(feed.fetchedAt);
+      if (!Number.isFinite(fetchedAt)) throw new Error(target.path + ': invalid fetchedAt timestamp.');
+      if (Date.now() - fetchedAt > 5 * 24 * 60 * 60 * 1000) {
+        console.warn('::warning::' + target.path + ' feed is older than five days: ' + feed.fetchedAt);
+      }
+      for (const record of feed.records) {
+        if (!record.id || !record.title || !/^https:\/\//i.test(String(record.url || ''))) {
+          throw new Error(target.path + ': record is missing a source ID, title or HTTPS URL.');
+        }
+      }
+      console.log(target.path + ': ' + feed.records.length + ' records; fetchedAt=' + feed.fetchedAt);
+    }
+  }
+  console.log(target.path + ': HTTP ' + response.status + ' OK');
+}
+console.log('Production smoke test passed.');
