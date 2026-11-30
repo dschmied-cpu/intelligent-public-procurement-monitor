@@ -468,12 +468,12 @@ test('iPhone-sized layout keeps the brand below the notch and navigation easy to
   expect(layout.statusText).toMatch(/Evidence:.*Aktivní:.*Nové:.*Archiv:/);
 });
 
-test('switching tabs returns the view to the top while keeping the header sticky', async ({ page }) => {
+test('switching tabs preserves the current view position while keeping the header sticky', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 900); });
   await page.getByRole('button', { name: 'Zakázky' }).click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(900);
   await expect(page.locator('header.app-header')).toBeVisible();
 });
 
@@ -507,4 +507,46 @@ test('opening a tender detail always starts at the top of the dialog', async ({ 
   await expect(dialog).toBeVisible();
   await expect.poll(() => dialog.evaluate(element => element.scrollTop)).toBe(0);
   await expect(dialog.locator('h2').first()).toBeInViewport();
+});
+
+
+test('settings controls remain directly interactive without forced page scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('nav button[data-page="settings"]').click();
+  const cpv = page.locator('#cpv');
+  await expect(cpv).toBeVisible();
+  await cpv.click();
+  await cpv.fill('77310000, 77300000, 77340000');
+  await expect(cpv).toHaveValue('77310000, 77300000, 77340000');
+  await page.locator('#theme').selectOption('dark');
+  await page.getByRole('button', { name: 'Uložit nastavení' }).click();
+  await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('tender detail has an accessible close control in the upper-right corner', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{ title: 'E2E – zavírací křížek', authority: 'Město Tábor' }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: 'E2E – zavírací křížek', exact: true }).click();
+  const dialog = page.locator('#modal');
+  await expect(dialog).toBeVisible();
+  const close = dialog.getByRole('button', { name: 'Zavřít okno' });
+  await expect(close).toBeVisible();
+  const box = await close.boundingBox();
+  const dialogBox = await dialog.boundingBox();
+  expect(box.x + box.width / 2).toBeGreaterThan(dialogBox.x + dialogBox.width / 2);
+  await close.click();
+  await expect(dialog).not.toBeVisible();
+});
+
+test('changing tabs does not apply a 3D transform or forcibly reset the scroll position', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 420); });
+  await page.locator('nav button[data-page="settings"]').click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(420);
+  const transform = await page.locator('#app').evaluate(el => getComputedStyle(el).transform);
+  expect(transform).toBe('none');
 });
