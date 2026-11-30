@@ -517,7 +517,8 @@ test('settings controls remain directly interactive without forced page scrollin
   const cpv = page.locator('#cpv');
   await expect(cpv).toBeVisible();
   await cpv.click();
-  await cpv.fill('77310000, 77300000, 77340000');
+  await expect(cpv).toBeFocused();
+  await cpv.pressSequentially('77310000, 77300000, 77340000');
   await expect(cpv).toHaveValue('77310000, 77300000, 77340000');
   await page.locator('#theme').selectOption('dark');
   await page.getByRole('button', { name: 'Uložit nastavení' }).click();
