@@ -1,7 +1,7 @@
 name: IPPM CI
 on:
   push:
-    branches: [main, 'feature/**', 'fix/**']
+    branches: [main, 'feature/**', 'feat/**', 'fix/**']
   pull_request:
     branches: [main]
 permissions:
