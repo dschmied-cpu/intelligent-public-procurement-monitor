@@ -360,7 +360,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
 
 test('CSV export uses Czech headers and normalized text', async ({ page }) => {
   await openImport(page);
-  await preview(page, JSON.stringify([{ title: 'Údržba  zeleně v Táboře', authority: 'Město Tábor' }]));
+  await preview(page, JSON.stringify([{ title: 'Údržba  zeleně v Táboře', authority: 'Město Tábor' }]));
   await page.getByRole('button', { name: 'Potvrdit import' }).click();
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Export CSV' }).click();
