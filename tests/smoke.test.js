@@ -198,7 +198,8 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
   {id:'future',deadline:'2026-12-10'},
   {id:'missing',deadline:''},
   {id:'restored',deadline:'2026-11-29',manualRestoredDeadline:'2026-11-29'},
-  {id:'already',deadline:'2026-11-29',archived:true}
+  {id:'already',deadline:'2026-11-29',archived:true},
+  {id:'archived-status',deadline:'2026-11-29',archived:true,archiveReason:'deadline_expired',status:'Zahájen'}
  ];
  const context={
   db:{tenders:records},
@@ -214,6 +215,7 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
  assert.equal(records[2].archived,undefined);
  assert.equal(records[3].archived,undefined);
  assert.equal(records[4].archived,true);
+ assert.equal(records[5].status,'Po termínu');
 });
 
 
