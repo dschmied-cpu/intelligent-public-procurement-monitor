@@ -268,8 +268,14 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
   const offers=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodaninabidky');
   const selected=offers.find(x=>x.aktivni===true)||offers[0];
   const deadline=String(selected?.datum_a_cas_konce_lhuty||'').slice(0,10);
+  const applications=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodanizadostioucast');
+  const selectedApplication=applications.find(x=>x.aktivni===true)||applications[0];
+  const participationDeadline=String(selectedApplication?.datum_a_cas_konce_lhuty||'').slice(0,10);
+  const procedureType=String(procedure.druh_zadavaciho_postupu||'');
+  const restricted=fieldKey(procedureType)==='uzsirizeni';
+  const effectiveDeadline=deadline||(restricted?participationDeadline:'');
   const closed=/^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(String(procedure.stav||'').trim());
-  const current=Boolean(deadline&&deadline>=today&&!closed);
+  const current=Boolean(effectiveDeadline&&effectiveDeadline>=today&&!closed);
   const czkValue=part?.predpokladana_hodnota_casti_bez_DPH_v_CZK??vz.predpokladana_hodnota_bez_DPH_v_CZK;
   const rawValue=czkValue??part?.predpokladana_hodnota_casti_bez_DPH??vz.predpokladana_hodnota_bez_DPH;
   const currency=String(part?.predpokladana_hodnota_casti_bez_DPH_mena||vz.predpokladana_hodnota_bez_DPH_mena||(czkValue!=null?'CZK':'')).toUpperCase();
@@ -288,9 +294,9 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
    valueCzk:Number.isFinite(value)&&currency==='CZK'?value:null,
    estimatedValue:Number.isFinite(value)?value:null,estimatedCurrency:currency,
    valueType:Number.isFinite(value)?'estimated':'missing_or_ambiguous',
-   deadline,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
+   deadline,participationDeadline,procedureType,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
    source:'ISVZ Open Data · '+String(archiveName).replace(/\.zip$/i,''),
-   status:current?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
+   status:current?(deadline?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):'Žádosti o účast do '+date(participationDeadline)):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
    archived:!current,seen:false
   });
  }
