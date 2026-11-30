@@ -48,7 +48,6 @@ jobs:
         env:
           IPP_MONITOR_SOURCE: ted
           IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
-          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
           IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/update-monitoring-status.mjs
       - name: Publikovat stav monitoringu bez ztráty paralelních aktualizací
@@ -56,7 +55,6 @@ jobs:
         env:
           IPP_MONITOR_SOURCE: ted
           IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
-          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
           IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config user.name "github-actions[bot]"
