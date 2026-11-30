@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T14:19:02.779Z",
+  "fetchedAt": "2026-11-30T14:21:00.739Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -72,7 +72,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.735Z"
     },
     {
       "id": "ted-827278-2026",
@@ -107,7 +107,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.735Z"
     },
     {
       "id": "ted-825328-2026",
@@ -151,7 +151,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.735Z"
     },
     {
       "id": "ted-825037-2026",
@@ -196,7 +196,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.735Z"
     },
     {
       "id": "ted-827337-2026",
@@ -231,7 +231,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-821518-2026",
@@ -272,7 +272,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-821884-2026",
@@ -313,7 +313,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-811480-2026",
@@ -352,7 +352,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-808959-2026",
@@ -388,7 +388,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-806807-2026",
@@ -425,7 +425,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T14:19:02.776Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-800187-2026",
@@ -467,7 +467,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-795888-2026",
@@ -502,7 +502,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-791990-2026",
@@ -547,7 +547,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-792703-2026",
@@ -582,7 +582,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-792233-2026",
@@ -618,7 +618,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-769861-2026",
@@ -653,7 +653,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-764756-2026",
@@ -688,7 +688,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-765203-2026",
@@ -730,7 +730,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T14:19:02.777Z"
+      "fetchedAt": "2026-11-30T14:21:00.736Z"
     },
     {
       "id": "ted-745955-2026",
@@ -769,7 +769,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T14:19:02.778Z"
+      "fetchedAt": "2026-11-30T14:21:00.737Z"
     },
     {
       "id": "ted-621129-2026",
@@ -806,7 +806,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T14:19:02.778Z"
+      "fetchedAt": "2026-11-30T14:21:00.738Z"
     }
   ]
 }
