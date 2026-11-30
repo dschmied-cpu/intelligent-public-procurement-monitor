@@ -114,3 +114,15 @@ test('ISVZ health card reports the latest local import count without claiming au
   assert.match(app,/lokálně importovaných/);
   assert.match(app,/Automatická synchronizace ISVZ není aktivní/);
 });
+
+
+test('Hlídač quota exhaustion is passed to the source-health updater as a typed failure reason', async () => {
+  const fetcher=await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs',import.meta.url),'utf8');
+  const updater=await readFile(new URL('../scripts/update-monitoring-status.mjs',import.meta.url),'utf8');
+  const workflow=await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml',import.meta.url),'utf8');
+  assert.match(fetcher,/failure_reason=quota_exhausted/);
+  assert.match(workflow,/IPP_MONITOR_FAILURE_REASON: \$\{\{ steps\.fetch\.outputs\.failure_reason \}\}/);
+  assert.match(updater,/failureReason === 'quota_exhausted'/);
+  assert.match(updater,/vyčerpané kvótě placené databáze/);
+  assert.doesNotMatch(updater,/například kvůli kvótě nebo nedostupnosti zdroje/);
+});
