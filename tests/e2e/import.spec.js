@@ -54,5 +54,5 @@ test('Czech thousands and decimal separators are parsed as a numeric tender valu
   await page.getByRole('button', { name: 'Potvrdit import' }).click();
   await page.locator('nav button[data-page="tenders"]').click();
   await page.getByRole('button', { name: 'Kontrola české částky' }).click();
-  await expect(page.locator('#modal')).toContainText('1 234 568 Kč');
+  await expect(page.locator('#modal')).toContainText(/1\s234\s568 Kč/);
 });
