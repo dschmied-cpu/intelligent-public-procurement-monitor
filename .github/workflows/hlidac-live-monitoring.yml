@@ -1,5 +1,10 @@
 name: Hlídač státu – živé zakázky
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/fetch-hlidac-tenders.mjs'
+      - '.github/workflows/hlidac-live-monitoring.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 5 * * *'
