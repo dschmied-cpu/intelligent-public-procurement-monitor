@@ -45,6 +45,7 @@ function findZipEntry(file) {
     const entry = jsonEntries[0];
     if (entry.flags & 1) throw new Error('Šifrované ZIP archivy nejsou podporovány.');
     if (![0, 8].includes(entry.method)) throw new Error('Nepodporovaná ZIP komprese: ' + entry.method + '.');
+    if (entry.compressedSize === 0xffffffff || entry.uncompressedSize === 0xffffffff || entry.localOffset === 0xffffffff) throw new Error('ZIP64 archiv zatím není podporován. Použijte standardní ZIP archiv.');
     if (entry.uncompressedSize > MAX_JSON_BYTES) throw new Error('Rozbalený JSON překračuje bezpečnostní limit 1 GB.');
     const header = await file.slice(entry.localOffset, entry.localOffset + 30).arrayBuffer();
     const local = new DataView(header);
@@ -116,6 +117,7 @@ async function* jsonObjects(stream) {
     const tail = decoder.decode();
     if (tail && !finished) yield* consume(tail);
     if (!foundArray) throw new Error('JSON neobsahuje očekávané pole „data“.');
+    if (!finished) throw new Error('JSON je neúplný – pole „data“ není uzavřené.');
     if (inObject) throw new Error('JSON je neúplný – poslední záznam není uzavřen.');
   } finally {
     reader.releaseLock();
