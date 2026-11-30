@@ -579,12 +579,12 @@ test('tender detail has an accessible close control in the upper-right corner', 
   await expect(dialog).not.toBeVisible();
 });
 
-test('changing tabs does not apply a 3D transform or forcibly reset the scroll position', async ({ page }) => {
+test('changing tabs returns the page to the top without applying a 3D transform', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 420); });
   await page.locator('nav button[data-page="settings"]').click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(420);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const transform = await page.locator('#app').evaluate(el => getComputedStyle(el).transform);
   expect(transform).toBe('none');
 });
