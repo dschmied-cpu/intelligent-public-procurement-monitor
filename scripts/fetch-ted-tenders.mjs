@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 const ENDPOINT = 'https://api.ted.europa.eu/v3/notices/search';
 const OUTPUT = process.env.IPPM_TED_OUTPUT || 'data/ted-tenders.json';
 const CPV_PREFIXES = ['7730','7731','7734','7721'];
-const PAGE_SIZE = 50;
+const PAGE_SIZE = 250;
 const MAX_PAGES = Number.parseInt(process.env.IPP_TED_MAX_PAGES || '3', 10);
 const DAYS = 180;
 if (!Number.isInteger(MAX_PAGES) || MAX_PAGES < 1 || MAX_PAGES > 3) throw new Error('IPP_TED_MAX_PAGES musí být celé číslo 1 až 3.');
@@ -97,8 +97,6 @@ function normalize(notice){
 }
 
 console.log('TED query:',query);
-const validation=await request({query,fields:['publication-number'],limit:1,page:1,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',checkQuerySyntax:true});
-console.log('TED query syntax check:',JSON.stringify({keys:Object.keys(validation),valid:validation.valid??validation.isValid??validation.queryValid??'API accepted request'}));
 const first=await request({query,fields,limit:PAGE_SIZE,page:1,scope:'ACTIVE',paginationMode:'PAGE_NUMBER',onlyLatestVersions:true});
 const total=Number(first.totalNoticeCount);
 if(!Number.isFinite(total)||total<0)throw new Error('TED API nevrátilo validní totalNoticeCount; stávající feed zůstává zachován.');
