@@ -92,3 +92,13 @@ test('both scheduled source workflows publish a health result even when a fetch 
   assert.match(hlidac, /17 5 \* \* 0/);
   assert.match(ted, /41 6 \* \* \*/);
 });
+
+
+test('production smoke verifies the current worker cache and public source-health snapshot', async () => {
+  const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+  assert.match(smoke,/ippm-shell-v6/);
+  assert.doesNotMatch(smoke,/ippm-shell-v5/);
+  assert.match(smoke,/data\/monitoring-status\.json/);
+  assert.match(smoke,/kind: 'health'/);
+  assert.match(smoke,/health\.sources\[key\]/);
+});
