@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T14:21:02.977Z",
+  "updatedAt": "2026-11-30T14:18:35.000Z",
   "sources": {
     "hlidac": {
       "label": "Hlídač státu",
@@ -31,15 +31,15 @@
     "isvz": {
       "label": "ISVZ – česká Open Data",
       "freshnessHours": 1080,
-      "lastAttemptAt": null,
+      "lastAttemptAt": "2026-11-30T14:18:24.000Z",
       "lastSuccessAt": null,
       "feedFetchedAt": null,
       "recordCount": 0,
       "reportedTotal": null,
       "state": "manual",
       "outcome": "manual_import_required",
-      "workflowRunUrl": "",
-      "message": "Automatické stahování není aktivní. Oficiální měsíční ZIP lze zatím importovat ručně; přístup GitHub Actions k hostiteli ISVZ musí být nejprve spolehlivě ověřen."
+      "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46437453220",
+      "message": "Ověřeno: GitHub-hosted runner přeloží isvz.nipez.cz na 212.24.148.44, ale TCP spojení na HTTPS port 443 končí timeoutem; IPv6 není dostupné. Oficiální ZIP lze importovat ručně. Automatické stahování z tohoto prostředí zůstává vypnuté."
     }
   }
 }
