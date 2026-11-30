@@ -524,7 +524,8 @@ test('settings controls remain directly interactive without forced page scrollin
         window.__ippmFocusTrace.push({
           type,
           target: target?.id || target?.tagName || 'unknown',
-          active: document.activeElement?.id || document.activeElement?.tagName || 'unknown'
+          active: document.activeElement?.id || document.activeElement?.tagName || 'unknown',
+          stack: type === 'focusout' ? new Error('focusout').stack : undefined
         });
       }, true);
     }
@@ -546,6 +547,8 @@ test('settings controls remain directly interactive without forced page scrollin
       visibility: style.visibility,
       display: style.display,
       rect: { x, y, width: rect.width, height: rect.height },
+      viewport: { innerWidth, innerHeight, clientWidth: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth, scrollX, visualWidth: visualViewport?.width, visualScale: visualViewport?.scale },
+      parentRect: (() => { const r = el.parentElement.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height, tag:el.parentElement.tagName, id:el.parentElement.id, className:el.parentElement.className }; })(),
       trace: window.__ippmFocusTrace
     };
   });
