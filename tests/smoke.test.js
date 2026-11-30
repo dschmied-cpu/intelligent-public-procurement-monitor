@@ -23,6 +23,8 @@ test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()
  assert.match(worker,/Nepodporovaná verze schématu ISVZ/);
  assert.match(worker,/2\.10\.2/);
  assert.match(html,/function mapIsvzRecord\(raw,archiveName=/);
+ assert.match(html,/data-page="archive"/);
+ assert.match(html,/data-action="unarchive"/);
  assert.match(html,/identifikator_NIPEZ/);
  new vm.Script(worker);
 });
