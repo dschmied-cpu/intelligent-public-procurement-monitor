@@ -346,7 +346,8 @@ test('Supabase cloud sync uses authenticated per-user workspace and optimistic r
  assert.match(html,/sb_publishable_/);
  assert.match(html,/sync_user_workspace/);
  assert.match(html,/p_expected_revision:cloudRevision/);
- assert.match(html,/cloudReady/);\n assert.match(html,/Konflikt: jiné zařízení změnilo cloudová data/);
+ assert.match(html,/cloudReady/);
+ assert.match(html,/Konflikt: jiné zařízení změnilo cloudová data/);
  assert.match(html,/cloudEnabled/);
  assert.match(html,/setInterval\(pollCloud,30000\)/);
  assert.match(html,/data-action=\"cloudPull\"/);
