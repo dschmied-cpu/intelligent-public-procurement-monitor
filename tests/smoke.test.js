@@ -268,6 +268,8 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  assert.match(checker,/attempt <= 3/);
  assert.match(checker,/response\.status !== 404/);
  assert.match(workflow,/workflow_run:/);
+ assert.match(workflow,/branches: \[main\]/);
+ assert.match(workflow,/sleep 90/);
  assert.match(workflow,/pages build and deployment/);
  assert.match(workflow,/workflow_dispatch:/);
  assert.match(workflow,/conclusion == 'success'/);
