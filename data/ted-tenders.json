@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T03:28:03.049Z",
+  "fetchedAt": "2026-11-30T03:29:45.561Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -24,27 +24,7 @@
   "excludedExpiredCount": 64,
   "records": [
     {
-      "id": "ted-830345-2026",
-      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 502352,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/830345-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.044Z"
-    },
-    {
-      "id": "ted-829176-2026",
+      "id": "ted-831626-2026",
       "title": "Česko – Služby vysazování a údržby zelených ploch – Rámcová dohoda na výsadbu a údržbu městské zeleně v Olomouci",
       "authority": "Statutární město Olomouc",
       "description": "",
@@ -58,17 +38,17 @@
         "77211600",
         "77312000"
       ],
-      "valueCzk": 2837730.66,
+      "valueCzk": 21576.73,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/829176-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/831626-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-829320-2026",
@@ -95,10 +75,10 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
-      "id": "ted-831626-2026",
+      "id": "ted-829176-2026",
       "title": "Česko – Služby vysazování a údržby zelených ploch – Rámcová dohoda na výsadbu a údržbu městské zeleně v Olomouci",
       "authority": "Statutární město Olomouc",
       "description": "",
@@ -112,17 +92,57 @@
         "77211600",
         "77312000"
       ],
-      "valueCzk": 21576.73,
+      "valueCzk": 2837730.66,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/831626-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/829176-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-830345-2026",
+      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 502352,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/830345-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-30",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-831004-2026",
+      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 307350,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/831004-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-30",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-831310-2026",
@@ -149,27 +169,49 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
-      "id": "ted-831004-2026",
+      "id": "ted-830312-2026",
       "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
       "authority": "Ředitelství silnic a dálnic s. p.",
       "description": "",
       "cpv": [
         "77211400"
       ],
-      "valueCzk": 307350,
+      "valueCzk": 171220,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/831004-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/830312-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-828713-2026",
+      "title": "Česko – Vysazování stromů – „Regenerace aleje v Novozámeckém areálu – výsadby dřevin a následná péče”",
+      "authority": "Agentura ochrany přírody a krajiny České republiky",
+      "description": "",
+      "cpv": [
+        "77211600",
+        "77000000",
+        "77310000"
+      ],
+      "valueCzk": 435138.7,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/828713-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-30",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-829978-2026",
@@ -190,7 +232,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-829553-2026",
@@ -217,49 +259,53 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
-      "id": "ted-828713-2026",
-      "title": "Česko – Vysazování stromů – „Regenerace aleje v Novozámeckém areálu – výsadby dřevin a následná péče”",
-      "authority": "Agentura ochrany přírody a krajiny České republiky",
+      "id": "ted-827258-2026",
+      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
+      "authority": "Město Valašské Meziříčí",
       "description": "",
       "cpv": [
-        "77211600",
-        "77000000",
-        "77310000"
+        "45000000",
+        "45233160",
+        "45316100",
+        "45112000",
+        "45432112",
+        "77300000",
+        "45454100"
       ],
-      "valueCzk": 435138.7,
+      "valueCzk": 204217678,
       "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
+      "deadline": "2026-12-30",
+      "deadlineVerification": "verified_from_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/828713-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
-      "id": "ted-830312-2026",
-      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
+      "id": "ted-827278-2026",
+      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
       "authority": "Ředitelství silnic a dálnic s. p.",
       "description": "",
       "cpv": [
         "77211400"
       ],
-      "valueCzk": 171220,
+      "valueCzk": 42157000,
       "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
+      "deadline": "2026-12-08",
+      "deadlineVerification": "verified_from_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/830312-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-30",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-825328-2026",
@@ -288,53 +334,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-827258-2026",
-      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
-      "authority": "Město Valašské Meziříčí",
-      "description": "",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45316100",
-        "45112000",
-        "45432112",
-        "77300000",
-        "45454100"
-      ],
-      "valueCzk": 204217678,
-      "currency": "CZK",
-      "deadline": "2026-12-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-827278-2026",
-      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 42157000,
-      "currency": "CZK",
-      "deadline": "2026-12-08",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-825037-2026",
@@ -364,27 +364,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-827337-2026",
-      "title": "Česko – Kácení stromů – Kácení dřevin středisko Bruntál - 11/2026 až 03/2027",
-      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 1545455,
-      "currency": "CZK",
-      "deadline": "2027-01-05",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827337-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-827500-2026",
@@ -404,7 +384,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-824918-2026",
@@ -429,7 +409,48 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-827337-2026",
+      "title": "Česko – Kácení stromů – Kácení dřevin středisko Bruntál - 11/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 1545455,
+      "currency": "CZK",
+      "deadline": "2027-01-05",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827337-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-822581-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Vybrané těžební činnosti 2025+ na území Městských lesů Chomutov",
+      "authority": "Městské lesy Chomutov, příspěvková organizace",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77210000"
+      ],
+      "valueCzk": 3736312.89,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/822581-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-26",
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-821518-2026",
@@ -455,7 +476,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-821531-2026",
@@ -475,51 +496,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-822581-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Vybrané těžební činnosti 2025+ na území Městských lesů Chomutov",
-      "authority": "Městské lesy Chomutov, příspěvková organizace",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77210000"
-      ],
-      "valueCzk": 3736312.89,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/822581-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-822244-2026",
-      "title": "Česko – Kácení stromů – Litoměřice, Mostná hora – revitalizace lesoparku",
-      "authority": "Město Litoměřice",
-      "description": "",
-      "cpv": [
-        "77211400",
-        "77341000",
-        "77211600",
-        "77310000"
-      ],
-      "valueCzk": 13292239.3,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/822244-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
     },
     {
       "id": "ted-821884-2026",
@@ -545,7 +522,30 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.556Z"
+    },
+    {
+      "id": "ted-822244-2026",
+      "title": "Česko – Kácení stromů – Litoměřice, Mostná hora – revitalizace lesoparku",
+      "authority": "Město Litoměřice",
+      "description": "",
+      "cpv": [
+        "77211400",
+        "77341000",
+        "77211600",
+        "77310000"
+      ],
+      "valueCzk": 13292239.3,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/822244-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-26",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-823357-2026",
@@ -566,7 +566,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-821408-2026",
@@ -593,7 +593,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-817740-2026",
@@ -613,27 +613,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-25",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-818954-2026",
-      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Bruntál – 11/2026 až 03/2027",
-      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 1172765,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/818954-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-25",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-819862-2026",
@@ -653,7 +633,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-25",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-819977-2026",
@@ -673,7 +653,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-25",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-818954-2026",
+      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Bruntál – 11/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 1172765,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/818954-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-25",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-811480-2026",
@@ -697,7 +697,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-812920-2026",
@@ -721,7 +721,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-809917-2026",
@@ -745,7 +745,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-808959-2026",
@@ -766,7 +766,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-806068-2026",
@@ -786,7 +786,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-806580-2026",
@@ -806,7 +806,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-806807-2026",
@@ -828,7 +828,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-800149-2026",
@@ -855,7 +855,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-800187-2026",
@@ -882,7 +882,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-795986-2026",
@@ -902,7 +902,87 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-794520-2026",
+      "title": "Česko – Služby při údržbě pozemků – RD - Sečení travních porostů u dálnic D55 a D49",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 16552000,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/794520-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-16",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-795078-2026",
+      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Opava – 11/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 537050,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/795078-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-16",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-795888-2026",
+      "title": "Česko – Služby při údržbě pozemků – LK RD Kosení travních porostů",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 19700000,
+      "currency": "CZK",
+      "deadline": "2026-12-17",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/795888-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-16",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-792999-2026",
+      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Frýdek-Místek– 11/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 328550,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/792999-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-16",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-793519-2026",
@@ -928,87 +1008,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-792999-2026",
-      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Frýdek-Místek– 11/2026 až 03/2027",
-      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 328550,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/792999-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-794520-2026",
-      "title": "Česko – Služby při údržbě pozemků – RD - Sečení travních porostů u dálnic D55 a D49",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 16552000,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/794520-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-795078-2026",
-      "title": "Česko – Kácení stromů – Kácení a ořezy dřevin středisko Opava – 11/2026 až 03/2027",
-      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 537050,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/795078-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-795888-2026",
-      "title": "Česko – Služby při údržbě pozemků – LK RD Kosení travních porostů",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 19700000,
-      "currency": "CZK",
-      "deadline": "2026-12-17",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/795888-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-791990-2026",
@@ -1038,7 +1038,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-792553-2026",
@@ -1067,7 +1067,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-792703-2026",
@@ -1087,7 +1087,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-790740-2026",
@@ -1107,7 +1107,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-792233-2026",
@@ -1128,27 +1128,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-786681-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – Výsadby prvků ÚSES v k.ú.Velké Němčice",
-      "authority": "Státní pozemkový úřad",
-      "description": "",
-      "cpv": [
-        "77310000"
-      ],
-      "valueCzk": 15243858.99,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/786681-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-12",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-788739-2026",
@@ -1173,7 +1153,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-12",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-786681-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – Výsadby prvků ÚSES v k.ú.Velké Němčice",
+      "authority": "Státní pozemkový úřad",
+      "description": "",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": 15243858.99,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/786681-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-12",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-787029-2026",
@@ -1197,28 +1197,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-12",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-783764-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77300000"
-      ],
-      "valueCzk": 15500,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/783764-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-783483-2026",
@@ -1239,7 +1218,28 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-783764-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
+      "authority": "Povodí Moravy, s.p.",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77300000"
+      ],
+      "valueCzk": 15500,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/783764-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-11",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-785010-2026",
@@ -1260,7 +1260,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-783839-2026",
@@ -1280,7 +1280,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-785793-2026",
@@ -1300,7 +1300,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-783874-2026",
@@ -1321,49 +1321,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-784059-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77300000"
-      ],
-      "valueCzk": 588620,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/784059-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-785311-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77300000"
-      ],
-      "valueCzk": 29000,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/785311-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-785866-2026",
@@ -1384,7 +1342,49 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-11",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-785311-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
+      "authority": "Povodí Moravy, s.p.",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77300000"
+      ],
+      "valueCzk": 29000,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/785311-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-11",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-784059-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
+      "authority": "Povodí Moravy, s.p.",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77300000"
+      ],
+      "valueCzk": 588620,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/784059-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-11",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-781357-2026",
@@ -1404,27 +1404,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-10",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-780389-2026",
-      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Ostrava, Frýdek-Místek, Karviná",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 15773270,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/780389-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-10",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-779478-2026",
@@ -1446,7 +1426,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-10",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-780389-2026",
+      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Ostrava, Frýdek-Místek, Karviná",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 15773270,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/780389-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-10",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-781690-2026",
@@ -1467,7 +1467,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-10",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-777714-2026",
@@ -1488,7 +1488,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-778480-2026",
@@ -1509,7 +1509,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-775303-2026",
@@ -1530,7 +1530,28 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-778017-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – Údržba zeleně v zahradách MŠ a ZŠ v lokalitě k.ú. Kročehlavy",
+      "authority": "Statutární město Kladno",
+      "description": "",
+      "cpv": [
+        "77310000",
+        "77340000"
+      ],
+      "valueCzk": 614590.3,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/778017-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-09",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-778061-2026",
@@ -1554,68 +1575,47 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
-      "id": "ted-778017-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – Údržba zeleně v zahradách MŠ a ZŠ v lokalitě k.ú. Kročehlavy",
-      "authority": "Statutární město Kladno",
+      "id": "ted-777153-2026",
+      "title": "Česko – Služby při údržbě pozemků – Dynamický nákupní systém na sečení trvalých travních porostů ve správě Povodí Moravy, s.p. 2024-2027",
+      "authority": "Povodí Moravy, s.p.",
       "description": "",
       "cpv": [
-        "77310000",
-        "77340000"
+        "77314000"
       ],
-      "valueCzk": 614590.3,
+      "valueCzk": 437033,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/778017-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/777153-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
-      "id": "ted-775694-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – Remíz č. 2 LS Medonosy",
-      "authority": "Lesní správa Medonosy, s.r.o.",
-      "description": "",
-      "cpv": [
-        "77310000"
-      ],
-      "valueCzk": 5748082,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/775694-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-776134-2026",
-      "title": "Česko – Zahradnické služby – Údržba městské zeleně – ostatní údržba",
+      "id": "ted-777936-2026",
+      "title": "Česko – Zahradnické služby – Údržba městské zeleně – sekání, hrabání",
       "authority": "Město Rakovník",
       "description": "",
       "cpv": [
         "77300000"
       ],
-      "valueCzk": 5456431.68,
+      "valueCzk": 14504376.81,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/776134-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/777936-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-776640-2026",
@@ -1636,47 +1636,47 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
-      "id": "ted-777936-2026",
-      "title": "Česko – Zahradnické služby – Údržba městské zeleně – sekání, hrabání",
+      "id": "ted-775694-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – Remíz č. 2 LS Medonosy",
+      "authority": "Lesní správa Medonosy, s.r.o.",
+      "description": "",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": 5748082,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/775694-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-09",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-776134-2026",
+      "title": "Česko – Zahradnické služby – Údržba městské zeleně – ostatní údržba",
       "authority": "Město Rakovník",
       "description": "",
       "cpv": [
         "77300000"
       ],
-      "valueCzk": 14504376.81,
+      "valueCzk": 5456431.68,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/777936-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/776134-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-777153-2026",
-      "title": "Česko – Služby při údržbě pozemků – Dynamický nákupní systém na sečení trvalých travních porostů ve správě Povodí Moravy, s.p. 2024-2027",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 437033,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/777153-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-09",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-774898-2026",
@@ -1697,7 +1697,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-06",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-774530-2026",
@@ -1717,7 +1717,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-06",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-773886-2026",
@@ -1739,7 +1739,67 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-06",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-767948-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – ÚSES Dobromilice - výsadby",
+      "authority": "Obec Dobromilice",
+      "description": "",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": 12327008.6,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/767948-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-05",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-767844-2026",
+      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Střed a Jih",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 3309200,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/767844-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-05",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-768371-2026",
+      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Sever",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 1459765,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/768371-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-05",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-768885-2026",
@@ -1765,47 +1825,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-768371-2026",
-      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Sever",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 1459765,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/768371-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-767948-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – ÚSES Dobromilice - výsadby",
-      "authority": "Obec Dobromilice",
-      "description": "",
-      "cpv": [
-        "77310000"
-      ],
-      "valueCzk": 12327008.6,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/767948-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-770536-2026",
@@ -1835,27 +1855,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.045Z"
-    },
-    {
-      "id": "ted-767844-2026",
-      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Střed a Jih",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 3309200,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/767844-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-767554-2026",
@@ -1875,7 +1875,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-769699-2026",
@@ -1895,7 +1895,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-770758-2026",
@@ -1915,7 +1915,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-769306-2026",
@@ -1935,7 +1935,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-769106-2026",
+      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Střed a Jih",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 1382600,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/769106-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-05",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-770251-2026",
@@ -1965,27 +1985,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-769106-2026",
-      "title": "Česko – Kácení stromů – Rámcová dohoda na služby - Kácení stromů a řez dřevin v OLK - oblast Střed a Jih",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 1382600,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/769106-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-769861-2026",
@@ -2005,7 +2005,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-764036-2026",
@@ -2025,7 +2025,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-767255-2026",
@@ -2045,27 +2045,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-763970-2026",
-      "title": "Česko – Kácení stromů – PK Kácení stromů a dřevin v PK, okresy PJ, PM a PS",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 20847000,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/763970-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-764756-2026",
@@ -2085,7 +2065,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-765203-2026",
@@ -2112,7 +2092,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-763861-2026",
@@ -2132,7 +2112,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-763970-2026",
+      "title": "Česko – Kácení stromů – PK Kácení stromů a dřevin v PK, okresy PJ, PM a PS",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 20847000,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/763970-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-11-04",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-765671-2026",
@@ -2152,7 +2152,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-765852-2026",
@@ -2172,7 +2172,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-763700-2026",
@@ -2192,7 +2192,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-03",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-761605-2026",
@@ -2212,7 +2212,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-03",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-762141-2026",
@@ -2233,7 +2233,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-03",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-757080-2026",
@@ -2262,7 +2262,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-02",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-760084-2026",
@@ -2293,7 +2293,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-11-02",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-752795-2026",
@@ -2313,7 +2313,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-30",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-756115-2026",
@@ -2333,7 +2333,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-30",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-753589-2026",
@@ -2353,7 +2353,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-30",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-754982-2026",
@@ -2375,7 +2375,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-30",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-750206-2026",
@@ -2395,7 +2395,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-29",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-745972-2026",
@@ -2415,7 +2415,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-745955-2026",
@@ -2439,27 +2439,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-748466-2026",
-      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
-      "authority": "Lesy České republiky, s.p.",
-      "description": "",
-      "cpv": [
-        "77211500"
-      ],
-      "valueCzk": 5559973,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/748466-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-746485-2026",
@@ -2487,67 +2467,47 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
-      "id": "ted-748378-2026",
+      "id": "ted-748466-2026",
       "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
       "authority": "Lesy České republiky, s.p.",
       "description": "",
       "cpv": [
         "77211500"
       ],
-      "valueCzk": 7254805,
+      "valueCzk": 5559973,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/748378-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/748466-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
-      "id": "ted-748555-2026",
-      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
-      "authority": "Lesy České republiky, s.p.",
+      "id": "ted-747278-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – Údržba zeleně v zahradách MŠ - MŠ Kladno, Moskevská 3082 a MŠ Brejličky Kladno, Moskevská 3083",
+      "authority": "Statutární město Kladno",
       "description": "",
       "cpv": [
-        "77211500"
+        "77310000"
       ],
-      "valueCzk": 7414383,
+      "valueCzk": 3118266.4,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/748555-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/747278-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-748804-2026",
-      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Bruntál, Opava, Nový Jičín",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 8372025,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/748804-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-748936-2026",
@@ -2567,7 +2527,87 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-748804-2026",
+      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Bruntál, Opava, Nový Jičín",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 8372025,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/748804-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-748378-2026",
+      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77211500"
+      ],
+      "valueCzk": 7254805,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/748378-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-748555-2026",
+      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77211500"
+      ],
+      "valueCzk": 7414383,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/748555-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-746580-2026",
+      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77211500"
+      ],
+      "valueCzk": 12238026,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/746580-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-746725-2026",
@@ -2594,47 +2634,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-747278-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – Údržba zeleně v zahradách MŠ - MŠ Kladno, Moskevská 3082 a MŠ Brejličky Kladno, Moskevská 3083",
-      "authority": "Statutární město Kladno",
-      "description": "",
-      "cpv": [
-        "77310000"
-      ],
-      "valueCzk": 3118266.4,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/747278-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-746580-2026",
-      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
-      "authority": "Lesy České republiky, s.p.",
-      "description": "",
-      "cpv": [
-        "77211500"
-      ],
-      "valueCzk": 12238026,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/746580-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-745329-2026",
@@ -2654,7 +2654,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-745612-2026",
@@ -2676,7 +2676,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-747650-2026",
@@ -2696,7 +2696,47 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-746360-2026",
+      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77211500"
+      ],
+      "valueCzk": 6595064,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/746360-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-746546-2026",
+      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77211500"
+      ],
+      "valueCzk": 5162216,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/746546-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-28",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-746933-2026",
@@ -2719,108 +2759,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-746360-2026",
-      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
-      "authority": "Lesy České republiky, s.p.",
-      "description": "",
-      "cpv": [
-        "77211500"
-      ],
-      "valueCzk": 6595064,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/746360-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-746546-2026",
-      "title": "Česko – Péče o lesní porost – Provádění těžebních činností 2020+ (DNS)",
-      "authority": "Lesy České republiky, s.p.",
-      "description": "",
-      "cpv": [
-        "77211500"
-      ],
-      "valueCzk": 5162216,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/746546-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-743052-2026",
-      "title": "Česko – Péče o lesní porost – Dynamický nákupní systém na provádění lesnických činností pro období 2023-2027 II",
-      "authority": "Mendelova univerzita v Brně",
-      "description": "",
-      "cpv": [
-        "77211500",
-        "77200000"
-      ],
-      "valueCzk": 5401763,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/743052-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-742809-2026",
-      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 83960,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/742809-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-741985-2026",
-      "title": "Česko – Služby v oblasti těžby dřeva – Odstraňování a oklešťování stromoví a jiných porostů podél DS (5 oblastí)",
-      "authority": "EG.D, s.r.o.",
-      "description": "",
-      "cpv": [
-        "77210000"
-      ],
-      "valueCzk": 3391676,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/741985-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-742211-2026",
@@ -2840,7 +2779,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-744759-2026",
@@ -2864,7 +2803,68 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-743052-2026",
+      "title": "Česko – Péče o lesní porost – Dynamický nákupní systém na provádění lesnických činností pro období 2023-2027 II",
+      "authority": "Mendelova univerzita v Brně",
+      "description": "",
+      "cpv": [
+        "77211500",
+        "77200000"
+      ],
+      "valueCzk": 5401763,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/743052-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-27",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-741985-2026",
+      "title": "Česko – Služby v oblasti těžby dřeva – Odstraňování a oklešťování stromoví a jiných porostů podél DS (5 oblastí)",
+      "authority": "EG.D, s.r.o.",
+      "description": "",
+      "cpv": [
+        "77210000"
+      ],
+      "valueCzk": 3391676,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/741985-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-27",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-742809-2026",
+      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 83960,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/742809-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-27",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-742483-2026",
@@ -2887,7 +2887,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-745178-2026",
@@ -2907,7 +2907,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-742517-2026",
@@ -2927,7 +2927,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-27",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-740213-2026",
@@ -2947,27 +2947,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-737889-2026",
-      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Bruntál, Opava, Nový Jičín",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 2870120,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/737889-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-741063-2026",
@@ -2987,7 +2967,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-739214-2026",
@@ -3010,7 +2990,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-737889-2026",
+      "title": "Česko – Kácení stromů – Kácení stromů a řez dřevin v okresech Bruntál, Opava, Nový Jičín",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 2870120,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/737889-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-26",
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-740376-2026",
@@ -3040,7 +3040,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-740947-2026",
@@ -3064,7 +3064,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-737475-2026",
@@ -3084,30 +3084,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-26",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-733598-2026",
-      "title": "Česko – Údržba železničních tratí – Údržba vyšší a nižší zeleně v obvodu OŘ OVA 2025",
-      "authority": "Správa železnic, státní organizace",
-      "description": "",
-      "cpv": [
-        "50225000",
-        "77211400",
-        "77341000",
-        "77310000"
-      ],
-      "valueCzk": null,
-      "currency": "Neuvedena",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/733598-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-23",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
     },
     {
       "id": "ted-733717-2026",
@@ -3133,7 +3110,30 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-23",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.557Z"
+    },
+    {
+      "id": "ted-733598-2026",
+      "title": "Česko – Údržba železničních tratí – Údržba vyšší a nižší zeleně v obvodu OŘ OVA 2025",
+      "authority": "Správa železnic, státní organizace",
+      "description": "",
+      "cpv": [
+        "50225000",
+        "77211400",
+        "77341000",
+        "77310000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/733598-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-23",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-735909-2026",
@@ -3154,7 +3154,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-23",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-730305-2026",
+      "title": "Česko – Služby při údržbě pozemků – Sečení travních porostů - okres Brno - město - 3. seč 2026",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 580287.1,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/730305-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-22",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-732234-2026",
@@ -3176,7 +3196,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-730707-2026",
@@ -3196,27 +3216,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-730305-2026",
-      "title": "Česko – Služby při údržbě pozemků – Sečení travních porostů - okres Brno - město - 3. seč 2026",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 580287.1,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/730305-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-730330-2026",
@@ -3237,28 +3237,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-730970-2026",
-      "title": "Česko – Údržba železničních tratí – Údržba vyšší zeleně v obvodu OŘ UNL 2025-2026",
-      "authority": "Správa železnic, státní organizace",
-      "description": "",
-      "cpv": [
-        "50225000",
-        "77211400"
-      ],
-      "valueCzk": 43040,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/730970-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-731845-2026",
@@ -3282,7 +3261,28 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-730970-2026",
+      "title": "Česko – Údržba železničních tratí – Údržba vyšší zeleně v obvodu OŘ UNL 2025-2026",
+      "authority": "Správa železnic, státní organizace",
+      "description": "",
+      "cpv": [
+        "50225000",
+        "77211400"
+      ],
+      "valueCzk": 43040,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/730970-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-22",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-733519-2026",
@@ -3302,7 +3302,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-731414-2026",
@@ -3324,7 +3324,29 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-731704-2026",
+      "title": "Česko – Údržba železničních tratí – Mechanické a chemické hubení nežádoucí vegetace u ST OŘ UNL 2026-2028",
+      "authority": "Správa železnic, státní organizace",
+      "description": "",
+      "cpv": [
+        "50225000",
+        "77312000",
+        "77312100"
+      ],
+      "valueCzk": 16779862.36,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/731704-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-22",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-730144-2026",
@@ -3349,29 +3371,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-731704-2026",
-      "title": "Česko – Údržba železničních tratí – Mechanické a chemické hubení nežádoucí vegetace u ST OŘ UNL 2026-2028",
-      "authority": "Správa železnic, státní organizace",
-      "description": "",
-      "cpv": [
-        "50225000",
-        "77312000",
-        "77312100"
-      ],
-      "valueCzk": 16779862.36,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/731704-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-22",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-729723-2026",
@@ -3391,7 +3391,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-726515-2026",
@@ -3412,7 +3412,29 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-726697-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Úprava porostního prostředí na OŘ severní Čechy II. zadání",
+      "authority": "Lesy České republiky, s.p.",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77211500",
+        "77231600"
+      ],
+      "valueCzk": 8269840,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/726697-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-21",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-729580-2026",
@@ -3436,29 +3458,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-726697-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Úprava porostního prostředí na OŘ severní Čechy II. zadání",
-      "authority": "Lesy České republiky, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77211500",
-        "77231600"
-      ],
-      "valueCzk": 8269840,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/726697-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-726456-2026",
@@ -3482,7 +3482,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-727365-2026",
@@ -3503,51 +3503,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-21",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-723439-2026",
-      "title": "Česko – Služby při údržbě parků – Rámcová dohoda o poskytování služeb údržby zeleně pro město Cheb",
-      "authority": "Město Cheb",
-      "description": "",
-      "cpv": [
-        "77313000",
-        "77300000",
-        "77312000",
-        "77340000",
-        "77341000"
-      ],
-      "valueCzk": 16000000,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/723439-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-724981-2026",
-      "title": "Česko – Služby při údržbě pozemků – Odstraňování a oklešťování stromoví podél DS (Průseky) VIII",
-      "authority": "EG.D, s.r.o.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 717708,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/724981-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-724823-2026",
@@ -3568,7 +3524,48 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-724981-2026",
+      "title": "Česko – Služby při údržbě pozemků – Odstraňování a oklešťování stromoví podél DS (Průseky) VIII",
+      "authority": "EG.D, s.r.o.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 717708,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/724981-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-20",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-725124-2026",
+      "title": "Česko – Služby v oblasti lesnictví – DNS_Zajištění přepravy dříví na území NP a CHKO Šumava",
+      "authority": "Správa Národního parku Šumava",
+      "description": "",
+      "cpv": [
+        "77200000",
+        "77211200"
+      ],
+      "valueCzk": 41888,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/725124-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-20",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-724035-2026",
@@ -3592,48 +3589,31 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
-      "id": "ted-725124-2026",
-      "title": "Česko – Služby v oblasti lesnictví – DNS_Zajištění přepravy dříví na území NP a CHKO Šumava",
-      "authority": "Správa Národního parku Šumava",
+      "id": "ted-723439-2026",
+      "title": "Česko – Služby při údržbě parků – Rámcová dohoda o poskytování služeb údržby zeleně pro město Cheb",
+      "authority": "Město Cheb",
       "description": "",
       "cpv": [
-        "77200000",
-        "77211200"
+        "77313000",
+        "77300000",
+        "77312000",
+        "77340000",
+        "77341000"
       ],
-      "valueCzk": 41888,
+      "valueCzk": 16000000,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/725124-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/723439-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-724459-2026",
-      "title": "Česko – Služby při údržbě pozemků – Odstraňování a oklešťování stromoví podél DS (Průseky) VI",
-      "authority": "EG.D, s.r.o.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 3216052,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/724459-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-725890-2026",
@@ -3653,27 +3633,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
-      "id": "ted-725989-2026",
-      "title": "Česko – Zahradnické služby – Údržba a zakládání ploch veřejné zeleně",
-      "authority": "Městská část Praha 3",
+      "id": "ted-724459-2026",
+      "title": "Česko – Služby při údržbě pozemků – Odstraňování a oklešťování stromoví podél DS (Průseky) VI",
+      "authority": "EG.D, s.r.o.",
       "description": "",
       "cpv": [
-        "77300000"
+        "77314000"
       ],
-      "valueCzk": 365444320.38,
+      "valueCzk": 3216052,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/725989-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/724459-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-726074-2026",
@@ -3693,7 +3673,47 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-20",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-725989-2026",
+      "title": "Česko – Zahradnické služby – Údržba a zakládání ploch veřejné zeleně",
+      "authority": "Městská část Praha 3",
+      "description": "",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": 365444320.38,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/725989-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-20",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-721588-2026",
+      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 96100,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/721588-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-19",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-721628-2026",
@@ -3726,7 +3746,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-19",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-718701-2026",
@@ -3750,7 +3770,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-19",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-719796-2026",
@@ -3780,27 +3800,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-19",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
-    },
-    {
-      "id": "ted-721588-2026",
-      "title": "Česko – Kácení stromů – Kácení v Ústeckém kraji",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 96100,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/721588-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-19",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-719896-2026",
@@ -3820,7 +3820,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-19",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-718025-2026",
@@ -3840,7 +3840,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-16",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-716349-2026",
@@ -3867,7 +3867,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-16",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-716815-2026",
@@ -3891,7 +3891,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-16",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-718506-2026",
@@ -3912,7 +3912,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-16",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-712690-2026",
@@ -3932,7 +3932,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-15",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-711182-2026",
@@ -3952,34 +3952,28 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.046Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
-      "id": "ted-710962-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – „Správa a údržba veřejné zeleně a botanické zahrady v letech 2025 až 2028“",
-      "authority": "Statutární město Prostějov",
+      "id": "ted-709034-2026",
+      "title": "Česko – Služby v oblasti těžby dřeva – Uzavření rámcových dohod na těžbu harvestorem",
+      "authority": "Správa Krkonošského národního parku",
       "description": "",
       "cpv": [
-        "77310000",
-        "77313000",
-        "77311000",
-        "77340000",
-        "77315000",
-        "77211600",
-        "77312000",
-        "03441000"
+        "77210000",
+        "77211000"
       ],
-      "valueCzk": 21042304.94,
+      "valueCzk": 8621700,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/710962-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/709034-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-710251-2026",
@@ -4010,48 +4004,34 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
-      "id": "ted-709034-2026",
-      "title": "Česko – Služby v oblasti těžby dřeva – Uzavření rámcových dohod na těžbu harvestorem",
-      "authority": "Správa Krkonošského národního parku",
+      "id": "ted-710962-2026",
+      "title": "Česko – Služby vysazování a údržby zelených ploch – „Správa a údržba veřejné zeleně a botanické zahrady v letech 2025 až 2028“",
+      "authority": "Statutární město Prostějov",
       "description": "",
       "cpv": [
-        "77210000",
-        "77211000"
+        "77310000",
+        "77313000",
+        "77311000",
+        "77340000",
+        "77315000",
+        "77211600",
+        "77312000",
+        "03441000"
       ],
-      "valueCzk": 8621700,
+      "valueCzk": 21042304.94,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/709034-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/710962-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-708727-2026",
-      "title": "Česko – Služby související s hubením plevele – Chemické hubení nežádoucí vegetace u OŘ HRK 2026 - 2027",
-      "authority": "Správa železnic, státní organizace",
-      "description": "",
-      "cpv": [
-        "77312100"
-      ],
-      "valueCzk": 8081052.85,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/708727-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-709494-2026",
@@ -4073,7 +4053,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-708727-2026",
+      "title": "Česko – Služby související s hubením plevele – Chemické hubení nežádoucí vegetace u OŘ HRK 2026 - 2027",
+      "authority": "Správa železnic, státní organizace",
+      "description": "",
+      "cpv": [
+        "77312100"
+      ],
+      "valueCzk": 8081052.85,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/708727-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-14",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-709589-2026",
@@ -4096,27 +4096,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-14",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-704835-2026",
-      "title": "Česko – Prořezávání stromů – Údržba vyšší a nižší zeleně v obvodu OŘ Plzeň 2024/2026",
-      "authority": "Správa železnic, státní organizace",
-      "description": "",
-      "cpv": [
-        "77341000"
-      ],
-      "valueCzk": 9727750,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/704835-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-13",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-706441-2026",
@@ -4140,7 +4120,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-13",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-704168-2026",
@@ -4160,7 +4140,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-13",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-704835-2026",
+      "title": "Česko – Prořezávání stromů – Údržba vyšší a nižší zeleně v obvodu OŘ Plzeň 2024/2026",
+      "authority": "Správa železnic, státní organizace",
+      "description": "",
+      "cpv": [
+        "77341000"
+      ],
+      "valueCzk": 9727750,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/704835-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-13",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-704582-2026",
@@ -4180,7 +4180,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-13",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-702024-2026",
@@ -4200,7 +4200,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-12",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-700420-2026",
@@ -4220,7 +4220,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-12",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-702008-2026",
@@ -4247,7 +4247,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-12",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-696815-2026",
@@ -4269,7 +4269,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-698634-2026",
@@ -4290,7 +4290,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-700134-2026",
@@ -4311,7 +4311,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-693613-2026",
+      "title": "Česko – Kácení stromů – RD - Kácení stromů a řez dřevin v ZK",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 21786000,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/693613-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-08",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-695899-2026",
@@ -4332,27 +4352,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
-      "id": "ted-693613-2026",
-      "title": "Česko – Kácení stromů – RD - Kácení stromů a řez dřevin v ZK",
-      "authority": "Ředitelství silnic a dálnic s. p.",
+      "id": "ted-692909-2026",
+      "title": "Česko – Péče o lesní porost – Uzavření rámcové dohody na pěstební činnost a ostatní netěžební činnost na území KRNAP a jeho OP pro rok 2025-2027",
+      "authority": "Správa Krkonošského národního parku",
       "description": "",
       "cpv": [
-        "77211400"
+        "77211500"
       ],
-      "valueCzk": 21786000,
+      "valueCzk": 775755,
       "currency": "CZK",
       "deadline": "",
       "deadlineVerification": "missing_in_search_result",
       "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/693613-2026",
+      "url": "https://ted.europa.eu/en/notice/-/detail/692909-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-695772-2026",
@@ -4373,7 +4393,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-696442-2026",
@@ -4393,27 +4413,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-692909-2026",
-      "title": "Česko – Péče o lesní porost – Uzavření rámcové dohody na pěstební činnost a ostatní netěžební činnost na území KRNAP a jeho OP pro rok 2025-2027",
-      "authority": "Správa Krkonošského národního parku",
-      "description": "",
-      "cpv": [
-        "77211500"
-      ],
-      "valueCzk": 775755,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/692909-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-692658-2026",
@@ -4437,7 +4437,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-690065-2026",
@@ -4478,7 +4478,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-690689-2026",
@@ -4499,27 +4499,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-691096-2026",
-      "title": "Česko – Přeprava kmenů v lese – Uzavření rámcové dohody na přibližování sortimentů dřeva od pařezu (P) na vývozní místo (VM) na území KNRAP a jeho OP pro rok 2025-2027",
-      "authority": "Správa Krkonošského národního parku",
-      "description": "",
-      "cpv": [
-        "77211200"
-      ],
-      "valueCzk": 111478,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/691096-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-691590-2026",
@@ -4542,7 +4522,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-691096-2026",
+      "title": "Česko – Přeprava kmenů v lese – Uzavření rámcové dohody na přibližování sortimentů dřeva od pařezu (P) na vývozní místo (VM) na území KNRAP a jeho OP pro rok 2025-2027",
+      "authority": "Správa Krkonošského národního parku",
+      "description": "",
+      "cpv": [
+        "77211200"
+      ],
+      "valueCzk": 111478,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/691096-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-07",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-687537-2026",
@@ -4562,7 +4562,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-688126-2026",
@@ -4583,7 +4583,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-688899-2026",
@@ -4604,7 +4604,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-688265-2026",
@@ -4628,7 +4628,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-688224-2026",
@@ -4648,7 +4648,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-685677-2026",
@@ -4668,7 +4668,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-685804-2026",
@@ -4689,7 +4689,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-06",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-683100-2026",
@@ -4710,27 +4710,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-05",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-684897-2026",
-      "title": "Česko – Služby při údržbě pozemků – RD - Sečení travních porostů podél silnic I. tř. v ZK",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 11923000,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/684897-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-05",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-683280-2026",
@@ -4750,7 +4730,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-05",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-684897-2026",
+      "title": "Česko – Služby při údržbě pozemků – RD - Sečení travních porostů podél silnic I. tř. v ZK",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 11923000,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/684897-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-05",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-681864-2026",
@@ -4791,7 +4791,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-05",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-684267-2026",
@@ -4832,27 +4832,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-05",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-680626-2026",
-      "title": "Česko – Služby při údržbě pozemků – PLZ Kosení travních porostů v PK - oblast JIH - dílčí objednávka č.6",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 1847811.05,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/680626-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-678076-2026",
@@ -4872,7 +4852,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-680626-2026",
+      "title": "Česko – Služby při údržbě pozemků – PLZ Kosení travních porostů v PK - oblast JIH - dílčí objednávka č.6",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": 1847811.05,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/680626-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-10-02",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-678480-2026",
@@ -4892,7 +4892,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-680216-2026",
@@ -4913,7 +4913,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-681344-2026",
@@ -4936,7 +4936,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-679208-2026",
@@ -4975,7 +4975,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-02",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-675979-2026",
@@ -4996,7 +4996,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-10-01",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-673270-2026",
@@ -5019,7 +5019,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-30",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-664427-2026",
@@ -5040,7 +5040,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-28",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-666733-2026",
@@ -5061,27 +5061,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-28",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
-    },
-    {
-      "id": "ted-665002-2026",
-      "title": "Česko – Kácení stromů – I.tř. v KHK Kácení stromů a dřevin v Královéhradeckém kraji",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 18128875,
-      "currency": "CZK",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "url": "https://ted.europa.eu/en/notice/-/detail/665002-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-09-28",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-665385-2026",
@@ -5102,7 +5082,27 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-28",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
+    },
+    {
+      "id": "ted-665002-2026",
+      "title": "Česko – Kácení stromů – I.tř. v KHK Kácení stromů a dřevin v Královéhradeckém kraji",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 18128875,
+      "currency": "CZK",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://ted.europa.eu/en/notice/-/detail/665002-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "publishedAt": "2026-09-28",
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-661959-2026",
@@ -5122,7 +5122,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-25",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-658164-2026",
@@ -5142,7 +5142,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-24",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-658131-2026",
@@ -5162,7 +5162,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-24",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-659628-2026",
@@ -5186,7 +5186,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-24",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-654755-2026",
@@ -5207,7 +5207,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-23",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-651259-2026",
@@ -5231,7 +5231,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-22",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-651519-2026",
@@ -5251,7 +5251,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-22",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-652862-2026",
@@ -5271,7 +5271,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-22",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-653057-2026",
@@ -5292,7 +5292,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-22",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-647464-2026",
@@ -5316,7 +5316,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-21",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.558Z"
     },
     {
       "id": "ted-644493-2026",
@@ -5336,7 +5336,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-18",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-644930-2026",
@@ -5356,7 +5356,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-18",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-644134-2026",
@@ -5376,7 +5376,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-18",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-641007-2026",
@@ -5397,7 +5397,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-17",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-641531-2026",
@@ -5417,7 +5417,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-17",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-636102-2026",
@@ -5437,7 +5437,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-16",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-635380-2026",
@@ -5457,7 +5457,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-15",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-628862-2026",
@@ -5477,7 +5477,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-11",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-623824-2026",
@@ -5501,7 +5501,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-10",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-621208-2026",
@@ -5522,7 +5522,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-622550-2026",
@@ -5546,7 +5546,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-621129-2026",
@@ -5568,7 +5568,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-622317-2026",
@@ -5589,7 +5589,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-621842-2026",
@@ -5610,7 +5610,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-617164-2026",
@@ -5631,7 +5631,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-617549-2026",
@@ -5654,7 +5654,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-08",
-      "fetchedAt": "2026-11-30T03:28:03.047Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-618497-2026",
@@ -5680,7 +5680,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-08",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-616059-2026",
@@ -5700,7 +5700,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-07",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-615936-2026",
@@ -5720,7 +5720,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-07",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-616074-2026",
@@ -5744,7 +5744,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-07",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-610094-2026",
@@ -5764,7 +5764,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-04",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-610647-2026",
@@ -5788,7 +5788,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-04",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-608194-2026",
@@ -5808,7 +5808,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-03",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-608541-2026",
@@ -5828,7 +5828,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-03",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-607030-2026",
@@ -5848,7 +5848,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-03",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-606864-2026",
@@ -5868,7 +5868,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-03",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-607170-2026",
@@ -5888,7 +5888,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-09-03",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-592681-2026",
@@ -5908,7 +5908,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-27",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-592417-2026",
@@ -5928,7 +5928,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-27",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-592562-2026",
@@ -5948,7 +5948,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-27",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-592629-2026",
@@ -5968,7 +5968,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-27",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-592107-2026",
@@ -5988,7 +5988,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-27",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-587522-2026",
@@ -6008,7 +6008,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-26",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-587996-2026",
@@ -6028,7 +6028,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-26",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-587278-2026",
@@ -6048,7 +6048,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-26",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-589501-2026",
@@ -6068,7 +6068,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-26",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-585700-2026",
@@ -6095,7 +6095,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-25",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-586473-2026",
@@ -6115,7 +6115,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-25",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-585849-2026",
@@ -6135,7 +6135,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-25",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-586137-2026",
@@ -6155,7 +6155,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-25",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-586263-2026",
@@ -6175,7 +6175,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-25",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-576761-2026",
@@ -6196,7 +6196,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-08-20",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-515588-2026",
@@ -6220,7 +6220,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-07-24",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-490526-2026",
@@ -6247,7 +6247,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-07-16",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-447018-2026",
@@ -6268,7 +6268,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-06-30",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-412111-2026",
@@ -6290,7 +6290,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-06-16",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     },
     {
       "id": "ted-394365-2026",
@@ -6311,7 +6311,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
       "publishedAt": "2026-06-09",
-      "fetchedAt": "2026-11-30T03:28:03.049Z"
+      "fetchedAt": "2026-11-30T03:29:45.560Z"
     }
   ]
 }
