@@ -69,4 +69,4 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 
 ## Geografické kódy TED
-- Kódy NUTS 3 v poli `placeOfPerformance` se v uživatelském rozhraní převádějí na oficiální názvy českých krajů (např. `CZ031` → Jihočeský kraj). Jde o úroveň kraje, nikoli obec nebo přesnou adresu. Přímý údaj `location` má přednost; neznámé české územní kódy se zobrazí jako kódy, nikoli jako odhadnutá lokalita. Číselník: https://docs.ted.europa.eu/eforms/1.15/reference/code-lists/nuts-cze-lvl3.html.\n
+- Kódy NUTS 3 v poli `placeOfPerformance` se v uživatelském rozhraní převádějí na oficiální názvy českých krajů (např. `CZ031` → Jihočeský kraj). Jde o úroveň kraje, nikoli obec nebo přesnou adresu. Přímý údaj `location` má přednost; neznámé české územní kódy se zobrazí jako kódy, nikoli jako odhadnutá lokalita. Číselník: https://docs.ted.europa.eu/eforms/1.15/reference/code-lists/nuts-cze-lvl3.html.
