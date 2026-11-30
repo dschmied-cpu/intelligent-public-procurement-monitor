@@ -4,21 +4,21 @@ import assert from 'node:assert/strict';
 
 test('TED connector uses official anonymous search API and bounded active CZE query', async () => {
   const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
-  assert.match(script,/https:\/\/api\.ted\.europa\.eu\/v3\/notices\/search/);
-  assert.match(script,/buyer-country = CZE/);
-  assert.match(script,/classification-cpv = \\?\$\{prefix\}\*/);
-  assert.match(script,/scope:'ACTIVE'/);
-  assert.match(script,/onlyLatestVersions:true/);
-  assert.match(script,/MAX_PAGES/);
-  assert.match(script,/Feed nebyl přepsán/);
+  assert.ok(script.includes('https://api.ted.europa.eu/v3/notices/search'));
+  assert.ok(script.includes('buyer-country = CZE'));
+  assert.ok(script.includes('classification-cpv = ${prefix}*'));
+  assert.ok(script.includes("scope:'ACTIVE'"));
+  assert.ok(script.includes('onlyLatestVersions:true'));
+  assert.ok(script.includes('MAX_PAGES'));
+  assert.ok(script.includes('Feed nebyl přepsán'));
 });
 
 test('TED normalizer keeps its source namespace and never labels foreign currency as CZK', async () => {
   const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
-  assert.match(script,/id:'ted-'\+publicationNumber/);
-  assert.match(script,/currency\.toUpperCase\(\)==='CZK'\?rawValue:null/);
-  assert.match(script,/TED – Tenders Electronic Daily/);
-  assert.match(script,/deadlineVerification:deadline\?'verified_from_search_result':'missing_in_search_result'/);
+  assert.ok(script.includes("id:'ted-'+publicationNumber"));
+  assert.ok(script.includes("currency.toUpperCase()==='CZK'?rawValue:null"));
+  assert.ok(script.includes('TED – Tenders Electronic Daily'));
+  assert.ok(script.includes("deadlineVerification:deadline?'verified_from_search_result':'missing_in_search_result'"));
 });
 
 test('TED connector does not use a client-side secret or an unofficial scraping endpoint', async () => {
@@ -27,4 +27,11 @@ test('TED connector does not use a client-side secret or an unofficial scraping 
   assert.doesNotMatch(script,/ted\.europa\.eu\/.*search\?/);
 });
 
-test('TED feed is independently available in the import UI and offline cache', async () => {\n  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');\n  const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');\n  assert.match(app,/data\\-action=\\"loadTed\\"/);\n  assert.match(app,/data\\/ted-tenders\\.json/);\n  assert.match(app,/String\\(raw\\.id\\|\\|''\\)\\.startsWith\\('ted-'\\)/);\n  assert.match(worker,/data\\/ted-tenders\\.json/);\n});\n
+test('TED feed is independently available in the import UI and offline cache', async () => {
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+  assert.ok(app.includes('data-action="loadTed"'));
+  assert.ok(app.includes('./data/ted-tenders.json'));
+  assert.ok(app.includes("String(t.id||'').startsWith('ted-')"));
+  assert.ok(worker.includes('./data/ted-tenders.json'));
+});
