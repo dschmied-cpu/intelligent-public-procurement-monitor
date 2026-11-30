@@ -102,3 +102,17 @@ test('TED connector limits active opportunity feed to official competition notic
   assert.ok(!script.includes("'can-standard'"));
   assert.ok(!script.includes("'can-social'"));
 });
+
+
+test('TED connector retains procedure, DPS and separate participation deadline metadata', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  for (const field of ['notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','deadline-receipt-request','deadline-receipt-request-date-lot']) {
+    assert.ok(script.includes("'"+field+"'"), 'missing official TED field '+field);
+  }
+  assert.ok(script.includes('participationDeadline'));
+  assert.ok(script.includes('participationDeadlineVerification'));
+  assert.ok(script.includes('noticeSubtype'));
+  assert.ok(script.includes('procedureType'));
+  assert.ok(script.includes('dpsUsage'));
+  assert.ok(script.includes('Participation-request deadlines (BT-630 / BT-1311) are distinct from tender-submission deadlines.'));
+});
