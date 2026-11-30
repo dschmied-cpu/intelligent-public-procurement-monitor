@@ -58,3 +58,16 @@ test('TED NUTS 3 place-of-performance codes are rendered as verified Czech regio
   assert.ok(app.includes("esc(tenderLocationText(t)||'Neuvedeno')"));
   assert.ok(app.includes('Boolean(tenderLocationText(t))'));
 });
+
+
+test('TED multi-lot deadline keeps a notice when at least one lot is still open', async () => {
+  const { selectTenderDeadline } = await import('../scripts/tender-deadlines.mjs');
+  assert.equal(selectTenderDeadline(['2026-11-20', '2026-12-10', '2027-01-05'], '2026-11-30'), '2026-12-10');
+  assert.equal(selectTenderDeadline(['2026-11-20', '2026-11-29'], '2026-11-30'), '2026-11-20');
+  assert.equal(selectTenderDeadline([], '2026-11-30'), '');
+});
+
+test('TED multi-lot deadline deduplicates dates and ignores invalid calendar dates', async () => {
+  const { selectTenderDeadline } = await import('../scripts/tender-deadlines.mjs');
+  assert.equal(selectTenderDeadline(['2026-12-10', '2026-12-10', '2026-99-99', 'invalid'], '2026-11-30'), '2026-12-10');
+});

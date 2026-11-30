@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from 'node:fs/promises';
+import { selectTenderDeadline } from './tender-deadlines.mjs';
 import { dirname } from 'node:path';
 
 const ENDPOINT = 'https://api.ted.europa.eu/v3/notices/search';
@@ -68,8 +69,10 @@ function normalize(notice){
   const title=pick(notice['notice-title']);
   if(!publicationNumber||!title)return null;
   const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
-  const deadlineValues=asArray(notice['deadline-receipt-tender-date-lot']).map(dateValue).filter(Boolean).sort();
-  const deadline=deadlineValues[0]||'';
+  const deadlineValues=asArray(notice['deadline-receipt-tender-date-lot']).map(dateValue).filter(Boolean);
+  // One TED notice may contain multiple lots with different deadlines. Keep the nearest still-open lot deadline;
+  // only mark the notice expired when every reported lot deadline has passed.
+  const deadline=selectTenderDeadline(deadlineValues,today);
   const estimateGroups=[
     {value:notice['estimated-value-proc'],currency:notice['estimated-value-cur-proc']},
     {value:notice['estimated-value-part'],currency:notice['estimated-value-cur-part']},
