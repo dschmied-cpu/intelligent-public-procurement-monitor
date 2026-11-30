@@ -1,5 +1,9 @@
-const CACHE = 'ippm-shell-v4';
+const CACHE = 'ippm-shell-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json'];
+// Files that make up the application itself. They are fetched network-first so a deployed release
+// reaches installed PWAs on the next launch; the cache is only the offline fallback.
+const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
+const NETWORK_TIMEOUT_MS = 6000;
 
 async function cacheSuccessfulResponse(cache, request, response) {
   if (!response.ok) return response;
@@ -11,8 +15,48 @@ async function cacheSuccessfulResponse(cache, request, response) {
   return response;
 }
 
+function isFreshRequest(request, url) {
+  return request.mode === 'navigate' || url.pathname.endsWith('/') || FRESH_PATHS.some(path => url.pathname.endsWith(path));
+}
+
+function timeoutSignal() {
+  return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+    ? AbortSignal.timeout(NETWORK_TIMEOUT_MS)
+    : undefined;
+}
+
+// Only page navigations may fall back to the app shell; a script or JSON request must never receive HTML.
+async function cachedCopy(cache, request) {
+  const exact = await cache.match(request, { ignoreSearch: true });
+  if (exact || request.mode !== 'navigate') return exact;
+  return cache.match('./index.html');
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const navigation = request.mode === 'navigate';
+    const response = await fetch(navigation ? request.url : request, {
+      cache: 'no-cache',
+      credentials: 'same-origin',
+      signal: timeoutSignal()
+    });
+    if (navigation && response.redirected) return await fetch(request);
+    if (!response.ok) return (await cachedCopy(cache, request)) || response;
+    return await cacheSuccessfulResponse(cache, request, response);
+  } catch {
+    const cached = await cachedCopy(cache, request);
+    if (cached) return cached;
+    return new Response('Aplikace je offline a její soubory nejsou v zařízení uloženy.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
+}
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  // cache: 'reload' bypasses the HTTP cache so a new worker never precaches a stale copy of the shell.
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(path, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -60,6 +104,11 @@ self.addEventListener('fetch', event => {
         );
       })
     );
+    return;
+  }
+
+  if (isFreshRequest(event.request, url)) {
+    event.respondWith(networkFirst(event.request));
     return;
   }
 
