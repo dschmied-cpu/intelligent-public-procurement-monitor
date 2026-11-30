@@ -16,7 +16,7 @@ const cpvQuery = CPV_PREFIXES.map(prefix => `classification-cpv = ${prefix}*`).j
 const query = `(${cpvQuery}) AND buyer-country = CZE AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
 const fields = [
   'publication-number','notice-title','buyer-name','buyer-country','publication-date',
-  'deadline-receipt-tender-date-lot','classification-cpv',
+  'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv',
   'estimated-value-proc','estimated-value-cur-proc',
   'estimated-value-part','estimated-value-cur-part',
   'estimated-value-lot','estimated-value-cur-lot',
@@ -69,7 +69,14 @@ function normalize(notice){
   const title=pick(notice['notice-title']);
   if(!publicationNumber||!title)return null;
   const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
-  const deadlineValues=asArray(notice['deadline-receipt-tender-date-lot']).map(dateValue).filter(Boolean);
+  // TED exposes tender deadlines through BT-131(d)-Lot and, for other/legacy notice structures, BT-13(d)-Lot/Part.
+  // Request all documented search fields; do not infer a deadline from publication or buyer dates.
+  const deadlineValues=[
+    ...asArray(notice['deadline-receipt-tender-date-lot']),
+    ...asArray(notice['deadline-date-lot']),
+    ...asArray(notice['deadline-date-part']),
+    ...asArray(notice['deadline'])
+  ].map(dateValue).filter(Boolean);
   // One TED notice may contain multiple lots with different deadlines. Keep the nearest still-open lot deadline;
   // only mark the notice expired when every reported lot deadline has passed.
   const deadline=selectTenderDeadline(deadlineValues,today);

@@ -7,6 +7,11 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
   assert.ok(script.includes('https://api.ted.europa.eu/v3/notices/search'));
   assert.ok(script.includes('buyer-country = CZE'));
   assert.ok(script.includes('classification-cpv = ${prefix}*'));
+  assert.ok(script.includes("'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv'"));
+  assert.ok(script.includes("notice['deadline-date-lot']"));
+  assert.ok(script.includes("notice['deadline-date-part']"));
+  assert.ok(script.includes("notice['deadline']"));
+  assert.ok(script.includes("BT-131(d)-Lot and, for other/legacy notice structures, BT-13(d)-Lot/Part"));
   assert.ok(script.includes("scope:'ACTIVE'"));
   assert.ok(script.includes('onlyLatestVersions:true'));
   assert.ok(script.includes('MAX_PAGES'));
@@ -70,4 +75,15 @@ test('TED multi-lot deadline keeps a notice when at least one lot is still open'
 test('TED multi-lot deadline deduplicates dates and ignores invalid calendar dates', async () => {
   const { selectTenderDeadline } = await import('../scripts/tender-deadlines.mjs');
   assert.equal(selectTenderDeadline(['2026-12-10', '2026-12-10', '2026-99-99', 'invalid'], '2026-11-30'), '2026-12-10');
+});
+
+
+test('TED deadline fallback fields cover documented lot, part and generic deadline dates', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  for (const field of ['deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline']) {
+    assert.ok(script.includes("'"+field+"'"), 'missing requested TED field '+field);
+  }
+  assert.ok(script.includes("...asArray(notice['deadline-date-lot'])"));
+  assert.ok(script.includes("...asArray(notice['deadline-date-part'])"));
+  assert.ok(script.includes("...asArray(notice['deadline'])"));
 });
