@@ -209,6 +209,8 @@ async function loadTedTenders(){
  const status=$('#tedStatus');if(status)status.textContent='Načítám evropský feed TED…';
  try{
   const response=await fetch('./data/ted-tenders.json',{cache:'no-store'});
+  const offlineState=response.headers.get('X-IPPM-Offline');
+  if(offlineState==='unavailable')throw new Error('Jste offline a v zařízení není uložen žádný předchozí TED feed. Připojte se k internetu a načtení opakujte.');
   if(!response.ok)throw new Error(response.status===404?'TED feed zatím nebyl publikován. Spusťte workflow „TED – evropské živé zakázky“ v GitHub Actions.':'HTTP '+response.status);
   const feed=await response.json();
   if(feed.schemaVersion!==1||!Array.isArray(feed.records))throw new Error('TED feed má neplatnou strukturu.');
@@ -225,7 +227,7 @@ async function loadTedTenders(){
   const stamp=feed.fetchedAt?new Date(feed.fetchedAt).toLocaleString('cs-CZ'):'neuvedeno';
   render();
   const finalStatus=$('#tedStatus');
-  if(finalStatus){const expired=Number(feed.excludedExpiredCount)||0;finalStatus.textContent='TED aktualizováno '+stamp+' · '+valid.length+' aktivních záznamů · API nalezeno '+Number(feed.reportedTotal||0)+' · po lhůtě vyřazeno '+expired+' · '+added+' nových, '+updated+' aktualizovaných. '+feedQualitySummary(valid)+'. Rozsah: '+(feed.sourceScope||'TED Search API')+'.'}
+  if(finalStatus){const expired=Number(feed.excludedExpiredCount)||0;finalStatus.textContent=(offlineState==='cached'?'OFFLINE · poslední uložený TED feed z ':'TED aktualizováno ')+stamp+' · '+valid.length+' aktivních záznamů · API nalezeno '+Number(feed.reportedTotal||0)+' · po lhůtě vyřazeno '+expired+' · '+added+' nových, '+updated+' aktualizovaných. '+feedQualitySummary(valid)+'. Rozsah: '+(feed.sourceScope||'TED Search API')+'.'}
  }catch(error){if(status)status.textContent='Načtení TED se nezdařilo: '+error.message}
 }
 function demo(){const today=new Date(),day=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const data=[{title:'Sečení travních porostů a údržba příkopů – demonstrační zakázka',authority:'Demo – Jihočeský kraj',description:'Ukázkový záznam pro ověření filtrování a relevance.',valueCzk:850000,deadline:day(9),cpv:['77310000','77314000'],location:'Jihočeský kraj',source:'DEMO',status:'DEMO',demo:true},{title:'Arboristické ošetření stromů – demonstrační zakázka',authority:'Demo – město',description:'Ukázka arboristiky, řezu a bezpečnostního ošetření stromů.',valueCzk:240000,deadline:day(3),cpv:['77340000'],location:'Vysočina',source:'DEMO',status:'DEMO',demo:true},{title:'Mulčování a údržba silniční vegetace – demonstrační zakázka',authority:'Demo – správce komunikace',description:'Ukázkový záznam pro test termínů a CPV.',valueCzk:4200000,deadline:day(-2),cpv:['77310000','77300000'],location:'Středočeský kraj',source:'DEMO',status:'DEMO',demo:true}];const r=upsertMany(data);alert('Demo data vložena. Nové záznamy: '+r.added);render()}
