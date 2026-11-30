@@ -247,24 +247,23 @@ async function enrichMissingDescriptions(records) {
       },headers);
       if (called.data?.error) throw new Error(called.data.error.message || 'Detail API vrátilo chybu.');
       const rawDetail = called.data?.result;
-      if (!diagnosticLogged) {
-        diagnosticLogged = true;
-        const contentItems = Array.isArray(rawDetail?.content) ? rawDetail.content : [];
-        console.log('Hlídač detail payload diagnostic:', JSON.stringify({
-          resultKeys:Object.keys(rawDetail || {}),
-          structuredKeys:rawDetail?.structuredContent && typeof rawDetail.structuredContent === 'object' ? Object.keys(rawDetail.structuredContent) : [],
-          content:contentItems.map(item => ({
-            type:item?.type || typeof item,
-            textLength:typeof item?.text === 'string' ? item.text.length : 0,
-            textPreview:typeof item?.text === 'string' ? item.text.slice(0,1600) : ''
-          }))
-        }));
-      }
       const detail = parseToolPayload(rawDetail);
       const description = findTextByAliases(detail, [
         'tender_Description','Tender_Description','tenderDescription',
         'Description','Popis','Subject','Predmet'
       ]);
+      if (!diagnosticLogged || !description) {
+        diagnosticLogged = true;
+        console.log('Hlídač detail field diagnostic:', JSON.stringify({
+          tenderId:publicTenderId,
+          resultKeys:Object.keys(rawDetail || {}),
+          structuredKeys:rawDetail?.structuredContent && typeof rawDetail.structuredContent === 'object' ? Object.keys(rawDetail.structuredContent) : [],
+          contentTypes:Array.isArray(rawDetail?.content) ? rawDetail.content.map(item => item?.type || typeof item) : [],
+          detailKeys:detail && typeof detail === 'object' ? Object.keys(detail) : [],
+          hasDescription:Boolean(description),
+          descriptionLength:description.length
+        }));
+      }
       if (description) {
         record.description = description;
         record.descriptionVerification = 'verified_from_detail';
