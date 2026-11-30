@@ -1,4 +1,4 @@
-const BASE_URL = (process.env.IPPM_BASE_URL || 'https://dschmied-88.github.io/intelligent-public-procurement-monitor').replace(/\/+$/, '');
+const BASE_URL = (process.env.IPPM_BASE_URL || 'https://dschmied-cpu.github.io/intelligent-public-procurement-monitor').replace(/\/+$/, '');
 const targets = [
   { path: '/', kind: 'html' },
   { path: '/manifest.webmanifest', kind: 'manifest' },
