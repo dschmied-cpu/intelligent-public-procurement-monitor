@@ -40,7 +40,7 @@ for (const target of targets) {
     const body = await response.text();
     if (target.kind === 'html' &&
         (!body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>') ||
-         !body.includes('apple-mobile-web-app-capable') || !body.includes('apple-touch-icon.png'))) {
+         !body.includes('apple-mobile-web-app-capable') || !body.includes('apple-touch-icon.png') || !body.includes("img-src 'self' data:"))) {
       throw new Error('Production HTML is missing the IPPM title or iOS installation metadata.');
     }
     if (target.kind === 'manifest') {
