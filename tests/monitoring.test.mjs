@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGE_SIZE, resolvePageCount } from '../scripts/tender-pagination.mjs';
@@ -25,4 +26,12 @@ test('pagination validates API totals and limits', () => {
   assert.throws(() => resolvePageCount(Number.NaN), /non-negative/);
   assert.throws(() => resolvePageCount(1, 0), /pageSize/);
   assert.throws(() => resolvePageCount(1, 50, 4), /between 1 and 3/);
+});
+
+test('offline feed fallback never reports an uncached empty feed as a successful response', async () => {
+  const serviceWorker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(serviceWorker, /status:\s*503/);
+  assert.match(serviceWorker, /['\"]X-IPPM-Offline['\"]:\s*['\"]unavailable['\"]/);
+  assert.match(serviceWorker, /X-IPPM-Offline',\s*'cached'/);
+  assert.doesNotMatch(serviceWorker, /records:\s*\[\],\s*offline:\s*true\s*\},\s*\{\s*status:\s*200/);
 });
