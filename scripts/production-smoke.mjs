@@ -11,7 +11,7 @@ const targets = [
 
 async function request(path) {
   let lastError;
-  for (let attempt = 1; attempt <= 8; attempt++) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       const response = await fetch(BASE_URL + path, {
         cache: 'no-store',
@@ -20,13 +20,13 @@ async function request(path) {
       });
       if (response.ok) return response;
       lastError = new Error(path + ': HTTP ' + response.status);
-      // A missing deployment asset is a deterministic failure, not a transient condition.
-      if (response.status !== 429 && response.status !== 404 && response.status < 500) throw lastError;
+      // A just-published Pages asset can briefly return 404 while the CDN propagates.
+      if (response.status !== 404 && response.status !== 429 && response.status < 500) throw lastError;
     } catch (error) {
       if (error === lastError) throw error;
       lastError = error;
     }
-    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 2000));
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 5000));
   }
   throw lastError || new Error(path + ': endpoint unavailable');
 }
