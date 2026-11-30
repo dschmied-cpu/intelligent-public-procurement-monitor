@@ -248,6 +248,8 @@ test('PWA manifest exposes a scalable icon and an iOS home-screen PNG icon',asyn
  assert.deepEqual(Array.from(appIcon.subarray(0,8)),[137,80,78,71,13,10,26,10]);
  assert.match(svg,/<svg[^>]+viewBox="0 0 180 180"/);
  assert.match(html,/rel="apple-touch-icon"[^>]+apple-touch-icon\.png/);
+ assert.match(html,/apple-mobile-web-app-capable" content="yes"/);
+ assert.match(html,/apple-mobile-web-app-title" content="IPPM"/);
 });
 
 test('service worker precaches both PWA icon assets',async()=>{
