@@ -34,3 +34,30 @@ test('broad CPV-only TED matches rank below tenders with direct green-maintenanc
   const mowing = score({ title:'Kosení travních porostů podél komunikací', description:'Údržba travních porostů a příkopů', cpv:['77314000'], authority:'Správa silnic', url:'https://example.test', valueCzk:null, deadline:'' });
   assert.ok(mowing > construction, `expected green-maintenance tender (${mowing}) to outrank broad CPV-only match (${construction})`);
 });
+
+test('incidental mention of tree felling in a construction description is downranked', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const source = extractFunction(html, 'score');
+  const settings = {
+    cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
+    keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
+    negative: [], minValue: 50000, maxValue: 50000000, regions: []
+  };
+  const norm = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99
+  );
+  const incidental = score({
+    title:'Rekonstrukce školní budovy',
+    description:'Součástí stavby bude také kácení několika stromů.',
+    cpv:['45000000','77300000'],
+    authority:'Město',url:'https://example.test',valueCzk:null,deadline:''
+  });
+  const directFelling = score({
+    title:'Kácení mimolesní zeleně podél silnice',
+    description:'Odstranění dřevin včetně souvisejících prací.',
+    cpv:['77211400'],
+    authority:'Správa silnic',url:'https://example.test',valueCzk:null,deadline:''
+  });
+  assert.ok(directFelling > incidental, `expected direct tree-felling tender (${directFelling}) to outrank incidental construction mention (${incidental})`);
+});
