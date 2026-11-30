@@ -17,8 +17,8 @@ const COMPETITION_NOTICE_TYPES = ['cn-desg','cn-social','cn-standard','pin-cfc-s
 const noticeTypeQuery = `notice-type IN (${COMPETITION_NOTICE_TYPES.join(' ')})`;
 const query = `(${cpvQuery}) AND buyer-country = CZE AND ${noticeTypeQuery} AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
 const fields = [
-  'publication-number','notice-title','notice-type','buyer-name','buyer-country','publication-date',
-  'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv',
+  'publication-number','notice-title','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name','buyer-country','publication-date',
+  'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','deadline-receipt-request','deadline-receipt-request-date-lot','classification-cpv',
   'estimated-value-proc','estimated-value-cur-proc',
   'estimated-value-part','estimated-value-cur-part',
   'estimated-value-lot','estimated-value-cur-lot',
@@ -70,6 +70,9 @@ function normalize(notice){
   const publicationNumber=pick(notice['publication-number']||notice['notice-identifier']);
   const title=pick(notice['notice-title']);
   const noticeType=pick(notice['notice-type']);
+  const noticeSubtype=pick(notice['notice-subtype']);
+  const procedureType=pick(notice['procedure-type']);
+  const dpsUsage=[...new Set([...asArray(notice['dps-usage-lot']),...asArray(notice['dps-usage-part'])].map(pick).filter(Boolean))];
   if(!publicationNumber||!title)return null;
   const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
   // TED exposes tender deadlines through BT-131(d)-Lot and, for other/legacy notice structures, BT-13(d)-Lot/Part.
@@ -83,6 +86,9 @@ function normalize(notice){
   // One TED notice may contain multiple lots with different deadlines. Keep the nearest still-open lot deadline;
   // only mark the notice expired when every reported lot deadline has passed.
   const deadline=selectTenderDeadline(deadlineValues,today);
+  // Participation-request deadlines (BT-630 / BT-1311) are distinct from tender-submission deadlines.
+  const participationDeadlineValues=[...asArray(notice['deadline-receipt-request']),...asArray(notice['deadline-receipt-request-date-lot'])].map(dateValue).filter(Boolean);
+  const participationDeadline=selectTenderDeadline(participationDeadlineValues,today);
   const estimateGroups=[
     {value:notice['estimated-value-proc'],currency:notice['estimated-value-cur-proc']},
     {value:notice['estimated-value-part'],currency:notice['estimated-value-cur-part']},
@@ -122,6 +128,11 @@ function normalize(notice){
     id:'ted-'+publicationNumber,
     title,
     noticeType,
+    noticeSubtype,
+    procedureType,
+    dpsUsage,
+    participationDeadline,
+    participationDeadlineVerification:participationDeadline?'verified_from_search_result':participationDeadlineValues.length?'expired_or_unusable':'missing_in_search_result',
     authority:pick(notice['buyer-name']),
     description:'',
     cpv:[...new Set(cpv)],
