@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T05:27:26.747Z",
+  "fetchedAt": "2026-11-30T05:32:57.975Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -28,86 +28,10 @@
     "pagesFetched": 1,
     "maxPages": 3
   },
-  "count": 26,
+  "count": 20,
   "reportedTotal": 90,
-  "excludedExpiredCount": 64,
+  "excludedExpiredCount": 70,
   "records": [
-    {
-      "id": "ted-827258-2026",
-      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-30",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Valašské Meziříčí",
-      "description": "",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45316100",
-        "45112000",
-        "45432112",
-        "77300000",
-        "45454100"
-      ],
-      "valueCzk": 204217678,
-      "estimatedValue": 204217678,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ072",
-        "CZE"
-      ],
-      "buyerCity": "Valašské Meziříčí",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
-    },
-    {
-      "id": "ted-827278-2026",
-      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-08",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 42157000,
-      "estimatedValue": 42157000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-08",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
-    },
     {
       "id": "ted-825328-2026",
       "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
@@ -150,7 +74,83 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.970Z"
+    },
+    {
+      "id": "ted-827258-2026",
+      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-30",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Valašské Meziříčí",
+      "description": "",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45316100",
+        "45112000",
+        "45432112",
+        "77300000",
+        "45454100"
+      ],
+      "valueCzk": 204217678,
+      "estimatedValue": 204217678,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-30",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ072",
+        "CZE"
+      ],
+      "buyerCity": "Valašské Meziříčí",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T05:32:57.970Z"
+    },
+    {
+      "id": "ted-827278-2026",
+      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-08",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 42157000,
+      "estimatedValue": 42157000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-08",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ080",
+        "CZE"
+      ],
+      "buyerCity": "Praha",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-825037-2026",
@@ -195,7 +195,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-827337-2026",
@@ -230,7 +230,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-821518-2026",
@@ -271,7 +271,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-821884-2026",
@@ -312,7 +312,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-811480-2026",
@@ -349,9 +349,9 @@
       "url": "https://ted.europa.eu/en/notice/-/detail/811480-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-808959-2026",
@@ -387,7 +387,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-806807-2026",
@@ -424,7 +424,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-800187-2026",
@@ -466,7 +466,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-795888-2026",
@@ -501,7 +501,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T05:27:26.744Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-791990-2026",
@@ -546,7 +546,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-792703-2026",
@@ -581,7 +581,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-792233-2026",
@@ -617,7 +617,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.971Z"
     },
     {
       "id": "ted-769861-2026",
@@ -652,7 +652,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.972Z"
     },
     {
       "id": "ted-764756-2026",
@@ -687,7 +687,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.972Z"
     },
     {
       "id": "ted-765203-2026",
@@ -729,7 +729,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.972Z"
     },
     {
       "id": "ted-745955-2026",
@@ -766,9 +766,9 @@
       "url": "https://ted.europa.eu/en/notice/-/detail/745955-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T05:27:26.745Z"
+      "fetchedAt": "2026-11-30T05:32:57.972Z"
     },
     {
       "id": "ted-621129-2026",
@@ -803,242 +803,9 @@
       "url": "https://ted.europa.eu/en/notice/-/detail/621129-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
+      "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T05:27:26.746Z"
-    },
-    {
-      "id": "ted-576761-2026",
-      "title": "Česko – Stromy – Dodávka stromů a zajištění náhradní výsadby",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "dps-list"
-      ],
-      "participationDeadline": "2026-09-18",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Správa a údržba silnic Jihočeského kraje",
-      "description": "",
-      "cpv": [
-        "03452000",
-        "77211600"
-      ],
-      "valueCzk": 47000000,
-      "estimatedValue": 47000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ031",
-        "CZE"
-      ],
-      "buyerCity": "České Budějovice",
-      "url": "https://ted.europa.eu/en/notice/-/detail/576761-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-08-20",
-      "fetchedAt": "2026-11-30T05:27:26.746Z"
-    },
-    {
-      "id": "ted-515588-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – Péče o výsadby a provádění náhradních výsadeb",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "dps-list"
-      ],
-      "participationDeadline": "2024-05-20",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
-      "cpv": [
-        "77310000",
-        "77314000",
-        "77312000",
-        "77315000",
-        "77341000"
-      ],
-      "valueCzk": 123000000,
-      "estimatedValue": 123000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/515588-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-07-24",
-      "fetchedAt": "2026-11-30T05:27:26.746Z"
-    },
-    {
-      "id": "ted-490526-2026",
-      "title": "Česko – Služby vysazování a údržby zelených ploch – „Dlouhý park Přezletice“",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-08-14",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Obec Přezletice",
-      "description": "",
-      "cpv": [
-        "77310000",
-        "77300000",
-        "77340000",
-        "77313000",
-        "77311000",
-        "03452000",
-        "03100000",
-        "45112000"
-      ],
-      "valueCzk": null,
-      "estimatedValue": null,
-      "estimatedCurrency": "Neuvedena",
-      "valueType": "missing_or_ambiguous",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ020",
-        "CZE"
-      ],
-      "buyerCity": "Přezletice",
-      "url": "https://ted.europa.eu/en/notice/-/detail/490526-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-07-16",
-      "fetchedAt": "2026-11-30T05:27:26.746Z"
-    },
-    {
-      "id": "ted-447018-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "dps-list"
-      ],
-      "participationDeadline": "2026-08-03",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77300000"
-      ],
-      "valueCzk": 40000000,
-      "estimatedValue": 40000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ064",
-        "CZ071",
-        "CZ072",
-        "CZ053",
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Brno",
-      "url": "https://ted.europa.eu/en/notice/-/detail/447018-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-06-30",
-      "fetchedAt": "2026-11-30T05:27:26.746Z"
-    },
-    {
-      "id": "ted-412111-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém - Pěstební činnost pro LMB 2022 - 2032",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "dps-list"
-      ],
-      "participationDeadline": "2026-07-17",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Lesy města Brna, a.s.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77211500",
-        "77211600"
-      ],
-      "valueCzk": 625000000,
-      "estimatedValue": 625000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ064",
-        "CZE"
-      ],
-      "buyerCity": "Kuřim",
-      "url": "https://ted.europa.eu/en/notice/-/detail/412111-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-06-16",
-      "fetchedAt": "2026-11-30T05:27:26.747Z"
-    },
-    {
-      "id": "ted-394365-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Dynamický nákupní systém na zajištění odstraňování a údržby břehových porostů",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "dps-list"
-      ],
-      "participationDeadline": "2026-07-14",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Povodí Moravy, s.p.",
-      "description": "",
-      "cpv": [
-        "77200000",
-        "77300000"
-      ],
-      "valueCzk": 40000000,
-      "estimatedValue": 40000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ064",
-        "CZ071",
-        "CZ072",
-        "CZ053",
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Brno",
-      "url": "https://ted.europa.eu/en/notice/-/detail/394365-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE – termín podání neověřen",
-      "publishedAt": "2026-06-09",
-      "fetchedAt": "2026-11-30T05:27:26.747Z"
+      "fetchedAt": "2026-11-30T05:32:57.974Z"
     }
   ]
 }
