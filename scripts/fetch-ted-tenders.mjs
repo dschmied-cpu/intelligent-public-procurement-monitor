@@ -38,13 +38,13 @@ async function request(body) {
         signal:AbortSignal.timeout(60000)
       });
       const raw=await response.text();
-      let data;
-      try { data=JSON.parse(raw); } catch { throw new Error(`TED API v3 vrátilo neplatný JSON (HTTP ${response.status}).`); }
       if(!response.ok) {
-        const error=new Error(`TED API v3 HTTP ${response.status}: ${JSON.stringify(data).slice(0,1200)}`);
+        const error=new Error(`TED API v3 HTTP ${response.status}: ${raw.slice(0,1200)}`);
         error.status=response.status;
         throw error;
       }
+      let data;
+      try { data=JSON.parse(raw); } catch { throw new Error(`TED API v3 vrátilo neplatný JSON (HTTP ${response.status}).`); }
       if(data?.error) throw new Error('TED API v3: '+JSON.stringify(data.error).slice(0,1200));
       if(data?.timedOut===true) throw new Error('TED API v3 označilo odpověď timedOut=true; částečná data nebudou publikována.');
       return data;
