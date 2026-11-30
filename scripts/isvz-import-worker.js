@@ -77,6 +77,9 @@ async function* jsonObjects(stream) {
         if (prefix.length > 4 * 1024 * 1024) throw new Error('V JSON nebylo v prvních 4 MB nalezeno pole „data“.');
         return;
       }
+      const version = /"verze"\s*:\s*"([^"]+)"/.exec(prefix);
+      if (!version) throw new Error('JSON neobsahuje identifikaci verze schématu ISVZ.');
+      if (version[1] !== '2.10.2') throw new Error('Nepodporovaná verze schématu ISVZ: ' + version[1] + '. Import je ověřen pro verzi 2.10.2.');
       foundArray = true;
       text = prefix.slice(match.index + match[0].length);
       prefix = '';
