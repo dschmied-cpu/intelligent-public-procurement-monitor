@@ -267,10 +267,10 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed',"img-src 'self' data:"]) assert.ok(checker.includes(token),token);
  assert.match(checker,/attempt <= 3/);
  assert.match(checker,/response\.status !== 404/);
- assert.match(workflow,/workflow_run:/);
- assert.match(workflow,/pages build and deployment/);
+ assert.match(workflow,/push:\s*branches: \[main\]/);
  assert.match(workflow,/workflow_dispatch:/);
- assert.match(workflow,/conclusion == 'success'/);
+ assert.match(workflow,/sleep 90/);
+ assert.match(workflow,/timeout-minutes: 12/);
  assert.match(workflow,/node scripts\/production-smoke\.mjs/);
 });
 
