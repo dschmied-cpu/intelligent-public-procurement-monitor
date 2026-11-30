@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30T20:43:27.297Z",
+  "updatedAt": "2026-11-30T20:43:40.104Z",
   "sources": {
     "hlidac": {
       "label": "Hlídač státu",
       "freshnessHours": 192,
-      "lastAttemptAt": "2026-11-30T14:20:50.545Z",
+      "lastAttemptAt": "2026-11-30T20:43:40.103Z",
       "lastSuccessAt": "2026-11-30T08:24:08.072Z",
       "feedFetchedAt": "2026-11-30T08:24:08.072Z",
       "recordCount": 27,
       "reportedTotal": 136,
       "state": "degraded",
       "outcome": "failure",
-      "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46437903916",
+      "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46509116361",
       "message": "Hlídač státu odmítl dotaz kvůli vyčerpané kvótě placené databáze; poslední platný feed zůstal zachován. K obnovení je nutný reset kvóty nebo aktivní předplatné/token."
     },
     "ted": {
