@@ -78,8 +78,8 @@ function unwrap(value, seen = new WeakSet()) {
   if (value == null || typeof value !== 'object' || seen.has(value)) return [];
   seen.add(value);
   if (Array.isArray(value)) return value.flatMap(item => unwrap(item, seen));
-  const title = get(value, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky','Tender_Name']);
-  const source = get(value, ['source_Url','sourceUrl','SourceUrl','Source_URL']);
+  const title = get(value, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky','Tender_Name','PublicTenderName']);
+  const source = get(value, ['source_Url','sourceUrl','SourceUrl','Source_URL','PublicTenderUrl']);
   if (title && source) return [value];
   return Object.values(value).flatMap(child => unwrap(child, seen));
 }
@@ -108,31 +108,31 @@ function normalize(row) {
   const cpv = (Array.isArray(cpvRaw) ? cpvRaw : cpvRaw == null ? [] : [cpvRaw])
     .map(item => typeof item === 'object' ? asText(get(item,['Code','Kod','Value','CPV'])) : asText(item))
     .filter(Boolean);
-  const authorityRaw = get(row, ['ContractingAuthority','Customer','Zadavatel','CustomerName','ContractingAuthorityName']);
+  const authorityRaw = get(row, ['ContractingAuthority','Customer','Zadavatel','CustomerName','ContractingAuthorityName','Contracting_Authority']);
   const authority = typeof authorityRaw === 'object'
     ? asText(get(authorityRaw,['Name','Nazev','Jmeno','Value']))
     : asText(authorityRaw);
   const currency = asText(get(row, ['Currency','CurrencyCode','PriceCurrency','EstimatedPriceCurrency','FinalPriceCurrency']));
-  const priceRaw = get(row, ['FinalPriceWithoutVAT','FinalPrice','EstimatedPriceWithoutVAT','EstimatedPrice','ValueWithoutVAT','Price','Cena']);
+  const priceRaw = get(row, ['FinalPriceWithoutVAT','FinalPrice','EstimatedPriceWithoutVAT','EstimatedPrice','ValueWithoutVAT','Price','Cena','Final_Value_Without_VAT','Estimated_Value_Without_VAT','Final_Value','Estimated_Value']);
   const price = /^(CZK|Kc|Kč)?$/i.test(currency) ? asNumber(priceRaw) : null;
-  const idValue = asText(get(row, ['ID','Id','TenderID','TenderId','SystemNumber','EvidencniCislo']));
+  const idValue = asText(get(row, ['ID','Id','TenderID','TenderId','Public_Tender_Id','SystemNumber','EvidencniCislo']));
   const title = asText(get(row, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky']));
   if (!title) return null;
   return {
     id: idValue ? `hlidac-${idValue}` : `hlidac-${Buffer.from(sourceUrl).toString('base64url').slice(0,32)}`,
     title,
     authority,
-    description: asText(get(row, ['Description','Popis','Subject','Predmet','TenderDescription'])),
+    description: asText(get(row, ['Description','Popis','Subject','Predmet','TenderDescription','Tender_Description'])),
     cpv,
     valueCzk: price,
     currency: currency || 'Neuvedena',
     deadline: asDate(get(row, ['Bid_Deadline','BidDeadline','SubmissionDeadline','Deadline','LhutaProPodani','DateOfSubmission'])),
-    location: asText(get(row, ['PlaceOfPerformance','Location','Region','MistoPlneni','Place'])),
+    location: asText(get(row, ['PlaceOfPerformance','Location','Region','MistoPlneni','Place','Place_Of_Performance','PlaceOfPerformanceName'])),
     url: sourceUrl,
     source: 'Hlídač státu',
     sourceLicense: 'CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)',
-    status: asText(get(row, ['Status','State','Stav'])) || 'Otevřená dle filtru API',
-    publishedAt: asDate(get(row, ['DateAdded','Published','PublicationDate','DatePublished'])),
+    status: asText(get(row, ['Status','State','Stav','Tender_State'])) || 'Otevřená dle filtru API',
+    publishedAt: asDate(get(row, ['DateAdded','Published','PublicationDate','DatePublished','Published_On'])),
     fetchedAt: new Date().toISOString()
   };
 }
@@ -177,11 +177,17 @@ console.log('MCP diagnostika:', JSON.stringify({
   contentTypes: Array.isArray(result?.content) ? result.content.map(x => x?.type || typeof x) : [],
   contentPreview
 }));
-const tenders = rows.map(normalize).filter(Boolean);
+const normalized = rows.map(normalize).filter(Boolean);
+if (rows.length > 0 && normalized.length === 0) {
+  throw new Error('MCP vrátil záznamy, ale žádný neprošel validací názvu a source_Url. Feed nebyl přepsán.');
+}
+const today = new Date().toISOString().slice(0,10);
+const expired = normalized.filter(t => t.deadline && t.deadline < today);
+const tenders = normalized.filter(t => !t.deadline || t.deadline >= today);
 const unique = [...new Map(tenders.map(t => [t.url,t])).values()];
 const reportedTotal = asNumber(get(payload, ['total','totalCount','total_count','TotalCount','count','Count','totalResults','TotalResults']));
-if (unique.length === 0 && reportedTotal !== 0) {
-  throw new Error('MCP vrátil odpověď, ale nebyl rozpoznán žádný publikovatelný záznam ani explicitní nulový počet výsledků. Feed nebyl přepsán. Zkontrolujte diagnostiku odpovědi výše.');
+if (rows.length === 0 && reportedTotal !== 0) {
+  throw new Error('MCP vrátil prázdnou nebo nerozpoznanou odpověď bez explicitního potvrzení nulového počtu. Feed nebyl přepsán.');
 }
 const output = {
   schemaVersion:1,
@@ -190,11 +196,12 @@ const output = {
   fetchedAt:new Date().toISOString(),
   query:{cpvCodes:CPV_CODES,openTendersOnly:true,page:1,pageSize:50},
   count:unique.length,
-  reportedTotal:reportedTotal ?? unique.length,
+  reportedTotal:reportedTotal ?? rows.length,
+  excludedExpiredCount:expired.length,
   records:unique
 };
 await mkdir(dirname(OUTPUT),{recursive:true});
 await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
-console.log(`Hlídač státu: rozpoznáno ${rows.length} kandidátů, publikovatelných ${unique.length} záznamů se zdrojovým URL; API total: ${reportedTotal ?? 'neuvedeno'}.`);
+console.log(`Hlídač státu: MCP vrátil ${rows.length} záznamů; validních ${normalized.length}; s neuplynulou lhůtou ${unique.length}; po lhůtě vyřazeno ${expired.length}; API total: ${reportedTotal ?? 'neuvedeno'}.`);
 console.log(`Datový soubor: ${OUTPUT}; MCP protokol ${protocol}; stránka 1/50.`);
 
