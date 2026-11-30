@@ -96,3 +96,22 @@ test('both scheduled source workflows publish a health result even when a fetch 
   assert.match(hlidac, /17 5 \* \* 0/);
   assert.match(ted, /41 6 \* \* \*/);
 });
+
+
+test('production smoke validates the current worker and all independent health snapshots', async () => {
+  const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+  assert.match(smoke,/ippm-shell-v6/);
+  assert.doesNotMatch(smoke,/ippm-shell-v5/);
+  for (const source of ['hlidac','ted','isvz']) {
+    assert.match(smoke,new RegExp('monitoring-status-'+source+'\\.json'));
+  }
+  assert.match(smoke,/kind: 'health'/);
+});
+
+test('each workflow stages and compares its own source-health file', async () => {
+  for (const [source,path] of [['hlidac','../.github/workflows/hlidac-live-monitoring.yml'],['ted','../.github/workflows/ted-live-monitoring.yml']]) {
+    const workflow=await readFile(new URL(path,import.meta.url),'utf8');
+    assert.match(workflow,new RegExp('git add data/monitoring-status-'+source+'\\.json'));
+    assert.match(workflow,new RegExp('git diff --cached --quiet -- data/monitoring-status-'+source+'\\.json'));
+  }
+});
