@@ -1,5 +1,10 @@
 name: Hlídač státu MCP discovery
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/inspect-hlidac-mcp.mjs'
+      - '.github/workflows/hlidac-discovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
