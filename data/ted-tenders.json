@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T05:32:57.975Z",
+  "fetchedAt": "2026-11-30T07:42:23.001Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -44,7 +44,7 @@
       "participationDeadline": "2026-12-04",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Město Kopřivnice",
-      "description": "",
+      "description": "Předmětem veřejné zakázky jsou stavební práce spočívající v rekonstrukci přístavby ZŠ Náměstí v Kopřivnici na byty a přestavbě ZŠ Náměstí v Kopřivnici na knihovnu. Rekonstrukce přístavby ZŠ Náměstí na byty Předmětem plnění je komplexní rekonstrukce přístavby stávající budovy bývalé základní školy spočívající ve změně užívání na bytový dům, včetně realizace nástavby, podzemního parkování a související technické a dopravní infrastruktury. Součástí plnění jsou zejména bourací práce, úpravy nosných i nenosných konstrukcí, výměna výplní otvorů, zateplení a sanace objektu, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, zařízení pro hospodaření se srážkovými vodami, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Přestavba ZŠ Náměstí na knihovnu Předmětem plnění je komplexní rekonstrukce původní stávající budovy bývalé základní školy spočívající v přestavbě na městskou knihovnu s odpovídajícím zázemím pro návštěvníky a zaměstnance, včetně prostor pro kulturní, vzdělávací a volnočasové aktivity. Součástí plnění jsou zejména stavební a sanační práce, úpravy nosných a nenosných konstrukcí, výměna výplní otvorů, odstranění vlhkosti zdiva, opravy a sanace omítek, obnova štukových plastik a prvků fasády, výměna střešní krytiny, doplnění historických replik, výměna nebo odborné ošetření poškozených dřevěných konstrukcí, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Výše uvedené části veřejné zakázky nejsou částmi veřejné zakázky ve smyslu § 101 ZZVZ. V případě použití pojmu „část veřejné zakázky“ v zadávací dokumentaci či jejích přílohách se nejedná o část veřejné zakázky ve smyslu § 101 ZZVZ.",
       "cpv": [
         "45000000",
         "45212330",
@@ -74,7 +74,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:32:57.970Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-827258-2026",
@@ -88,7 +88,7 @@
       "participationDeadline": "2026-12-30",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Město Valašské Meziříčí",
-      "description": "",
+      "description": "Předmětem veřejné zakázky je realizace akce „Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí“ dle dokumentace pro provádění stavby zpracované společností Atelier 99 s.r.o., se sídlem Purkyňova 71/99, 612 00 Brno, IČO: 02463245 a v rozsahu Soupisu stavebních prací, dodávek a služeb s výkazem výměr. Předmět veřejné zakázky je specifikován zejména následujícími stavebními a inženýrskými objekty: SO 101 Bytový dům SO 102 Odpadové hospodářství SO 150 Opěrná zeď SO 151 Příprava území, terénní úpravy SO 154,155 Sadové úpravy a Kácení dřevin IO 200 Komunikace a zpevněné plochy IO 201 Chodník v ulici U Skláren IO 301 Přípojka vodovodu IO 401 Přípojka jednotné kanalizace IO 500 Dešťová kanalizace IO 803 Elektromobilita IO 850 Veřejné osvětlení Vedlejší a ostatní náklady",
       "cpv": [
         "45000000",
         "45233160",
@@ -115,7 +115,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:32:57.970Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-827278-2026",
@@ -129,7 +129,7 @@
       "participationDeadline": "2026-12-08",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
+      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace stavby silnice I/45 Krnov – západní obchvat. Příprava území se skládá z kácení vzrostlé mimolesní zeleně, mýcení keřů a souvisejících porostů v rozsahu trvalého a dočasného záboru stavby, odstranění pařezů (vykopání a vytrhání), vč. odvozu (dopravy) a zásypu jam (řádné zhutnění a úprava terénu), zpracování vykácené dřevní hmoty.",
       "cpv": [
         "77211400"
       ],
@@ -150,7 +150,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-825037-2026",
@@ -164,7 +164,7 @@
       "participationDeadline": "2026-12-03",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Olomoucký kraj",
-      "description": "",
+      "description": "Předmětem zakázky jsou stavební práce na kompletní rekonstrukci tří budov bývalé mateřské školy Pod Skalkou č. p. 50 v Přerově – Předmostí. Ve dvou objektech na parc. č. st. 725 a 728 bude vybudován domov pro osoby se zdravotním postižením se zázemím pro stálou službu v rámci transformace Domova Na zámečku Rokytnice, p.o. (SO 01, SO 02, SO 04). V objektu na parc. č. st. 726 budou vytvořeny nové prostory pro přerovskou pobočku Střediska sociální prevence, p.o. (SO 03). Na přilehlých ostatních plochách parc.č. 30/107 a 30/106 budou vybudovány chodníky, parkoviště a vysázena zeleň.",
       "cpv": [
         "45454100",
         "45111220",
@@ -195,7 +195,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-827337-2026",
@@ -209,7 +209,7 @@
       "participationDeadline": "2027-01-05",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
+      "description": "Předmětem zakázky je realizace kácení dřevin podél silnic II. a III. třídy na území Moravskoslezského kraje v rámci spádové oblasti střediska Bruntál (v okrese Bruntál). Tato veřejná zakázka není zadávána na části dle § 101 ZZVZ. Jedná se o: - kácení celkem 79 kusů dřevin, jejichž specifikace včetně místopisu je uvedena v příloze č. 3 této zadávací dokumentace. Kácení dřevin v souladu se zákonem č. 114/1992 Sb. o ochraně přírody a krajiny, řešením havarijního stavu dřevin, tzn. okamžité odstranění vývratů, rozlomených nebo poškozených větví a stromů, kácení dřevin z bezpečnostních, zdravotních a estetických důvodů, vše plně v souladu s arboristickými standardy SPPK A02 005:2018 „Kácení stromů“ a dle platných Rozhodnutí o povolení kácení dřevin. Frézování pařezů včetně pařezových náběhů a likvidace biohmoty, úprava terénu po frézování včetně osetí, štěpkování a následný odvoz a likvidace vzniklé biohmoty. Místo kácení bude zhotovitelem vyčištěno a uklizeno. Součástí nabídkové ceny budou také náklady na veškerou techniku využitou v rámci provádění kácení dřevin.",
       "cpv": [
         "77211400"
       ],
@@ -230,7 +230,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-821518-2026",
@@ -244,7 +244,7 @@
       "participationDeadline": "2026-12-07",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Statutární město Zlín",
-      "description": "",
+      "description": "Předmětem této veřejné zakázky jsou stavební práce spočívající zejména ve vybudovaní nového objektu jídelny a kuchyně pro základní školu, který bude provozně propojen se stávající budovou školy spojovacím krčkem. Přístavba objektu nové jídelny je částečně podsklepená, jednopodlažní stavba zastřešená plochou střechou, ze které vyčnívají dvě sedlové střechy. Umístění hmoty novostavby respektuje a využívá stávající terén. Objekt jídelny je samostatně přístupný z navazujícího terénu a zároveň je propojen s vnitřním prostorem stávající školy spojovacím krčkem pro pěší. Vstupy z venkovního prostoru jsou samostatně pro strávníky, personál, zásobování. Do podzemního podlaží jsou technické vstupy. Nosnou konstrukci přístavby jídelny tvoří železobetonový skelet s vyzdívaným obvodovým pláštěm v kombinaci s konstrukcí z dřevěných lepených rámů v prostoru jídelní haly. Obvodové konstrukce podsklepené části jídelny tvoří betonová vana, základy jsou kombinací patek na pilotách a železobetonových pasů. Objekt přístavby jídelny bude napojen na rozvody pitné vody a plynu ze stávajícího objektu školy. Přístavba objektu jídelny rovněž zahrnuje např. zdravotechniku, vnitřní plynovod, vytápění, vzduchotechniku a v některých částech rovněž klimatizaci, silnoproudé a slaboproudé rozvody, Měření a regulace. Provoz přístavby jídelny je provozně propojen s provozem základní školy.",
       "cpv": [
         "45000000",
         "45214200",
@@ -271,7 +271,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.996Z"
     },
     {
       "id": "ted-821884-2026",
@@ -285,7 +285,7 @@
       "participationDeadline": "2026-12-02",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Správa a údržba silnic Pardubického kraje",
-      "description": "",
+      "description": "Předmět Veřejné zakázky se pro účely věcného, cenového a smluvního členění skládá z Plnění A a Plnění B. Dodavatel je povinen podat jedinou nabídku na obě plnění. Výsledkem řízení bude výběr jediného dodavatele a uzavření dvou vzájemně souvisejících smluv. Předmětem Plnění A je novostavba pozemní komunikace propojující stávající silnici II/312 s nově budovanou dálnicí D35. V rámci veřejné zakázky bude realizována výstavba nové pozemní komunikace, provedení přeložek stávajících komunikací II. a III. třídy, místních a účelových komunikací a přeložky stávající cyklostezky. Součástí stavby je také nová okružní křižovatka, realizace propustků, výstavba nových mostních objektů přeložka vodovodu, kanalizace, plynovodu a telekomunikačních sítí a realizace veřejného osvětlení. Součástí je také zajištění nezbytného dopravně-inženýrského opatření a náhradní výsadby. Předmětem Plnění B je SO 002 – následná péče o zeleň. Na tuto část Veřejné zakázky uzavře Zadavatel s vybraným dodavatelem samostatnou smlouvu. Zadavatel uzavře s vybraným dodavatelem samostatnou smlouvu na Plnění A a samostatnou smlouvu pro Plnění B. Podáním nabídky dodavatel přijímá závazek v případě svého výběru uzavřít obě výše uvedené smlouvy. Podrobný popis předmětu Plnění A je uveden v Technické specifikaci, Výkresech, Formulářích a Smluvních podmínkách, které tvoří přílohu této zadávací dokumentace. Podrobný popis předmětu Plnění B je uveden ve Smlouvě o poskytování služeb – následná péče, Projektové dokumentaci a Soupisu prací, které tvoří přílohu této zadávací dokumentace. Projektová dokumentace a Soupis prací jsou společné pro Plnění A a Plnění B. Pro každou ze zakázek se použije relevantní část těchto dokumentů.",
       "cpv": [
         "45221110",
         "45231000",
@@ -312,7 +312,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-811480-2026",
@@ -326,7 +326,7 @@
       "participationDeadline": "2026-12-21",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Sportovní areály města Kladna s.r.o.",
-      "description": "",
+      "description": "Předmětem této veřejné zakázky je provedení díla - údržby veřejné zeleně a zpevněných ploch ve sportovních areálech města Kladna",
       "cpv": [
         "77300000",
         "77310000",
@@ -351,7 +351,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-808959-2026",
@@ -365,7 +365,7 @@
       "participationDeadline": "2027-01-05",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
-      "description": "",
+      "description": "Předmětem zakázky je realizace kácení a mýcení dřevin bez odstranění pařezů podél silnice II/443 Podlesí – Budišov v km 5,548-11,134 v rámci spádové oblasti střediska SSMSK, p.o. Opava. Celková délka úseku je 5586 metrů. Jedná se o: - kácení celkem 194 kusů dřevin, jejichž specifikace je uvedena v soupisu prací (příloha této zadávací dokumentace), - mýcení 10 836 m2 (plocha se bere u kořenů, některé plochy dle dendrologického průzkumu se nebudou mýtit celé).",
       "cpv": [
         "77211400",
         "77211000"
@@ -387,7 +387,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-806807-2026",
@@ -401,7 +401,7 @@
       "participationDeadline": "2026-11-30",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Městská část Praha 12",
-      "description": "",
+      "description": "Předmětem veřejné zakázky (lokalita č. 3 a lokalita č. 9) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Veřejná zakázka je rozdělena na 9 částí podle lokalit plnění, a to následovně: Části veřejné zakázky, které jsou obsahem této zadávací dokumentace • Lokalita č. 3 – Údržba veřejné zeleně a úklid veřejných prostranství (Durychova, Šatrova, U Vodojemu, Novodvorská, Smotlachova, Zelenkova a Generála Šišky) (dále jen „lokalita č. 3“) • Lokalita č. 9 – Údržba veřejné zeleně a úklid veřejných prostranství (Generála Šišky, Čs. Exilu a K Vystrkovu v části Modřan, plocha v Komořanech, Cholupicích a Točné) (dále jen „lokalita č. 9“) o Zadavatel upozorňuje, že v rámci lokality č. 9 bude plocha v Cholupicích a Točné realizována dodavatelem pouze v období od 1.3.2027- 30.6.2027. Ostatních 7 částí (lokalit) bude předmětem samostatného zadávacího řízení.\n\nPředmětem veřejné zakázky (lokalita č. 3) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Lokalita č. 3 – Údržba veřejné zeleně a úklid veřejných prostranství (Durychova, Šatrova, U Vodojemu, Novodvorská, Smotlachova, Zelenkova a Generála Šišky), Předmětem veřejné zakázky (lokalita č. 9) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Lokalita č. 9 – Údržba veřejné zeleně a úklid veřejných prostranství (Generála Šišky, Čs. Exilu a K Vystrkovu v části Modřan, plocha v Komořanech, Cholupicích a Točné)",
       "cpv": [
         "77300000",
         "45452000",
@@ -424,7 +424,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-800187-2026",
@@ -438,7 +438,7 @@
       "participationDeadline": "2026-12-28",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Statutární město Zlín",
-      "description": "",
+      "description": "Předmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě části tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti. Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla Podrobnosti stanoví zadávací dokumentace, zveřejněná na profilu zadavatele\n\nPředmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě zakázky tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla. Podrobnosti plnění stanoví zadávací dokumentace",
       "cpv": [
         "45000000",
         "45233160",
@@ -466,7 +466,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-795888-2026",
@@ -480,7 +480,7 @@
       "participationDeadline": "2026-12-17",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
+      "description": "Kosení travních porostů na dálnici D10 a silnicích I. třídy, v Libereckém kraji, strojně a ručně. Zakázka je nezbytná pro zajištění řádné péče o silnice podle zákona č. 13/1997 Sb., o pozemních komunikacích. Kosení travních porostů na nezpevněných krajnicích, příkopech, středním dělícím pásu, mimoúrovňových křižovatkách a ostrůvcích je nutné z důvodu zajištění rozhledových poměrů a funkčnosti odvodnění.",
       "cpv": [
         "77314000"
       ],
@@ -501,7 +501,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-791990-2026",
@@ -515,7 +515,7 @@
       "participationDeadline": "2027-01-04",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Olomoucký kraj",
-      "description": "",
+      "description": "Předmětem zakázky je demolice stávající hvězdárny a výstavba nové. Nová hvězdárna rozm. 64,6 m x 14,6 m x 11,3 m, bude mít kapacitu max. 200 osob, jedno podzemní a 3 nadzemní podlaží. Napojí se kompletně novými inženýrskými sítěmi – přípojkami, na stávající technickou infrastrukturu v Kolářových sadech a okolí.",
       "cpv": [
         "45215222",
         "45220000",
@@ -546,7 +546,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-792703-2026",
@@ -560,7 +560,7 @@
       "participationDeadline": "2026-11-30",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
+      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace staveb „I/57 Opava, jižní obchvat, Olomoucká – Bruntálská“ a „I/45 Nové Heřminovy - Zátor, I. etapa“. Příprava území se skládá z kácení vzrostlých stromů, smýcení keřů a souvislých porostů v rozsahu stavby včetně zpracování vykácené dřevní hmoty, dopravy, odstranění pařezů a kořenů (vykopání nebo vytrháním) a zásypu jam po pařezech.",
       "cpv": [
         "77211400"
       ],
@@ -581,7 +581,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-792233-2026",
@@ -595,7 +595,7 @@
       "participationDeadline": "2026-12-14",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Lesní správa Lány",
-      "description": "",
+      "description": "Předmětem plnění veřejné zakázky je řádné poskytování služeb, spočívajících v těžebních pracích, ve zpracování nahodilých těžeb, v provedení výchovných zásahů, včetně sortimentace, přibližování a vyvážení dříví na odvozní místo. Provádění těžebních prací harvestorovou technologií v mýtních a předmýtních porostech na vyznačených plochách jednotlivých lesnických úseků Objednatele. Jedná se o komplexní výrobu dříví na OM. Dříví bude roztříděno a uloženo do měřitelných hrání o stejné výšce dle požadavků Objednatele. Součástí výroby je vyvezení a zpracování nebo jiná likvidace klestu.",
       "cpv": [
         "77200000",
         "77210000"
@@ -617,7 +617,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T05:32:57.971Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-769861-2026",
@@ -631,7 +631,7 @@
       "participationDeadline": "2026-12-07",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Město Nový Bor",
-      "description": "",
+      "description": "Předmětem plnění veřejné zakázky je periodická údržba vybrané veřejné zeleně ve městě Nový Bor v rozsahu a v souladu se zadávacími podmínkami tohoto zadávacího řízení. Jedná se především o sekání trvalého travního porostu, hrabání listí, údržbu a řezy keřů, jarní, letní a podzimní výsadby a jiné zahradnické práce.",
       "cpv": [
         "77300000"
       ],
@@ -652,7 +652,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T05:32:57.972Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-764756-2026",
@@ -666,7 +666,7 @@
       "participationDeadline": "2026-12-08",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "",
+      "description": "Předmětem zakázky je odstranění dřevin a křovin v prostoru stavby D7 Postoloprty, zkapacitnění obchvatu. Předmětem stavebního objektu jsou přípravné práce spočívající v odstranění stromů, keřů a souvislých mimolesních porostů, které se nacházejí v prostoru staveniště a dalších ploch nezbytných pro provedení stavby „D7 Postoloprty – zkapacitnění obchvatu“. Kácení bude provedeno v době vegetačního klidu a před hnízděním ptactva.",
       "cpv": [
         "77211400"
       ],
@@ -687,7 +687,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T05:32:57.972Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-765203-2026",
@@ -701,7 +701,7 @@
       "participationDeadline": "2026-12-04",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Město Žatec",
-      "description": "",
+      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti. Rozdělení předmětu veřejné zakázky do jednotlivých částí veřejné zakázky je následující: Část 1 VZ „Zakládání a péče o trvalkové záhony“. Část 2 VZ „Ořezy dřevin různého charakteru“. Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.\n\nČást 1 VZ „Zakládání a péče o trvalkové záhony“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 2 VZ „Ořezy dřevin různého charakteru“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.",
       "cpv": [
         "77300000",
         "77312000",
@@ -729,7 +729,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T05:32:57.972Z"
+      "fetchedAt": "2026-11-30T07:42:22.997Z"
     },
     {
       "id": "ted-745955-2026",
@@ -743,7 +743,7 @@
       "participationDeadline": "2026-12-03",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Město Holešov",
-      "description": "",
+      "description": "Část A. Zelená infrastruktura 2 – městské parky – Americký park (zpevněné plochy, veřejné osvětlení a elektroinstalace) zpevněné plochy, umístění mobiliáře a doplnění veřejného osvětlení včetně přípravy pro kamerový systém a připoložení vedení NN pro zásuvku. Parametry stavby: Zpevněná plocha – povrch vsakovací dlažba 1050 m2 Zpevněná plocha – mlatový povrch 790 m2 Plocha pod konstrukci pro popínavé rostliny (kačírek) 20 m2 Počet nových laviček 19 ks Počet nových odpadkových košů 9 ks Počet nových stojanů na kola 2 ks Počet nových šachových stolků 2 ks Počet nových informačních tabulí 3 ks Počet nových lavic z masivu 4 ks Kovová konstrukce pro popínavé rostliny 1 ks Počet nových světelných míst 19 ks Počet míst na přípravu pro instalaci digitálních kamer 4 ks Počet zásuvkových pilířů 2 ks Část B. Zelená infrastruktura Holešov – městské parky (vegetační úpravy) Komplexní zhodnocení veřejného prostranství a návrh celkové regenerace prostoru za účelem obnovy a posílení funkčnosti zelené infrastruktury ve veřejném prostranství a posílení ekosystémových služeb sídelní zeleně, zejména ke zvýšení potenciálu adaptace sídla ke změnám klimatu jako je zadržování vláhy, ochlazování svého okolí, zmírnění teplotních extrémů – zejména zadržením vody v území s přeměnou nepropustných povrchů za propustné. Americký park V lokalitě je nutné provést kácení provozně nebezpečných dřevin a dále dřevin za účelem rozvolnění hustého zápoje a zejména uvolnění hodnotnějších stromů a zejména redukce stanovištně nevhodných invazivních akátů. Pro uvolnění pro novou výsadbu je také nezbytné kácení řady nekoncepčně vysazených keřů a náletů. Podrobně viz dendrologický průzkum uvedený v tabulkové části. - Celkem bude káceno 87 ks stromů a 2 493 ks keřů a náletů, téměř třetinu tvoří invazivní akát. - Náhradní výsadba bude obsahovat 46 ks stromů, které vytvoří kostru porostů v dosud nefungujících částech parku, výrazně bude posíleno keřové patro s výsadbou 6540ks keřů a růží. - Bylinné patro bude zastoupeno 2400 m2 druhově pestrých lučních směsí. V rámci ošetření dřevin budou u mladých výsadeb provedeny výchovné řezy, u starších pak zdravotní a bezpečnostní řezy, redukční řezy z důvodu stabilizace, směrem k překážce a úpravou průjezdního profilu, dále obvodové redukce a u senescentních stromů také přírodě blízká redukce koruny. U několika stromů bude instalována bezpečnostní vazba, dále revize bezpečnostní vazby u dubů. U stromu č. 310 Abies nordmaniana je nutné provést přístrojovou tahovou zkoušku. V rámci výsadby je navržena celková obnova vegetačních prvků v parku za účelem obnovy celé kompozice a vytvoření jednotlivých kompozičních celků. Provedena bude dosadba kosterních dřevin, zejména rozšíření druhové skladby stromů, dojde k významnému posílení keřového patra v podobě domácích i okrasných druhů a zejména založení chybějícího bylinného patra v podobě trvalkových záhonů, záhonů růží a druhově pestrých lučních trávníků. Dojde tak k výraznému zvýšení druhové pestrosti a posílení biologické hodnoty plochy. Vybraný dodavatel je povinen v rámci plnění předmětu zakázky zajistit plnění principů DNSH – pravidla ochrany životního prostředí vyžadovaná při realizaci díla. Veškeré aktivity projektu musí být realizovány v souladu s cíli a zásadami udržitelného rozvoje a zásadou „významně nepoškozovat“ (dále jen „DNSH“) v oblasti životního prostředí.\n\nČást A: Zelená infrastruktura 2 – městské parky – Americký park (zpevněné plochy, veřejné osvětlení a elektroinstalace), Holešov, revitalizace zeleně – 2. etapa, lokalita 13 - CPS (zpevněné plochy), Část B. Zelená infrastruktura Holešov – městské parky (vegetační úpravy)",
       "cpv": [
         "45112710",
         "77310000",
@@ -768,7 +768,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T05:32:57.972Z"
+      "fetchedAt": "2026-11-30T07:42:22.998Z"
     },
     {
       "id": "ted-621129-2026",
@@ -782,7 +782,7 @@
       "participationDeadline": "2031-12-31",
       "participationDeadlineVerification": "verified_from_search_result",
       "authority": "Vojenské lesy a statky ČR, s.p.",
-      "description": "",
+      "description": "Předmětem zadávacího řízení je zavedení DNS a následné zadávání veřejných zakázek v DNS v oblasti provádění služeb pro zadavatele v oblasti přepravy dřevní hmoty a provádění souvisejících činností včetně nakládky a vykládky dříví. Dřevní hmota bude přepravována ze zadavatelem určených odvozních míst na místa vykládky. Místa vykládky budou specifikována v rámci veřejných zakázek zadávaných v DNS s uvedením názvu příjemce, železniční stanice (čísla stanice), příp. GPS souřadnicemi místa vykládky. V případě požadavku zadavatele vybraný dodavatel zajistí i vagónování dříví.",
       "cpv": [
         "77211200",
         "77230000",
@@ -805,7 +805,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T05:32:57.974Z"
+      "fetchedAt": "2026-11-30T07:42:23.000Z"
     }
   ]
 }
