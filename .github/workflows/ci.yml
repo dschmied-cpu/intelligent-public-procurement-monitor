@@ -18,6 +18,7 @@ jobs:
       - run: node --check scripts/inspect-hlidac-mcp.mjs
       - run: node --check scripts/fetch-hlidac-tenders.mjs
       - run: node --check scripts/fetch-ted-tenders.mjs
+      - run: python3 -m py_compile scripts/inspect-isvz-archive.py
       - run: npm test
   browsers:
     runs-on: ubuntu-latest
