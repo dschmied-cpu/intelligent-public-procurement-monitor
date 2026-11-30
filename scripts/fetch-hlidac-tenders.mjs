@@ -234,6 +234,7 @@ async function enrichMissingDescriptions(records) {
   }
   const missing = records.filter(record => !record.description && /^hlidac-[0-9a-f-]{36}$/i.test(record.id)).slice(0, 15);
   let enriched = 0, failed = 0;
+  let diagnosticLogged = false;
   for (const record of missing) {
     const publicTenderId = record.id.slice('hlidac-'.length);
     try {
@@ -245,7 +246,21 @@ async function enrichMissingDescriptions(records) {
         }
       },headers);
       if (called.data?.error) throw new Error(called.data.error.message || 'Detail API vrátilo chybu.');
-      const detail = parseToolPayload(called.data?.result);
+      const rawDetail = called.data?.result;
+      if (!diagnosticLogged) {
+        diagnosticLogged = true;
+        const contentItems = Array.isArray(rawDetail?.content) ? rawDetail.content : [];
+        console.log('Hlídač detail payload diagnostic:', JSON.stringify({
+          resultKeys:Object.keys(rawDetail || {}),
+          structuredKeys:rawDetail?.structuredContent && typeof rawDetail.structuredContent === 'object' ? Object.keys(rawDetail.structuredContent) : [],
+          content:contentItems.map(item => ({
+            type:item?.type || typeof item,
+            textLength:typeof item?.text === 'string' ? item.text.length : 0,
+            textPreview:typeof item?.text === 'string' ? item.text.slice(0,1600) : ''
+          }))
+        }));
+      }
+      const detail = parseToolPayload(rawDetail);
       const description = findTextByAliases(detail, [
         'tender_Description','Tender_Description','tenderDescription',
         'Description','Popis','Subject','Predmet'
