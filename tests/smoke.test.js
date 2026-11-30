@@ -50,7 +50,7 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
   "default-src 'none'",
   "script-src 'unsafe-inline'",
   "style-src 'unsafe-inline'",
-  "img-src 'self' data:",
+  "img-src 'self' data:",'attempt <= 8','response.status !== 404',
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
   "worker-src 'self'",
   "manifest-src 'self'",
