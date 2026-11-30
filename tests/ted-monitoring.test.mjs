@@ -162,4 +162,5 @@ test('TED connector uses cursor iteration, detects incomplete responses and retr
   assert.ok(script.includes('const MAX_PAGES = 100'));
   assert.ok(script.includes('[429,502,503,504]'));
   assert.ok(script.includes('notices.length<total'));
+  assert.ok(script.includes('notices.length>=total'));
 });
