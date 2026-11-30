@@ -97,6 +97,7 @@ test('manual tender lifecycle: create, edit, persist after reload, and archive',
 test('Hlídač tender detail exposes verified procurement document links', async ({ page }) => {
   await openImport(page);
   await page.getByRole('button', { name: 'Načíst živé zakázky' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
   const tender = page.getByRole('button', { name: 'Rekonstrukce vybraných alejí na Novoborsku - komunikace č. II/263 Kravaře', exact: true });
   await expect(tender).toBeVisible();
   await tender.click();
