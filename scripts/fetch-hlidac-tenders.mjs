@@ -209,6 +209,23 @@ async function searchPage(page) {
 }
 
 
+function summarizeDetailShape(value, depth = 0, seen = new WeakSet()) {
+  if (value == null) return null;
+  if (typeof value === 'string') return { type: 'string', length: value.length };
+  if (typeof value !== 'object') return { type: typeof value };
+  if (seen.has(value)) return { type: 'circular' };
+  seen.add(value);
+  if (Array.isArray(value)) {
+    return { type: 'array', length: value.length, sample: depth < 3 ? value.slice(0, 2).map(item => summarizeDetailShape(item, depth + 1, seen)) : undefined };
+  }
+  const entries = Object.entries(value);
+  const fields = {};
+  for (const [name, child] of entries.slice(0, 30)) {
+    fields[name] = depth < 3 ? summarizeDetailShape(child, depth + 1, seen) : (child == null ? null : typeof child);
+  }
+  return { type: 'object', keys: entries.map(([name]) => name).slice(0, 60), fields };
+}
+
 function findTextByAliases(value, aliases, seen = new WeakSet()) {
   if (value == null || typeof value !== 'object' || seen.has(value)) return '';
   seen.add(value);
@@ -260,6 +277,7 @@ async function enrichMissingDescriptions(records) {
           structuredKeys:rawDetail?.structuredContent && typeof rawDetail.structuredContent === 'object' ? Object.keys(rawDetail.structuredContent) : [],
           contentTypes:Array.isArray(rawDetail?.content) ? rawDetail.content.map(item => item?.type || typeof item) : [],
           detailKeys:detail && typeof detail === 'object' ? Object.keys(detail) : [],
+          nestedDetailShape: detail && typeof detail === 'object' ? Object.fromEntries(['forms','originals','documents','source_Urls','source_Url'].filter(key => key in detail).map(key => [key, summarizeDetailShape(detail[key])])) : {},
           hasDescription:Boolean(description),
           descriptionLength:description.length
         }));
