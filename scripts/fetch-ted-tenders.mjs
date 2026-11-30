@@ -15,9 +15,14 @@ const cpvQuery = CPV_PREFIXES.map(prefix => `classification-cpv = ${prefix}*`).j
 const query = `(${cpvQuery}) AND buyer-country = CZE AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
 const fields = [
   'publication-number','notice-title','buyer-name','buyer-country','publication-date',
-  'deadline-receipt-tender-date-lot','classification-cpv','total-value','total-value-cur',
-  'place-of-performance-city-proc','place-of-performance-city-lot','place-of-performance-city-part',
-  'place-of-performance-country-proc','place-of-performance-country-lot'
+  'deadline-receipt-tender-date-lot','classification-cpv',
+  'estimated-value-proc','estimated-value-cur-proc',
+  'estimated-value-part','estimated-value-cur-part',
+  'estimated-value-lot','estimated-value-cur-lot',
+  'place-of-performance','place-of-performance-city-proc','place-of-performance-city-lot','place-of-performance-city-part',
+  'place-of-performance-subdiv-proc','place-of-performance-subdiv-lot','place-of-performance-subdiv-part',
+  'place-of-performance-country-proc','place-of-performance-country-lot','place-of-performance-country-part',
+  'buyer-city'
 ];
 
 async function request(body) {
@@ -65,15 +70,41 @@ function normalize(notice){
   const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
   const deadlineValues=asArray(notice['deadline-receipt-tender-date-lot']).map(dateValue).filter(Boolean).sort();
   const deadline=deadlineValues[0]||'';
-  const currency=pick(notice['total-value-cur']);
-  const rawValue=numberValue(notice['total-value']);
-  const valueCzk=currency.toUpperCase()==='CZK'?rawValue:null;
+  const estimateGroups=[
+    {value:notice['estimated-value-proc'],currency:notice['estimated-value-cur-proc']},
+    {value:notice['estimated-value-part'],currency:notice['estimated-value-cur-part']},
+    {value:notice['estimated-value-lot'],currency:notice['estimated-value-cur-lot']}
+  ];
+  let estimatePairs=[];
+  for(const group of estimateGroups){
+    const values=asArray(group.value).map(numberValue).filter(v=>v!=null);
+    const currencies=asArray(group.currency).map(pick).filter(Boolean);
+    if(values.length&&currencies.length){
+      if(values.length===currencies.length) estimatePairs.push(...values.map((value,i)=>({value,currency:currencies[i].toUpperCase()})));
+      else if(values.length===1&&currencies.length===1) estimatePairs.push({value:values[0],currency:currencies[0].toUpperCase()});
+    }
+  }
+  const uniqueEstimatePairs=[...new Map(estimatePairs.map(x=>[x.value+'|'+x.currency,x])).values()];
+  const estimate=uniqueEstimatePairs.length===1?uniqueEstimatePairs[0]:null;
+  const estimatedValue=estimate?.value??null;
+  const estimatedCurrency=estimate?.currency||'';
+  const valueCzk=estimatedCurrency==='CZK'?estimatedValue:null;
   const cities=[
     ...asArray(notice['place-of-performance-city-proc']),
     ...asArray(notice['place-of-performance-city-lot']),
     ...asArray(notice['place-of-performance-city-part'])
   ].map(pick).filter(Boolean);
   const location=[...new Set(cities)].join(', ');
+  const placeOfPerformance=[...new Set([
+    ...asArray(notice['place-of-performance']),
+    ...asArray(notice['place-of-performance-subdiv-proc']),
+    ...asArray(notice['place-of-performance-subdiv-lot']),
+    ...asArray(notice['place-of-performance-subdiv-part']),
+    ...asArray(notice['place-of-performance-country-proc']),
+    ...asArray(notice['place-of-performance-country-lot']),
+    ...asArray(notice['place-of-performance-country-part'])
+  ].map(pick).filter(Boolean))];
+  const buyerCity=pick(notice['buyer-city']);
   const publishedAt=dateValue(notice['publication-date']);
   const url='https://ted.europa.eu/en/notice/-/detail/'+encodeURIComponent(publicationNumber);
   return {
@@ -83,10 +114,14 @@ function normalize(notice){
     description:'',
     cpv:[...new Set(cpv)],
     valueCzk,
-    currency:currency||'Neuvedena',
+    estimatedValue,
+    estimatedCurrency:estimatedCurrency||'Neuvedena',
+    valueType:estimate?'estimated':'missing_or_ambiguous',
     deadline,
     deadlineVerification:deadline?'verified_from_search_result':'missing_in_search_result',
     location,
+    placeOfPerformance,
+    buyerCity,
     url,
     source:'TED – Tenders Electronic Daily',
     sourceLicense:'EU Publications Office – reuse with source attribution; check notice-specific rights',
