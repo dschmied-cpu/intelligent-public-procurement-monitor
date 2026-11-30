@@ -106,3 +106,43 @@ test('Hlídač tender detail exposes verified procurement document links', async
   await expect(dialog.getByRole('link', { name: 'Příloha č. 9 - Požadavky na elektronickou komunikaci Josephine' })).toHaveAttribute('href', 'https://profily.proebiz.com/tender/6337/attachments/download/48761');
   await expect(dialog).toContainText('1 z 10 evidovaných dokumentů');
 });
+
+test('TED live feed can be imported without mixing source IDs', async ({ page }) => {
+  await page.route('**/data/ted-tenders.json', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      schemaVersion: 1,
+      source: 'TED Search API v3',
+      sourceScope: 'ACTIVE – published TED notices',
+      fetchedAt: '2026-11-30T00:00:00.000Z',
+      count: 1,
+      reportedTotal: 1,
+      excludedExpiredCount: 0,
+      records: [{
+        id: 'ted-123456-2026',
+        title: 'TED E2E – Údržba veřejné zeleně',
+        authority: 'Město Tábor',
+        description: '',
+        cpv: ['77310000'],
+        valueCzk: 125000,
+        currency: 'CZK',
+        deadline: '2026-12-20',
+        deadlineVerification: 'verified_from_search_result',
+        location: 'Tábor',
+        url: 'https://ted.europa.eu/en/notice/-/detail/123456-2026',
+        source: 'TED – Tenders Electronic Daily',
+        status: 'Aktivní dle TED scope ACTIVE'
+      }]
+    })
+  }));
+  await openImport(page);
+  await page.getByRole('button', { name: 'Načíst evropské zakázky TED' }).click();
+  await expect(page.locator('#tedStatus')).toContainText('1 aktivních záznamů');
+  await page.locator('nav button[data-page="tenders"]').click();
+  const tender = page.getByRole('button', { name: 'TED E2E – Údržba veřejné zeleně', exact: true });
+  await expect(tender).toBeVisible();
+  await tender.click();
+  await expect(page.locator('#modal')).toContainText('TED – Tenders Electronic Daily');
+  await expect(page.locator('#modal').getByRole('link', { name: 'Otevřít původní zakázku' })).toHaveAttribute('href', 'https://ted.europa.eu/en/notice/-/detail/123456-2026');
+});
