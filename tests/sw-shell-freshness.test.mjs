@@ -76,11 +76,11 @@ const cacheText = async (worker, url) => worker.stores['ippm-shell-v6'].get(url)
 
 test('shell cache generation is v6 and activation removes only older IPPM caches', async () => {
   assert.match(source, /const CACHE = 'ippm-shell-v6'/);
-  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v6': new Map(), 'other-app': new Map() } });
+  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v5': new Map(), 'ippm-shell-v6': new Map(), 'other-app': new Map() } });
   let done;
   worker.handlers.activate({ waitUntil(value) { done = value; } });
   await done;
-  assert.deepEqual(worker.deleted, ['ippm-shell-v4']);
+  assert.deepEqual(worker.deleted, ['ippm-shell-v4', 'ippm-shell-v5']);
   assert.ok(worker.claimed());
 });
 
