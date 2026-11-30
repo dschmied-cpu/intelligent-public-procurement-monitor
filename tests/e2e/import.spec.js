@@ -471,7 +471,7 @@ test('iPhone-sized layout keeps the brand below the notch and navigation easy to
 test('switching tabs returns the view to the top while keeping the header sticky', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 900); });
   await page.getByRole('button', { name: 'Zakázky' }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('header.app-header')).toBeVisible();
