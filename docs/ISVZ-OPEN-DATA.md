@@ -87,3 +87,20 @@ Konektor lze připravit až po získání a ověření oficiálních podkladů:
 ## Dopad na současnou aplikaci
 
 Produkční zdroje zůstávají oddělené: Hlídač státu přes serverový MCP workflow a TED přes veřejné Search API. ISVZ zatím není zapojen do automatického sběru. To je záměrné bezpečnostní omezení, nikoli tvrzení, že data ISVZ nejsou veřejně dostupná.
+
+
+## Provozní ověření distribuce – 30. 11. 2026
+
+Oficiální roční archivy byly ověřeny jako veřejné distribuce v katalogových metadatech MMR. Samotné stažení z hostitele `isvz.nipez.cz` však zatím nebylo z prostředí GitHub Actions úspěšné:
+
+- Run [46354878685](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46354878685): první inspekční pokus skončil timeoutem při požadavku HEAD.
+- Run [46355896122](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46355896122): po úpravě inspektoru již HEAD není blokující; následné čtyři pokusy GET (timeout 120 sekund na pokus) skončily síťovým timeoutem.
+
+Tento výsledek prokazuje nedostupnost archivu z konkrétního běhového prostředí v daném čase, nikoli obecnou nedostupnost veřejného portálu ani chybu datového formátu. Obsah ZIP/JSON proto zůstává neověřený.
+
+### Provozní rozhodnutí
+
+- Inspekční workflow zůstává pouze ruční diagnostikou; není součástí produkčního sběru ani plánovaného nasazení.
+- Při timeoutu se nesmí vytvářet prázdný feed, měnit předchozí data ani automaticky přecházet na nedokumentované frontendové API.
+- Další pokus má smysl až po potvrzení dostupnosti distribuce správcem NIPEZ nebo po ověření jiného oficiálního způsobu stažení.
+- Jakmile bude archiv získán, nejprve se ověří ZIP inventář, JSON metadata, verze schématu, identifikátory a licence; teprve poté se navrhne produkční import.
