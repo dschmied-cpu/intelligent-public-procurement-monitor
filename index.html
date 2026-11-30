@@ -249,7 +249,7 @@ function print(){
  window.addEventListener('afterprint',cleanup);window.print();setTimeout(cleanup,60000);
 }
 function preview(){try{pending=parseImport($('#paste').value,'');if(!pending.length)throw Error('Nebyl rozpoznán žádný záznam.');$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<article class="card"><b>'+esc(x.title||x.name||'Bez názvu')+'</b><p>'+esc(x.authority||x.contracting_authority||'')+'</p></article>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba importu: '+e.message}}
-function mapIsvzRecord(raw){
+function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
  const vz=raw?.verejna_zakazka;if(!vz||typeof vz!=='object')return null;
  const parts=Array.isArray(vz.casti_verejne_zakazky)&&vz.casti_verejne_zakazky.length?vz.casti_verejne_zakazky:[null];
  const procedures=Array.isArray(vz.zadavaci_postupy)?vz.zadavaci_postupy:[];
@@ -284,7 +284,7 @@ function mapIsvzRecord(raw){
    estimatedValue:Number.isFinite(value)?value:null,estimatedCurrency:currency,
    valueType:Number.isFinite(value)?'estimated':'missing_or_ambiguous',
    deadline,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
-   source:'ISVZ Open Data · VZ-10-2026',
+   source:'ISVZ Open Data · '+String(archiveName).replace(/\.zip$/i,''),
    status:current?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
    archived:!current,seen:false
   });
@@ -310,15 +310,16 @@ async function readIsvzZip(file){
  worker.onmessage=async event=>{
   const msg=event.data||{};
   if(msg.type==='batch'){
-   const mapped=[];for(const raw of msg.records||[]){if(raw?.verejna_zakazka){mapped.push(...mapIsvzRecord(raw));}else collectJsonRecords(raw,mapped)}
+   const mapped=[];for(const raw of msg.records||[]){if(raw?.verejna_zakazka){mapped.push(...mapIsvzRecord(raw,file.name));}else collectJsonRecords(raw,mapped)}
    const result=upsertMany(mapped,false,indexes);totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;totals.matched=(totals.matched||0)+mapped.length;totals.parsed=msg.count||totals.parsed;
    if(status)status.textContent='Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' položek · '+(totals.added+totals.updated).toLocaleString('cs-CZ')+' importovaných';
   }else if(msg.type==='progress'){
    totals.parsed=msg.count||totals.parsed;
    if(status)status.textContent='Rozbaluji a čtu JSON · '+totals.parsed.toLocaleString('cs-CZ')+' záznamů';
   }else if(msg.type==='done'){
+   totals.parsed=msg.count||totals.parsed;
    if(bar)bar.style.width='100%';
-   if(!totals.added&&!totals.updated)await finish('V archivu '+msg.fileName+' bylo přečteno '+msg.count+' položek, ale nebyly rozpoznány žádné zakázky. Struktura archivu vyžaduje doplnění mapování.',true);
+   if(!totals.added&&!totals.updated)await finish('V archivu '+msg.fileName+' bylo přečteno '+msg.count+' položek, ale nebyly rozpoznány žádné zakázky. Archiv neobsahuje žádné části se sledovanými CPV kódy 7730, 7731, 7734 nebo 7721, případně neodpovídá očekávanému schématu ISVZ.',true);
    else await finish('Archiv '+msg.fileName+' byl zpracován. Rozbalená velikost JSON: '+(msg.uncompressedBytes/1024/1024).toFixed(1)+' MB.',false);
   }else if(msg.type==='error')await finish(msg.message,true);
  };
