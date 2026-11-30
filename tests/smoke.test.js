@@ -287,3 +287,25 @@ test('restricted TED procedures use their participation deadline when no offer d
  assert.equal(deadline({procedureType:'open',participationDeadline:'2026-12-03'}),'');
  assert.equal(deadline({procedureType:'restricted',deadline:'2026-12-10',participationDeadline:'2026-12-03'}),'2026-12-10');
 });
+
+
+test('iPhone header respects safe area and displays signature with live counters',()=>{
+ assert.match(html,/class="app-header"/);
+ assert.match(html,/by Schmied Dominik/);
+ assert.match(html,/Evidence: '\+total/);
+ assert.match(html,/Aktivní: '\+active\.length/);
+ assert.match(html,/Nové: '\+fresh/);
+ assert.match(html,/Archiv: '\+archived/);
+ assert.match(html,/padding:calc\(13px \+ env\(safe-area-inset-top\)\)/);
+ assert.match(html,/\.app-header\{position:sticky;top:0/);
+ assert.match(html,/\.signature\{font-family:Georgia/);
+ assert.match(html,/\.tabs button\{min-width:0;min-height:50px/);
+ assert.match(html,/window\.scrollTo\(0,0\)/);
+});
+test('print export isolates the tender report and restores the application after printing',()=>{
+ assert.match(html,/body\.printing>\*:not\(#printRoot\)\{display:none!important\}/);
+ assert.match(html,/body\.printing>#printRoot\{display:block!important/);
+ assert.match(html,/root\.setAttribute\('aria-hidden','false'\);document\.body\.classList\.add\('printing'\)/);
+ assert.match(html,/requestAnimationFrame\(\(\)=>window\.print\(\)\)/);
+ assert.match(html,/document\.body\.classList\.remove\('printing'\)/);
+});

@@ -441,3 +441,38 @@ test('expired deadlines are automatically archived while missing deadlines remai
   await expect(page.getByRole('button', { name: 'E2E – zakázka po lhůtě', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'E2E – zakázka bez termínu', exact: true })).toHaveCount(0);
 });
+
+
+test('iPhone-sized layout keeps the brand below the notch and navigation easy to tap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const header = page.locator('header.app-header');
+  await expect(header).toContainText('by Schmied Dominik');
+  const layout = await page.evaluate(() => {
+    const header = document.querySelector('header.app-header');
+    const title = header.querySelector('h1');
+    const tabs = [...document.querySelectorAll('.tabs button')];
+    const status = document.querySelector('#status');
+    return {
+      headerTop: header.getBoundingClientRect().top,
+      titleTop: title.getBoundingClientRect().top,
+      safeAreaPadding: getComputedStyle(header).paddingTop,
+      tabHeights: tabs.map(tab => tab.getBoundingClientRect().height),
+      statusText: status.textContent
+    };
+  });
+  expect(layout.headerTop).toBe(0);
+  expect(layout.titleTop).toBeGreaterThan(0);
+  expect(layout.safeAreaPadding).toMatch(/px/);
+  expect(layout.tabHeights.every(height => height >= 50)).toBeTruthy();
+  expect(layout.statusText).toMatch(/Evidence:.*Aktivní:.*Nové:.*Archiv:/);
+});
+
+test('switching tabs returns the view to the top while keeping the header sticky', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 900); });
+  await page.getByRole('button', { name: 'Zakázky' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator('header.app-header')).toBeVisible();
+});

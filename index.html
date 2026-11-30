@@ -98,10 +98,36 @@ body[data-theme=dark] button.primary,
 body[data-theme=dark] .button.primary{background:linear-gradient(135deg,#17683f,#218553);border-color:#287c50;color:#fff}
 body[data-theme=dark] button.primary:hover,
 body[data-theme=dark] .button.primary:hover{background:#125b39;border-color:#398b5c}
+/* iPhone safe-area, fixed navigation and accessible touch targets */
+.app-header{position:sticky;top:0;z-index:20;padding:calc(13px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 13px;background:linear-gradient(112deg,#123c2b 0%,#176143 58%,#20815a 100%);box-shadow:0 8px 26px rgba(15,55,36,.18);isolation:isolate}
+.app-header .brandline{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.app-header h1{font-size:clamp(1.05rem,4.6vw,1.28rem);line-height:1.25;font-weight:780;letter-spacing:-.035em;margin:0}
+.app-header .signature{font-family:Georgia,"Times New Roman",serif;font-size:.94rem;font-style:italic;letter-spacing:.025em;color:#d5eadb;white-space:nowrap}
+.app-header .meta{font-size:.72rem;line-height:1.45;overflow-wrap:anywhere}
+.app-header #status{margin-top:5px;font-variant-numeric:tabular-nums}
+.app-header #notice{margin-top:2px}
+.tabs{min-height:calc(64px + env(safe-area-inset-bottom));padding:6px 5px calc(7px + env(safe-area-inset-bottom));gap:4px;align-items:stretch}
+.tabs button{min-width:0;min-height:50px;flex:1 1 0;padding:7px 3px;font-size:clamp(.68rem,2.7vw,.76rem);line-height:1.2;white-space:normal;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.button:focus-visible{outline:3px solid rgba(34,139,89,.35);outline-offset:2px}
+#app{scroll-margin-top:12px}
+@media(max-width:600px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .app-header{padding-right:max(14px,env(safe-area-inset-right));padding-left:max(14px,env(safe-area-inset-left))}
+ .app-header .brandline{gap:7px}
+ .app-header .signature{font-size:.88rem}
+ .tabs{min-height:calc(66px + env(safe-area-inset-bottom))}
+ .tabs button{min-height:52px;font-size:.7rem;padding:8px 2px}
+}
+@media print{
+ body.printing>*:not(#printRoot){display:none!important}
+ body.printing>#printRoot{display:block!important;position:static!important;visibility:visible!important;height:auto!important;overflow:visible!important}
+ #printRoot[aria-hidden="false"]{display:block!important}
+}
 </style>
 </head>
 <body data-theme="auto">
-<header><h1>🌿 IPPM · Veřejné zakázky</h1><div class="meta" id="status">Načítám místní databázi…</div><div class="meta" id="notice"></div></header>
+<header class="app-header"><div class="brandline"><h1>IPPM · Veřejné zakázky</h1><span class="signature">by Schmied Dominik</span></div><div class="meta" id="status" aria-live="polite">Načítám místní databázi…</div><div class="meta" id="notice"></div></header>
 <main class="wrap" id="app" aria-live="polite"></main>
 <nav class="tabs" aria-label="Hlavní navigace">
 <button data-page="overview" aria-current="page">Přehled</button><button data-page="tenders">Zakázky</button><button data-page="new">Nové</button><button data-page="archive">Archiv</button><button data-page="data">Import</button><button data-page="settings">Nastavení</button>
@@ -140,8 +166,8 @@ const log=(type,message)=>{db.events.unshift({at:new Date().toISOString(),type,m
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('ippm-local',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function persist(){try{const d=await openDB();await new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(db,'database');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});d.close();storage='IndexedDB'}catch(e){try{localStorage.setItem('ippm_database',JSON.stringify(db));storage='localStorage'}catch(x){storage='pouze paměť';$('#notice').textContent='Upozornění: data nelze trvale uložit. Ihned exportujte zálohu JSON.'}}updateStatus()}
 async function boot(){try{const d=await openDB();const v=await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get('database');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});d.close();if(v)db={...fresh(),...v};storage='IndexedDB'}catch(e){try{const v=localStorage.getItem('ippm_database');if(v)db={...fresh(),...JSON.parse(v)};storage='localStorage'}catch(x){storage='pouze paměť'}}if(!db.settings)db.settings=JSON.parse(JSON.stringify(DEFAULTS));db.settings={...DEFAULTS,...db.settings};db.settings.nenUrl=safeUrl(db.settings.nenUrl);db.settings.hlidarUrl=safeUrl(db.settings.hlidarUrl);document.body.dataset.theme=db.settings.theme||'auto';if(autoArchiveExpired())await persist();render();updateStatus();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}
-function updateStatus(){$('#status').textContent='Uložení: '+storage+' · '+db.tenders.length+' zakázek · '+db.tenders.filter(t=>!t.seen&&!t.archived).length+' nových · '+(navigator.onLine?'online':'offline');if(location.protocol==='file:')$('#notice').textContent='Soubor je otevřen lokálně. Pro instalaci a offline režim použijte HTTPS hosting.'}
-function setPage(p){page=p;$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===p?'page':'false'));render()}
+function updateStatus(){const total=db.tenders.length,active=db.tenders.filter(t=>!t.archived),fresh=active.filter(t=>!t.seen).length,archived=total-active.length;$('#status').textContent='Evidence: '+total+' · Aktivní: '+active.length+' · Nové: '+fresh+' · Archiv: '+archived+' · '+(navigator.onLine?'online':'offline');if(location.protocol==='file:')$('#notice').textContent='Soubor je otevřen lokálně. Pro instalaci a offline režim použijte HTTPS hosting.'}
+function setPage(p){page=p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===p?'page':'false'));render();window.scrollTo(0,0)}
 function effectiveTenderDeadline(t){const procedure=fieldKey(t.procedureType||'');return t.deadline||(['uzsirizeni','restricted'].includes(procedure)?t.participationDeadline:'')||''}
 function urgency(t){const cutoff=effectiveTenderDeadline(t);if(!cutoff)return 0;const d=new Date(cutoff+'T23:59:59');if(Number.isNaN(d.getTime()))return 0;const days=Math.ceil((d-Date.now())/86400000);return days<0?5:days<=3?4:days<=7?3:days<=14?2:1}
 function autoArchiveExpired(now=new Date()){let archived=0,repaired=0;for(const t of db.tenders){const cutoff=effectiveTenderDeadline(t);if(t.archived){if(t.archiveReason==='deadline_expired'&&t.status!=='Po termínu'){t.status='Po termínu';repaired++}continue}if(!/^\d{4}-\d{2}-\d{2}$/.test(cutoff)||t.manualRestoredDeadline===cutoff)continue;const end=new Date(cutoff+'T23:59:59');if(!Number.isNaN(end.getTime())&&end<now){t.archived=true;t.archiveReason='deadline_expired';t.archivedAt=now.toISOString();t.status='Po termínu';archived++}}if(archived||repaired)log('archive','Automaticky archivováno '+archived+' a opraven stav '+repaired+' zakázek po uplynutí lhůty.');return archived+repaired>0}
@@ -326,9 +352,13 @@ function ics(){const events=db.tenders.filter(t=>/^\d{4}-\d{2}-\d{2}$/.test(effe
 function print(){
  const root=$('#printRoot');
  const rows=db.tenders.filter(t=>!t.archived).slice().sort((a,b)=>(effectiveTenderDeadline(a)||'9999').localeCompare(effectiveTenderDeadline(b)||'9999'));
+ if(!rows.length){alert('V evidenci nejsou žádné aktivní zakázky k tisku.');return}
  root.innerHTML='<h1>IPPM · Přehled veřejných zakázek</h1><p class="print-meta">Vygenerováno '+esc(new Date().toLocaleString('cs-CZ'))+' · '+rows.length+' aktivních záznamů</p>'+rows.map(t=>'<article class="print-item"><h2>'+esc(t.title)+'</h2><p><b>Zadavatel:</b> '+esc(t.authority||'Neuveden')+' · <b>Hodnota:</b> '+esc(tenderValueText(t))+'</p><p><b>Lhůta nabídky:</b> '+esc(t.deadline?date(t.deadline):'Neuvedena')+(t.participationDeadline?' · <b>Žádost o účast:</b> '+esc(date(t.participationDeadline)):'')+'</p><p><b>Lokalita:</b> '+esc(tenderLocationText(t)||'Neuvedena')+' · <b>CPV:</b> '+esc((t.cpv||[]).join(', ')||'Neuvedeno')+'</p>'+(t.description?'<p>'+esc(t.description)+'</p>':'')+'<p><b>Zdroj:</b> '+esc(t.source||'Neuveden')+(t.url?' · <a href="'+esc(safeUrl(t.url))+'">'+esc(t.url)+'</a>':'')+'</p></article>').join('');
- const cleanup=()=>{root.innerHTML='';window.removeEventListener('afterprint',cleanup)};
- window.addEventListener('afterprint',cleanup);window.print();setTimeout(cleanup,60000);
+ root.setAttribute('aria-hidden','false');document.body.classList.add('printing');
+ const cleanup=()=>{document.body.classList.remove('printing');root.setAttribute('aria-hidden','true');window.removeEventListener('afterprint',cleanup)};
+ window.addEventListener('afterprint',cleanup);
+ requestAnimationFrame(()=>window.print());
+ setTimeout(cleanup,60000);
 }
 function preview(){try{pending=parseImport($('#paste').value,'');if(!pending.length)throw Error('Nebyl rozpoznán žádný záznam.');$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<article class="card"><b>'+esc(x.title||x.name||'Bez názvu')+'</b><p>'+esc(x.authority||x.contracting_authority||'')+'</p></article>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba importu: '+e.message}}
 function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
