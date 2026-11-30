@@ -300,7 +300,7 @@ test('iPhone header respects safe area and displays signature with live counters
  assert.match(html,/\.app-header\{position:sticky;top:0/);
  assert.match(html,/\.signature\{font-family:Georgia/);
  assert.match(html,/\.tabs button\{min-width:0;min-height:50px/);
- assert.match(html,/window\.scrollTo\(0,0\)/);
+  assert.doesNotMatch(html,/window\.scrollTo\(0,0\)/);
 });
 test('print export isolates the tender report and restores the application after printing',()=>{
  assert.match(html,/body\.printing>\*:not\(#printRoot\)\{display:none!important\}/);
