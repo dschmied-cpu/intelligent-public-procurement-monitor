@@ -343,6 +343,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await page.locator('nav button[data-page="tenders"]').click();
   await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Zeleň – žádosti o účast' })).toBeVisible();
+  await expect(page.locator('#app')).toContainText('Žádosti o účast do 3. 12. 2026');
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
   await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
