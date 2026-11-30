@@ -48,7 +48,7 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 
 ## Živé zakázky z Hlídače státu
-- GitHub Actions workflow `.github/workflows/hlidac-live-monitoring.yml` běží v pondělí, středu a pátek v 05:17 UTC a lze jej spustit ručně.
+- GitHub Actions workflow `.github/workflows/hlidac-live-monitoring.yml` běží jednou týdně v neděli v 05:17 UTC a lze jej spustit ručně. Frekvence je záměrně snížená kvůli limitu bezplatného API; při vyčerpání kvóty se běh označí jako neúspěšný a poslední platný feed se zachová.
 - Tajný klíč je čten pouze z GitHub Actions secret `HLIDAC_STATU_API_TOKEN`; nikdy se neposílá do prohlížeče ani neukládá do repozitáře.
 - Jeden běh prohledá nejvýše 3 stránky po 50 výsledcích (max. 150 záznamů). Další stránky načítá podle `total_Found_Results`, pouze v rámci nastaveného limitu. Pokud API oznámí více výsledků, než limit dovoluje, běh skončí chybou a předchozí feed zůstane zachován; neúplná data se nevydávají za kompletní. Plán 3× týdně znamená nejvýše přibližně 42 vyhledávacích požadavků za měsíc při maximálním zaplnění všech tří stránek; skutečný počet bývá nižší, protože další stránky se volají jen při potřebě. Ruční běh má bezpečný výchozí limit 1 stránka; lze jej zvýšit na 2 nebo 3. Každý požadavek spotřebovává kvótu účtu.
 - Výstup se publikuje do `data/live-tenders.json` a workflow jej commitne do `main`, pouze pokud se obsah změnil. GitHub Pages pak publikuje aktualizovaný feed.
@@ -64,7 +64,7 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 ## Evropské zakázky z TED
 - Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
-- Workflow `.github/workflows/ted-live-monitoring.yml` běží v úterý, čtvrtek a sobotu v 05:41 UTC; ruční běh má výchozí limit 3 stránky a lze jej snížit na 1 nebo 2. Každá stránka má až 250 oznámení (oficiální maximum TED Search API v3).
+- Workflow `.github/workflows/ted-live-monitoring.yml` běží denně v 06:41 UTC; ruční běh má výchozí limit 3 stránky a lze jej snížit na 1 nebo 2. Každá stránka má až 250 oznámení (oficiální maximum TED Search API v3).
 - Dotaz omezuje zadavatele na Česko (`buyer-country=CZE`), CPV prefixy 7730, 7731, 7734 a 7721, posledních 180 dní a rozsah `ACTIVE`. Používají se pouze nejnovější verze oznámení.
 - Výsledek se ukládá odděleně do `data/ted-tenders.json`; při chybě API, neúplné stránkované odpovědi nebo překročení limitu se předchozí feed nepřepíše. ID začínají `ted-`, aby se oddělila od Hlídače státu.
 - V aplikaci otevřete Import → Živé zakázky · TED (EU) → Načíst evropské zakázky TED. Import do lokální evidence je výslovný a zachovává stav viděno/archivováno.
@@ -76,3 +76,9 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 ## Geografické kódy TED
 - Kódy NUTS 3 v poli `placeOfPerformance` se v uživatelském rozhraní převádějí na oficiální názvy českých krajů (např. `CZ031` → Jihočeský kraj). Jde o úroveň kraje, nikoli obec nebo přesnou adresu. Přímý údaj `location` má přednost; neznámé české územní kódy se zobrazí jako kódy, nikoli jako odhadnutá lokalita. Číselník: https://docs.ted.europa.eu/eforms/1.15/reference/code-lists/nuts-cze-lvl3.html.
+
+## Zdraví a aktuálnost datových zdrojů
+- `data/monitoring-status.json` eviduje poslední pokus, poslední úspěšné načtení, počet záznamů a stav každého automatického zdroje.
+- Každý běh Hlídače a TED aktualizuje stav zdroje i při chybě; chyba ani vyčerpaná kvóta nesmí přepsat poslední platný datový feed.
+- V aplikaci je stav zobrazen v Import zakázek → Stav datového monitoringu. Stav se vyhodnocuje podle stáří dat: Hlídač 8 dní, TED 48 hodin.
+- ISVZ je výslovně označen jako ruční import. Automatické stahování měsíčního archivu se nezapne, dokud nebude ověřeno spolehlivé stažení oficiální distribuce z prostředí GitHub Actions a validace jejího obsahu. Není dovoleno nahrazovat Open Data scrapingem neveřejných nebo nepovolených API.
