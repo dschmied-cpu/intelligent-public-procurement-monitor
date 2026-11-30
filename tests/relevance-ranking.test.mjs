@@ -1,0 +1,36 @@
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+function extractFunction(source, name) {
+  const marker = `function ${name}(`;
+  const start = source.indexOf(marker);
+  assert.notEqual(start, -1, `missing ${name} function`);
+  const open = source.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < source.length; i++) {
+    if (source[i] === '{') depth++;
+    if (source[i] === '}') {
+      depth--;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  throw new Error(`unterminated ${name} function`);
+}
+
+test('broad CPV-only TED matches rank below tenders with direct green-maintenance relevance', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const source = extractFunction(html, 'score');
+  const settings = {
+    cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
+    keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
+    negative: [], minValue: 50000, maxValue: 50000000, regions: []
+  };
+  const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99
+  );
+  const construction = score({ title:'Stavební práce – rekonstrukce školy', description:'', cpv:['45000000','77300000'], authority:'Město', url:'https://example.test', valueCzk:null, deadline:'' });
+  const mowing = score({ title:'Kosení travních porostů podél komunikací', description:'Údržba travních porostů a příkopů', cpv:['77314000'], authority:'Správa silnic', url:'https://example.test', valueCzk:null, deadline:'' });
+  assert.ok(mowing > construction, `expected green-maintenance tender (${mowing}) to outrank broad CPV-only match (${construction})`);
+});
