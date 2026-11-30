@@ -55,7 +55,7 @@ for (const target of targets) {
       }
     }
     if (target.kind === 'worker' &&
-        (!body.includes('ippm-shell-v5') || !body.includes("addEventListener('fetch'"))) {
+        (!body.includes('ippm-shell-v6') || !body.includes("addEventListener('fetch'"))) {
       throw new Error('Production service worker is missing expected runtime handlers.');
     }
     if (target.kind === 'svg' &&
