@@ -4,7 +4,9 @@ import { PAGE_SIZE, resolvePageCount } from './tender-pagination.mjs';
 
 const ENDPOINT = 'https://mcp.api.hlidacstatu.cz';
 const OUTPUT = process.env.IPPM_OUTPUT || 'data/live-tenders.json';
-const CPV_CODES = ['77310000-6','77300000-3','77340000-5','77211600-8','77314000-4','77312000-0','77211400-6','77211500-5'];
+// Hlídač matches CPV prefixes with startsWith; use category prefixes (without check digits)
+// so subordinate codes are included. The API combines array entries with OR.
+const CPV_CODES = ['7730','7731','7734','7721'];
 const publishedFromDate = (() => { const date = new Date(); date.setUTCDate(date.getUTCDate() - 180); return date.toISOString().slice(0,10); })();
 const token = process.env.HLIDAC_STATU_API_TOKEN;
 const maxPages = Number.parseInt(process.env.IPP_MAX_PAGES || '3', 10);
