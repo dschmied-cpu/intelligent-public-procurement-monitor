@@ -148,6 +148,44 @@ test('TED live feed can be imported without mixing source IDs', async ({ page })
 });
 
 
+test('TED cached offline feed is clearly labelled as stale cached data', async ({ page }) => {
+  await page.route('**/data/ted-tenders.json', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    headers: { 'X-IPPM-Offline': 'cached' },
+    body: JSON.stringify({
+      schemaVersion: 1,
+      source: 'TED Search API v3',
+      sourceScope: 'ACTIVE – published TED notices',
+      fetchedAt: '2026-11-30T00:00:00.000Z',
+      count: 1,
+      reportedTotal: 1,
+      excludedExpiredCount: 0,
+      records: [{
+        id: 'ted-offline-123',
+        title: 'TED offline cache – údržba zeleně',
+        authority: 'Město Tábor',
+        cpv: ['77310000'],
+        valueCzk: null,
+        estimatedValue: null,
+        valueType: 'missing_or_ambiguous',
+        deadline: '',
+        deadlineVerification: 'missing_in_search_result',
+        location: '',
+        placeOfPerformance: [],
+        url: 'https://ted.europa.eu/en/notice/-/detail/offline-123',
+        source: 'TED – Tenders Electronic Daily',
+        status: 'Aktivní dle TED scope ACTIVE'
+      }]
+    })
+  }));
+  await openImport(page);
+  await page.getByRole('button', { name: 'Načíst evropské zakázky TED' }).click();
+  await expect(page.locator('#tedStatus')).toContainText('OFFLINE · poslední uložený TED feed z');
+  await expect(page.locator('#tedStatus')).not.toContainText('TED aktualizováno');
+});
+
+
 test('restored backup cannot inject javascript URLs into external source links', async ({ page }) => {
   await openImport(page);
   page.on('dialog', dialog => dialog.accept());
