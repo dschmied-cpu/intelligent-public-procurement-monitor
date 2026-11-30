@@ -236,7 +236,7 @@ function safeDownload(name,content,type){const b=new Blob([content],{type:type||
 function backup(){const out={...db,exportedAt:new Date().toISOString()};safeDownload('ippm-zaloha-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(out,null,2),'application/json');db.lastBackup=new Date().toISOString();log('backup','Vytvořena JSON záloha');persist()}
 function csv(){
  const cols=[['title','Název zakázky'],['authority','Zadavatel'],['description','Popis'],['valueCzk','Hodnota v Kč'],['estimatedValue','Předpokládaná hodnota (zdrojová)'],['estimatedCurrency','Měna'],['deadline','Lhůta pro nabídku'],['participationDeadline','Lhůta pro žádost o účast'],['procedureType','Typ řízení'],['procedureStatus','Stav řízení'],['location','Lokalita'],['cpv','CPV'],['sourceId','ID ISVZ'],['url','Odkaz na zakázku'],['source','Zdroj'],['status','Stav ověření']];
- const cleanText=v=>String(v??'').normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/[\r\n\t]+/g,' ').replace(/[\u00A0\u202F ]+/g,' ').trim();
+ const cleanText=v=>String(v??'').normalize('NFC').replace(/[\u200B-\u200D\uFEFF]/g,'').replace(/\s+/g,' ').trim();
  const safeCell=v=>{let value=cleanText(v);if(/^[\s]*[=+@\-]/.test(value))value="'"+value;return '"'+value.replace(/"/g,'""')+'"';};
  const rows=['sep=;',cols.map(([,label])=>safeCell(label)).join(';'),...db.tenders.map(t=>cols.map(([key])=>safeCell(key==='cpv'?(t.cpv||[]).join(', '):t[key])).join(';'))];
  safeDownload('ippm-zakazky-'+new Date().toISOString().slice(0,10)+'.csv','\uFEFF'+rows.join('\r\n'),'text/csv;charset=utf-8');
