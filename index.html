@@ -253,8 +253,8 @@ async function readIsvzZip(file){
  const finish=async(message,isError=false)=>{
   if(settled)return;settled=true;worker.terminate();
   if(totals.added+totals.updated>0){log('isvz-import','ISVZ: '+totals.added+' nových, '+totals.updated+' aktualizovaných; '+totals.duplicates+' duplicit.');await persist()}
-  target.innerHTML='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed+' položek · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
-  render();
+  const resultHtml='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed+' položek · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
+  render();const resultTarget=$('#preview');if(resultTarget)resultTarget.innerHTML=resultHtml;
  };
  worker.onmessage=async event=>{
   const msg=event.data||{};
