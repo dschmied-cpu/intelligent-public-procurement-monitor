@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 const ENDPOINT = 'https://mcp.api.hlidacstatu.cz';
 const OUTPUT = process.env.IPPM_OUTPUT || 'data/live-tenders.json';
 const CPV_CODES = ['77310000-6','77300000-3','77340000-5','77211600-8','77314000-4','77312000-0','77211400-6','77211500-5'];
+const publishedFromDate = (() => { const date = new Date(); date.setUTCDate(date.getUTCDate() - 180); return date.toISOString().slice(0,10); })();
 const token = process.env.HLIDAC_STATU_API_TOKEN;
 if (!token) throw new Error('Chybí GitHub Actions secret HLIDAC_STATU_API_TOKEN.');
 
@@ -116,8 +117,10 @@ function normalize(row) {
   const priceRaw = get(row, ['FinalPriceWithoutVAT','FinalPrice','EstimatedPriceWithoutVAT','EstimatedPrice','ValueWithoutVAT','Price','Cena','Final_Value_Without_VAT','Estimated_Value_Without_VAT','Final_Value','Estimated_Value']);
   const price = /^(CZK|Kc|Kč)?$/i.test(currency) ? asNumber(priceRaw) : null;
   const idValue = asText(get(row, ['ID','Id','TenderID','TenderId','Public_Tender_Id','SystemNumber','EvidencniCislo']));
-  const title = asText(get(row, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky']));
+  const title = asText(get(row, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky','Tender_Name']));
   if (!title) return null;
+  const deadline = asDate(get(row, ['Bid_Deadline','BidDeadline','SubmissionDeadline','Deadline','LhutaProPodani','DateOfSubmission']));
+  const tenderState = asText(get(row, ['Status','State','Stav','Tender_State']));
   return {
     id: idValue ? `hlidac-${idValue}` : `hlidac-${Buffer.from(sourceUrl).toString('base64url').slice(0,32)}`,
     title,
@@ -126,12 +129,13 @@ function normalize(row) {
     cpv,
     valueCzk: price,
     currency: currency || 'Neuvedena',
-    deadline: asDate(get(row, ['Bid_Deadline','BidDeadline','SubmissionDeadline','Deadline','LhutaProPodani','DateOfSubmission'])),
+    deadline,
+    deadlineVerification: deadline ? 'verified_from_search_result' : 'missing_in_search_result',
     location: asText(get(row, ['PlaceOfPerformance','Location','Region','MistoPlneni','Place','Place_Of_Performance','PlaceOfPerformanceName'])),
     url: sourceUrl,
     source: 'Hlídač státu',
     sourceLicense: 'CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)',
-    status: asText(get(row, ['Status','State','Stav','Tender_State'])) || 'Otevřená dle filtru API',
+    status: deadline ? (tenderState || 'Otevřená dle filtru API') : `${tenderState || 'Otevřená dle filtru API'} – termín podání neověřen`,
     publishedAt: asDate(get(row, ['DateAdded','Published','PublicationDate','DatePublished','Published_On'])),
     fetchedAt: new Date().toISOString()
   };
@@ -153,6 +157,7 @@ const called = await rpc({
     name:'search_public_tenders',
     arguments:{
       cpv_codes:CPV_CODES,
+      published_from_date:publishedFromDate,
       open_tenders_only:true,
       number_of_results:50,
       page:1,
@@ -194,7 +199,7 @@ const output = {
   source:'Hlídač státu MCP',
   license:'CC BY 4.0 unless a record states otherwise',
   fetchedAt:new Date().toISOString(),
-  query:{cpvCodes:CPV_CODES,openTendersOnly:true,page:1,pageSize:50},
+  query:{cpvCodes:CPV_CODES,publishedFromDate,openTendersOnly:true,page:1,pageSize:50},
   count:unique.length,
   reportedTotal:reportedTotal ?? rows.length,
   excludedExpiredCount:expired.length,
