@@ -201,7 +201,7 @@ async function searchPage(page) {
       console.warn(`::warning::${message}`);
       console.warn(message);
       if (process.env.GITHUB_OUTPUT) {
-        await appendFile(process.env.GITHUB_OUTPUT, 'failure_reason=quota_exhausted\\n', 'utf8');
+        await appendFile(process.env.GITHUB_OUTPUT, 'failure_reason=quota_exhausted\n', 'utf8');
       }
       return { unavailable: true, rows: [], total: null };
     }
