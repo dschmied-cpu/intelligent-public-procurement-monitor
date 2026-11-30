@@ -41,7 +41,7 @@ jobs:
           IPP_MAX_PAGES: ${{ inputs.max_pages || '3' }}
         run: node scripts/fetch-hlidac-tenders.mjs
       - name: Publikovat změněná data
-        if: steps.fetch.outcome == 'success'
+        if: steps.fetch.outcome == 'success' && github.ref == 'refs/heads/main'
         run: |
           git add data/live-tenders.json
           if git diff --cached --quiet -- data/live-tenders.json; then
