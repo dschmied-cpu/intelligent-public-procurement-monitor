@@ -12,4 +12,24 @@ test('import safety limits and XML entity protection exist',()=>{assert.match(ht
 test('exports and local-only data model exist',()=>{for(const token of ['function backup','function csv','function ics','indexedDB.open'])assert.ok(html.includes(token),token)});
 test('NEN automation is constrained to machine-readable sources',()=>{assert.match(readme,/ISVZ/);assert.match(readme,/XML/);assert.match(readme,/iOS Safari/);assert.doesNotMatch(html,/AbortSignal/)});
 test('user content is escaped and app JavaScript parses',()=>{assert.match(html,/const esc=/);const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1])});
+test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
+ const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ assert.ok(policy,'CSP meta policy must exist');
+ for(const directive of [
+  "default-src 'none'",
+  "script-src 'unsafe-inline'",
+  "style-src 'unsafe-inline'",
+  "img-src data:",
+  "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "object-src 'none'"
+ ]) assert.ok(policy.includes(directive),directive);
+});
+test('PWA manifest and service worker registration are present',()=>{
+ assert.match(html,/manifest\.webmanifest/);
+ assert.match(html,/serviceWorker\.register/);
+});
 test('one-file application stays below 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
