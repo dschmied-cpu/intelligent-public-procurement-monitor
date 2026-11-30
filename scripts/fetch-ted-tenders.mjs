@@ -75,17 +75,15 @@ function normalize(notice){
     {value:notice['estimated-value-part'],currency:notice['estimated-value-cur-part']},
     {value:notice['estimated-value-lot'],currency:notice['estimated-value-cur-lot']}
   ];
-  let estimatePairs=[];
+  let estimate=null;
   for(const group of estimateGroups){
-    const values=asArray(group.value).map(numberValue).filter(v=>v!=null);
-    const currencies=asArray(group.currency).map(pick).filter(Boolean);
-    if(values.length&&currencies.length){
-      if(values.length===currencies.length) estimatePairs.push(...values.map((value,i)=>({value,currency:currencies[i].toUpperCase()})));
-      else if(values.length===1&&currencies.length===1) estimatePairs.push({value:values[0],currency:currencies[0].toUpperCase()});
+    const values=[...new Set(asArray(group.value).map(numberValue).filter(v=>v!=null))];
+    const currencies=[...new Set(asArray(group.currency).map(pick).filter(Boolean).map(v=>v.toUpperCase()))];
+    if(values.length===1&&currencies.length===1){
+      estimate={value:values[0],currency:currencies[0]};
+      break;
     }
   }
-  const uniqueEstimatePairs=[...new Map(estimatePairs.map(x=>[x.value+'|'+x.currency,x])).values()];
-  const estimate=uniqueEstimatePairs.length===1?uniqueEstimatePairs[0]:null;
   const estimatedValue=estimate?.value??null;
   const estimatedCurrency=estimate?.currency||'';
   const valueCzk=estimatedCurrency==='CZK'?estimatedValue:null;
