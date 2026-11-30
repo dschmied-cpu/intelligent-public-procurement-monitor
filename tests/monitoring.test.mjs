@@ -56,3 +56,15 @@ test('Hlídač live import does not call the quota-limited detail endpoint', asy
   assert.doesNotMatch(fetcher, /include_documents_content/);
   assert.match(fetcher, /Detail endpoint consumes the limited paid-database quota/);
 });
+
+test('Hlídač paid-database quota exhaustion is a safe skip, not a feed overwrite', async () => {
+  const { isQuotaExhaustion } = await import('../scripts/hlidac-errors.mjs');
+  assert.equal(isQuotaExhaustion('Zkušební limit 50 dotazů na placené databáze je vyčerpaný.'), true);
+  assert.equal(isQuotaExhaustion('Trial limit has been exhausted.'), true);
+  assert.equal(isQuotaExhaustion('Invalid CPV filter'), false);
+  assert.equal(isQuotaExhaustion('MCP server unavailable'), false);
+  const fetcher = await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs', import.meta.url), 'utf8');
+  assert.match(fetcher, /if \(firstPage\.unavailable\)/);
+  assert.match(fetcher, /process\.exit\(0\)/);
+  assert.match(fetcher, /data\/live-tenders\.json zůstávají beze změny/);
+});
