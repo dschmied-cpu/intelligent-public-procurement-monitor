@@ -41,20 +41,30 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(data): refresh TED procurement notices"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3; do
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              sleep $((attempt * 2))
+              continue
+            fi
+            if git push; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Nepodařilo se bezpečně publikovat změny po třech pokusech." >&2
+          exit 1
       - name: Zaznamenat stav zdroje
         if: always()
         env:
           IPP_MONITOR_SOURCE: ted
           IPP_MONITOR_OUTCOME: ${{ steps.fetch.outcome }}
-          IPP_MONITOR_ATTEMPTED_AT: ${{ github.run_started_at }}
           IPP_MONITOR_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/update-monitoring-status.mjs
       - name: Publikovat stav monitoringu
         if: always() && github.ref == 'refs/heads/main'
         run: |
-          git add data/monitoring-status.json
+          git add data/monitoring-status-ted.json
           if git diff --cached --quiet -- data/monitoring-status.json; then
             echo "Stav monitoringu se nezměnil."
             exit 0
@@ -62,5 +72,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(monitoring): update TED source health"
-          git pull --rebase origin main
-          git push
+          for attempt in 1 2 3; do
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              sleep $((attempt * 2))
+              continue
+            fi
+            if git push; then
+              exit 0
+            fi
+            sleep $((attempt * 2))
+          done
+          echo "Nepodařilo se bezpečně publikovat změny po třech pokusech." >&2
+          exit 1
