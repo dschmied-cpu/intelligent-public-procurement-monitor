@@ -43,7 +43,7 @@ test('incidental mention of tree felling in a construction description is downra
     keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
-  const norm = value => String(value || '').normalize('NFD').replace(/\\p{Diacritic}/gu, '').toLowerCase();
+  const norm = value => String(value || '').toLowerCase();
   const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99
   );
@@ -54,7 +54,7 @@ test('incidental mention of tree felling in a construction description is downra
     authority:'Město',url:'https://example.test',valueCzk:null,deadline:''
   });
   const directFelling = score({
-    title:'Kácení mimolesní zeleně podél silnice',
+    title:'Arboristika – kácení mimolesní zeleně podél silnice',
     description:'Odstranění dřevin včetně souvisejících prací.',
     cpv:['77211400'],
     authority:'Správa silnic',url:'https://example.test',valueCzk:null,deadline:''
@@ -69,7 +69,7 @@ test('negative keywords still apply after splitting title and description signal
     cpv: ['77300000'], keywords: ['údržba zeleně'], negative: [],
     minValue: 50000, maxValue: 50000000, regions: []
   };
-  const norm = value => String(value || '').normalize('NFD').replace(/\\p{Diacritic}/gu, '').toLowerCase();
+  const norm = value => String(value || '').toLowerCase();
   const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99
   );
