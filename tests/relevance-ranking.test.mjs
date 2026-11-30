@@ -43,7 +43,7 @@ test('incidental mention of tree felling in a construction description is downra
     keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
-  const norm = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+  const norm = value => String(value || '').normalize('NFD').replace(/\\p{Diacritic}/gu, '').toLowerCase();
   const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99
   );
@@ -60,4 +60,25 @@ test('incidental mention of tree felling in a construction description is downra
     authority:'Správa silnic',url:'https://example.test',valueCzk:null,deadline:''
   });
   assert.ok(directFelling > incidental, `expected direct tree-felling tender (${directFelling}) to outrank incidental construction mention (${incidental})`);
+});
+
+test('negative keywords still apply after splitting title and description signals', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const source = extractFunction(html, 'score');
+  const base = {
+    cpv: ['77300000'], keywords: ['údržba zeleně'], negative: [],
+    minValue: 50000, maxValue: 50000000, regions: []
+  };
+  const norm = value => String(value || '').normalize('NFD').replace(/\\p{Diacritic}/gu, '').toLowerCase();
+  const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99
+  );
+  const tender = {
+    title:'Údržba zeleně – stavební práce',
+    description:'Údržba veřejné zeleně.',
+    cpv:['77300000'], authority:'Město',url:'https://example.test',valueCzk:null,deadline:''
+  };
+  const baseline = makeScore(base)(tender);
+  const penalized = makeScore({...base,negative:['stavební práce']})(tender);
+  assert.equal(baseline - penalized, 45);
 });
