@@ -253,7 +253,7 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
  const vz=raw?.verejna_zakazka;if(!vz||typeof vz!=='object')return null;
  const parts=Array.isArray(vz.casti_verejne_zakazky)&&vz.casti_verejne_zakazky.length?vz.casti_verejne_zakazky:[null];
  const procedures=Array.isArray(vz.zadavaci_postupy)?vz.zadavaci_postupy:[];
- const authorityRow=procedures.flatMap(p=>p?.zadavatel_zadavaciho_postupu?.zadavatele||[]).find(x=>x?.subjekt?.nazev_subjektu);
+ const authorityRows=procedures.flatMap(p=>p?.zadavatel_zadavaciho_postupu?.zadavatele||[]);const authorityRow=authorityRows.find(x=>x?.zadava_zadavaci_postup===true&&x?.subjekt?.nazev_subjektu)||authorityRows.find(x=>x?.subjekt?.nazev_subjektu);
  const authority=authorityRow?.subjekt||{};const out=[];const today=new Date().toISOString().slice(0,10);
  for(const part of parts){
   const subject=part?.predmet||vz.predmet||{};
@@ -313,7 +313,7 @@ async function readIsvzZip(file){
   if(msg.type==='batch'){
    const mapped=[];for(const raw of msg.records||[]){if(raw?.verejna_zakazka){mapped.push(...mapIsvzRecord(raw,file.name));}else collectJsonRecords(raw,mapped)}
    const result=upsertMany(mapped,false,indexes);totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;totals.matched=(totals.matched||0)+mapped.length;totals.parsed=msg.count||totals.parsed;
-   if(status)status.textContent='Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' položek · '+(totals.added+totals.updated).toLocaleString('cs-CZ')+' importovaných';
+   if(status)status.textContent='Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(msg.matchedParts||totals.matched||0).toLocaleString('cs-CZ')+' odpovídajících částí';
   }else if(msg.type==='progress'){
    totals.parsed=msg.count||totals.parsed;
    if(status)status.textContent='Rozbaluji a čtu JSON · '+totals.parsed.toLocaleString('cs-CZ')+' záznamů';
