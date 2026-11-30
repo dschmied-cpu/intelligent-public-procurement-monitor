@@ -1,3 +1,4 @@
+import { deflateRawSync } from 'node:zlib';
 import { test, expect } from '@playwright/test';
 
 async function openImport(page) {
@@ -216,9 +217,10 @@ test('restored backup cannot inject javascript URLs into external source links',
 });
 
 
-function makeStoredZip(filename, content) {
+function makeDeflatedZip(filename, content) {
   const name = Buffer.from(filename, 'utf8');
   const data = Buffer.from(content, 'utf8');
+  const compressed = deflateRawSync(data);
   const crcTable = Array.from({ length: 256 }, (_, n) => {
     let c = n;
     for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
@@ -232,9 +234,9 @@ function makeStoredZip(filename, content) {
   local.writeUInt32LE(0x04034b50, 0);
   local.writeUInt16LE(20, 4);
   local.writeUInt16LE(0, 6);
-  local.writeUInt16LE(0, 8);
+  local.writeUInt16LE(8, 8);
   local.writeUInt32LE(crc, 14);
-  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(compressed.length, 18);
   local.writeUInt32LE(data.length, 22);
   local.writeUInt16LE(name.length, 26);
   name.copy(local, 30);
@@ -244,7 +246,7 @@ function makeStoredZip(filename, content) {
   central.writeUInt16LE(20, 4);
   central.writeUInt16LE(20, 6);
   central.writeUInt32LE(crc, 16);
-  central.writeUInt32LE(data.length, 20);
+  central.writeUInt32LE(compressed.length, 20);
   central.writeUInt32LE(data.length, 24);
   central.writeUInt16LE(name.length, 28);
   name.copy(central, 46);
@@ -254,14 +256,14 @@ function makeStoredZip(filename, content) {
   end.writeUInt16LE(1, 8);
   end.writeUInt16LE(1, 10);
   end.writeUInt32LE(central.length, 12);
-  end.writeUInt32LE(local.length + data.length, 16);
-  return Buffer.concat([local, data, central, end]);
+  end.writeUInt32LE(local.length + compressed.length, 16);
+  return Buffer.concat([local, compressed, central, end]);
 }
 
 test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page }) => {
   await openImport(page);
   page.once('dialog', dialog => dialog.accept());
-  const zip = makeStoredZip('VZ-10-2026.json', JSON.stringify({
+  const zip = makeDeflatedZip('VZ-10-2026.json', JSON.stringify({
     obdobi_od: '2026-10-01T00:00:00',
     obdobi_do: '2026-10-31T23:59:59',
     verze: '2.10.2',
