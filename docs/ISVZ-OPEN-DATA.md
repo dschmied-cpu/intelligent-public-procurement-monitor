@@ -34,18 +34,42 @@ Oficiální dokumentace synchronního a asynchronního API RVZ je zveřejněna p
 
 Pro tento projekt je nadále cílovým zdrojem veřejná distribuce Open Dat na portálu ISVZ. API RVZ se bez samostatného právního a technického ověření nepoužije.
 
-## Co zatím není ověřeno
+## Co je nově ověřeno v oficiálním katalogu MMR
 
-Při auditu nebylo možné získat přímo z oficiálního webu ISVZ strojově ověřitelný obsah stránky s dokumentací ani přesný odkaz na datový archiv. Z tohoto důvodu nejsou v repozitáři definovány:
+Repozitář vydavatele MMR `opendata-mmr/lkod-min` obsahuje oficiální katalogová metadata JSON-LD pro roční datové sady za rok 2025. Metadata potvrzují přímé URL ZIP distribucí, veřejný přístup, roční periodicitu a deklarované podmínky užití. Nejde o neoficiálně odvozenou URL šablonu.
 
-- URL šablona ani parametry stahování archivů;
-- názvy a časová granularita oficiálních souborů;
-- přesná struktura JSON a její verzování;
-- stabilní identifikátor zakázky a vazby mezi zakázkou, postupem, částí a oznámením;
-- přesná sémantika stavu, data uveřejnění, lhůty, místa plnění a hodnot;
-- licence a podmínky opakovaného použití jednotlivých distribucí.
+Ověřené distribuce:
 
-Neoficiální technické rozbory mohou pomoci při následném testování, ale nejsou zdrojem pro produkční endpoint, schéma, licenční tvrzení ani mapování polí.
+| Kategorie | Oficiální ZIP |
+|---|---|
+| Veřejná zakázka | [VZ-2025_rocni.zip](https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/VZ-2025_rocni.zip) |
+| Dynamický nákupní systém | [DNS-2025_rocni.zip](https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/DNS-2025_rocni.zip) |
+| Soutěž o návrh | [SON-2025_rocni.zip](https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/SON-2025_rocni.zip) |
+| Systém kvalifikace | [SK-2025_rocni.zip](https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/SK-2025_rocni.zip) |
+| Řízení na výběr poddodavatele | [RVP-2025_rocni.zip](https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/RVP-2025_rocni.zip) |
+
+Katalogová metadata všech pěti kategorií uvádějí periodicitu `ANNUAL`. U distribuce VZ-2025 jsou výslovně deklarovány tyto podmínky užití: neobsahuje autorská díla, databáze není autorskoprávně chráněná ani chráněná zvláštním právem pořizovatele a neobsahuje osobní údaje. Stejné deklarace jsou uvedeny i v metadatech ostatních čtyř kategorií. Před nasazením je nutné zachovat odkaz na konkrétní metadata a znovu ověřit podmínky pro každou novou roční distribuci.
+
+Oficiální katalogová metadata:
+
+- [VZ-2025.jsonld](https://raw.githubusercontent.com/opendata-mmr/lkod-min/main/datové-sady/VZ-2025.jsonld)
+- [DNS-2025.jsonld](https://raw.githubusercontent.com/opendata-mmr/lkod-min/main/datové-sady/DNS-2025.jsonld)
+- [SON-2025.jsonld](https://raw.githubusercontent.com/opendata-mmr/lkod-min/main/datové-sady/SON-2025.jsonld)
+- [SK-2025.jsonld](https://raw.githubusercontent.com/opendata-mmr/lkod-min/main/datové-sady/SK-2025.jsonld)
+- [RVP-2025.jsonld](https://raw.githubusercontent.com/opendata-mmr/lkod-min/main/datové-sady/RVP-2025.jsonld)
+
+## Co stále není ověřeno
+
+Oficiální katalog nyní potvrzuje přesné URL ročních archivů, jejich formát, veřejný přístup a deklarované podmínky užití. Stále však nemáme ověřený obsah archivů ani úplný technický kontrakt potřebný pro produkční import:
+
+- přesnou vnitřní strukturu ZIP a JSON a vztah k aktuální dokumentované verzi schématu;
+- velikost, kompresní poměr a praktické limity stažení/rozbalení každé distribuce;
+- stabilní identifikátory a vazby mezi zakázkou, postupem, částí a oznámením;
+- přesnou sémantiku stavu, data uveřejnění, lhůty, místa plnění a hodnot;
+- zda a jak jsou roční archivy opravovány a jak se oznamují nové verze;
+- zda existuje samostatná průběžná nebo měsíční distribuce pro aktuální zakázky.
+
+Katalogová metadata uvádějí roční periodicitu; nelze z nich vyvozovat měsíční aktualizaci. Neoficiální technické rozbory mohou sloužit pouze jako investigativní vodítko, nikoli jako produkční kontrakt.
 
 ## Podmínky pro bezpečnou implementaci konektoru
 
