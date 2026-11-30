@@ -22,6 +22,18 @@
 - [Odpověď MMR ze dne 14. 3. 2026 (PDF)](https://www.mmr.gov.cz/getmedia/e42bc7d7-d766-40de-9582-915d922a5529/MMR-20211-2026-31-ze-dne-14-3-2026.pdf.aspx?ext=.pdf)
 - [Pravidla pro používání API systémů NIPEZ](https://podpora.nipez.cz/cs/pravidla-pouziti-sluzeb-nipez/latest/pravidla-pro-pouzivani-api-systemu-nipez)
 
+## Důležité rozlišení: Open Data vs. rozhraní Registru VZ
+
+Aktuální pravidla NIPEZ samostatně popisují Registr veřejných zakázek (RVZ). Potvrzují, že RVZ centrálně eviduje data z certifikovaných elektronických nástrojů a distribuuje je mimo jiné veřejnosti formou Open Dat. Současně však rozlišují službu **publikace otevřených dat** a služby **příjmu/výdeje dat** pro oprávněné konzumenty.
+
+Oficiální dokumentace synchronního a asynchronního API RVZ je zveřejněna pro referenční a testovací prostředí. Tato API proto nelze automaticky považovat za anonymní veřejné Open Data endpointy ani za náhradu veřejných ZIP/JSON distribucí. Jejich použití by vyžadovalo samostatné ověření oprávnění, autentizace, podmínek připojení a provozních limitů.
+
+- [Pravidla NIPEZ – Registr veřejných zakázek](https://podpora.nipez.cz/cs/pravidla-pouziti-sluzeb-nipez/latest/registr-verejnych-zakazek)
+- [RVZ – synchronní API, referenční prostředí](https://rvz-ref.nipez.cz/Swagger/index.html)
+- [RVZ – asynchronní API, referenční prostředí](https://esb-docs-ref.nipez.cz/docs/rvz/v2/index.html)
+
+Pro tento projekt je nadále cílovým zdrojem veřejná distribuce Open Dat na portálu ISVZ. API RVZ se bez samostatného právního a technického ověření nepoužije.
+
 ## Co zatím není ověřeno
 
 Při auditu nebylo možné získat přímo z oficiálního webu ISVZ strojově ověřitelný obsah stránky s dokumentací ani přesný odkaz na datový archiv. Z tohoto důvodu nejsou v repozitáři definovány:
