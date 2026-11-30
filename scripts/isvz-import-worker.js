@@ -146,12 +146,15 @@ self.onmessage = async event => {
       const vz = record && record.verejna_zakazka;
       if (count === 1 && (!vz || typeof vz !== 'object')) throw new Error('JSON neodpovídá schématu ISVZ VZ: chybí kořenové pole „verejna_zakazka“.');
       if (vz && typeof vz === 'object') {
+        const parentSubject = vz.predmet || {};
+        const parentCodes = [parentSubject.hlavni_kod_CPV, ...(Array.isArray(parentSubject.vedlejsi_kod_CPV) ? parentSubject.vedlejsi_kod_CPV : [])];
+        const parentRelevant = parentCodes.some(code => /^(7730|7731|7734|7721)/.test(String(code || '')));
         const parts = Array.isArray(vz.casti_verejne_zakazky) && vz.casti_verejne_zakazky.length ? vz.casti_verejne_zakazky : [null];
         let relevantParts = 0;
         for (const part of parts) {
-          const subject = (part && part.predmet) || vz.predmet || {};
+          const subject = (part && part.predmet) || parentSubject;
           const codes = [subject.hlavni_kod_CPV, ...(Array.isArray(subject.vedlejsi_kod_CPV) ? subject.vedlejsi_kod_CPV : [])];
-          if (codes.some(code => /^(7730|7731|7734|7721)/.test(String(code || '')))) relevantParts++;
+          if (parentRelevant || codes.some(code => /^(7730|7731|7734|7721)/.test(String(code || '')))) relevantParts++;
         }
         if (relevantParts) {
           batch.push(record);
