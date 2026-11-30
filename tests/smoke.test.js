@@ -340,3 +340,27 @@ test('tender detail dialog resets scroll position, respects iPhone safe areas an
  assert.match(html,/\.dialog-close\{[^}]*width:42px/);
  assert.match(html,/dialog#modal\{position:fixed;inset-block-start:max\(12px,env\(safe-area-inset-top\)\)/);
 });
+
+test('Supabase cloud sync uses authenticated per-user workspace and optimistic revision control',()=>{
+ assert.match(html,/SUPABASE_URL='https:\/\/frwzuqwcugghpiysxfbo\.supabase\.co'/);
+ assert.match(html,/sb_publishable_/);
+ assert.match(html,/sync_user_workspace/);
+ assert.match(html,/p_expected_revision:cloudRevision/);
+ assert.match(html,/cloudReady/);
+ assert.match(html,/Konflikt: jiné zařízení změnilo cloudová data/);
+ assert.match(html,/cloudEnabled/);
+ assert.match(html,/setInterval\(pollCloud,30000\)/);
+ assert.match(html,/data-action=\"cloudPull\"/);
+ assert.match(html,/data-action=\"cloudEnable\"/);
+ assert.doesNotMatch(html,/service_role|sb_secret_/i);
+});
+
+
+test('Content Security Policy explicitly permits Supabase within connect-src',()=>{
+ const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ assert.ok(policy,'CSP meta policy must exist');
+ const connect=policy.split(';').map(part=>part.trim()).find(part=>part.startsWith('connect-src '));
+ assert.ok(connect,'connect-src directive must exist');
+ assert.ok(connect.includes('https://frwzuqwcugghpiysxfbo.supabase.co'),'Supabase host must be part of connect-src');
+ assert.equal(policy.includes('; https://frwzuqwcugghpiysxfbo.supabase.co'),false,'Supabase host must not be emitted as an invalid standalone directive');
+});
