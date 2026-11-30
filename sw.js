@@ -1,5 +1,15 @@
-const CACHE = 'ippm-shell-v3';
+const CACHE = 'ippm-shell-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json'];
+
+async function cacheSuccessfulResponse(cache, request, response) {
+  if (!response.ok) return response;
+  try {
+    await cache.put(request, response.clone());
+  } catch {
+    // A cache quota or storage error must not turn a successful network response into a failure.
+  }
+  return response;
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -22,12 +32,9 @@ self.addEventListener('fetch', event => {
 
   if (url.pathname.endsWith('/data/live-tenders.json') || url.pathname.endsWith('/data/ted-tenders.json')) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
-        }
-        return response;
+      fetch(event.request, { cache: 'no-store' }).then(async response => {
+        const cache = await caches.open(CACHE);
+        return cacheSuccessfulResponse(cache, event.request, response);
       }).catch(async () => {
         const cache = await caches.open(CACHE);
         const cached = await cache.match(event.request);
@@ -58,13 +65,8 @@ self.addEventListener('fetch', event => {
 
   event.respondWith(
     caches.open(CACHE).then(cache => cache.match(event.request).then(hit =>
-      hit || fetch(event.request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          cache.put(event.request, copy);
-        }
-        return response;
-      }).catch(() => cache.match('./index.html'))
+      hit || fetch(event.request).then(response => cacheSuccessfulResponse(cache, event.request, response))
+        .catch(() => cache.match('./index.html'))
     ))
   );
 });
