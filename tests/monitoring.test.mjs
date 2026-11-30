@@ -35,3 +35,14 @@ test('offline feed fallback never reports an uncached empty feed as a successful
   assert.match(serviceWorker, /X-IPPM-Offline',\s*'cached'/);
   assert.doesNotMatch(serviceWorker, /records:\s*\[\],\s*offline:\s*true\s*\},\s*\{\s*status:\s*200/);
 });
+
+
+test('live feed status exposes field-level data quality instead of implying complete records', async () => {
+  const app = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(app, /function feedQualitySummary\\(records\\)/);
+  assert.match(app, /termín ověřen /);
+  assert.match(app, /termín chybí\\/neověřen /);
+  assert.match(app, /Kvalita údajů:/);
+  assert.match(app, /withPrice=records\\.filter/);
+  assert.match(app, /withLocation=records\\.filter/);
+});
