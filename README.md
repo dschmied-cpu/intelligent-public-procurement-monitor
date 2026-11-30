@@ -7,7 +7,7 @@
 - Lokální databáze IndexedDB s fallbackem do localStorage.
 - Ruční zadávání, editace, označení jako viděné, archivace a detail zakázky.
 - Import JSON, CSV, XML a strukturovaného textu s náhledem před uložením.
-- Import oficiálního ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON, bez načtení celého archivu do hlavního vlákna. Podporován je standardní ZIP s právě jedním JSON souborem obsahujícím pole `data`; ZIP64 a šifrované archivy nejsou podporovány.
+- Import ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON. Ověřené mapování schématu 2.10.2: kořenové `data[]` → `verejna_zakazka` → `casti_verejne_zakazky` / `zadavaci_postup_pro_cast`. Importují se pouze části s CPV prefixy 7730, 7731, 7734 a 7721; identita části se zachovává podle `identifikator_NIPEZ`. ZIP64 a šifrované archivy nejsou podporovány.
 - Deduplikace podle názvu, zadavatele a termínu.
 - Relevance 0–100 podle CPV, klíčových a vylučujících slov, hodnoty a termínu; samostatná jistota vyplněnosti dat.
 - Přehled termínů, urgentní zakázky, vyhledávání a řazení.
@@ -60,7 +60,7 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 
 
 ## Česká Open Data ISVZ
-- Oficiální Open Data ISVZ jsou potvrzeným dalším zdrojem pro české zakázky od února 2024, ale konektor zatím není aktivní. Před implementací je nutné ověřit přímo na portálu ISVZ oficiální archiv, dokumentaci JSON, schéma, licenci a vazby mezi záznamy. Automatizované dotazování frontendového API NIPEZ se nepoužívá. Podrobný stav auditu a podmínky implementace: [docs/ISVZ-OPEN-DATA.md](docs/ISVZ-OPEN-DATA.md).
+- Oficiální Open Data ISVZ lze ručně importovat z lokálního ZIP archivu. Automatický konektor ani plánované stahování zatím aktivní nejsou. Importní mapování bylo ověřeno na uživatelem poskytnutém archivu `VZ-10-2026.zip` (schéma 2.10.2); nejde o nezávislé ověření všech ročních distribucí ani o potvrzení jejich dostupnosti z GitHub Actions. Automatizované dotazování frontendového API NIPEZ se nepoužívá. Podrobný audit a limity: [docs/ISVZ-OPEN-DATA.md](docs/ISVZ-OPEN-DATA.md).
 
 ## Evropské zakázky z TED
 - Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
