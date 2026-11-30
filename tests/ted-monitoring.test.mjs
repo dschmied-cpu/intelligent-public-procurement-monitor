@@ -116,3 +116,15 @@ test('TED connector retains procedure, DPS and separate participation deadline m
   assert.ok(script.includes('dpsUsage'));
   assert.ok(script.includes('Participation-request deadlines (BT-630 / BT-1311) are distinct from tender-submission deadlines.'));
 });
+
+
+test('TED UI displays participation deadlines and explicit DPS metadata separately from offer deadlines', async () => {
+ const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ assert.ok(app.includes('Podání nabídky:'));
+ assert.ok(app.includes('Žádost o účast:'));
+ assert.ok(app.includes('Lhůta pro podání nabídky'));
+ assert.ok(app.includes('Lhůta pro žádost o účast'));
+ assert.ok(app.includes("values.map(String).includes('dps-list')"));
+ assert.ok(app.includes("'Dynamický nákupní systém'"));
+ assert.ok(app.includes('lhůta pro účast'));
+});
