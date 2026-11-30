@@ -162,8 +162,9 @@ async function loadLiveTenders(){
   log('live-import','Hlídač státu: '+added+' nových, '+updated+' aktualizovaných; '+duplicates+' vynecháno.');
   await persist();
   const stamp=feed.fetchedAt?new Date(feed.fetchedAt).toLocaleString('cs-CZ'):'neuvedeno';
-  if(status)status.textContent='Aktualizováno '+stamp+' · '+valid.length+' záznamů ve feedu · '+added+' nových, '+updated+' aktualizovaných. Licence: '+(feed.license||'viz zdroj');
   render();
+  const finalStatus=$('#liveStatus');
+  if(finalStatus)finalStatus.textContent='Aktualizováno '+stamp+' · '+valid.length+' záznamů ve feedu · '+added+' nových, '+updated+' aktualizovaných. Licence: '+(feed.license||'viz zdroj');
  }catch(error){if(status)status.textContent='Načtení se nezdařilo: '+error.message}
 }
 function demo(){const today=new Date(),day=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};const data=[{title:'Sečení travních porostů a údržba příkopů – demonstrační zakázka',authority:'Demo – Jihočeský kraj',description:'Ukázkový záznam pro ověření filtrování a relevance.',valueCzk:850000,deadline:day(9),cpv:['77310000','77314000'],location:'Jihočeský kraj',source:'DEMO',status:'DEMO',demo:true},{title:'Arboristické ošetření stromů – demonstrační zakázka',authority:'Demo – město',description:'Ukázka arboristiky, řezu a bezpečnostního ošetření stromů.',valueCzk:240000,deadline:day(3),cpv:['77340000'],location:'Vysočina',source:'DEMO',status:'DEMO',demo:true},{title:'Mulčování a údržba silniční vegetace – demonstrační zakázka',authority:'Demo – správce komunikace',description:'Ukázkový záznam pro test termínů a CPV.',valueCzk:4200000,deadline:day(-2),cpv:['77310000','77300000'],location:'Středočeský kraj',source:'DEMO',status:'DEMO',demo:true}];const r=upsertMany(data);alert('Demo data vložena. Nové záznamy: '+r.added);render()}
