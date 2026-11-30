@@ -306,6 +306,17 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
             lhuty: [{ druh_lhuty: 'Lhůta pro podání nabídky', datum_a_cas_konce_lhuty: '2026-10-10T10:00:00', aktivni: false }]
           }
         }]
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST004',
+        nazev_verejne_zakazky: 'Zakázka s CPV pouze na úrovni celku',
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST004/001',
+          nazev_casti_verejne_zakazky: 'Část s jiným hlavním CPV',
+          predmet: { hlavni_kod_CPV: '50100000' },
+          zadavaci_postup_pro_cast: { stav: 'Dokončen/Zadán' }
+        }]
       } }
     ]
   }));
@@ -322,6 +333,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
   await page.locator('nav button[data-page="archive"]').click();
   await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Část s jiným hlavním CPV' })).toBeVisible();
   await page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' }).click();
   await page.getByRole('button', { name: 'Obnovit z archivu' }).click();
   await page.locator('nav button[data-page="tenders"]').click();
