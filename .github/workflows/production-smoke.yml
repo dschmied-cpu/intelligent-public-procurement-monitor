@@ -1,8 +1,9 @@
 name: IPPM Production Smoke
 
 on:
-  push:
-    branches: [main]
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
@@ -16,6 +17,7 @@ concurrency:
 
 jobs:
   production:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
