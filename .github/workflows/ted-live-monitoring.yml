@@ -4,6 +4,7 @@ on:
     branches: [main, 'feat/**']
     paths:
       - 'scripts/fetch-ted-tenders.mjs'
+      - 'scripts/tender-deadlines.mjs'
       - '.github/workflows/ted-live-monitoring.yml'
       - 'tests/ted-monitoring.test.mjs'
   workflow_dispatch:
