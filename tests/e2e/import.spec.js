@@ -590,7 +590,7 @@ test('changing tabs returns the page to the top without applying a 3D transform'
 });
 
 test('Supabase account sign-in and first cloud backup use the authenticated revision RPC', async ({ page }) => {
-  await page.route('**/auth/v1/token**', route => route.fulfill({
+  await page.route('**/auth/v1/**', route => route.fulfill({
     status: 200,
     contentType: 'application/json',
     body: JSON.stringify({
@@ -622,7 +622,7 @@ test('Supabase account sign-in and first cloud backup use the authenticated revi
   await page.locator('#cloudEmail').fill('sync@example.test');
   await page.locator('#cloudPassword').fill('test-password-123');
   await page.getByRole('button', { name: 'Přihlásit', exact: true }).click();
-  await expect(page.locator('#cloudStatus')).toContainText('Cloud je zatím prázdný');
+  await expect(page.locator('[data-action="cloudEnable"]')).toBeVisible();\n  await expect(page.locator('#cloudStatus')).toContainText('Cloud je zatím prázdný');
   await page.getByRole('button', { name: 'Zapnout / nahrát tuto evidenci' }).click();
   await expect(page.locator('#cloudStatus')).toContainText('Synchronizováno · revize 1');
   expect(rpcPayload.p_expected_revision).toBe(0);
