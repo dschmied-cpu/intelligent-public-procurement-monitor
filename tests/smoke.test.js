@@ -103,3 +103,52 @@ test('Hlídač feed removes duplicate source IDs and URLs before local upsert',(
  assert.equal(result.duplicates,2);
  assert.deepEqual(Array.from(result.records,x=>x.id),['a','c']);
 });
+
+
+test('service worker completes feed fetch only after the successful response is cached',async()=>{
+ const serviceWorker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ let fetchHandler;
+ let releaseCacheWrite;
+ const cacheWriteGate=new Promise(resolve=>{releaseCacheWrite=resolve});
+ const stored=new Map();
+ const cache={
+  async match(){return undefined},
+  async put(request,response){
+   await cacheWriteGate;
+   stored.set(request.url,response);
+  },
+  async addAll(){}
+ };
+ const context={
+  self:{
+   addEventListener(type,handler){if(type==='fetch')fetchHandler=handler;},
+   skipWaiting(){},
+   clients:{claim(){}}
+  },
+  caches:{
+   async open(){return cache},
+   async keys(){return ['ippm-shell-v4']},
+   async delete(){return true}
+  },
+  fetch:async()=>new Response('{"count":1}',{status:200,headers:{'Content-Type':'application/json'}}),
+  location:{origin:'https://app.test'},
+  URL,Response,Headers,Promise,JSON
+ };
+ vm.runInNewContext(serviceWorker,context);
+ assert.equal(typeof fetchHandler,'function');
+ let responsePromise;
+ fetchHandler({
+  request:{method:'GET',url:'https://app.test/data/live-tenders.json'},
+  respondWith(promise){responsePromise=promise}
+ });
+ let completed=false;
+ responsePromise.then(()=>{completed=true});
+ await Promise.resolve();
+ await Promise.resolve();
+ assert.equal(completed,false,'fetch must remain pending until cache.put completes');
+ releaseCacheWrite();
+ const response=await responsePromise;
+ assert.equal(response.status,200);
+ assert.equal(await response.text(),'{"count":1}');
+ assert.ok(stored.has('https://app.test/data/live-tenders.json'));
+});
