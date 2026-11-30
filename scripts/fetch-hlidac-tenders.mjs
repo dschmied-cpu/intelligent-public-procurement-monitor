@@ -234,6 +234,7 @@ async function enrichMissingDescriptions(records) {
   }
   const missing = records.filter(record => !record.description && /^hlidac-[0-9a-f-]{36}$/i.test(record.id)).slice(0, 15);
   let enriched = 0, failed = 0;
+  let diagnosticLogged = false;
   for (const record of missing) {
     const publicTenderId = record.id.slice('hlidac-'.length);
     try {
@@ -246,7 +247,8 @@ async function enrichMissingDescriptions(records) {
       },headers);
       if (called.data?.error) throw new Error(called.data.error.message || 'Detail API vrátilo chybu.');
       const rawDetail = called.data?.result;
-      if (enriched + failed === 0) {
+      if (!diagnosticLogged) {
+        diagnosticLogged = true;
         const contentItems = Array.isArray(rawDetail?.content) ? rawDetail.content : [];
         console.log('Hlídač detail payload diagnostic:', JSON.stringify({
           resultKeys:Object.keys(rawDetail || {}),
