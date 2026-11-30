@@ -10,7 +10,7 @@ const FEEDS = {
 const source = process.env.IPP_MONITOR_SOURCE;
 const outcome = process.env.IPP_MONITOR_OUTCOME || 'failure';
 const attemptedAt = process.env.IPP_MONITOR_ATTEMPTED_AT || new Date().toISOString();
-const runUrl = process.env.IPP_MONITOR_RUN_URL || '';
+const runUrl = process.env.IPP_MONITOR_RUN_URL || '';\nconst failureReason = process.env.IPP_MONITOR_FAILURE_REASON || '';
 
 function validDate(value) {
   const time = Date.parse(value || '');
@@ -71,8 +71,10 @@ status.sources[source] = {
       ? validationError + ' Poslední platná data zůstávají zachována.'
       : feedError
         ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
+        : failureReason === 'quota_exhausted'
+        ? 'Hlídač státu odmítl dotaz kvůli vyčerpané kvótě placené databáze; poslední platný feed zůstal zachován. K obnovení je nutný reset kvóty nebo aktivní předplatné/token.'
         : outcome === 'failure'
-          ? 'Poslední pokus o aktualizaci selhal (například kvůli kvótě nebo nedostupnosti zdroje); poslední platná data zůstávají zachována.'
+          ? 'Poslední pokus o aktualizaci selhal; poslední platná data zůstávají zachována.'
           : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
 };
 status.sources.isvz ||= {
