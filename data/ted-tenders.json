@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T10:40:20.737Z",
+  "fetchedAt": "2026-11-30T14:19:02.779Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -25,13 +25,90 @@
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
+    "paginationMode": "ITERATION",
     "pagesFetched": 1,
-    "maxPages": 3
+    "maxPages": 100
   },
   "count": 20,
   "reportedTotal": 90,
   "excludedExpiredCount": 70,
   "records": [
+    {
+      "id": "ted-827258-2026",
+      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-30",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Valašské Meziříčí",
+      "description": "Předmětem veřejné zakázky je realizace akce „Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí“ dle dokumentace pro provádění stavby zpracované společností Atelier 99 s.r.o., se sídlem Purkyňova 71/99, 612 00 Brno, IČO: 02463245 a v rozsahu Soupisu stavebních prací, dodávek a služeb s výkazem výměr. Předmět veřejné zakázky je specifikován zejména následujícími stavebními a inženýrskými objekty: SO 101 Bytový dům SO 102 Odpadové hospodářství SO 150 Opěrná zeď SO 151 Příprava území, terénní úpravy SO 154,155 Sadové úpravy a Kácení dřevin IO 200 Komunikace a zpevněné plochy IO 201 Chodník v ulici U Skláren IO 301 Přípojka vodovodu IO 401 Přípojka jednotné kanalizace IO 500 Dešťová kanalizace IO 803 Elektromobilita IO 850 Veřejné osvětlení Vedlejší a ostatní náklady",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45316100",
+        "45112000",
+        "45432112",
+        "77300000",
+        "45454100"
+      ],
+      "valueCzk": 204217678,
+      "estimatedValue": 204217678,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-30",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ072",
+        "CZE"
+      ],
+      "buyerCity": "Valašské Meziříčí",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
+    },
+    {
+      "id": "ted-827278-2026",
+      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-08",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace stavby silnice I/45 Krnov – západní obchvat. Příprava území se skládá z kácení vzrostlé mimolesní zeleně, mýcení keřů a souvisejících porostů v rozsahu trvalého a dočasného záboru stavby, odstranění pařezů (vykopání a vytrhání), vč. odvozu (dopravy) a zásypu jam (řádné zhutnění a úprava terénu), zpracování vykácené dřevní hmoty.",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": 42157000,
+      "estimatedValue": 42157000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-08",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ080",
+        "CZE"
+      ],
+      "buyerCity": "Praha",
+      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
+    },
     {
       "id": "ted-825328-2026",
       "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
@@ -74,83 +151,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
-    },
-    {
-      "id": "ted-827258-2026",
-      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-30",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Valašské Meziříčí",
-      "description": "Předmětem veřejné zakázky je realizace akce „Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí“ dle dokumentace pro provádění stavby zpracované společností Atelier 99 s.r.o., se sídlem Purkyňova 71/99, 612 00 Brno, IČO: 02463245 a v rozsahu Soupisu stavebních prací, dodávek a služeb s výkazem výměr. Předmět veřejné zakázky je specifikován zejména následujícími stavebními a inženýrskými objekty: SO 101 Bytový dům SO 102 Odpadové hospodářství SO 150 Opěrná zeď SO 151 Příprava území, terénní úpravy SO 154,155 Sadové úpravy a Kácení dřevin IO 200 Komunikace a zpevněné plochy IO 201 Chodník v ulici U Skláren IO 301 Přípojka vodovodu IO 401 Přípojka jednotné kanalizace IO 500 Dešťová kanalizace IO 803 Elektromobilita IO 850 Veřejné osvětlení Vedlejší a ostatní náklady",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45316100",
-        "45112000",
-        "45432112",
-        "77300000",
-        "45454100"
-      ],
-      "valueCzk": 204217678,
-      "estimatedValue": 204217678,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ072",
-        "CZE"
-      ],
-      "buyerCity": "Valašské Meziříčí",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
-    },
-    {
-      "id": "ted-827278-2026",
-      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-08",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace stavby silnice I/45 Krnov – západní obchvat. Příprava území se skládá z kácení vzrostlé mimolesní zeleně, mýcení keřů a souvisejících porostů v rozsahu trvalého a dočasného záboru stavby, odstranění pařezů (vykopání a vytrhání), vč. odvozu (dopravy) a zásypu jam (řádné zhutnění a úprava terénu), zpracování vykácené dřevní hmoty.",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 42157000,
-      "estimatedValue": 42157000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-08",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-825037-2026",
@@ -195,7 +196,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-827337-2026",
@@ -230,7 +231,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-821518-2026",
@@ -271,7 +272,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-821884-2026",
@@ -312,7 +313,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-811480-2026",
@@ -351,7 +352,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-808959-2026",
@@ -387,7 +388,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T10:40:20.733Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-806807-2026",
@@ -424,7 +425,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.776Z"
     },
     {
       "id": "ted-800187-2026",
@@ -466,7 +467,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-795888-2026",
@@ -501,7 +502,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-791990-2026",
@@ -546,7 +547,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-792703-2026",
@@ -581,7 +582,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-792233-2026",
@@ -617,7 +618,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-769861-2026",
@@ -652,7 +653,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-764756-2026",
@@ -687,7 +688,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-765203-2026",
@@ -729,7 +730,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.777Z"
     },
     {
       "id": "ted-745955-2026",
@@ -768,7 +769,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T10:40:20.734Z"
+      "fetchedAt": "2026-11-30T14:19:02.778Z"
     },
     {
       "id": "ted-621129-2026",
@@ -805,7 +806,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T10:40:20.736Z"
+      "fetchedAt": "2026-11-30T14:19:02.778Z"
     }
   ]
 }
