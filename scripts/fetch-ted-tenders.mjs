@@ -193,7 +193,9 @@ while(pagesFetched<MAX_PAGES){
   pagesFetched++;
   console.log(`TED iterace ${pagesFetched}: ${data.notices.length} oznámení; staženo ${notices.length}/${total}.`);
   const next=data.iterationNextToken||null;
-  if(!next)break;
+  // TED can return a cursor even after the complete result set fits on the current page.
+  // totalNoticeCount is authoritative: stop once every matching notice has been received.
+  if(!next||notices.length>=total){iterationNextToken=null;break;}
   if(seenTokens.has(next))throw new Error('TED API vrátilo opakovaný iterationNextToken; feed nebyl přepsán.');
   seenTokens.add(next);
   iterationNextToken=next;
