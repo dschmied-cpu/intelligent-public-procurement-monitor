@@ -1,9 +1,11 @@
 name: IPPM CI
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: [main, 'feature/**', 'fix/**']
   pull_request:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   node:
     runs-on: ubuntu-latest
@@ -12,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm install --no-audit --no-fund
       - run: npm test
   browsers:
     runs-on: ubuntu-latest
@@ -21,6 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
