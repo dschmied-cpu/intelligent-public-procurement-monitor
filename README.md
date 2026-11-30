@@ -55,3 +55,13 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - Po načtení živého feedu aplikace zobrazí datovou kvalitu jednotlivých polí: ověřené/chybějící termíny, dostupnost ceny a lokality. Chybějící údaje se nedoplňují odhadem a záznamy bez ceny či lokality zůstávají dohledatelné přes původní zdroj.
 - Rozsah jednoho běhu: nejvýše 3 stránky (150 výsledků). Pokud API oznámí více výsledků, než dovoluje nastavený limit, běh skončí chybou a předchozí feed zůstane zachován; aplikace tak nebude vydávat neúplný výběr za úplná data. API kvótu je nutné sledovat. Nástroj detailu zakázky se nevolá.
 - Pokud MCP změní strukturu odpovědi, workflow skončí chybou nebo upozorní na nerozpoznané záznamy; prázdný/nesprávný feed se nemá vydávat za důkaz, že žádné zakázky neexistují.
+
+
+## Evropské zakázky z TED
+- Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
+- Workflow `.github/workflows/ted-live-monitoring.yml` běží v úterý, čtvrtek a sobotu v 05:41 UTC; ruční běh má limit 1 stránka a lze jej zvýšit na 2 nebo 3. Každá stránka má 50 oznámení.
+- Dotaz omezuje zadavatele na Česko (`buyer-country=CZE`), CPV prefixy 7730, 7731, 7734 a 7721, posledních 180 dní a rozsah `ACTIVE`. Používají se pouze nejnovější verze oznámení.
+- Výsledek se ukládá odděleně do `data/ted-tenders.json`; při chybě API, neúplné stránkované odpovědi nebo překročení limitu se předchozí feed nepřepíše. ID začínají `ted-`, aby se oddělila od Hlídače státu.
+- V aplikaci otevřete Import → Živé zakázky · TED (EU) → Načíst evropské zakázky TED. Import do lokální evidence je výslovný a zachovává stav viděno/archivováno.
+- TED obsahuje publikovaná oznámení v evropském Věstníku veřejných zakázek; nejde o úplný registr českých zakázek, zejména ne o všechny podlimitní a malé zakázky. Chybějící cena, termín nebo místo se nedoplňují odhadem. Hodnota se převádí na `valueCzk` pouze tehdy, když zdroj výslovně uvádí CZK.
+- U každého záznamu je odkaz na oficiální TED detail. Respektujte podmínky opětovného použití a případná práva vztahující se ke konkrétním oznámením.
