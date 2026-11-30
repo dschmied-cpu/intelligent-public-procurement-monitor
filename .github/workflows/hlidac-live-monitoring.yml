@@ -1,0 +1,36 @@
+name: Hlídač státu – živé zakázky
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: hlidac-live-monitor
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ověřit syntaxi monitoringu
+        run: node --check scripts/fetch-hlidac-tenders.mjs
+      - name: Načíst aktuální otevřené zakázky
+        env:
+          HLIDAC_STATU_API_TOKEN: \${{ secrets.HLIDAC_STATU_API_TOKEN }}
+        run: node scripts/fetch-hlidac-tenders.mjs
+      - name: Publikovat změněná data
+        run: |
+          if git diff --quiet -- data/live-tenders.json; then
+            echo "Datový soubor se nezměnil."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live-tenders.json
+          git commit -m "chore(data): refresh Hlídač státu tenders"
+          git push
