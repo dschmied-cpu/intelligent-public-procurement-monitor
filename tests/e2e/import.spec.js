@@ -425,3 +425,19 @@ test('dark theme keeps key text, badges and primary actions readable', async ({ 
   expect(colors.primary.color).toBe('rgb(255, 255, 255)');
   expect(colors.primary.backgroundImage).toContain('linear-gradient');
 });
+
+
+test('expired deadlines are automatically archived while missing deadlines remain unverified and active', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([
+    { title: 'E2E – zakázka po lhůtě', authority: 'Město Tábor', deadline: '2026-11-29', cpv: ['77310000'] },
+    { title: 'E2E – zakázka bez termínu', authority: 'Město Písek', deadline: '', cpv: ['77310000'] }
+  ]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'E2E – zakázka bez termínu', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'E2E – zakázka po lhůtě', exact: true })).toHaveCount(0);
+  await page.locator('nav button[data-page="archive"]').click();
+  await expect(page.getByRole('button', { name: 'E2E – zakázka po lhůtě', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'E2E – zakázka bez termínu', exact: true })).toHaveCount(0);
+});
