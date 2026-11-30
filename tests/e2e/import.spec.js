@@ -146,3 +146,30 @@ test('TED live feed can be imported without mixing source IDs', async ({ page })
   await expect(page.locator('#modal')).toContainText('TED – Tenders Electronic Daily');
   await expect(page.locator('#modal').getByRole('link', { name: 'Otevřít původní zakázku' })).toHaveAttribute('href', 'https://ted.europa.eu/en/notice/-/detail/123456-2026');
 });
+
+
+test('restored backup cannot inject javascript URLs into external source links', async ({ page }) => {
+  await page.goto('/');
+  page.once('dialog', dialog => dialog.accept());
+  const backup = {
+    version: 3,
+    tenders: [],
+    settings: {
+      nenUrl: 'javascript:alert(document.domain)',
+      hlidarUrl: 'data:text/html,<script>alert(1)</script>'
+    },
+    events: []
+  };
+  await page.locator('#restore').setInputFiles({
+    name: 'malicious-backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(backup))
+  });
+  await expect(page.locator('#app')).toContainText('Nastavení monitoringu');
+  await page.locator('nav button[data-page="overview"]').click();
+  await expect(page.locator('#app a').filter({ hasText: 'Otevřít NEN' })).toHaveAttribute('href', '#');
+  await expect(page.locator('#app a').filter({ hasText: 'Hlídač státu' })).toHaveAttribute('href', '#');
+  await page.reload();
+  await expect(page.locator('#app a').filter({ hasText: 'Otevřít NEN' })).toHaveAttribute('href', '#');
+  await expect(page.locator('#app a').filter({ hasText: 'Hlídač státu' })).toHaveAttribute('href', '#');
+});
