@@ -1,0 +1,26 @@
+name: Hlídač státu – bounded detail inspection
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/inspect-hlidac-detail.mjs'
+      - '.github/workflows/hlidac-detail-inspection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-one-detail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ověřit syntaxi
+        run: node --check scripts/inspect-hlidac-detail.mjs
+      - name: Načíst právě jeden detail zakázky
+        env:
+          HLIDAC_STATU_API_TOKEN: ${{ secrets.HLIDAC_STATU_API_TOKEN }}
+          IPP_DETAIL_TENDER_ID: f43f8ae6-9133-4141-8971-70770b816601
+        run: node scripts/inspect-hlidac-detail.mjs
