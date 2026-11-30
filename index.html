@@ -172,6 +172,19 @@ function ics(){const events=db.tenders.filter(t=>t.deadline&&/^\d{4}-\d{2}-\d{2}
 function preview(){try{pending=parseImport($('#paste').value,'');if(!pending.length)throw Error('Nebyl rozpoznán žádný záznam.');$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<article class="card"><b>'+esc(x.title||x.name||'Bez názvu')+'</b><p>'+esc(x.authority||x.contracting_authority||'')+'</p></article>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba importu: '+e.message}}
 function readFile(file){if(file.size>5*1024*1024){$('#preview').textContent='Soubor překračuje limit 5 MB.';return}const r=new FileReader();r.onload=()=>{try{pending=parseImport(String(r.result),file.name);$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<p>'+esc(x.title||x.name||'Bez názvu')+'</p>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba: '+e.message}};r.onerror=()=>$('#preview').textContent='Soubor se nepodařilo přečíst.';r.readAsText(file)}
 function confirmImport(){const r=upsertMany(pending);pending=[];$('#preview').textContent='Import dokončen: '+r.added+' nových, '+r.updated+' aktualizovaných, '+r.duplicates+' duplicit vynecháno.';render()}
+function uniqueFeedRecords(records){
+  const ids=new Set(),urls=new Set(),unique=[];
+  let duplicates=0;
+  for(const raw of records){
+   const recordId=String(raw.id||'');
+   const recordUrl=String(raw.url||'');
+   if((recordId&&ids.has(recordId))||(recordUrl&&urls.has(recordUrl))){duplicates++;continue}
+   if(recordId)ids.add(recordId);
+   if(recordUrl)urls.add(recordUrl);
+   unique.push(raw);
+  }
+  return{records:unique,duplicates};
+}
 function feedQualitySummary(records){
  const count=records.length;
  const verifiedDeadlines=records.filter(t=>t.deadlineVerification==='verified_from_search_result').length;
@@ -189,20 +202,23 @@ async function loadLiveTenders(){
   if(!response.ok)throw new Error(response.status===404?'Zatím není publikován žádný datový feed. Spusťte workflow „Hlídač státu – živé zakázky“ v GitHub Actions.':'HTTP '+response.status);
   const feed=await response.json();
   if(feed.schemaVersion!==1||!Array.isArray(feed.records))throw new Error('Datový feed má neplatnou strukturu.');
-  const valid=feed.records.filter(t=>t&&t.title&&/^https?:\/\//i.test(String(t.url||'')));
+  const filtered=feed.records.filter(t=>t&&t.title&&/^https?:\/\//i.test(String(t.url||'')));
+  const deduplicated=uniqueFeedRecords(filtered);
+  const valid=deduplicated.records;
+  const duplicates=deduplicated.duplicates;
   if(!valid.length&&feed.count>0)throw new Error('Feed obsahuje záznamy, ale chybí jim povinný název nebo zdrojový odkaz.');
-  let added=0,updated=0,duplicates=0;
+  let added=0,updated=0;
   for(const raw of valid){
    const old=db.tenders.find(x=>x.id===String(raw.id)||x.url===raw.url);
    if(old){Object.assign(old,cleanTender({...raw,seen:old.seen,archived:old.archived,createdAt:old.createdAt}));updated++}
    else{db.tenders.unshift(cleanTender({...raw,seen:false,archived:false}));added++}
   }
-  log('live-import','Hlídač státu: '+added+' nových, '+updated+' aktualizovaných; '+duplicates+' vynecháno.');
+  log('live-import','Hlídač státu: '+added+' nových, '+updated+' aktualizovaných; '+duplicates+' duplicit vynecháno.');
   await persist();
   const stamp=feed.fetchedAt?new Date(feed.fetchedAt).toLocaleString('cs-CZ'):'neuvedeno';
   render();
   const finalStatus=$('#liveStatus');
-  if(finalStatus){const expired=Number(feed.excludedExpiredCount)||0;const reported=Number.isFinite(Number(feed.reportedTotal))?Number(feed.reportedTotal):valid.length;const summary=valid.length===0?'Žádné aktuálně způsobilé zakázky ve feedu':valid.length+' záznamů ve feedu';finalStatus.textContent=(offlineState==='cached'?'OFFLINE · poslední uložený feed z ':'Aktualizováno ')+stamp+' · '+summary+' · API nalezeno '+reported+' · po lhůtě vyřazeno '+expired+' · '+added+' nových, '+updated+' aktualizovaných. '+feedQualitySummary(valid)+'. Licence: '+(feed.license||'viz zdroj')};
+  if(finalStatus){const expired=Number(feed.excludedExpiredCount)||0;const reported=Number.isFinite(Number(feed.reportedTotal))?Number(feed.reportedTotal):valid.length;const summary=valid.length===0?'Žádné aktuálně způsobilé zakázky ve feedu':valid.length+' záznamů ve feedu';finalStatus.textContent=(offlineState==='cached'?'OFFLINE · poslední uložený feed z ':'Aktualizováno ')+stamp+' · '+summary+' · API nalezeno '+reported+' · po lhůtě vyřazeno '+expired+' · '+added+' nových, '+updated+' aktualizovaných, '+duplicates+' duplicit vynecháno. '+feedQualitySummary(valid)+'. Licence: '+(feed.license||'viz zdroj')};
  }catch(error){if(status)status.textContent='Načtení se nezdařilo: '+error.message}
 }
 async function loadTedTenders(){
