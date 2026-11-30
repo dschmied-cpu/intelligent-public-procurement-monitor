@@ -286,7 +286,8 @@ const normalized = rows.map(normalize).filter(Boolean);
 if (rows.length > 0 && normalized.length === 0) {
   throw new Error('MCP vrátil záznamy, ale žádný neprošel validací názvu a source_Url. Feed nebyl přepsán.');
 }
-await enrichMissingDescriptions(normalized);\nconst today = new Date().toISOString().slice(0,10);
+await enrichMissingDescriptions(normalized);
+const today = new Date().toISOString().slice(0,10);
 const expired = normalized.filter(t => t.deadline && t.deadline < today);
 const tenders = normalized.filter(t => !t.deadline || t.deadline >= today);
 const unique = [...new Map(tenders.map(t => [t.url,t])).values()];
