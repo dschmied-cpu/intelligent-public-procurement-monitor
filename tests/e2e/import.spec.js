@@ -320,6 +320,12 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
   await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
+  await page.locator('nav button[data-page="archive"]').click();
+  await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
+  await page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' }).click();
+  await page.getByRole('button', { name: 'Obnovit z archivu' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
 });
 
 test('CSV export uses Czech headers and normalized text', async ({ page }) => {
