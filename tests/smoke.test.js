@@ -267,3 +267,16 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  assert.match(workflow,/workflow_dispatch:/);
  assert.match(workflow,/node scripts\/production-smoke\.mjs/);
 });
+
+
+test('restricted TED procedures use their participation deadline when no offer deadline exists',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ const helper=script.match(/function effectiveTenderDeadline\(t\)\{[^\n]*\}/)?.[0];
+ assert.ok(helper,'effective deadline helper must exist');
+ const fieldKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const deadline=vm.runInNewContext('('+helper+')',{fieldKey});
+ assert.equal(deadline({procedureType:'restricted',participationDeadline:'2026-12-03'}),'2026-12-03');
+ assert.equal(deadline({procedureType:'užší řízení',participationDeadline:'2026-12-03'}),'2026-12-03');
+ assert.equal(deadline({procedureType:'open',participationDeadline:'2026-12-03'}),'');
+ assert.equal(deadline({procedureType:'restricted',deadline:'2026-12-10',participationDeadline:'2026-12-03'}),'2026-12-10');
+});
