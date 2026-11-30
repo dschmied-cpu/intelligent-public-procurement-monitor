@@ -187,3 +187,31 @@ test('cross-source grouping merges only unique exact title and authority matches
  ]);
  assert.equal(nonUnique.length,3,'ambiguous many-to-one matches must remain separate');
 });
+
+
+test('expired tenders auto-archive but missing dates and manual restores stay visible',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ const helper=script.match(/function autoArchiveExpired\(now=new Date\(\)\)\{[^\n]*\}/)?.[0];
+ assert.ok(helper,'automatic archive helper must exist');
+ const records=[
+  {id:'expired',deadline:'2026-11-29'},
+  {id:'future',deadline:'2026-12-10'},
+  {id:'missing',deadline:''},
+  {id:'restored',deadline:'2026-11-29',manualRestoredDeadline:'2026-11-29'},
+  {id:'already',deadline:'2026-11-29',archived:true}
+ ];
+ const context={
+  db:{tenders:records},
+  effectiveTenderDeadline:t=>t.deadline||'',
+  log:()=>{}
+ };
+ const archive=vm.runInNewContext('('+helper+')',context);
+ assert.equal(archive(new Date('2026-11-30T12:00:00Z')),true);
+ assert.equal(records[0].archived,true);
+ assert.equal(records[0].archiveReason,'deadline_expired');
+ assert.equal(records[0].status,'Po termínu');
+ assert.equal(records[1].archived,undefined);
+ assert.equal(records[2].archived,undefined);
+ assert.equal(records[3].archived,undefined);
+ assert.equal(records[4].archived,true);
+});
