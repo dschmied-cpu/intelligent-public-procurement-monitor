@@ -8,7 +8,7 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
   assert.ok(script.includes('buyer-country = CZE'));
   assert.ok(script.includes('notice-type IN'));
   assert.ok(script.includes("'cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'"));
-  assert.ok(script.includes("'publication-number','notice-title','notice-type','buyer-name'"));
+  assert.ok(script.includes("'publication-number','notice-title','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name'"));
   assert.ok(script.includes('classification-cpv = ${prefix}*'));
   assert.ok(script.includes("'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv'"));
   assert.ok(script.includes("notice['deadline-date-lot']"));
