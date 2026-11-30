@@ -50,7 +50,7 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
   "default-src 'none'",
   "script-src 'unsafe-inline'",
   "style-src 'unsafe-inline'",
-  "img-src 'self' data:",'attempt <= 8','response.status !== 404',
+  "img-src 'self' data:",
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
   "worker-src 'self'",
   "manifest-src 'self'",
@@ -265,6 +265,8 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  const workflow=await readFile(new URL('../.github/workflows/production-smoke.yml',import.meta.url),'utf8');
  new vm.Script('(async()=>{'+checker+'})()');
  for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed',"img-src 'self' data:"]) assert.ok(checker.includes(token),token);
+ assert.match(checker,/attempt <= 3/);
+ assert.match(checker,/response\.status !== 404/);
  assert.match(workflow,/workflow_run:/);
  assert.match(workflow,/pages build and deployment/);
  assert.match(workflow,/workflow_dispatch:/);
