@@ -11,7 +11,7 @@
 - Deduplikace podle názvu, zadavatele a termínu.
 - Relevance 0–100 podle CPV, klíčových a vylučujících slov, hodnoty a termínu; samostatná jistota vyplněnosti dat.
 - Přehled termínů, urgentní zakázky, vyhledávání a řazení.
-- Export JSON, CSV, ICS a tisk do PDF. CSV používá UTF-8 BOM, české názvy sloupců, středník a normalizaci mezer; tisk vytváří samostatný dokument pouze se zakázkami.
+- Export JSON, CSV, ICS a tisk do PDF. CSV používá UTF-8 BOM, české názvy sloupců, středník a normalizaci mezer; zachovává zdrojovou hodnotu, měnu, oba typy lhůt a identifikátor ISVZ. Tisk vytváří samostatný dokument pouze se zakázkami.
 - Profesionálně přepracované responzivní rozhraní pro mobilní i desktopové zobrazení.
 - Demo data jsou vždy výslovně označena a lze je samostatně odstranit.
 - Nastavení CPV, klíčových slov, hodnoty, krajů a vzhledu.
