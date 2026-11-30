@@ -21,7 +21,7 @@ jobs:
         run: node --check scripts/fetch-hlidac-tenders.mjs
       - name: Načíst aktuální otevřené zakázky
         env:
-          HLIDAC_STATU_API_TOKEN: \${{ secrets.HLIDAC_STATU_API_TOKEN }}
+          HLIDAC_STATU_API_TOKEN: ${{ secrets.HLIDAC_STATU_API_TOKEN }}
         run: node scripts/fetch-hlidac-tenders.mjs
       - name: Publikovat změněná data
         run: |
