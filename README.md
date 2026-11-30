@@ -7,10 +7,12 @@
 - Lokální databáze IndexedDB s fallbackem do localStorage.
 - Ruční zadávání, editace, označení jako viděné, archivace a detail zakázky.
 - Import JSON, CSV, XML a strukturovaného textu s náhledem před uložením.
+- Import oficiálního ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON, bez načtení celého archivu do hlavního vlákna. Podporován je standardní ZIP s právě jedním JSON souborem obsahujícím pole `data`; ZIP64 a šifrované archivy nejsou podporovány.
 - Deduplikace podle názvu, zadavatele a termínu.
 - Relevance 0–100 podle CPV, klíčových a vylučujících slov, hodnoty a termínu; samostatná jistota vyplněnosti dat.
 - Přehled termínů, urgentní zakázky, vyhledávání a řazení.
-- Export JSON, CSV, ICS a tisk do PDF.
+- Export JSON, CSV, ICS a tisk do PDF. CSV používá UTF-8 BOM, české názvy sloupců, středník a normalizaci mezer; tisk vytváří samostatný dokument pouze se zakázkami.
+- Profesionálně přepracované responzivní rozhraní pro mobilní i desktopové zobrazení.
 - Demo data jsou vždy výslovně označena a lze je samostatně odstranit.
 - Nastavení CPV, klíčových slov, hodnoty, krajů a vzhledu.
 - Offline shell přes service worker a manifest; instalace PWA vyžaduje HTTPS.
