@@ -4,7 +4,7 @@
 
 ## Co aplikace umí
 - Jednosouborové uživatelské rozhraní v `index.html`, bez frameworků a CDN.
-- Lokální databáze IndexedDB s fallbackem do localStorage.
+- Lokální databáze IndexedDB s fallbackem do localStorage; volitelná cloudová synchronizace vlastního pracovního prostoru přes Supabase.
 - Ruční zadávání, editace, označení jako viděné, archivace, samostatný přehled archivu a obnovení zakázky z archivu.
 - Import JSON, CSV, XML a strukturovaného textu s náhledem před uložením.
 - Import ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON. Ověřené mapování schématu 2.10.2: kořenové `data[]` → `verejna_zakazka` → `casti_verejne_zakazky` / `zadavaci_postup_pro_cast`. Importují se pouze části s CPV prefixy 7730, 7731, 7734 a 7721; identita části se zachovává podle `identifikator_NIPEZ`. ZIP64 a šifrované archivy nejsou podporovány.
@@ -82,3 +82,12 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - Každý běh Hlídače a TED aktualizuje stav zdroje i při chybě; chyba ani vyčerpaná kvóta nesmí přepsat poslední platný datový feed.
 - V aplikaci je stav zobrazen v Import zakázek → Stav datového monitoringu. Stav se vyhodnocuje podle stáří dat: Hlídač 8 dní, TED 48 hodin.
 - ISVZ je výslovně označen jako ruční import. Automatické stahování měsíčního archivu se nezapne, dokud nebude zajištěna povolená síťová cesta: ověřovací běh GitHub-hosted runneru přeložil `isvz.nipez.cz` na `212.24.148.44`, ale TCP spojení na HTTPS port 443 skončilo timeoutem; IPv6 nebylo dostupné. Oficiální ZIP lze zatím importovat ručně. Není dovoleno nahrazovat Open Data scrapingem neveřejných nebo nepovolených API.
+
+## Cloud synchronizace Supabase
+- Projekt: `frwzuqwcugghpiysxfbo` (region EU West).
+- Tabulka `public.user_workspaces` má RLS a čtyři politiky omezené na `auth.uid() = user_id`; role `anon` nemá přístup.
+- RPC `sync_user_workspace(jsonb, bigint)` provádí atomický zápis s kontrolou očekávané revize. Konflikt vrací chybu a data se nepřepisují.
+- V aplikaci otevřete Nastavení → Cloud synchronizace, přihlaste se e-mailem a heslem a výslovně zvolte „Zapnout / nahrát tuto evidenci“. Na druhém zařízení se přihlaste stejným účtem a zvolte „Stáhnout cloud“; později se změny načítají automaticky v intervalu 30 sekund.
+- První cloudové nahrání může obsahovat lokální zakázky, poznámky, nastavení a historii událostí. Nepovolujte synchronizaci na sdíleném zařízení. Heslo se neukládá; obnovovací token relace je uložen v místním úložišti prohlížeče.
+- E-mailové potvrzení nových účtů závisí na nastavení Auth projektu. Pokud je vyžadováno, potvrďte e-mail před přihlášením.
+- Supabase Realtime není zatím použit; změny se zjišťují bezpečným dotazem na revizi každých 30 sekund. Offline změny se uchovají lokálně a znovu se odešlou po připojení; při konfliktu je nutné načíst/porovnat cloud ručně.
