@@ -200,7 +200,7 @@ test('procurement values preserve currency and never present unknown zero as a r
  const api=vm.runInNewContext('(()=>{'+parse+';'+clean+';'+valueText+';return {cleanTender,tenderValueText}})()',context);
  const zero=api.cleanTender({title:'Neznámá cena',valueCzk:0});
  assert.equal(zero.valueCzk,null);
- assert.match(api.tenderValueText(zero),/ověřit/);
+ assert.match(api.tenderValueText(zero),/nejednoznačná/);
  const foreign=api.cleanTender({title:'EUR zakázka',estimatedValue:1250,estimatedCurrency:'EUR',currency:'EUR'});
  assert.equal(foreign.valueCzk,null);
  assert.equal(foreign.estimatedValue,1250);
