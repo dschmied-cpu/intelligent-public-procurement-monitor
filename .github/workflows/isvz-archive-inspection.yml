@@ -1,0 +1,53 @@
+name: ISVZ official archive inspection
+
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: Official annual ISVZ archive to inspect
+        required: true
+        type: choice
+        options:
+          - VZ
+          - DNS
+          - SON
+          - SK
+          - RVP
+        default: VZ
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isvz-archive-inspection
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inspect official archive
+        env:
+          CATEGORY: ${{ inputs.category }}
+        run: |
+          case "$CATEGORY" in
+            VZ) URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/VZ-2025_rocni.zip" ;;
+            DNS) URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/DNS-2025_rocni.zip" ;;
+            SON) URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/SON-2025_rocni.zip" ;;
+            SK) URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/SK-2025_rocni.zip" ;;
+            RVP) URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/RVP-2025_rocni.zip" ;;
+            *) echo "Unsupported category" >&2; exit 1 ;;
+          esac
+          python3 scripts/inspect-isvz-archive.py --category "$CATEGORY" --url "$URL" --output isvz-inspection-report.json
+
+      - name: Upload sanitized inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: isvz-${{ inputs.category }}-archive-inspection
+          path: isvz-inspection-report.json
+          if-no-files-found: error
+          retention-days: 7
