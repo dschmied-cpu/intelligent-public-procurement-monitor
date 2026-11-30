@@ -11,7 +11,7 @@ const baseHeaders = {
 function parseRpcBody(body) {
   const trimmed = body.trim();
   if (!trimmed) return null;
-  if (trimmed.startsWith('data:')) {
+  if (trimmed.split(/\r?\n/).some(line => line.startsWith('data:'))) {
     const data = trimmed.split(/\r?\n/).filter(line => line.startsWith('data:')).map(line => line.slice(5).trim()).join('\n');
     return JSON.parse(data);
   }
