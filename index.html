@@ -553,7 +553,7 @@ async function loadMonitoringHealth(){
    const importCounts=String(localIsvzImport?.message||'').match(/ISVZ:\s*(\d+) nových,\s*(\d+) aktualizovaných;\s*(\d+) duplicit/);
    const countValue=localIsvzImport&&importCounts?Number(importCounts[1])+Number(importCounts[2]):Number(source.recordCount)||0;
    const count=Number.isFinite(countValue)?countValue.toLocaleString('cs-CZ'):'—';
-   const countLabel=localIsvzImport?' lokálně importovaných':' záznamů';
+   const countLabel=localIsvzImport?' lokálně importovaných':' ';
    const message=localIsvzImport?'Poslední import je uložen pouze v této lokální evidenci. Automatická synchronizace ISVZ není aktivní.':source.message||'';
    const run=source.workflowRunUrl?'<a href="'+esc(source.workflowRunUrl)+'" target="_blank" rel="noopener noreferrer">Poslední běh</a>':'';
    return '<div class="panel" style="margin:8px 0;padding:11px"><div class="row"><strong>'+esc(source.label||key)+'</strong><span class="badge '+cls+'">'+labels[state]+'</span></div><div class="small muted">Poslední úspěšná data: '+esc(last)+' · '+count+countLabel+' záznamů'+(age!=null?' · stáří '+Math.floor(age)+' h':'')+'</div><div class="small muted">Poslední pokus: '+esc(attempt)+'</div><div class="small muted">'+esc(message)+' '+run+'</div></div>';
