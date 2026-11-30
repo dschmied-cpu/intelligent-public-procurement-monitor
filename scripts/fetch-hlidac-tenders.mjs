@@ -154,6 +154,25 @@ if (!protocol || !session) throw new Error('MCP initialize nevrátil platnou ver
 const headers = {'mcp-session-id':session,'mcp-protocol-version':protocol};
 const ready = await rpc({jsonrpc:'2.0',method:'notifications/initialized'},headers);
 if (ready.data?.error) throw new Error(ready.data.error.message || 'MCP initialized selhal.');
+
+// Discover the live search contract before sending filters. This keeps the
+// scheduled query aligned with the MCP server's current schema and makes
+// filter semantics auditable in Actions logs without exposing credentials.
+const listed = await rpc({jsonrpc:'2.0',id:2,method:'tools/list'},headers);
+if (listed.data?.error) throw new Error(listed.data.error.message || 'MCP tools/list selhal.');
+const searchTool = listed.data?.result?.tools?.find(tool => tool.name === 'search_public_tenders');
+if (!searchTool) throw new Error('MCP server nepublikuje nástroj search_public_tenders.');
+const searchSchema = searchTool.inputSchema || {};
+console.log('MCP search_public_tenders – aktuální vstupní schéma:', JSON.stringify({
+  description: searchTool.description || '',
+  inputSchema: searchSchema
+}));
+const schemaProperties = searchSchema.properties || {};
+for (const requiredField of ['cpv_codes','published_from_date','open_tenders_only','number_of_results','page','order_result']) {
+  if (!(requiredField in schemaProperties)) {
+    throw new Error(`MCP schéma search_public_tenders neobsahuje očekávaný parametr ${requiredField}; bezpečné vyhledávání nelze potvrdit.`);
+  }
+}
 async function searchPage(page) {
   const called = await rpc({
     jsonrpc:'2.0',id:page+1,method:'tools/call',
