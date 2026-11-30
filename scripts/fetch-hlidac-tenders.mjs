@@ -191,7 +191,10 @@ const firstPage = await searchPage(1);
 const reportedTotal = firstPage.total;
 const pageCount = resolvePageCount(reportedTotal, PAGE_SIZE, maxPages);
 const pages = [firstPage];
-for (let page = 2; page <= pageCount; page++) pages.push(await searchPage(page));
+for (let page = 2; page <= pageCount; page++) {
+  if (pages.at(-1).rows.length < PAGE_SIZE) break;
+  pages.push(await searchPage(page));
+}
 const rows = pages.flatMap(page => page.rows);
 if (reportedTotal == null && pages.at(-1).rows.length === PAGE_SIZE && pages.length === maxPages) {
   throw new Error(`MCP neposkytl celkový počet a limit ${maxPages} stránek byl vyčerpán. Úplnost výsledků nelze potvrdit; feed nebyl přepsán.`);
