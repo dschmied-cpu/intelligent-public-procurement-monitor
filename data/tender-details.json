@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "source": "Hlídač státu MCP · get_public_tender_detail",
+  "fetchedAt": "2026-11-30T02:59:13+01:00",
+  "attribution": "Data Hlídače státu; podmínky použití a případné výjimky ověřte u konkrétního záznamu.",
+  "note": "API poskytuje metadata a URL dokumentů, nikoli jejich textový obsah. Tento soubor obsahuje pouze ověřená metadata z jednoho ručně vybraného detailu; nejde o úplné obohacení všech zakázek.",
+  "records": [
+    {
+      "id": "hlidac-f43f8ae6-9133-4141-8971-70770b816601",
+      "sourceUrl": "https://profily.proebiz.com/verejne-zakazky/6337",
+      "buyerProfileUrl": "https://profily.proebiz.com/profile/70946078",
+      "documentsAvailable": 10,
+      "documentsListed": 1,
+      "documents": [
+        {
+          "name": "Příloha č. 9 - Požadavky na elektronickou komunikaci Josephine",
+          "documentType": "zadávací dokumentace",
+          "publishedOn": "2026-11-10T13:13:49+01:00",
+          "urls": [
+            "https://profily.proebiz.com/tender/6337/attachments/download/48761"
+          ]
+        }
+      ]
+    }
+  ]
+}
