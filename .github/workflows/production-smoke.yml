@@ -1,0 +1,86 @@
+name: IPPM Production Smoke
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ippm-production-smoke
+  cancel-in-progress: true
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the deployed GitHub Pages application and public feeds
+        env:
+          BASE_URL: https://dschmied-cpu.github.io/intelligent-public-procurement-monitor
+        run: |
+          node --input-type=module <<'NODE'
+          const base = process.env.BASE_URL;
+          const targets = [
+            { path: '/', kind: 'html' },
+            { path: '/manifest.webmanifest', kind: 'json' },
+            { path: '/sw.js', kind: 'text' },
+            { path: '/data/live-tenders.json', kind: 'feed' },
+            { path: '/data/ted-tenders.json', kind: 'feed' }
+          ];
+
+          async function request(path) {
+            let lastError;
+            for (let attempt = 1; attempt <= 20; attempt++) {
+              try {
+                const response = await fetch(base + path, {
+                  cache: 'no-store',
+                  redirect: 'follow',
+                  signal: AbortSignal.timeout(15000)
+                });
+                if (response.ok) return response;
+                lastError = new Error(path + ': HTTP ' + response.status);
+              } catch (error) {
+                lastError = error;
+              }
+              await new Promise(resolve => setTimeout(resolve, 15000));
+            }
+            throw lastError || new Error(path + ': endpoint unavailable');
+          }
+
+          for (const target of targets) {
+            const response = await request(target.path);
+            const body = await response.text();
+            if (target.kind === 'html') {
+              if (!body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>')) {
+                throw new Error('Production HTML does not contain the expected IPPM title.');
+              }
+            } else if (target.kind === 'json') {
+              const manifest = JSON.parse(body);
+              if (!manifest.name || !manifest.start_url || !manifest.icons?.length) {
+                throw new Error('Production PWA manifest is incomplete.');
+              }
+            } else if (target.kind === 'text') {
+              if (!body.includes('ippm-shell-v5') || !body.includes("addEventListener('fetch'")) {
+                throw new Error('Production service worker is missing expected runtime handlers.');
+              }
+            } else {
+              const feed = JSON.parse(body);
+              if (feed.schemaVersion !== 1 || !Array.isArray(feed.records) ||
+                  Number(feed.count) !== feed.records.length || !feed.fetchedAt) {
+                throw new Error(target.path + ': invalid feed schema or count.');
+              }
+              for (const record of feed.records) {
+                if (!record.id || !record.title || !/^https:\/\//i.test(String(record.url || ''))) {
+                  throw new Error(target.path + ': record is missing a source ID, title or HTTPS URL.');
+                }
+              }
+              console.log(target.path + ': ' + feed.records.length + ' records; fetchedAt=' + feed.fetchedAt);
+            }
+            console.log(target.path + ': HTTP ' + response.status + ' OK');
+          }
+          console.log('Production smoke test passed.');
+          NODE
