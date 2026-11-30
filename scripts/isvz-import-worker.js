@@ -136,17 +136,34 @@ self.onmessage = async event => {
     const stream = entry.method === 8 ? source.pipeThrough(new DecompressionStream('deflate-raw')) : source;
     let batch = [];
     let count = 0;
+    let matchedRecords = 0;
+    let matchedParts = 0;
     for await (const record of jsonObjects(stream)) {
-      batch.push(record);
       count++;
+      const vz = record && record.verejna_zakazka;
+      if (count === 1 && (!vz || typeof vz !== 'object')) throw new Error('JSON neodpovídá schématu ISVZ VZ: chybí kořenové pole „verejna_zakazka“.');
+      if (vz && typeof vz === 'object') {
+        const parts = Array.isArray(vz.casti_verejne_zakazky) && vz.casti_verejne_zakazky.length ? vz.casti_verejne_zakazky : [null];
+        let relevantParts = 0;
+        for (const part of parts) {
+          const subject = (part && part.predmet) || vz.predmet || {};
+          const codes = [subject.hlavni_kod_CPV, ...(Array.isArray(subject.vedlejsi_kod_CPV) ? subject.vedlejsi_kod_CPV : [])];
+          if (codes.some(code => /^(7730|7731|7734|7721)/.test(String(code || '')))) relevantParts++;
+        }
+        if (relevantParts) {
+          batch.push(record);
+          matchedRecords++;
+          matchedParts += relevantParts;
+        }
+      }
       if (batch.length >= BATCH_SIZE) {
         self.postMessage({ type: 'batch', records: batch, count });
         batch = [];
       }
-      if (count % 1000 === 0) self.postMessage({ type: 'progress', count, compressedBytes: entry.compressedSize, fileBytes: file.size });
+      if (count % 1000 === 0) self.postMessage({ type: 'progress', count, matchedRecords, matchedParts, compressedBytes: entry.compressedSize, fileBytes: file.size });
     }
     if (batch.length) self.postMessage({ type: 'batch', records: batch, count });
-    self.postMessage({ type: 'done', count, fileName: entry.name, uncompressedBytes: entry.uncompressedSize });
+    self.postMessage({ type: 'done', count, matchedRecords, matchedParts, fileName: entry.name, uncompressedBytes: entry.uncompressedSize });
   } catch (error) {
     self.postMessage({ type: 'error', message: error && error.message ? error.message : String(error) });
   }
