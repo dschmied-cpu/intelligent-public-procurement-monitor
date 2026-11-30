@@ -78,7 +78,7 @@ test('source health monitor records stale and failed fetches without changing th
   const isvzStatus = await readFile(new URL('../data/monitoring-status-isvz.json', import.meta.url), 'utf8');
   assert.match(isvzStatus, /manual_import_required/);
   assert.match(healthScript, /freshnessHours/);
-  assert.match(healthScript, /monitoring-status-\\$\\{source\\}\\.json/);
+  assert.match(healthScript, /monitoring-status-\$\{source\}\.json/);
 });
 
 test('both scheduled source workflows publish a health result even when a fetch fails', async () => {
