@@ -13,9 +13,11 @@ if (!Number.isInteger(MAX_PAGES) || MAX_PAGES < 1 || MAX_PAGES > 3) throw new Er
 const dateFrom = (() => { const d = new Date(); d.setUTCDate(d.getUTCDate() - DAYS); return d.toISOString().slice(0,10).replaceAll('-',''); })();
 const today = new Date().toISOString().slice(0,10);
 const cpvQuery = CPV_PREFIXES.map(prefix => `classification-cpv = ${prefix}*`).join(' OR ');
-const query = `(${cpvQuery}) AND buyer-country = CZE AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
+const COMPETITION_NOTICE_TYPES = ['cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'];
+const noticeTypeQuery = `notice-type IN (${COMPETITION_NOTICE_TYPES.join(' ')})`;
+const query = `(${cpvQuery}) AND buyer-country = CZE AND ${noticeTypeQuery} AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
 const fields = [
-  'publication-number','notice-title','buyer-name','buyer-country','publication-date',
+  'publication-number','notice-title','notice-type','buyer-name','buyer-country','publication-date',
   'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv',
   'estimated-value-proc','estimated-value-cur-proc',
   'estimated-value-part','estimated-value-cur-part',
@@ -67,6 +69,7 @@ function dateValue(value){
 function normalize(notice){
   const publicationNumber=pick(notice['publication-number']||notice['notice-identifier']);
   const title=pick(notice['notice-title']);
+  const noticeType=pick(notice['notice-type']);
   if(!publicationNumber||!title)return null;
   const cpv=asArray(notice['classification-cpv']).map(pick).flatMap(v=>v.split(/[;,\s]+/)).filter(v=>/^\d{8}$/.test(v));
   // TED exposes tender deadlines through BT-131(d)-Lot and, for other/legacy notice structures, BT-13(d)-Lot/Part.
@@ -118,6 +121,7 @@ function normalize(notice){
   return {
     id:'ted-'+publicationNumber,
     title,
+    noticeType,
     authority:pick(notice['buyer-name']),
     description:'',
     cpv:[...new Set(cpv)],
@@ -162,7 +166,7 @@ const output={
   sourceScope:'ACTIVE – published TED notices; not a complete Czech procurement register',
   license:'EU Publications Office – attribute TED as source and check notice-specific rights',
   fetchedAt:new Date().toISOString(),
-  query:{cpvPrefixes:CPV_PREFIXES,buyerCountry:'CZE',publicationDateFrom:dateFrom,scope:'ACTIVE',onlyLatestVersions:true,pageSize:PAGE_SIZE,pagesFetched:pages.length,maxPages:MAX_PAGES},
+  query:{cpvPrefixes:CPV_PREFIXES,buyerCountry:'CZE',noticeTypes:COMPETITION_NOTICE_TYPES,publicationDateFrom:dateFrom,scope:'ACTIVE',onlyLatestVersions:true,pageSize:PAGE_SIZE,pagesFetched:pages.length,maxPages:MAX_PAGES},
   count:records.length,
   reportedTotal:total,
   excludedExpiredCount:expired.length,

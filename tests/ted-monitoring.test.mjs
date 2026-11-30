@@ -6,6 +6,9 @@ test('TED connector uses official anonymous search API and bounded active CZE qu
   const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
   assert.ok(script.includes('https://api.ted.europa.eu/v3/notices/search'));
   assert.ok(script.includes('buyer-country = CZE'));
+  assert.ok(script.includes('notice-type IN'));
+  assert.ok(script.includes("'cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'"));
+  assert.ok(script.includes("'publication-number','notice-title','notice-type','buyer-name'"));
   assert.ok(script.includes('classification-cpv = ${prefix}*'));
   assert.ok(script.includes("'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','classification-cpv'"));
   assert.ok(script.includes("notice['deadline-date-lot']"));
@@ -86,4 +89,16 @@ test('TED deadline fallback fields cover documented lot, part and generic deadli
   assert.ok(script.includes("...asArray(notice['deadline-date-lot'])"));
   assert.ok(script.includes("...asArray(notice['deadline-date-part'])"));
   assert.ok(script.includes("...asArray(notice['deadline'])"));
+});
+
+
+test('TED connector limits active opportunity feed to official competition notice types', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  const required=['cn-desg','cn-social','cn-standard','pin-cfc-social','pin-cfc-standard','qu-sy','subco'];
+  for (const type of required) assert.ok(script.includes("'"+type+"'"), 'missing competition notice type '+type);
+  assert.ok(script.includes('notice-type IN'));
+  assert.ok(script.includes("noticeType,"));
+  assert.ok(script.includes("noticeTypes:COMPETITION_NOTICE_TYPES"));
+  assert.ok(!script.includes("'can-standard'"));
+  assert.ok(!script.includes("'can-social'"));
 });
