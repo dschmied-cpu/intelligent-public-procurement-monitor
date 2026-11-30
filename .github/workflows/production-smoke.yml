@@ -28,6 +28,8 @@ jobs:
             { path: '/', kind: 'html' },
             { path: '/manifest.webmanifest', kind: 'json' },
             { path: '/sw.js', kind: 'text' },
+    { path: '/icons/icon.svg', kind: 'svg' },
+    { path: '/icons/apple-touch-icon.png', kind: 'png' },
             { path: '/data/live-tenders.json', kind: 'feed' },
             { path: '/data/ted-tenders.json', kind: 'feed' }
           ];
@@ -53,15 +55,24 @@ jobs:
 
           for (const target of targets) {
             const response = await request(target.path);
-            const body = await response.text();
+            const body = target.kind === 'png' ? new Uint8Array(await response.arrayBuffer()) : await response.text();
             if (target.kind === 'html') {
               if (!body.includes('<title>IPPM – Intelligent Public Procurement Monitor</title>')) {
                 throw new Error('Production HTML does not contain the expected IPPM title.');
               }
             } else if (target.kind === 'json') {
               const manifest = JSON.parse(body);
-              if (!manifest.name || !manifest.start_url || !manifest.icons?.length) {
+              if (!manifest.name || !manifest.start_url || !manifest.icons?.some(icon => icon.src === './icons/icon.svg') || !manifest.icons?.some(icon => icon.src === './icons/apple-touch-icon.png')) {
                 throw new Error('Production PWA manifest is incomplete.');
+              }
+            } else if (target.kind === 'svg') {
+              if (!body.includes('<svg') || !body.includes('viewBox="0 0 180 180"')) {
+                throw new Error('Production SVG application icon is invalid.');
+              }
+            } else if (target.kind === 'png') {
+              const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+              if (signature.some((value, index) => body[index] !== value)) {
+                throw new Error('Production iOS home-screen icon is not a valid PNG.');
               }
             } else if (target.kind === 'text') {
               if (!body.includes('ippm-shell-v5') || !body.includes("addEventListener('fetch'")) {
