@@ -50,12 +50,9 @@ test('live feed status exposes field-level data quality instead of implying comp
 });
 
 
-test('Hlídač enrichment only requests detail records missing a description and labels verified details', async () => {
+test('Hlídač live import does not call the quota-limited detail endpoint', async () => {
   const fetcher = await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs', import.meta.url), 'utf8');
-  assert.match(fetcher, /get_public_tender_detail/);
-  assert.match(fetcher, /record => !record\.description/);
-  assert.match(fetcher, /public_tender_id:publicTenderId/);
-  assert.match(fetcher, /descriptionVerification = 'verified_from_detail'/);
-  assert.match(fetcher, /slice\(0, 15\)/);
-  assert.match(fetcher, /include_documents_content:false/);
+  assert.doesNotMatch(fetcher, /get_public_tender_detail/);
+  assert.doesNotMatch(fetcher, /include_documents_content/);
+  assert.match(fetcher, /Detail endpoint consumes the limited paid-database quota/);
 });
