@@ -386,3 +386,42 @@ test('print/PDF creates a tender-only print document', async ({ page }) => {
   await expect(page.locator('#printRoot')).toContainText('Tisková zakázka – sečení trávy');
   await expect(page.locator('#printRoot')).not.toContainText('Import zakázek');
 });
+
+
+test('dark theme keeps key text, badges and primary actions readable', async ({ page }) => {
+  await page.goto('/');
+  const colors = await page.evaluate(() => {
+    document.body.dataset.theme = 'dark';
+    const make = (tag, className) => {
+      const el = document.createElement(tag);
+      el.className = className;
+      document.body.appendChild(el);
+      return el;
+    };
+    const stats = make('div', 'stats');
+    const title = make('button', 'tender-title');
+    const muted = make('p', 'muted');
+    const warning = make('span', 'badge warn');
+    const danger = make('span', 'badge bad');
+    const primary = make('button', 'primary');
+    const style = el => {
+      const s = getComputedStyle(el);
+      return { color: s.color, backgroundColor: s.backgroundColor, backgroundImage: s.backgroundImage, borderColor: s.borderColor };
+    };
+    return {
+      stats: style(stats),
+      title: style(title),
+      muted: style(muted),
+      warning: style(warning),
+      danger: style(danger),
+      primary: style(primary)
+    };
+  });
+  expect(colors.stats.color).toBe('rgb(140, 224, 170)');
+  expect(colors.title.color).toBe('rgb(140, 224, 170)');
+  expect(colors.muted.color).toBe('rgb(170, 184, 173)');
+  expect(colors.warning.color).toBe('rgb(245, 202, 103)');
+  expect(colors.danger.color).toBe('rgb(255, 170, 161)');
+  expect(colors.primary.color).toBe('rgb(255, 255, 255)');
+  expect(colors.primary.backgroundImage).toContain('linear-gradient');
+});
