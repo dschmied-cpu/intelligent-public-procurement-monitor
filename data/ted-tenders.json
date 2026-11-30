@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "source": "TED Search API v3",
+  "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
+  "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
+  "fetchedAt": null,
+  "query": {
+    "cpvPrefixes": [
+      "7730",
+      "7731",
+      "7734",
+      "7721"
+    ],
+    "buyerCountry": "CZE",
+    "publicationDateFrom": null,
+    "scope": "ACTIVE",
+    "onlyLatestVersions": true,
+    "pageSize": 50,
+    "pagesFetched": 0,
+    "maxPages": 3
+  },
+  "count": 0,
+  "reportedTotal": 0,
+  "excludedExpiredCount": 0,
+  "records": [],
+  "status": "not-yet-fetched"
+}
