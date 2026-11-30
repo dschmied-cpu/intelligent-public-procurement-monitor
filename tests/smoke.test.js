@@ -237,3 +237,30 @@ test('procurement values preserve currency and never present unknown zero as a r
  assert.equal(czk.valueCzk,2500);
  assert.ok(api.tenderValueText(czk).includes('CZK'));
 });
+
+
+test('PWA manifest exposes a scalable icon and an iOS home-screen PNG icon',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../manifest.webmanifest',import.meta.url),'utf8'));
+ const appIcon=await readFile(new URL('../icons/apple-touch-icon.png',import.meta.url));
+ const svg=await readFile(new URL('../icons/icon.svg',import.meta.url),'utf8');
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/icon.svg'&&icon.type==='image/svg+xml'));
+ assert.ok(manifest.icons.some(icon=>icon.src==='./icons/apple-touch-icon.png'&&icon.sizes==='180x180'));
+ assert.deepEqual(Array.from(appIcon.subarray(0,8)),[137,80,78,71,13,10,26,10]);
+ assert.match(svg,/<svg[^>]+viewBox="0 0 180 180"/);
+ assert.match(html,/rel="apple-touch-icon"[^>]+apple-touch-icon\.png/);
+});
+
+test('service worker precaches both PWA icon assets',async()=>{
+ const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ assert.match(worker,/\.\/icons\/icon\.svg/);
+ assert.match(worker,/\.\/icons\/apple-touch-icon\.png/);
+});
+
+test('production smoke checker covers the deployed shell, PWA assets and both public feeds',async()=>{
+ const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+ const workflow=await readFile(new URL('../.github/workflows/production-smoke.yml',import.meta.url),'utf8');
+ new vm.Script(checker);
+ for(const token of ['manifest.webmanifest','sw.js','icons/icon.svg','icons/apple-touch-icon.png','data/live-tenders.json','data/ted-tenders.json','schemaVersion','Production smoke test passed']) assert.ok(checker.includes(token),token);
+ assert.match(workflow,/branches: \[main\]/);
+ assert.match(workflow,/node scripts\/production-smoke\.mjs/);
+});
