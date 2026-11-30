@@ -26,6 +26,7 @@ jobs:
         with:
           node-version: 22
       - name: Wait for GitHub Pages deployment and CDN propagation
+        if: github.event_name == 'push'
         run: sleep 90
       - name: Verify the deployed GitHub Pages application and public feeds
         run: node scripts/production-smoke.mjs
