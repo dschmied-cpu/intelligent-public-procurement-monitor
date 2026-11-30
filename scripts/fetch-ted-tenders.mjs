@@ -17,7 +17,7 @@ const COMPETITION_NOTICE_TYPES = ['cn-desg','cn-social','cn-standard','pin-cfc-s
 const noticeTypeQuery = `notice-type IN (${COMPETITION_NOTICE_TYPES.join(' ')})`;
 const query = `(${cpvQuery}) AND buyer-country = CZE AND ${noticeTypeQuery} AND publication-date >= ${dateFrom} SORT BY publication-date DESC`;
 const fields = [
-  'publication-number','notice-title','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name','buyer-country','publication-date',
+  'publication-number','notice-title','description-proc','description-lot','description-part','description-glo','notice-type','notice-subtype','procedure-type','dps-usage-lot','dps-usage-part','buyer-name','buyer-country','publication-date',
   'deadline-receipt-tender-date-lot','deadline-date-lot','deadline-date-part','deadline','deadline-receipt-request','deadline-receipt-request-date-lot','classification-cpv',
   'estimated-value-proc','estimated-value-cur-proc',
   'estimated-value-part','estimated-value-cur-part',
@@ -69,6 +69,8 @@ function dateValue(value){
 function normalize(notice){
   const publicationNumber=pick(notice['publication-number']||notice['notice-identifier']);
   const title=pick(notice['notice-title']);
+  const descriptions=[...asArray(notice['description-proc']),...asArray(notice['description-glo']),...asArray(notice['description-lot']),...asArray(notice['description-part'])].map(pick).filter(Boolean);
+  const description=[...new Set(descriptions)].join('\n\n');
   const noticeType=pick(notice['notice-type']);
   const noticeSubtype=pick(notice['notice-subtype']);
   const procedureType=pick(notice['procedure-type']);
@@ -134,7 +136,7 @@ function normalize(notice){
     participationDeadline,
     participationDeadlineVerification:participationDeadline?'verified_from_search_result':participationDeadlineValues.length?'expired_or_unusable':'missing_in_search_result',
     authority:pick(notice['buyer-name']),
-    description:'',
+    description,
     cpv:[...new Set(cpv)],
     valueCzk,
     estimatedValue,
