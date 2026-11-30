@@ -354,3 +354,13 @@ test('Supabase cloud sync uses authenticated per-user workspace and optimistic r
  assert.match(html,/data-action=\"cloudEnable\"/);
  assert.doesNotMatch(html,/service_role|sb_secret_/i);
 });
+
+
+test('Content Security Policy explicitly permits Supabase within connect-src',()=>{
+ const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ assert.ok(policy,'CSP meta policy must exist');
+ const connect=policy.split(';').map(part=>part.trim()).find(part=>part.startsWith('connect-src '));
+ assert.ok(connect,'connect-src directive must exist');
+ assert.ok(connect.includes('https://frwzuqwcugghpiysxfbo.supabase.co'),'Supabase host must be part of connect-src');
+ assert.equal(policy.includes('; https://frwzuqwcugghpiysxfbo.supabase.co'),false,'Supabase host must not be emitted as an invalid standalone directive');
+});
