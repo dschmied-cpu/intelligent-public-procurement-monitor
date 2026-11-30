@@ -10,7 +10,8 @@ const FEEDS = {
 const source = process.env.IPP_MONITOR_SOURCE;
 const outcome = process.env.IPP_MONITOR_OUTCOME || 'failure';
 const attemptedAt = process.env.IPP_MONITOR_ATTEMPTED_AT || new Date().toISOString();
-const runUrl = process.env.IPP_MONITOR_RUN_URL || '';\nconst failureReason = process.env.IPP_MONITOR_FAILURE_REASON || '';
+const runUrl = process.env.IPP_MONITOR_RUN_URL || '';
+const failureReason = process.env.IPP_MONITOR_FAILURE_REASON || '';
 
 function validDate(value) {
   const time = Date.parse(value || '');
