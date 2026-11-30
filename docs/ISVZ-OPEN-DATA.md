@@ -119,8 +119,8 @@ Tento výsledek prokazuje nedostupnost archivu z konkrétního běhového prost�
 | `obdobi_od` | `2026-10-01T00:00:00` |
 | `obdobi_do` | `2026-10-31T23:59:59` |
 | Záznamy v kořenovém poli `data` | 13 596 |
-| Zakázky s částí odpovídající sledovaným CPV prefixům | 230 |
-| Odpovídající části zakázek | 294 |
+| Zakázky s odpovídajícím CPV na úrovni zakázky nebo části | 233 |
+| Importované části odpovídajících zakázek | 303 |
 
 ### Skutečná struktura
 
@@ -137,13 +137,13 @@ Původní obecné mapování polí proto nestačilo: název bylo možné najít 
 
 ### Kvalita a časová použitelnost vzorku
 
-Ve 294 odpovídajících částech bylo:
-- 294 s popisem předmětu;
-- 288 s uvedeným místem plnění;
-- 230 s identifikovatelným zadavatelem;
-- 156 s dostupnou předpokládanou hodnotou;
+Ve 303 importovaných částech bylo:
+- 303 s popisem předmětu;
+- 297 s uvedeným místem plnění;
+- 303 s identifikovatelným zadavatelem;
+- 164 s dostupnou předpokládanou hodnotou;
 - 153 s odkazem na profil zadavatele.
 
 Vzorek je měsíční výřez za říjen 2026, nikoli automaticky živý seznam otevřených soutěží. Při kontrole k 30. 11. 2026 měla pouze jedna odpovídající část budoucí lhůtu pro podání nabídky (2. 12. 2026); u ní nebyl ve vzorku vyplněn příznak `aktivni` ani stav řízení. Proto se v aplikaci označí jako `Vyžaduje kontrolu`, nikoli jako ověřená aktivní příležitost. Historické, zrušené, dokončené a bez aktuální doložené lhůty jsou archivovány, aby se neprezentovaly jako otevřené zakázky.
 
-Tato analýza potvrzuje formát a mapování pouze pro konkrétní poskytnutý archiv VZ-10-2026. Neprokazuje, že všechny roční archivy, ostatní kategorie ISVZ nebo budoucí verze schématu mají totožnou strukturu. Z 294 odpovídajících částí se k 30. 11. 2026 jedna ponechá v aktivním přehledu se stavem „Vyžaduje kontrolu“ a 293 se uloží do přístupného archivu; tím se historické položky nezobrazují jako aktuální soutěže. Automatické stahování ani produkční synchronizace ISVZ se tímto krokem nezapíná.
+Tato analýza potvrzuje formát a mapování pouze pro konkrétní poskytnutý archiv VZ-10-2026. Neprokazuje, že všechny roční archivy, ostatní kategorie ISVZ nebo budoucí verze schématu mají totožnou strukturu. Z 303 importovaných částí se k 30. 11. 2026 jedna ponechá v aktivním přehledu se stavem „Vyžaduje kontrolu“ a 302 se uloží do přístupného archivu; tím se historické položky nezobrazují jako aktuální soutěže. Automatické stahování ani produkční synchronizace ISVZ se tímto krokem nezapíná.
