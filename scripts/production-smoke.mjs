@@ -6,7 +6,8 @@ const targets = [
   { path: '/icons/icon.svg', kind: 'svg' },
   { path: '/icons/apple-touch-icon.png', kind: 'png' },
   { path: '/data/live-tenders.json', kind: 'feed' },
-  { path: '/data/ted-tenders.json', kind: 'feed' }
+  { path: '/data/ted-tenders.json', kind: 'feed' },
+  { path: '/data/monitoring-status.json', kind: 'health' }
 ];
 
 async function request(path) {
@@ -55,12 +56,28 @@ for (const target of targets) {
       }
     }
     if (target.kind === 'worker' &&
-        (!body.includes('ippm-shell-v5') || !body.includes("addEventListener('fetch'"))) {
+        (!body.includes('ippm-shell-v6') || !body.includes("addEventListener('fetch'"))) {
       throw new Error('Production service worker is missing expected runtime handlers.');
     }
     if (target.kind === 'svg' &&
         (!body.includes('<svg') || !body.includes('viewBox="0 0 180 180"'))) {
       throw new Error('Production SVG application icon is invalid.');
+    }
+    if (target.kind === 'health') {
+      const health = JSON.parse(body);
+      if (health.schemaVersion !== 1 || !health.sources ||
+          !['hlidac', 'ted', 'isvz'].every(key => health.sources[key]?.label && health.sources[key]?.state)) {
+        throw new Error('Production monitoring health snapshot is missing a source or has an invalid schema.');
+      }
+      for (const [key, source] of Object.entries(health.sources)) {
+        if (source.lastSuccessAt && !Number.isFinite(Date.parse(source.lastSuccessAt))) {
+          throw new Error('Production monitoring health has an invalid lastSuccessAt for ' + key + '.');
+        }
+        if (source.lastAttemptAt && !Number.isFinite(Date.parse(source.lastAttemptAt))) {
+          throw new Error('Production monitoring health has an invalid lastAttemptAt for ' + key + '.');
+        }
+      }
+      console.log(target.path + ': sources=' + Object.keys(health.sources).join(', ') + '; updatedAt=' + health.updatedAt);
     }
     if (target.kind === 'feed') {
       const feed = JSON.parse(body);
