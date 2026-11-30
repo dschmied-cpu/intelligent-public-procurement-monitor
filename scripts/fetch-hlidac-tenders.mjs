@@ -74,21 +74,32 @@ function asNumber(value) {
   const n = Number(normalized);
   return Number.isFinite(n) ? n : null;
 }
-function unwrap(value, depth = 0) {
-  if (depth > 6 || value == null) return [];
-  if (Array.isArray(value)) return value.flatMap(item => unwrap(item, depth + 1));
-  if (typeof value !== 'object') return [];
-  const title = get(value, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky']);
-  const url = get(value, ['source_Url','sourceUrl','SourceUrl','Url','URL']);
-  if (title && url) return [value];
-  for (const name of ['items','Items','results','Results','tenders','Tenders','data','Data','records','Records','value','Value']) {
-    const nested = get(value, [name]);
-    if (nested != null) {
-      const rows = unwrap(nested, depth + 1);
-      if (rows.length) return rows;
+function unwrap(value, seen = new WeakSet()) {
+  if (value == null || typeof value !== 'object' || seen.has(value)) return [];
+  seen.add(value);
+  if (Array.isArray(value)) return value.flatMap(item => unwrap(item, seen));
+  const title = get(value, ['Name','Nazev','Title','TenderName','NameOfTender','NazevZakazky','Tender_Name']);
+  const source = get(value, ['source_Url','sourceUrl','SourceUrl','Source_URL']);
+  if (title && source) return [value];
+  return Object.values(value).flatMap(child => unwrap(child, seen));
+}
+function parseToolPayload(result) {
+  if (result?.isError) throw new Error('Hlídač státu MCP označil tools/call jako isError=true: ' + JSON.stringify(result.content || []).slice(0,1200));
+  const candidates = [result?.structuredContent, result?.content, result];
+  for (const candidate of candidates) {
+    if (typeof candidate === 'string') {
+      try { return JSON.parse(candidate); } catch { continue; }
     }
+    if (Array.isArray(candidate)) {
+      for (const item of candidate) {
+        if (typeof item?.text === 'string') {
+          try { return JSON.parse(item.text); } catch { /* inspect as plain text below */ }
+        }
+      }
+    }
+    if (candidate && typeof candidate === 'object') return candidate;
   }
-  return [];
+  return null;
 }
 function normalize(row) {
   const sourceUrl = asText(get(row, ['source_Url','sourceUrl','SourceUrl']));
@@ -151,16 +162,27 @@ const called = await rpc({
 },headers);
 if (called.data?.error) throw new Error(called.data.error.message || 'Vyhledávání zakázek selhalo.');
 const result = called.data?.result;
-let payload = result?.structuredContent ?? result;
-if (Array.isArray(result?.content)) {
-  const textBlock = result.content.find(item => item.type === 'text' && item.text);
-  if (textBlock) {
-    try { payload = JSON.parse(textBlock.text); } catch { /* structuredContent or raw MCP result remains */ }
-  }
-}
+if (!result) throw new Error('MCP tools/call nevrátilo pole result.');
+const payload = parseToolPayload(result);
 const rows = unwrap(payload);
+const resultKeys = Object.keys(result || {});
+const structuredKeys = result?.structuredContent && typeof result.structuredContent === 'object' ? Object.keys(result.structuredContent) : [];
+const contentPreview = Array.isArray(result?.content)
+  ? result.content.filter(x => x?.type === 'text').map(x => String(x.text || '').slice(0,1800)).join('\\n---\\n').slice(0,3600)
+  : '';
+console.log('MCP diagnostika:', JSON.stringify({
+  isError: result?.isError === true,
+  resultKeys,
+  structuredKeys,
+  contentTypes: Array.isArray(result?.content) ? result.content.map(x => x?.type || typeof x) : [],
+  contentPreview
+}));
 const tenders = rows.map(normalize).filter(Boolean);
 const unique = [...new Map(tenders.map(t => [t.url,t])).values()];
+const reportedTotal = asNumber(get(payload, ['total','totalCount','total_count','TotalCount','count','Count','totalResults','TotalResults']));
+if (unique.length === 0 && reportedTotal !== 0) {
+  throw new Error('MCP vrátil odpověď, ale nebyl rozpoznán žádný publikovatelný záznam ani explicitní nulový počet výsledků. Feed nebyl přepsán. Zkontrolujte diagnostiku odpovědi výše.');
+}
 const output = {
   schemaVersion:1,
   source:'Hlídač státu MCP',
@@ -168,10 +190,11 @@ const output = {
   fetchedAt:new Date().toISOString(),
   query:{cpvCodes:CPV_CODES,openTendersOnly:true,page:1,pageSize:50},
   count:unique.length,
+  reportedTotal:reportedTotal ?? unique.length,
   records:unique
 };
 await mkdir(dirname(OUTPUT),{recursive:true});
 await writeFile(OUTPUT,JSON.stringify(output,null,2)+'\n','utf8');
-console.log(`Hlídač státu: načteno ${rows.length} kandidátů, publikovatelných ${unique.length} záznamů se zdrojovým URL.`);
+console.log(`Hlídač státu: rozpoznáno ${rows.length} kandidátů, publikovatelných ${unique.length} záznamů se zdrojovým URL; API total: ${reportedTotal ?? 'neuvedeno'}.`);
 console.log(`Datový soubor: ${OUTPUT}; MCP protokol ${protocol}; stránka 1/50.`);
-if (rows.length && !unique.length) console.log('UPOZORNĚNÍ: odpověď MCP měla záznamy, ale nepodařilo se bezpečně rozpoznat název a source_Url; prázdný dataset nebude použit jako důkaz nulových zakázek.');
+
