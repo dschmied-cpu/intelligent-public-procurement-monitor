@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "Hlídač státu MCP",
   "license": "CC BY 4.0 unless a record states otherwise",
-  "fetchedAt": "2026-11-30T02:08:58.238Z",
+  "fetchedAt": "2026-11-30T02:16:24.116Z",
   "query": {
     "cpvCodes": [
       "77310000-6",
