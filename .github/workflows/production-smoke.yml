@@ -1,6 +1,8 @@
 name: IPPM Production Smoke
 
 on:
+  push:
+    branches: [main]
   workflow_run:
     workflows: ["pages build and deployment"]
     types: [completed]
@@ -23,6 +25,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Allow GitHub Pages deployment to settle after a direct push
+        if: github.event_name == 'push'
+        run: sleep 90
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
