@@ -57,6 +57,9 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - Pokud MCP změní strukturu odpovědi, workflow skončí chybou nebo upozorní na nerozpoznané záznamy; prázdný/nesprávný feed se nemá vydávat za důkaz, že žádné zakázky neexistují.
 
 
+## Česká Open Data ISVZ
+- Oficiální Open Data ISVZ jsou potvrzeným dalším zdrojem pro české zakázky od února 2024, ale konektor zatím není aktivní. Před implementací je nutné ověřit přímo na portálu ISVZ oficiální archiv, dokumentaci JSON, schéma, licenci a vazby mezi záznamy. Automatizované dotazování frontendového API NIPEZ se nepoužívá. Podrobný stav auditu a podmínky implementace: [docs/ISVZ-OPEN-DATA.md](docs/ISVZ-OPEN-DATA.md).
+
 ## Evropské zakázky z TED
 - Samostatný konektor `scripts/fetch-ted-tenders.mjs` používá oficiální TED Search API v3 (`POST https://api.ted.europa.eu/v3/notices/search`) bez API klíče. Dokumentace: https://docs.ted.europa.eu/api/latest/search.html.
 - Workflow `.github/workflows/ted-live-monitoring.yml` běží v úterý, čtvrtek a sobotu v 05:41 UTC; ruční běh má výchozí limit 3 stránky a lze jej snížit na 1 nebo 2. Každá stránka má až 250 oznámení (oficiální maximum TED Search API v3).
