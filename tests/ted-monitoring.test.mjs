@@ -26,3 +26,5 @@ test('TED connector does not use a client-side secret or an unofficial scraping 
   assert.doesNotMatch(script,/HLIDAC_STATU_API_TOKEN|Authorization:/);
   assert.doesNotMatch(script,/ted\.europa\.eu\/.*search\?/);
 });
+
+test('TED feed is independently available in the import UI and offline cache', async () => {\n  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');\n  const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');\n  assert.match(app,/data\\-action=\\"loadTed\\"/);\n  assert.match(app,/data\\/ted-tenders\\.json/);\n  assert.match(app,/String\\(raw\\.id\\|\\|''\\)\\.startsWith\\('ted-'\\)/);\n  assert.match(worker,/data\\/ted-tenders\\.json/);\n});\n
