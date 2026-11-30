@@ -20,6 +20,8 @@ test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()
  assert.match(worker,/verejna_zakazka/);
  assert.match(worker,/casti_verejne_zakazky/);
  assert.ok(worker.includes('/^(7730|7731|7734|7721)/'));
+ assert.match(worker,/Nepodporovaná verze schématu ISVZ/);
+ assert.match(worker,/2\.10\.2/);
  assert.match(html,/function mapIsvzRecord\(raw,archiveName=/);
  assert.match(html,/identifikator_NIPEZ/);
  new vm.Script(worker);
