@@ -269,6 +269,7 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
  assert.match(checker,/response\.status !== 404/);
  assert.match(workflow,/push:\s*branches: \[main\]/);
  assert.match(workflow,/workflow_dispatch:/);
+ assert.match(workflow,/if: github\.event_name == 'push'/);
  assert.match(workflow,/sleep 90/);
  assert.match(workflow,/timeout-minutes: 12/);
  assert.match(workflow,/node scripts\/production-smoke\.mjs/);
