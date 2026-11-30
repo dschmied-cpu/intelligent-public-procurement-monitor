@@ -1,0 +1,18 @@
+name: Hlídač státu MCP discovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ověřit přístup a načíst schéma MCP
+        env:
+          HLIDAC_STATU_API_TOKEN: ${{ secrets.HLIDAC_STATU_API_TOKEN }}
+        run: node scripts/inspect-hlidac-mcp.mjs
