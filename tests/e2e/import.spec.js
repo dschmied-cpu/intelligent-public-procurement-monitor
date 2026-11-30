@@ -56,3 +56,40 @@ test('Czech thousands and decimal separators are parsed as a numeric tender valu
   await page.getByRole('button', { name: 'Kontrola české částky' }).click();
   await expect(page.locator('#modal')).toContainText(/1\s234\s568 Kč/);
 });
+
+
+test('manual tender lifecycle: create, edit, persist after reload, and archive', async ({ page }) => {
+  await openImport(page);
+  await page.getByRole('button', { name: '+ Ručně přidat', exact: true }).click();
+  const dialog = page.locator('#modal');
+  await expect(dialog.getByRole('heading', { name: 'Nová zakázka' })).toBeVisible();
+  await dialog.locator('[name="title"]').fill('E2E – údržba zeleně Tábor');
+  await dialog.locator('[name="authority"]').fill('Město Tábor');
+  await dialog.locator('[name="description"]').fill('Testovací životní cyklus zakázky');
+  await dialog.locator('[name="valueCzk"]').fill('125000');
+  await dialog.locator('[name="cpv"]').fill('77310000');
+  await dialog.getByRole('button', { name: 'Uložit zakázku' }).click();
+  await expect(dialog).not.toBeVisible();
+
+  await page.locator('nav button[data-page="tenders"]').click();
+  const created = page.getByRole('button', { name: 'E2E – údržba zeleně Tábor', exact: true });
+  await expect(created).toBeVisible();
+  await created.click();
+  await dialog.getByRole('button', { name: 'Upravit' }).click();
+  await dialog.locator('[name="title"]').fill('E2E – údržba zeleně Tábor – upraveno');
+  await dialog.locator('[name="authority"]').fill('Město Tábor – odbor správy');
+  await dialog.getByRole('button', { name: 'Uložit zakázku' }).click();
+
+  await expect(page.getByRole('button', { name: 'E2E – údržba zeleně Tábor – upraveno', exact: true })).toBeVisible();
+  await page.reload();
+  await page.locator('nav button[data-page="tenders"]').click();
+  const persisted = page.getByRole('button', { name: 'E2E – údržba zeleně Tábor – upraveno', exact: true });
+  await expect(persisted).toBeVisible();
+  await persisted.click();
+  await dialog.getByRole('button', { name: 'Archivovat' }).click();
+  await expect(page.getByRole('button', { name: 'E2E – údržba zeleně Tábor – upraveno', exact: true })).toHaveCount(0);
+
+  await page.reload();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'E2E – údržba zeleně Tábor – upraveno', exact: true })).toHaveCount(0);
+});
