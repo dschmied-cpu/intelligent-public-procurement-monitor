@@ -1,6 +1,7 @@
 import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { PAGE_SIZE, resolvePageCount } from './tender-pagination.mjs';
+import { isQuotaExhaustion } from './hlidac-errors.mjs';
 
 const ENDPOINT = 'https://mcp.api.hlidacstatu.cz';
 const OUTPUT = process.env.IPPM_OUTPUT || 'data/live-tenders.json';
@@ -193,6 +194,16 @@ async function searchPage(page) {
   if (called.data?.error) throw new Error(called.data.error.message || `Vyhledávání zakázek na stránce ${page} selhalo.`);
   const result = called.data?.result;
   if (!result) throw new Error(`MCP tools/call nevrátilo pole result pro stránku ${page}.`);
+  if (result.isError === true) {
+    const errorText = (result.content || []).map(item => item?.text || '').join(' ');
+    if (isQuotaExhaustion(errorText)) {
+      const message = 'Hlídač státu odmítl dotaz: vyčerpaný limit placené databáze. Stávající data/live-tenders.json zůstávají beze změny; další pokus má smysl až po obnovení kvóty nebo aktivaci předplatného.';
+      console.warn(`::warning::${message}`);
+      console.warn(message);
+      return { unavailable: true, rows: [], total: null };
+    }
+    throw new Error('Hlídač státu MCP označil tools/call jako isError=true: ' + errorText.slice(0,1200));
+  }
   const payload = parseToolPayload(result);
   const pageRows = unwrap(payload);
   const total = asNumber(get(payload, ['total_Found_Results','totalFoundResults','total','totalCount','total_count','TotalCount','count','Count','totalResults','TotalResults']));
@@ -211,6 +222,10 @@ async function searchPage(page) {
 
 
 const firstPage = await searchPage(1);
+if (firstPage.unavailable) {
+  console.log('Monitoring Hlídače byl bezpečně přeskočen. Poslední platný feed nebyl přepsán.');
+  process.exit(0);
+}
 const reportedTotal = firstPage.total;
 const pageCount = resolvePageCount(reportedTotal, PAGE_SIZE, maxPages);
 const pages = [firstPage];
