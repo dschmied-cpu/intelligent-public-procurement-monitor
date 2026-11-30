@@ -588,3 +588,43 @@ test('changing tabs returns the page to the top without applying a 3D transform'
   const transform = await page.locator('#app').evaluate(el => getComputedStyle(el).transform);
   expect(transform).toBe('none');
 });
+
+test('Supabase account sign-in and first cloud backup use the authenticated revision RPC', async ({ page }) => {
+  await page.route('**/auth/v1/token?grant_type=password', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({
+      access_token: 'test-access-token',
+      refresh_token: 'test-refresh-token',
+      token_type: 'bearer',
+      expires_in: 3600,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      user: { id: '00000000-0000-4000-8000-000000000001', email: 'sync@example.test' }
+    })
+  }));
+  await page.route('**/rest/v1/user_workspaces**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: '[]'
+  }));
+  let rpcPayload;
+  await page.route('**/rest/v1/rpc/sync_user_workspace', async route => {
+    rpcPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ revision: 1, updated_at: '2026-11-30T22:00:00.000Z' }])
+    });
+  });
+  page.on('dialog', dialog => dialog.accept());
+  await page.goto('/');
+  await page.locator('nav button[data-page="settings"]').click();
+  await page.locator('#cloudEmail').fill('sync@example.test');
+  await page.locator('#cloudPassword').fill('test-password-123');
+  await page.getByRole('button', { name: 'Přihlásit', exact: true }).click();
+  await expect(page.locator('#cloudStatus')).toContainText('Cloud je zatím prázdný');
+  await page.getByRole('button', { name: 'Zapnout / nahrát tuto evidenci' }).click();
+  await expect(page.locator('#cloudStatus')).toContainText('Synchronizováno · revize 1');
+  expect(rpcPayload.p_expected_revision).toBe(0);
+  expect(rpcPayload.p_payload.tenders).toEqual([]);
+});
