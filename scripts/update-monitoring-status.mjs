@@ -68,7 +68,7 @@ status.source = {
     : feedError
       ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
       : outcome === 'failure'
-        ? 'Poslední pokus selhal nebo byl odmítnut kvůli kvótě; poslední platná data zůstávají zachována.'
+        ? 'Poslední pokus selhal; poslední platná data zůstávají zachována.'
         : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
 };
 status.updatedAt = new Date().toISOString();
