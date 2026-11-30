@@ -19,7 +19,8 @@ test('pagination refuses to silently truncate results beyond the cap', () => {
   assert.throws(() => resolvePageCount(151, 50, 2), /exceeding the safe limit/);
 });
 test('pagination validates API totals and limits', () => {
-  assert.equal(resolvePageCount(null), 1);
+  assert.equal(resolvePageCount(null), 3);
+  assert.equal(resolvePageCount(null, 50, 1), 1);
   assert.throws(() => resolvePageCount(-1), /non-negative/);
   assert.throws(() => resolvePageCount(Number.NaN), /non-negative/);
   assert.throws(() => resolvePageCount(1, 0), /pageSize/);
