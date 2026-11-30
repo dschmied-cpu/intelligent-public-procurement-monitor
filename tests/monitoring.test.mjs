@@ -115,3 +115,12 @@ test('each workflow stages and compares its own source-health file', async () =>
     assert.match(workflow,new RegExp('git diff --cached --quiet -- data/monitoring-status-'+source+'\\.json'));
   }
 });
+
+
+test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
+  assert.match(app,/ISVZ:\\s\*\(\\d\+\) nových/);
+  assert.match(app,/lokálně importovaných/);
+  assert.match(app,/Automatická synchronizace ISVZ není aktivní/);
+});
