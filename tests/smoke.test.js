@@ -300,7 +300,7 @@ test('iPhone header respects safe area and displays signature with live counters
  assert.match(html,/\.app-header\{position:sticky;top:0/);
  assert.match(html,/\.signature\{font-family:Georgia/);
  assert.match(html,/\.tabs button\{min-width:0;min-height:50px/);
-  assert.doesNotMatch(html,/window\.scrollTo\(0,0\)/);
+  assert.match(html,/function setPage\(p\).*render\(\);window\.scrollTo\(0,0\);\}/);
 });
 test('print export isolates the tender report and restores the application after printing',()=>{
  assert.match(html,/body\.printing>\*:not\(#printRoot\)\{display:none!important\}/);
@@ -328,7 +328,7 @@ test('tender cards have distinct urgency treatment and tab changes avoid movemen
  for(const priority of ['normal','soon','urgent','expired'])assert.ok(html.includes('data-priority="'+priority+'"')||html.includes('data-priority=\\\"'+priority+'\\\"'));
  assert.match(html,/@keyframes ippm-page-fade/);
  assert.doesNotMatch(html,/@keyframes ippm-page-flip/);
- assert.match(html,/function setPage\(p\).*render\(\);\}/);
+ assert.match(html,/function setPage\(p\).*render\(\);window\.scrollTo\(0,0\);\}/);
  assert.match(html,/prefers-reduced-motion:reduce\)\{#app\.page-enter\{animation:none\}/);
 });
 test('tender detail dialog resets scroll position, respects iPhone safe areas and exposes a close button',()=>{

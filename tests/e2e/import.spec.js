@@ -468,12 +468,12 @@ test('iPhone-sized layout keeps the brand below the notch and navigation easy to
   expect(layout.statusText).toMatch(/Evidence:.*Aktivní:.*Nové:.*Archiv:/);
 });
 
-test('switching tabs preserves the current view position while keeping the header sticky', async ({ page }) => {
+test('switching tabs returns the current view to the top while keeping the header sticky', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 900); });
   await page.getByRole('button', { name: 'Zakázky' }).click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(900);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('header.app-header')).toBeVisible();
 });
 
@@ -579,12 +579,12 @@ test('tender detail has an accessible close control in the upper-right corner', 
   await expect(dialog).not.toBeVisible();
 });
 
-test('changing tabs does not apply a 3D transform or forcibly reset the scroll position', async ({ page }) => {
+test('changing tabs returns the page to the top without applying a 3D transform', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 420); });
   await page.locator('nav button[data-page="settings"]').click();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(420);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   const transform = await page.locator('#app').evaluate(el => getComputedStyle(el).transform);
   expect(transform).toBe('none');
 });
