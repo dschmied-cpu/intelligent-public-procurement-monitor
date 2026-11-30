@@ -106,3 +106,30 @@ test('ISVZ worker rejects ZIP files without a JSON payload', async () => {
   assert.equal(messages.at(-1).type, 'error');
   assert.match(messages.at(-1).message, /právě jeden JSON soubor/);
 });
+
+test('ISVZ worker preserves every matching record across batch boundaries and reports progress', async () => {
+  const record = {
+    verejna_zakazka: {
+      predmet: { hlavni_kod_CPV: '77310000-6' },
+      casti_verejne_zakazky: []
+    }
+  };
+  const total = 1001;
+  const json = JSON.stringify({
+    verze: '2.10.2',
+    data: Array.from({ length: total }, () => record)
+  });
+  const messages = await runWorker(makeStoredZip('data.json', json));
+  const batches = messages.filter(message => message.type === 'batch');
+  const progress = messages.filter(message => message.type === 'progress');
+
+  assert.equal(messages.at(-1).type, 'done');
+  assert.equal(messages.at(-1).count, total);
+  assert.equal(messages.at(-1).matchedRecords, total);
+  assert.equal(batches.length, 7);
+  assert.deepEqual(batches.map(batch => batch.records.length), [150, 150, 150, 150, 150, 150, 101]);
+  assert.equal(batches.reduce((sum, batch) => sum + batch.records.length, 0), total);
+  assert.equal(progress.length, 1);
+  assert.equal(progress[0].count, 1000);
+  assert.equal(progress[0].matchedRecords, 1000);
+});
