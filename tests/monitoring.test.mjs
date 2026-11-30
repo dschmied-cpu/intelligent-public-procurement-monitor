@@ -31,7 +31,7 @@ test('pagination validates API totals and limits', () => {
 test('offline feed fallback never reports an uncached empty feed as a successful response', async () => {
   const serviceWorker = await readFile(new URL('../sw.js', import.meta.url), 'utf8');
   assert.match(serviceWorker, /status:\s*503/);
-  assert.match(serviceWorker, /X-IPPM-Offline',\s*'unavailable'/);
+  assert.match(serviceWorker, /['\"]X-IPPM-Offline['\"]:\s*['\"]unavailable['\"]/);
   assert.match(serviceWorker, /X-IPPM-Offline',\s*'cached'/);
   assert.doesNotMatch(serviceWorker, /records:\s*\[\],\s*offline:\s*true\s*\},\s*\{\s*status:\s*200/);
 });
