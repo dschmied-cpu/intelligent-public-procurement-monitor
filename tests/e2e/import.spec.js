@@ -317,6 +317,20 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
           predmet: { hlavni_kod_CPV: '50100000' },
           zadavaci_postup_pro_cast: { stav: 'Dokončen/Zadán' }
         }]
+      } },
+      { verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZTEST005',
+        nazev_verejne_zakazky: 'Zeleň – užší řízení',
+        predmet: { hlavni_kod_CPV: '77310000' },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZTEST005/001',
+          nazev_casti_verejne_zakazky: 'Zeleň – žádosti o účast',
+          predmet: { hlavni_kod_CPV: '77310000' },
+          zadavaci_postup_pro_cast: {
+            druh_zadavaciho_postupu: 'Užší řízení',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání žádosti o účast', datum_a_cas_konce_lhuty: '2026-12-03T09:00:00' }]
+          }
+        }]
       } }
     ]
   }));
@@ -328,6 +342,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
   await page.locator('nav button[data-page="tenders"]').click();
   await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Zeleň – žádosti o účast' })).toBeVisible();
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
   await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
