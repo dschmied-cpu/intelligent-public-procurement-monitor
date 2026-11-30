@@ -256,8 +256,22 @@ function displayTenderRecords(records){
   const key=crossSourcePairKey(record),group=key?groups.get(key):null;
   if(group&&group.hlidac.length===1&&group.ted.length===1){
    const pair=[group.hlidac[0],group.ted[0]];
-   const representative=pair[0];
-   display.push({...representative,crossSourceRecords:pair});
+   const hlidac=pair[0],ted=pair[1];
+   const representative={
+    ...ted,...hlidac,
+    valueCzk:hlidac.valueCzk??ted.valueCzk,
+    estimatedValue:hlidac.estimatedValue??ted.estimatedValue,
+    estimatedCurrency:hlidac.estimatedCurrency||ted.estimatedCurrency,
+    valueType:hlidac.valueType||(hlidac.valueCzk==null?ted.valueType:''),
+    deadline:hlidac.deadline||ted.deadline,
+    participationDeadline:hlidac.participationDeadline||ted.participationDeadline,
+    description:hlidac.description||ted.description,
+    cpv:[...new Set([...(hlidac.cpv||[]),...(ted.cpv||[])])],
+    location:hlidac.location||ted.location,
+    source:'Hlídač státu + TED',
+    crossSourceRecords:pair
+   };
+   display.push(representative);
    pair.forEach(item=>consumed.add(item.id));
   }else{
    display.push(record);
