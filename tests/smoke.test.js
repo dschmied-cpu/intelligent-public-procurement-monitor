@@ -33,3 +33,10 @@ test('PWA manifest and service worker registration are present',()=>{
  assert.match(html,/serviceWorker\.register/);
 });
 test('one-file application stays below 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
+
+test('live monitoring UI describes the actual connector and schedule accurately',()=>{
+ assert.match(html,/Výběr otevřených řízení aktualizovaný v pondělí, středu a pátek v 05:17 UTC/);
+ assert.match(html,/Automatický živý konektor je implementován pro Hlídač státu/);
+ assert.doesNotMatch(html,/Denně aktualizovaný výběr/);
+ assert.doesNotMatch(html,/Živé konektory zatím nejsou v této verzi implementovány/);
+});
