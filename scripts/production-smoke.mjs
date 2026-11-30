@@ -11,7 +11,7 @@ const targets = [
 
 async function request(path) {
   let lastError;
-  for (let attempt = 1; attempt <= 20; attempt++) {
+  for (let attempt = 1; attempt <= 12; attempt++) {
     try {
       const response = await fetch(BASE_URL + path, {
         cache: 'no-store',
@@ -23,7 +23,7 @@ async function request(path) {
     } catch (error) {
       lastError = error;
     }
-    await new Promise(resolve => setTimeout(resolve, 15000));
+    await new Promise(resolve => setTimeout(resolve, 10000));
   }
   throw lastError || new Error(path + ': endpoint unavailable');
 }
