@@ -1,0 +1,37 @@
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+test('TED connector uses official anonymous search API and bounded active CZE query', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  assert.ok(script.includes('https://api.ted.europa.eu/v3/notices/search'));
+  assert.ok(script.includes('buyer-country = CZE'));
+  assert.ok(script.includes('classification-cpv = ${prefix}*'));
+  assert.ok(script.includes("scope:'ACTIVE'"));
+  assert.ok(script.includes('onlyLatestVersions:true'));
+  assert.ok(script.includes('MAX_PAGES'));
+  assert.ok(script.includes('Feed nebyl přepsán'));
+});
+
+test('TED normalizer keeps its source namespace and never labels foreign currency as CZK', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  assert.ok(script.includes("id:'ted-'+publicationNumber"));
+  assert.ok(script.includes("currency.toUpperCase()==='CZK'?rawValue:null"));
+  assert.ok(script.includes('TED – Tenders Electronic Daily'));
+  assert.ok(script.includes("deadlineVerification:deadline?'verified_from_search_result':'missing_in_search_result'"));
+});
+
+test('TED connector does not use a client-side secret or an unofficial scraping endpoint', async () => {
+  const script=await readFile(new URL('../scripts/fetch-ted-tenders.mjs',import.meta.url),'utf8');
+  assert.doesNotMatch(script,/HLIDAC_STATU_API_TOKEN|Authorization:/);
+  assert.doesNotMatch(script,/ted\.europa\.eu\/.*search\?/);
+});
+
+test('TED feed is independently available in the import UI and offline cache', async () => {
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+  assert.ok(app.includes('data-action="loadTed"'));
+  assert.ok(app.includes('./data/ted-tenders.json'));
+  assert.ok(app.includes("String(t.id||'').startsWith('ted-')"));
+  assert.ok(worker.includes('./data/ted-tenders.json'));
+});

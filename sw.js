@@ -1,5 +1,5 @@
 const CACHE = 'ippm-shell-v2';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './data/tender-details.json'];
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './data/tender-details.json', './data/ted-tenders.json'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
@@ -20,7 +20,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
 
-  if (url.pathname.endsWith('/data/live-tenders.json')) {
+  if (url.pathname.endsWith('/data/live-tenders.json') || url.pathname.endsWith('/data/ted-tenders.json')) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).then(response => {
         if (response.ok) {

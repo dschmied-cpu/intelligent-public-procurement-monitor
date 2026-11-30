@@ -1,0 +1,50 @@
+name: TED – evropské živé zakázky
+on:
+  push:
+    branches: [main, 'feat/**']
+    paths:
+      - 'scripts/fetch-ted-tenders.mjs'
+      - '.github/workflows/ted-live-monitoring.yml'
+      - 'tests/ted-monitoring.test.mjs'
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: 'Maximum pages to fetch (1–3; default 1)'
+        required: false
+        default: '3'
+        type: choice
+        options: ['1', '2', '3']
+  schedule:
+    - cron: '41 5 * * 2,4,6'
+permissions:
+  contents: write
+concurrency:
+  group: ted-live-monitor
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ověřit syntaxi konektoru
+        run: node --check scripts/fetch-ted-tenders.mjs
+      - name: Načíst aktivní oznámení TED
+        env:
+          IPP_TED_MAX_PAGES: ${{ inputs.max_pages || '3' }}
+        run: node scripts/fetch-ted-tenders.mjs
+      - name: Publikovat změněná data
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add data/ted-tenders.json
+          if git diff --cached --quiet -- data/ted-tenders.json; then
+            echo "Datový soubor TED se nezměnil."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh TED procurement notices"
+          git push
