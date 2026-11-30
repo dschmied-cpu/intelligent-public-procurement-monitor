@@ -9,6 +9,28 @@ test('single-file app has CSP and no external scripts',()=>{assert.match(html,/C
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
 test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/2\*1024\*1024/);assert.match(html,/5\*1024\*1024/)});
+test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()=>{
+ const worker=await readFile(new URL('../scripts/isvz-import-worker.js',import.meta.url),'utf8');
+ assert.match(html,/new Worker\('\.\/scripts\/isvz-import-worker\.js'\)/);
+ assert.match(html,/\.zip/);
+ assert.match(worker,/MAX_ARCHIVE_BYTES = 512 \* 1024 \* 1024/);
+ assert.match(worker,/DecompressionStream\('deflate-raw'\)/);
+ assert.match(worker,/BATCH_SIZE = 150/);
+ assert.match(worker,/\.stream\(\)/);
+ new vm.Script(worker);
+});
+test('CSV export normalizes Czech text and declares semicolon separator',()=>{
+ assert.match(html,/sep=;/);
+ assert.match(html,/normalize\('NFC'\)/);
+ assert.match(html,/Název zakázky/);
+ assert.match(html,/Lhůta pro žádost o účast/);
+});
+test('print export builds a dedicated tender-only document',()=>{
+ assert.match(html,/id="printRoot"/);
+ assert.match(html,/function print\(\)/);
+ assert.match(html,/Přehled veřejných zakázek/);
+ assert.match(html,/body>\*:not\(#printRoot\)/);
+});
 test('exports and local-only data model exist',()=>{for(const token of ['function backup','function csv','function ics','indexedDB.open'])assert.ok(html.includes(token),token)});
 test('NEN automation is constrained to machine-readable sources',()=>{assert.match(readme,/ISVZ/);assert.match(readme,/XML/);assert.match(readme,/iOS Safari/);assert.doesNotMatch(html,/AbortSignal/)});
 test('user content is escaped and app JavaScript parses',()=>{assert.match(html,/const esc=/);const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1])});
