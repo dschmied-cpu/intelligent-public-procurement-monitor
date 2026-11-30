@@ -249,27 +249,69 @@ function print(){
  window.addEventListener('afterprint',cleanup);window.print();setTimeout(cleanup,60000);
 }
 function preview(){try{pending=parseImport($('#paste').value,'');if(!pending.length)throw Error('Nebyl rozpoznán žádný záznam.');$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<article class="card"><b>'+esc(x.title||x.name||'Bez názvu')+'</b><p>'+esc(x.authority||x.contracting_authority||'')+'</p></article>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba importu: '+e.message}}
+function mapIsvzRecord(raw){
+ const vz=raw?.verejna_zakazka;if(!vz||typeof vz!=='object')return null;
+ const parts=Array.isArray(vz.casti_verejne_zakazky)&&vz.casti_verejne_zakazky.length?vz.casti_verejne_zakazky:[null];
+ const procedures=Array.isArray(vz.zadavaci_postupy)?vz.zadavaci_postupy:[];
+ const authorityRow=procedures.flatMap(p=>p?.zadavatel_zadavaciho_postupu?.zadavatele||[]).find(x=>x?.subjekt?.nazev_subjektu);
+ const authority=authorityRow?.subjekt||{};const out=[];const today=new Date().toISOString().slice(0,10);
+ for(const part of parts){
+  const subject=part?.predmet||vz.predmet||{};
+  const cpv=[subject.hlavni_kod_CPV,...(subject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
+  if(!cpv.some(code=>/^(7730|7731|7734|7721)/.test(code)))continue;
+  const procedure=part?.zadavaci_postup_pro_cast||{};
+  const deadlines=Array.isArray(procedure.lhuty)?procedure.lhuty:[];
+  const offers=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodaninabidky');
+  const selected=offers.find(x=>x.aktivni===true)||offers[0];
+  const deadline=String(selected?.datum_a_cas_konce_lhuty||'').slice(0,10);
+  const closed=/^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(String(procedure.stav||'').trim());
+  const current=Boolean(deadline&&deadline>=today&&!closed);
+  const rawValue=part?.predpokladana_hodnota_casti_bez_DPH_v_CZK??part?.predpokladana_hodnota_casti_bez_DPH??vz.predpokladana_hodnota_bez_DPH_v_CZK??vz.predpokladana_hodnota_bez_DPH;
+  const currency=String(part?.predpokladana_hodnota_casti_bez_DPH_mena||vz.predpokladana_hodnota_bez_DPH_mena||'CZK').toUpperCase();
+  const value=rawValue==null?NaN:Number(rawValue);
+  const places=Array.isArray(subject.mista_plneni)?subject.mista_plneni:[];
+  const nuts=[...new Set(places.map(x=>String(x?.nuts||'').trim()).filter(Boolean))];
+  const regions=[...new Set(nuts.map(code=>NUTS3_NAMES[code]).filter(Boolean))];
+  const sourceId=String(part?.identifikator_NIPEZ||vz.identifikator_NIPEZ||'').trim();
+  const title=String(part?.nazev_casti_verejne_zakazky||vz.nazev_verejne_zakazky||'').trim();
+  if(!sourceId||!title)continue;
+  out.push({
+   id:'isvz-'+sourceId,sourceId,parentId:String(vz.identifikator_NIPEZ||''),title,
+   authority:String(authority.nazev_subjektu||''),ico:String(authority.ico||''),
+   description:String(subject.popis_predmetu||''),cpv,
+   location:regions.join(', ')||nuts.join(', '),placeOfPerformance:nuts,
+   valueCzk:Number.isFinite(value)&&currency==='CZK'?value:null,
+   estimatedValue:Number.isFinite(value)?value:null,estimatedCurrency:currency,
+   valueType:Number.isFinite(value)?'estimated':'missing_or_ambiguous',
+   deadline,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
+   source:'ISVZ Open Data · VZ-10-2026',
+   status:current?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
+   archived:!current,seen:false
+  });
+ }
+ return out;
+}
 async function readIsvzZip(file){
  const target=$('#preview');
  if(!confirm('Spustit streamovaný import ISVZ archivu '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB)? Záznamy budou zpracovány po dávkách a přidány do lokální evidence.'))return;
  if(typeof Worker==='undefined'){target.textContent='Tento prohlížeč nepodporuje Web Workers. Aktualizujte Safari.';return}
  let worker;
  try{worker=new Worker('./scripts/isvz-import-worker.js')}catch(error){target.textContent='Importní modul nelze spustit: '+error.message;return}
- const totals={added:0,updated:0,duplicates:0,parsed:0};const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
+ const totals={added:0,updated:0,duplicates:0,parsed:0,matched:0};const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
  target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress" id="importProgress"><span style="width:0%"></span></div><p class="small muted">Nezavírejte tuto stránku, dokud import neskončí. Při přerušení zůstane již uložená evidence zachována.</p>';
  const status=$('#isvzStatus'),bar=$('#importProgress span');
  let settled=false;
  const finish=async(message,isError=false)=>{
   if(settled)return;settled=true;worker.terminate();
   if(totals.added+totals.updated>0){log('isvz-import','ISVZ: '+totals.added+' nových, '+totals.updated+' aktualizovaných; '+totals.duplicates+' duplicit.');await persist()}
-  const resultHtml='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed+' položek · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
+  const resultHtml='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(totals.matched||0).toLocaleString('cs-CZ')+' částí odpovídajících CPV · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
   render();const resultTarget=$('#preview');if(resultTarget)resultTarget.innerHTML=resultHtml;
  };
  worker.onmessage=async event=>{
   const msg=event.data||{};
   if(msg.type==='batch'){
-   const mapped=[];for(const raw of msg.records||[])collectJsonRecords(raw,mapped);
-   const result=upsertMany(mapped,false,indexes);totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;totals.parsed=msg.count||totals.parsed;
+   const mapped=[];for(const raw of msg.records||[]){if(raw?.verejna_zakazka){mapped.push(...mapIsvzRecord(raw));}else collectJsonRecords(raw,mapped)}
+   const result=upsertMany(mapped,false,indexes);totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;totals.matched=(totals.matched||0)+mapped.length;totals.parsed=msg.count||totals.parsed;
    if(status)status.textContent='Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' položek · '+(totals.added+totals.updated).toLocaleString('cs-CZ')+' importovaných';
   }else if(msg.type==='progress'){
    totals.parsed=msg.count||totals.parsed;
