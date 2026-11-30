@@ -2,26 +2,568 @@
   "schemaVersion": 1,
   "source": "Hlídač státu MCP",
   "license": "CC BY 4.0 unless a record states otherwise",
-  "fetchedAt": "2026-11-30T02:42:29.655Z",
+  "fetchedAt": "2026-11-30T02:46:58.574Z",
   "query": {
     "cpvCodes": [
-      "77310000-6",
-      "77300000-3",
-      "77340000-5",
-      "77211600-8",
-      "77314000-4",
-      "77312000-0",
-      "77211400-6",
-      "77211500-5"
+      "7730",
+      "7731",
+      "7734",
+      "7721"
     ],
     "publishedFromDate": "2026-06-03",
     "openTendersOnly": true,
     "pageSize": 50,
-    "pagesFetched": 1,
+    "pagesFetched": 3,
     "maxPages": 3
   },
-  "count": 0,
-  "reportedTotal": 1,
-  "excludedExpiredCount": 1,
-  "records": []
+  "count": 27,
+  "reportedTotal": 136,
+  "excludedExpiredCount": 109,
+  "records": [
+    {
+      "id": "hlidac-78fc88b6-d048-4c37-8282-adc0462c0f68",
+      "title": "Zlepšení vizuálně atraktivní konfigurace krajinné scény v k. ú. Lubník",
+      "authority": "Obec Lubník",
+      "description": "Předmětem veřejné zakázky je výsadba dřevin a rozvojová péče na pozemcích p. č. 2158, 2159 a 199/3 k. ú. Lubník (kód k. ú. 688053). \n    Projekt řeší výsadbu stromořadí po jedné či obou stranách, které jsou v české krajině běžným prvkem spoluutvářející její obraz. Stromořadí a aleje jsou spojeny s",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-16",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/78fc88b6-d048-4c37-8282-adc0462c0f68",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-27",
+      "fetchedAt": "2026-11-30T02:46:58.547Z"
+    },
+    {
+      "id": "hlidac-5ac77214-bad1-4299-b8e3-85e727043c3f",
+      "title": "Výzva č. 062 k podání nabídek v kategorii B1: Údržba HOZ Jaroměř, Jezbiny",
+      "authority": "Státní pozemkový úřad",
+      "description": "Předmětem této veřejné zakázky je poskytováni služeb - provedení udržovacích prací v k.ú. Jaroměř, Jezbiny, obec Jaroměř,  ORP Jaroměř, kraj Královéhradecký, povodí Labe – sečení divokého porostu a vodního rostlinstva včetně vyhrabání a ekologické likvidace v souladu se zákonem o odpadech č.",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-07",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/5ac77214-bad1-4299-b8e3-85e727043c3f",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-24",
+      "fetchedAt": "2026-11-30T02:46:58.547Z"
+    },
+    {
+      "id": "hlidac-3a1ca3c8-632e-4958-aed4-317d79eac0f6",
+      "title": "Kácení a mýcení dřevin pro středisko Opava v období 12/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "Předmětem zakázky je realizace kácení a mýcení dřevin bez odstranění pařezů podél silnice II/443 Podlesí – Budišov v km 5,548-11,134 v rámci spádové oblasti střediska SSMSK, p.o. Opava. Celková délka úseku je 5586 metrů.  \nJedná se o:\n-\tkácení celkem 194 kusů dřevin, jejichž specifikace je uvedena v",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2027-01-05",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/3a1ca3c8-632e-4958-aed4-317d79eac0f6",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-20",
+      "fetchedAt": "2026-11-30T02:46:58.547Z"
+    },
+    {
+      "id": "hlidac-9215f824-9d51-4aed-81f1-022b24f19634",
+      "title": "Sokolov - obnova a rozšíření hřbitova - podetapa 3 - kácení",
+      "authority": "Město Sokolov",
+      "description": "Předmětem zakázky je kácení stromů uvnitř a vně hřbitova. Jedná se o přípravu na stavební práce, které budou probíhat v následující etapě. Stromy uvnitř hřbitova, které jsou předmětem ocenění dle znaleckého posudku budou předmětem koupě ze strany zhotovitele. Stromy na vnější straně hřbitovní zdi",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-04",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/9215f824-9d51-4aed-81f1-022b24f19634",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-19",
+      "fetchedAt": "2026-11-30T02:46:58.547Z"
+    },
+    {
+      "id": "hlidac-17320a77-d61f-4969-9a73-66f31e76d9e0",
+      "title": "LK RD Kosení travních porostů",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Kosení travních porostů na dálnici D10 a silnicích I. třídy, v Libereckém kraji, strojně a ručně. Zakázka je nezbytná pro zajištění řádné péče o silnice podle zákona č. 13/1997 Sb., o pozemních komunikacích. Kosení travních porostů na nezpevněných krajnicích, příkopech, středním dělícícm pásu,",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-17",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/17320a77-d61f-4969-9a73-66f31e76d9e0",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-16",
+      "fetchedAt": "2026-11-30T02:46:58.548Z"
+    },
+    {
+      "id": "hlidac-35b73ceb-e533-4519-9fcb-2b104efbade0",
+      "title": "Kácení dřevin středisko Bruntál - 11/2026 až 03/2027",
+      "authority": "Správa silnic Moravskoslezského kraje, příspěvková organizace",
+      "description": "Předmětem zakázky je realizace kácení dřevin podél silnic II. a III. třídy na území Moravskoslezského kraje v rámci spádové oblasti střediska Bruntál (v okrese Bruntál). \nTato veřejná zakázka není zadávána na části dle § 101 ZZVZ. \nJedná se o:\n-\tkácení celkem 79 kusů dřevin, jejichž specifikace",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2027-01-05",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/35b73ceb-e533-4519-9fcb-2b104efbade0",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-12",
+      "fetchedAt": "2026-11-30T02:46:58.549Z"
+    },
+    {
+      "id": "hlidac-0d962bc8-ade4-4194-892c-aadf88c6f7b1",
+      "title": "99000 - Údržba travnatých ploch JVS rok 2027-2029",
+      "authority": "Jihočeský vodárenský svaz",
+      "description": "Předmětem zakázky je zajištění služeb údržby travnatých ploch objektů celé VSJČ  (ÚV, VDJ, ČS, vrty), dle potřebné intenzity údržby, tj. 4x ročně o rozloze 194 580 m2.  .",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-11-30",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/0d962bc8-ade4-4194-892c-aadf88c6f7b1",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-11",
+      "fetchedAt": "2026-11-30T02:46:58.549Z"
+    },
+    {
+      "id": "hlidac-a1d6dd28-2b70-489c-8f24-12db99fc4166",
+      "title": "I/20 náhradní výsadba na p. p. č. 781/1 v k. ú. K. Vary",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Specifikace předmětu veřejné zakázky: \t\n    Náhradní výsadba po kácení. Náhradní výsadba bude provedena dle Rozhodnutí příslušných úřadů – Magistrát města Karlovy Vary č.j.: 3777/OŽP/24-3 ze dne 29.11.2024, č.j. 3380/OŽP/23-2 ze dne 02.10.2024, č.j. 4764/OŽP/24-3 ze dne 09.01.2025.\n    Součástí",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-03",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/a1d6dd28-2b70-489c-8f24-12db99fc4166",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-11",
+      "fetchedAt": "2026-11-30T02:46:58.549Z"
+    },
+    {
+      "id": "hlidac-f43f8ae6-9133-4141-8971-70770b816601",
+      "title": "Rekonstrukce vybraných alejí na Novoborsku - komunikace č. II/263 Kravaře",
+      "authority": "Krajská správa silnic Libereckého kraje, příspěvková organizace",
+      "description": "Předmětem veřejné zakázky je ošetření stávající silniční zeleně a keřů, mýcení zeleně, výsadba dřevin a jejich následná rozvojová tříletá péče.\nPředmět plnění veřejné zakázky bude proveden v rozsahu a za podmínek stanovených v závazném návrhu smlouvy o dílo.\nBližší specifikace rozsahu veřejné",
+      "cpv": [
+        "77341000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/f43f8ae6-9133-4141-8971-70770b816601",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-11-10",
+      "fetchedAt": "2026-11-30T02:46:58.550Z"
+    },
+    {
+      "id": "hlidac-54eaa54f-c884-482b-80ca-8e36ae763750",
+      "title": "PS Pardubice, provozní úsek Loučná, sečení břehových porostů",
+      "authority": "Povodí Labe, státní podnik",
+      "description": "Předmětem veřejné zakázky je provedení sečí v letech 2027 - 2029 (dvě seče ročně) na tocích v rámci územní působnosti provozního střediska Pardubice, provozního úseku Loučná, více viz zadávací dokumentace.",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-01",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/54eaa54f-c884-482b-80ca-8e36ae763750",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-06",
+      "fetchedAt": "2026-11-30T02:46:58.550Z"
+    },
+    {
+      "id": "hlidac-8389fb93-61be-494b-811b-cb60a8355089",
+      "title": "Údržba zeleně pro město Žatec – opakovaná VZ",
+      "authority": "Město Žatec",
+      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti.\n    \n    Rozdělení předmětu",
+      "cpv": [
+        "77300000",
+        "77341000",
+        "77310000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-04",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/8389fb93-61be-494b-811b-cb60a8355089",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-04",
+      "fetchedAt": "2026-11-30T02:46:58.551Z"
+    },
+    {
+      "id": "hlidac-6b474e08-56bc-4ff3-a27d-1ab2757291b0",
+      "title": "D7 Postoloprty, zkapacitnění obchvatu - Kácení dřevin v prostoru staveniště",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Předmětem zakázky je odstranění dřevin a křovin v prostoru stavby D7 Postoloprty, zkapacitnění obchvatu. \n    Předmětem stavebního objektu jsou přípravné práce spočívající v odstranění stromů, keřů a souvislých mimolesních porostů, které se nacházejí v prostoru staveniště a dalších ploch nezbytných",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-08",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/6b474e08-56bc-4ff3-a27d-1ab2757291b0",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-04",
+      "fetchedAt": "2026-11-30T02:46:58.551Z"
+    },
+    {
+      "id": "hlidac-d5f9bb65-2423-44e5-ba8b-ecfbe21dae43",
+      "title": "I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace stavby silnice I/45 Krnov – západní obchvat. Příprava území se skládá z kácení vzrostlé mimolesní zeleně, mýcení keřů a souvisejících porostů v rozsahu trvalého a dočasného záboru stavby, odstranění pařezů (vykopání a vytrhání),",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-12-08",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/d5f9bb65-2423-44e5-ba8b-ecfbe21dae43",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-11-04",
+      "fetchedAt": "2026-11-30T02:46:58.551Z"
+    },
+    {
+      "id": "hlidac-dec43506-62d1-4cc6-8912-3e3aced9e0a7",
+      "title": "I/57 Opava, jižní obchvat, Olomoucká – Bruntálská a I/45 Nové Heřminovy - Zátor, I. etapa; kácení mimolesní zeleně",
+      "authority": "Ředitelství silnic a dálnic s. p.",
+      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace staveb „I/57 Opava, jižní obchvat, Olomoucká – Bruntálská“ a „I/45 Nové Heřminovy - Zátor, I. etapa“. Příprava území se skládá z kácení vzrostlých stromů, smýcení keřů a souvislých porostů v rozsahu stavby včetně zpracování",
+      "cpv": [
+        "77211400"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-11-30",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/dec43506-62d1-4cc6-8912-3e3aced9e0a7",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-10-20",
+      "fetchedAt": "2026-11-30T02:46:58.553Z"
+    },
+    {
+      "id": "hlidac-0e026bdf-2530-4209-93d3-f1ea8ddaf7df",
+      "title": "Udržovací péče o zeleň města Sázava 2026",
+      "authority": "Město Sázava",
+      "description": "",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/0e026bdf-2530-4209-93d3-f1ea8ddaf7df",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-10-16",
+      "fetchedAt": "2026-11-30T02:46:58.554Z"
+    },
+    {
+      "id": "hlidac-8321f3d4-1d6a-40b1-b6c4-e83b3682b8fb",
+      "title": "Údržba zeleně a úklid veřejných prostranství  ve správě MČ Praha 12 – lokalita č. 3 a lokalita č. 9",
+      "authority": "Městská část Praha 12",
+      "description": "Předmětem veřejné zakázky (lokalita č. 3 a lokalita č. 9) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality.\nBližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "2026-11-30",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/8321f3d4-1d6a-40b1-b6c4-e83b3682b8fb",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen",
+      "publishedAt": "2026-10-15",
+      "fetchedAt": "2026-11-30T02:46:58.555Z"
+    },
+    {
+      "id": "hlidac-e4463b74-0895-4234-ba17-b8cac17b53cc",
+      "title": "Údržba veřejné zeleně - objednávky 3Q/2026",
+      "authority": "Město Brandýs nad Labem-Stará Boleslav",
+      "description": "Předmětem veřejné zakázky je uzavření Rámcové dohody pro účely poskytování údržby veřejné zeleně města Brandýs nad Labem – Stará Boleslav. Jedná se zejména o provedení zahradnických prací tzn. seč veškerých travnatých ploch, řez a tvarování živých plotů, ošetření dřevin, květinových záhonů a mobilní",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/e4463b74-0895-4234-ba17-b8cac17b53cc",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-10-01",
+      "fetchedAt": "2026-11-30T02:46:58.558Z"
+    },
+    {
+      "id": "hlidac-869f125b-dffa-4655-ad17-d7f2536d16c1",
+      "title": "Pěstební opatření na dřevinách rostoucích na Svatováclavském náměstí, v ul. Prašingerova, ul. Bendlova a v ul. Brněnská",
+      "authority": "TECHNICKÉ SLUŽBY HRADEC KRÁLOVÉ",
+      "description": "",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/869f125b-dffa-4655-ad17-d7f2536d16c1",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-08-24",
+      "fetchedAt": "2026-11-30T02:46:58.565Z"
+    },
+    {
+      "id": "hlidac-576bf178-c2e6-4308-9d1d-ff2fd22d1439",
+      "title": "Rekonstrukce vybraných alejí Libereckého kraje -  komunikace č. III/27814 Záskalí",
+      "authority": "Krajská správa silnic Libereckého kraje, příspěvková organizace",
+      "description": "Předmětem veřejné zakázky je ošetření stávající silniční zeleně a keřů, mýcení zeleně, výsadba dřevin a jejich následná rozvojová tříletá péče.\nPředmět plnění veřejné zakázky bude proveden v rozsahu a za podmínek stanovených v závazném návrhu smlouvy o dílo.\nBližší specifikace rozsahu veřejné",
+      "cpv": [
+        "77211600"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/576bf178-c2e6-4308-9d1d-ff2fd22d1439",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-08-19",
+      "fetchedAt": "2026-11-30T02:46:58.566Z"
+    },
+    {
+      "id": "hlidac-7242c767-b173-4a88-a1bb-817f6df83751",
+      "title": "Rekonstrukce vybraných alejí Libereckého kraje - komunikace č. III/28619 Jilemnice - Mříčná",
+      "authority": "Krajská správa silnic Libereckého kraje, příspěvková organizace",
+      "description": "Předmětem veřejné zakázky je ošetření stávající silniční zeleně a keřů, mýcení zeleně, výsadba dřevin a jejich následná rozvojová tříletá péče.\nPředmět plnění veřejné zakázky bude proveden v rozsahu a za podmínek stanovených v závazném návrhu smlouvy o dílo.\nBližší specifikace rozsahu veřejné",
+      "cpv": [
+        "77211600"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/7242c767-b173-4a88-a1bb-817f6df83751",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-08-19",
+      "fetchedAt": "2026-11-30T02:46:58.566Z"
+    },
+    {
+      "id": "hlidac-fe571c90-935c-4492-afd0-ace4c94298a5",
+      "title": "Založení stromořadí a alejí v obci Malý Újezd",
+      "authority": "Obec Malý Újezd",
+      "description": "",
+      "cpv": [
+        "77211600"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/fe571c90-935c-4492-afd0-ace4c94298a5",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-08-04",
+      "fetchedAt": "2026-11-30T02:46:58.567Z"
+    },
+    {
+      "id": "hlidac-bf4d411b-58b6-41c1-afe4-e560aa796e73",
+      "title": "Revitalizace sídliště Severovýchod, Zábřeh - vegetační úpravy, etapa II",
+      "authority": "Město Zábřeh",
+      "description": "Předmětem veřejné zakázky je realizace sadových a vegetačních úprav v rámci akce „Revitalizace sídliště Severovýchod – etapa II“ ve městě Zábřeh. Předmětem zakázky je také 5 letá následná péče.\n\nPředmět zakázky je specifikován touto výzvou, zejména pak projektovou dokumentací s názvem „Revitalizace",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": 0,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/bf4d411b-58b6-41c1-afe4-e560aa796e73",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-07-20",
+      "fetchedAt": "2026-11-30T02:46:58.570Z"
+    },
+    {
+      "id": "hlidac-8a26ed28-5829-4c53-9a74-6cfad29ac4b4",
+      "title": "objednávky zeleň 4Q",
+      "authority": "Město Brandýs nad Labem-Stará Boleslav",
+      "description": "Předmětem veřejné zakázky je uzavření Rámcové dohody pro účely poskytování údržby veřejné zeleně města Brandýs nad Labem – Stará Boleslav. Jedná se zejména o provedení zahradnických prací tzn. seč veškerých travnatých ploch, řez a tvarování živých plotů, ošetření dřevin, květinových záhonů a mobilní",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/8a26ed28-5829-4c53-9a74-6cfad29ac4b4",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-07-01",
+      "fetchedAt": "2026-11-30T02:46:58.572Z"
+    },
+    {
+      "id": "hlidac-e32fedd7-0d09-49a7-a1ed-e15d46f253d4",
+      "title": "Ruda nad Moravou - obnova zeleně po povodních - 2026",
+      "authority": "Obec Ruda nad Moravou",
+      "description": "",
+      "cpv": [
+        "77310000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/e32fedd7-0d09-49a7-a1ed-e15d46f253d4",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-06-26",
+      "fetchedAt": "2026-11-30T02:46:58.572Z"
+    },
+    {
+      "id": "hlidac-70a5d2b6-6e02-4779-a400-83cfaa600416",
+      "title": "Nahodilá a úmyslná těžba včetně prodeje dřeva v lesích města Jilemnice – 2. část roku 2026",
+      "authority": "Město Jilemnice",
+      "description": "",
+      "cpv": [
+        "77211000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/70a5d2b6-6e02-4779-a400-83cfaa600416",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-06-24",
+      "fetchedAt": "2026-11-30T02:46:58.573Z"
+    },
+    {
+      "id": "hlidac-33e25644-b68d-400f-8deb-173a9e1ec8e8",
+      "title": "Pěstební opatření na dřevinách rostoucích ve sportovním areálu Pouchov, ul. K Sokolovně",
+      "authority": "TECHNICKÉ SLUŽBY HRADEC KRÁLOVÉ",
+      "description": "",
+      "cpv": [
+        "77300000"
+      ],
+      "valueCzk": null,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/33e25644-b68d-400f-8deb-173a9e1ec8e8",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-06-23",
+      "fetchedAt": "2026-11-30T02:46:58.573Z"
+    },
+    {
+      "id": "hlidac-1d39302a-87a2-44f2-986d-e7cad075d640",
+      "title": "Park a dětské hřiště, Rybní ulice, Nová Bystřice",
+      "authority": "Město Nová Bystřice",
+      "description": "Předmětem veřejné zakázky je výběr účastníka zadávacího řízení k uzavření smlouvy o dílo na zhotovitele stavby Park a dětské hřiště, Rybní ulice, Nová Bystřice v rozsahu dle projektové dokumentace pro provedení stavby včetně soupisu stavebních prací, dodávek a služeb s výkazem výměr.",
+      "cpv": [
+        "77310000",
+        "45112700",
+        "45112710",
+        "45000000"
+      ],
+      "valueCzk": 9580642.93,
+      "currency": "Neuvedena",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "url": "https://www.hlidacstatu.cz/verejnezakazky/zakazka/1d39302a-87a2-44f2-986d-e7cad075d640",
+      "source": "Hlídač státu",
+      "sourceLicense": "CC BY 4.0 (ověřit případné výjimky u konkrétního záznamu)",
+      "status": "Zahájen – termín podání neověřen",
+      "publishedAt": "2026-06-22",
+      "fetchedAt": "2026-11-30T02:46:58.573Z"
+    }
+  ]
 }
