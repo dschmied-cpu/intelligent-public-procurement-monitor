@@ -163,7 +163,7 @@ def main():
                         break
                     buffer.extend(block)
                     sample = buffer.decode("utf-8-sig", errors="strict")
-                    data_match = re.search(r'"data"\\s*:\\s*\\[', sample)
+                    data_match = re.search(r'"data"\s*:\s*\[', sample)
                     if data_match and root_metadata is None:
                         prefix = sample[:data_match.start()].rstrip()
                         if prefix.endswith(","):
@@ -193,7 +193,7 @@ def main():
                 report["sampleBytesRead"] = len(buffer)
 
     Path(args.output).write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps(report, ensure_ascii=False, indent=2))
