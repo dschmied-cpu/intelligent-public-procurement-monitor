@@ -78,7 +78,7 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - Kódy NUTS 3 v poli `placeOfPerformance` se v uživatelském rozhraní převádějí na oficiální názvy českých krajů (např. `CZ031` → Jihočeský kraj). Jde o úroveň kraje, nikoli obec nebo přesnou adresu. Přímý údaj `location` má přednost; neznámé české územní kódy se zobrazí jako kódy, nikoli jako odhadnutá lokalita. Číselník: https://docs.ted.europa.eu/eforms/1.15/reference/code-lists/nuts-cze-lvl3.html.
 
 ## Zdraví a aktuálnost datových zdrojů
-- `data/monitoring-status.json` eviduje poslední pokus, poslední úspěšné načtení, počet záznamů a stav každého automatického zdroje.
+- `data/monitoring-status-hlidac.json`, `data/monitoring-status-ted.json` a `data/monitoring-status-isvz.json` evidují každý zdroj samostatně. Oddělené soubory zabraňují konfliktům, když se běhy zdrojů překryjí.
 - Každý běh Hlídače a TED aktualizuje stav zdroje i při chybě; chyba ani vyčerpaná kvóta nesmí přepsat poslední platný datový feed.
 - V aplikaci je stav zobrazen v Import zakázek → Stav datového monitoringu. Stav se vyhodnocuje podle stáří dat: Hlídač 8 dní, TED 48 hodin.
 - ISVZ je výslovně označen jako ruční import. Automatické stahování měsíčního archivu se nezapne, dokud nebude ověřeno spolehlivé stažení oficiální distribuce z prostředí GitHub Actions a validace jejího obsahu. Není dovoleno nahrazovat Open Data scrapingem neveřejných nebo nepovolených API.
