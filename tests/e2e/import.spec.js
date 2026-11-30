@@ -553,6 +553,8 @@ test('settings controls remain directly interactive without forced page scrollin
     };
   });
   expect(diagnostics.activeElement, 'CPV click diagnostics: ' + JSON.stringify(diagnostics)).toBe('cpv');
+  await cpv.fill('');
+  await expect(cpv).toHaveValue('');
   await cpv.pressSequentially('77310000, 77300000, 77340000');
   await expect(cpv).toHaveValue('77310000, 77300000, 77340000');
   await page.locator('#theme').selectOption('dark');
