@@ -40,8 +40,10 @@ test('offline feed fallback never reports an uncached empty feed as a successful
 test('live feed status exposes field-level data quality instead of implying complete records', async () => {
   const app = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(app.includes('function feedQualitySummary(records)'));
-  assert.ok(app.includes('termín ověřen '));
-  assert.ok(app.includes('termín chybí/neověřen '));
+  assert.ok(app.includes('lhůta pro nabídku ověřena '));
+  assert.ok(app.includes('lhůta pro nabídku chybí/neověřena '));
+  assert.ok(app.includes('lhůta pro účast '));
+  assert.ok(app.includes('DNS '));
   assert.ok(app.includes('Kvalita údajů:'));
   assert.ok(app.includes('withPrice=records.filter'));
   assert.ok(app.includes('withLocation=records.filter'));
