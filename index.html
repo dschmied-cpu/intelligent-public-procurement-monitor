@@ -268,7 +268,7 @@ async function pollCloud(){if(!cloudEnabled||!cloudSession||cloudBusy)return;try
 function startCloudPolling(){if(cloudPollTimer)clearInterval(cloudPollTimer);if(cloudEnabled&&cloudSession)cloudPollTimer=setInterval(pollCloud,30000)}
 
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('ippm-local',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('kv'))r.result.createObjectStore('kv')};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function persist(){try{const d=await openDB();await new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(db,'database');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});d.close();storage='IndexedDB'}catch(e){try{localStorage.setItem('ippm_database',JSON.stringify(db));storage='localStorage'}catch(x){storage='pouze paměť';$('#notice').textContent='Upozornění: data nelze trvale uložit. Ihned exportujte zálohu JSON.'}}updateStatus();queueCloudSync()}
+async function persist(options={}){let saved=false;try{const d=await openDB();await new Promise((res,rej)=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(db,'database');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('Uložení do IndexedDB bylo přerušeno'))});d.close();storage='IndexedDB';saved=true}catch(e){try{localStorage.setItem('ippm_database',JSON.stringify(db));storage='localStorage';saved=true}catch(x){storage='pouze paměť';$('#notice').textContent='Upozornění: data nelze trvale uložit. Ihned exportujte zálohu JSON.'}}updateStatus();if(saved&&options.sync!==false)queueCloudSync();return saved}
 async function boot(){await restoreCloudSession();try{const d=await openDB();const v=await new Promise((res,rej)=>{const q=d.transaction('kv').objectStore('kv').get('database');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});d.close();if(v)db={...fresh(),...v};storage='IndexedDB'}catch(e){try{const v=localStorage.getItem('ippm_database');if(v)db={...fresh(),...JSON.parse(v)};storage='localStorage'}catch(x){storage='pouze paměť'}}if(!db.settings)db.settings=JSON.parse(JSON.stringify(DEFAULTS));db.settings={...DEFAULTS,...db.settings};db.settings.nenUrl=safeUrl(db.settings.nenUrl);db.settings.hlidarUrl=safeUrl(db.settings.hlidarUrl);document.body.dataset.theme=db.settings.theme||'auto';if(autoArchiveExpired())await persist();document.body.dataset.page=page;render();updateStatus();if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});if(cloudSession&&cloudEnabled){inspectCloud().then(()=>{cloudReady=true;startCloudPolling()}).catch(()=>{cloudReady=true;startCloudPolling()})}}
 function updateStatus(){const active=displayTenderRecords(db.tenders.filter(t=>!t.archived)),archived=displayTenderRecords(db.tenders.filter(t=>t.archived)),total=active.length+archived.length,fresh=active.filter(t=>!t.seen).length;$('#status').textContent='Evidence: '+total+' · Aktivní: '+active.length+' · Nové: '+fresh+' · Archiv: '+archived.length+' · '+(navigator.onLine?'online':'offline');if(location.protocol==='file:')$('#notice').textContent='Soubor je otevřen lokálně. Pro instalaci a offline režim použijte HTTPS hosting.'}
 function setPage(p){page=p;document.body.dataset.page=p;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.page===p?'page':'false'));render();window.scrollTo(0,0);}
@@ -530,75 +530,82 @@ async function importLatestIsvzArchive(){
  const info=getLatestIsvzArchiveInfo();
  const fileName='VZ-'+info.month+'-'+info.year+'.zip';
  const url='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?month='+info.year+'-'+info.month;
- if(!confirm('Stáhnout a importovat oficiální archiv ISVZ '+info.year+'-'+info.month+'? Zakázky budou přidány do lokální evidence a sloučeny podle stávajících pravidel.'))return;
+ if(!confirm('Načíst a importovat oficiální archiv ISVZ '+info.year+'-'+info.month+'? Data budou čtena přímo z archivu po HTTP Range úsecích, bez stažení celého ZIP do paměti. Záznamy budou sloučeny podle stávajících pravidel.'))return;
  isvzDownloadRunning=true;
- const target=$('#preview');
- if(target)target.innerHTML='<h3>Stahuji oficiální archiv ISVZ</h3><p id="isvzDownloadStatus" class="small muted">Připojuji se k oficiálním datům…</p><div class="progress indeterminate" id="isvzDownloadProgress"><span></span></div><p class="small muted">Po stažení se ZIP předá streamovanému importu. Nezavírejte aplikaci.</p>';
- try{
-  const response=await fetch(url,{method:'GET',cache:'no-store'});
-  if(!response.ok){let detail='';try{detail=await response.text()}catch{}throw new Error('HTTP '+response.status+(detail?' – '+detail.slice(0,300):''))}
-  const total=Number(response.headers.get('content-length'))||0;
-  if(total>512*1024*1024)throw new Error('ZIP překračuje bezpečnostní limit 512 MB.');
-  let file;
-  if(response.body&&typeof response.body.getReader==='function'){
-   const reader=response.body.getReader(),chunks=[];let received=0;
-   while(true){
-    const part=await reader.read();
-    if(part.done)break;
-    chunks.push(part.value);received+=part.value.byteLength;
-    const status=$('#isvzDownloadStatus'),bar=$('#isvzDownloadProgress span');
-    if(status)status.textContent='Staženo '+(received/1024/1024).toFixed(1)+' MB'+(total?' z '+(total/1024/1024).toFixed(1)+' MB':'');
-    if(bar&&total){bar.style.width=Math.min(100,Math.round(received/total*100))+'%';$('#isvzDownloadProgress')?.classList.remove('indeterminate')}
-   }
-   file=new File(chunks,fileName,{type:'application/zip'});
-  }else{
-   const blob=await response.blob();
-   file=new File([blob],fileName,{type:'application/zip'});
-  }
-  if(!file.size)throw new Error('Stažený archiv je prázdný.');
-  if(!$('#preview'))setPage('data');
-  await readIsvzZip(file,{confirmed:true,onFinished:()=>{isvzDownloadRunning=false}});
- }catch(error){
-  isvzDownloadRunning=false;
-  const current=$('#preview');
-  if(current)current.innerHTML='<h3>Stažení ISVZ se nezdařilo</h3><p>'+esc(error.message)+'</p><p><a href="https://isvz.nipez.cz/opendata/nova" target="_blank" rel="noopener noreferrer">Otevřít oficiální portál ISVZ</a> nebo použít ruční výběr ZIP souboru.</p>';
- }
+ if(!$('#preview'))setPage('data');
+ await readIsvzZip(null,{url,fileName,confirmed:true,onFinished:()=>{isvzDownloadRunning=false}});
 }
 
 async function readIsvzZip(file,options={}){
- const target=$('#preview');
- if(!options.confirmed&&!confirm('Spustit streamovaný import ISVZ archivu '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB)? Záznamy budou zpracovány po dávkách a přidány do lokální evidence.'))return;
+ const sourceName=options.fileName||file?.name||'ISVZ ZIP';
+ let target=$('#preview');
+ if(!target){setPage('data');target=$('#preview')}
+ if(!options.confirmed&&!confirm('Spustit streamovaný import ISVZ archivu '+sourceName+(file?' ('+(file.size/1024/1024).toFixed(1)+' MB)':'')+'? Záznamy budou zpracovány po dávkách a přidány do lokální evidence.'))return;
  if(typeof Worker==='undefined'){target.textContent='Tento prohlížeč nepodporuje Web Workers. Aktualizujte Safari.';options.onFinished?.();return}
  let worker;
  try{worker=new Worker('./scripts/isvz-import-worker.js')}catch(error){target.textContent='Importní modul nelze spustit: '+error.message;options.onFinished?.();return}
- const totals={added:0,updated:0,duplicates:0,parsed:0,matched:0};const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
- target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress indeterminate" id="importProgress" role="progressbar" aria-label="Probíhá zpracování archivu" aria-valuetext="Průběh importu se zobrazuje bez odhadovaného procenta"><span></span></div><p class="small muted">Nezavírejte tuto stránku, dokud import neskončí. Při přerušení zůstane již uložená evidence zachována.</p>';
- const status=$('#isvzStatus'),bar=$('#importProgress span');
+ const totals={added:0,updated:0,duplicates:0,parsed:0,matched:0};
+ const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
+ target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress indeterminate" id="importProgress" role="progressbar" aria-label="Probíhá zpracování archivu ISVZ"><span></span></div><div class="toolbar"><button type="button" class="danger" id="cancelIsvzImport">Zrušit import</button></div><p class="small muted">Import lze bezpečně opakovat. Již uložené dávky zůstávají zachovány a opakovaný import aktualizuje stejné identifikátory místo vytváření duplicit.</p>';
+ const status=$('#isvzStatus'),bar=$('#importProgress span'),cancelButton=$('#cancelIsvzImport');
  let settled=false;
  const finish=async(message,isError=false)=>{
-  if(settled)return;settled=true;worker.terminate();
-  if(totals.added+totals.updated>0){log('isvz-import','ISVZ: '+totals.added+' nových, '+totals.updated+' aktualizovaných; '+totals.duplicates+' duplicit.');await persist()}
-  const resultHtml='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(totals.matched||0).toLocaleString('cs-CZ')+' částí odpovídajících CPV · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
-  render();const resultTarget=$('#preview');if(resultTarget)resultTarget.innerHTML=resultHtml;options.onFinished?.();
+  if(settled)return;
+  settled=true;
+  worker.terminate();
+  let finalError=isError;
+  if(totals.added+totals.updated>0){
+   log('isvz-import','ISVZ: '+totals.added+' nových, '+totals.updated+' aktualizovaných; '+totals.duplicates+' duplicit.');
+   const saved=await persist();
+   if(!saved){finalError=true;message+=' Pozor: poslední změny se nepodařilo trvale uložit; aplikace je má pouze v paměti. Exportujte zálohu JSON.'}
+  }
+  const resultHtml='<h3>'+(finalError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(totals.matched||0).toLocaleString('cs-CZ')+' částí odpovídajících CPV · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
+  render();
+  const resultTarget=$('#preview');
+  if(resultTarget)resultTarget.innerHTML=resultHtml;
+  options.onFinished?.();
  };
+ cancelButton?.addEventListener('click',()=>{
+  if(settled)return;
+  cancelButton.disabled=true;
+  if(status)status.textContent='Ruším import… dokončuji právě zpracovávanou dávku.';
+  worker.postMessage({type:'cancel'});
+ });
  worker.onmessage=async event=>{
   const msg=event.data||{};
   if(msg.type==='batch'){
-   const mapped=[];for(const raw of msg.records||[]){if(raw?.verejna_zakazka){mapped.push(...mapIsvzRecord(raw,file.name));}else collectJsonRecords(raw,mapped)}
-   const result=upsertMany(mapped,false,indexes);totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;totals.matched=(totals.matched||0)+mapped.length;totals.parsed=msg.count||totals.parsed;
-   if(status)status.textContent='Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(msg.matchedParts||totals.matched||0).toLocaleString('cs-CZ')+' odpovídajících částí';
+   try{
+    const mapped=[];
+    for(const raw of msg.records||[]){
+     if(raw?.verejna_zakazka)mapped.push(...mapIsvzRecord(raw,sourceName));
+     else collectJsonRecords(raw,mapped);
+    }
+    const result=upsertMany(mapped,false,indexes);
+    totals.added+=result.added;totals.updated+=result.updated;totals.duplicates+=result.duplicates;
+    totals.matched=(totals.matched||0)+mapped.length;
+    totals.parsed=msg.count||totals.parsed;
+    if(options.url){
+     const saved=await persist({sync:false});
+     if(!saved){worker.postMessage({type:'cancel'});await finish('Dávku se nepodařilo trvale uložit. Import byl zastaven, aby nedošlo ke ztrátě potvrzených dat.',true);return}
+     worker.postMessage({type:'ack'});
+    }
+    if(status)status.textContent='Bezpečně uloženo · '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(msg.matchedParts||totals.matched||0).toLocaleString('cs-CZ')+' odpovídajících částí';
+   }catch(error){
+    worker.postMessage({type:'cancel'});
+    await finish('Uložení dávky selhalo: '+error.message,true);
+   }
   }else if(msg.type==='progress'){
    totals.parsed=msg.count||totals.parsed;
-   if(status)status.textContent='Rozbaluji a čtu JSON · '+totals.parsed.toLocaleString('cs-CZ')+' záznamů';
+   if(status)status.textContent='Čtu a rozbaluji JSON · '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů';
   }else if(msg.type==='done'){
    totals.parsed=msg.count||totals.parsed;
    if(bar)bar.style.width='100%';
-   if(!totals.added&&!totals.updated)await finish('V archivu '+msg.fileName+' bylo přečteno '+msg.count+' položek, ale nebyly rozpoznány žádné zakázky. Archiv neobsahuje žádné části se sledovanými CPV kódy 7730, 7731, 7734 nebo 7721, případně neodpovídá očekávanému schématu ISVZ.',true);
-   else await finish('Archiv '+msg.fileName+' byl zpracován. Rozbalená velikost JSON: '+(msg.uncompressedBytes/1024/1024).toFixed(1)+' MB.',false);
+   if(!totals.added&&!totals.updated)await finish('V archivu '+msg.fileName+' bylo přečteno '+msg.count+' položek, ale nebyly rozpoznány žádné zakázky se sledovanými CPV kódy 7730, 7731, 7734 nebo 7721.',true);
+   else await finish('Archiv '+(msg.fileName||sourceName)+' byl zpracován. Rozbalená velikost JSON: '+(msg.uncompressedBytes/1024/1024).toFixed(1)+' MB.',false);
   }else if(msg.type==='error')await finish(msg.message,true);
  };
  worker.onerror=event=>finish('Chyba importního modulu: '+(event.message||'neznámá chyba'),true);
- worker.postMessage({file});
+ worker.postMessage(options.url?{url:options.url,requireBatchAck:true}:{file});
 }
 function readFile(file){if(/\.zip$/i.test(file.name)){readIsvzZip(file);return}if(file.size>5*1024*1024){$('#preview').textContent='Běžný textový soubor překračuje limit 5 MB. Pro velký ISVZ archiv vyberte původní ZIP.';return}const r=new FileReader();r.onload=()=>{try{pending=parseImport(String(r.result),file.name);$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<p>'+esc(x.title||x.name||'Bez názvu')+'</p>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba: '+e.message}};r.onerror=()=>$('#preview').textContent='Soubor se nepodařilo přečíst.';r.readAsText(file)}
 async function confirmImport(){const r=upsertMany(pending,false);pending=[];autoArchiveExpired();log('import','Přidáno '+r.added+', aktualizováno '+r.updated+', duplicity '+r.duplicates);await persist();$('#preview').textContent='Import dokončen: '+r.added+' nových, '+r.updated+' aktualizovaných, '+r.duplicates+' duplicit vynecháno.';render()}
