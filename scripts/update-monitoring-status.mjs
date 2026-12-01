@@ -65,7 +65,7 @@ status.sources[source] = {
   recordCount: success ? feed.records.length : Number(previous.recordCount) || 0,
   reportedTotal: success ? (Number.isFinite(Number(feed.reportedTotal)) ? Number(feed.reportedTotal) : feed.records.length) : (previous.reportedTotal ?? null),
   state,
-  outcome: success ? 'success' : 'failure',
+  outcome: success ? 'success' : quotaPaused ? 'quota_exhausted' : 'failure',
   workflowRunUrl: runUrl || previous.workflowRunUrl || '',
   message: success
     ? 'Zdroj byl načten a feed prošel základní kontrolou struktury.'
