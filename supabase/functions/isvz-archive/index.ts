@@ -40,9 +40,14 @@ Deno.serve(async (req: Request) => {
   }
   const upstreamHeaders = new Headers();
   const incomingRange = req.headers.get("range");
-  if (incomingRange && /^bytes=[0-9]+-[0-9]*$/.test(incomingRange)) {
+  if (req.method === "HEAD") {
+    // The official ISVZ host may stall on HEAD. Probe only one byte with GET,
+    // then cancel the body and return metadata as a normal HEAD response.
+    upstreamHeaders.set("Range", "bytes=0-0");
+  } else if (incomingRange && /^bytes=[0-9]+-[0-9]*$/.test(incomingRange)) {
     upstreamHeaders.set("Range", incomingRange);
   }
+  const upstreamMethod = req.method === "HEAD" ? "GET" : req.method;
   const incomingIfRange = req.headers.get("if-range");
   if (incomingIfRange && incomingIfRange.length <= 256 && !/[\r\n]/.test(incomingIfRange)) {
     upstreamHeaders.set("If-Range", incomingIfRange);
@@ -65,7 +70,7 @@ Deno.serve(async (req: Request) => {
       let candidate;
       try {
         candidate = await fetch(sourceUrl, {
-          method: req.method,
+          method: upstreamMethod,
           headers: upstreamHeaders,
           signal: upstreamController.signal
         });
@@ -110,7 +115,20 @@ Deno.serve(async (req: Request) => {
       if (value) headers.set(name, value);
     }
 
-    return new Response(req.method === "HEAD" ? null : upstream.body, {
+    if (req.method === "HEAD") {
+      const contentRange = upstream.headers.get("content-range") || "";
+      const totalMatch = /^bytes 0-0\\/(\\d+)$/.exec(contentRange);
+      if (totalMatch) headers.set("Content-Length", totalMatch[1]);
+      headers.delete("Content-Range");
+      try {
+        await upstream.body?.cancel();
+      } catch {
+        // The metadata response is still valid if the upstream already closed.
+      }
+      return new Response(null, { status: 200, headers });
+    }
+
+    return new Response(upstream.body, {
       status: upstream.status,
       headers
     });
