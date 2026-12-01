@@ -1,4 +1,4 @@
-const CACHE = 'ippm-shell-v6';
+const CACHE = 'ippm-shell-v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
 // Files that make up the application itself. They are fetched network-first so a deployed release
 // reaches installed PWAs on the next launch; the cache is only the offline fallback.
