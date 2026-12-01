@@ -110,16 +110,6 @@ test('production smoke verifies the current worker cache and public source-healt
 
 
 
-test('ISVZ connectivity is probed from a free macOS-hosted runner as an alternate egress path', async () => {
-  const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.ok(workflow.includes('isvz-connectivity-diagnostic-macos:'));
-  assert.ok(workflow.includes('runs-on: macos-26'));
-  assert.ok(workflow.includes('github.event.pull_request.number == 99'));
-  assert.ok(workflow.includes('VZ-10-2026.zip'));
-});
-
-
-
 test('ISVZ Edge Function streams only the fixed official monthly ZIP and supports range downloads', async () => {
   const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
   const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
