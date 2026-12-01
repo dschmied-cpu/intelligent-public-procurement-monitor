@@ -4,13 +4,16 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-test('ISVZ import offers one-tap streaming download through the Supabase proxy',()=>{
+test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=>{
  assert.ok(html.includes('function getLatestIsvzArchiveInfo(){'));
  assert.ok(html.includes("functions/v1/isvz-archive?month='+isvzArchive.year+'-'+isvzArchive.month"));
  assert.ok(html.includes('data-action="importLatestIsvz"'));
  assert.ok(html.includes('Stáhnout ZIP do Souborů'));
  assert.ok(html.includes('Oficiální portál ISVZ'));
- assert.ok(html.includes('new File(chunks,fileName'));
+ assert.ok(html.includes('readIsvzZip(null,{url,fileName'));
+ assert.ok(html.includes('requireBatchAck:true'));
+ assert.ok(html.includes('persist({sync:false})'));
+ assert.doesNotMatch(html,/new File\(chunks,fileName/);
 });
 
 test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{
