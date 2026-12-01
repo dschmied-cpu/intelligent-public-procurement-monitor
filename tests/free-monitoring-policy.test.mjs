@@ -7,7 +7,7 @@ const read = path => readFile(new URL('../' + path, import.meta.url), 'utf8');
 test('free monitoring does not schedule quota-bound Hlídač requests', async () => {
   const workflow = await read('.github/workflows/hlidac-live-monitoring.yml');
   assert.match(workflow, /workflow_dispatch:/);
-  assert.doesNotMatch(workflow, /^\s{2}schedule:/m);
+  assert.doesNotMatch(workflow, /^\s{2}(?:push|schedule):/m);
   assert.match(workflow, /inputs\.max_pages \|\| '1'/);
 });
 
@@ -32,4 +32,12 @@ test('published health snapshot does not misrepresent exhausted free quota as a 
   assert.match(health.sources.hlidac.message, /bezplatná kvóta 50 požadavků/);
   assert.equal(health.sources.ted.state, 'fresh');
   assert.equal(health.sources.isvz.state, 'manual');
+});
+
+
+test('quota exhaustion keeps optional Hlídač explicitly paused in health snapshots', async () => {
+  const updater = await read('scripts/update-monitoring-status.mjs');
+  assert.match(updater, /const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted'/);
+  assert.match(updater, /quotaPaused \? 'paused'/);
+  assert.match(updater, /quotaPaused \? 'quota_exhausted'/);
 });
