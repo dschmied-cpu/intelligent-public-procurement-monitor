@@ -20,6 +20,7 @@ test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=
 test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/Access-Control-Allow-Headers.*Range, If-Range/);
  assert.match(isvzProxy,/upstreamHeaders\.set\("If-Range", incomingIfRange\)/);
+ assert.match(isvzProxy,/!\/\[\\r\\n\]\/\.test\(incomingIfRange\)/);
  assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag/);
 });
 
