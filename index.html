@@ -506,7 +506,7 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
   const title=String(part?.nazev_casti_verejne_zakazky||vz.nazev_verejne_zakazky||'').trim();
   if(!sourceId||!title)continue;
   out.push({
-   id:'isvz-'+sourceId,sourceId,parentId:String(vz.identifikator_NIPEZ||''),title,
+   id:'isvz-'+sourceId,sourceId,parentId:String(vz.identifikator_NIPEZ||''),procedureIdentity:{isvzProcedureId:String(vz.identifikator_NIPEZ||''),isvzPartId:sourceId},title,
    authority:String(authority.nazev_subjektu||''),ico:String(authority.ico||''),
    description:String(subject.popis_predmetu||''),cpv,
    location:regions.join(', ')||nuts.join(', '),placeOfPerformance:nuts,
