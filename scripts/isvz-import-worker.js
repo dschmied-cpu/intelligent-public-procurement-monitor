@@ -252,18 +252,34 @@ async function* jsonObjects(stream) {
 
 let activeWorkerAbort = null;
 let workerCancelled = false;
+let requireBatchAck = false;
+let pendingBatchAckResolve = null;
+
+async function emitBatch(records, count, matchedRecords, matchedParts) {
+  self.postMessage({ type: 'batch', records, count, matchedRecords, matchedParts });
+  if (!requireBatchAck) return;
+  const accepted = await new Promise(resolve => { pendingBatchAckResolve = resolve; });
+  pendingBatchAckResolve = null;
+  if (!accepted || workerCancelled) throw new Error('Import byl zrušen nebo dávka nebyla bezpečně uložena.');
+}
 
 self.onmessage = async event => {
   const payload = event.data || {};
+  if (payload.type === 'ack') {
+    pendingBatchAckResolve?.(true);
+    return;
+  }
   if (payload.type === 'cancel') {
     workerCancelled = true;
     activeWorkerAbort?.abort();
+    pendingBatchAckResolve?.(false);
     return;
   }
   const file = payload.file;
   const remoteUrl = payload.url;
   if (!file && !remoteUrl) return;
   workerCancelled = false;
+  requireBatchAck = Boolean(payload.requireBatchAck);
   try {
     if (typeof DecompressionStream === 'undefined') throw new Error('Tento prohlížeč nepodporuje bezpečné streamované rozbalení ZIP. Aktualizujte iOS/Safari.');
     let entry, dataOffset, fileName, fileSize, compressed;
@@ -312,12 +328,12 @@ self.onmessage = async event => {
         }
       }
       if (batch.length >= BATCH_SIZE) {
-        self.postMessage({ type: 'batch', records: batch, count, matchedRecords, matchedParts });
+        await emitBatch(batch, count, matchedRecords, matchedParts);
         batch = [];
       }
       if (count % 1000 === 0) self.postMessage({ type: 'progress', count, matchedRecords, matchedParts, compressedBytes: entry.compressedSize, fileBytes: fileSize });
     }
-    if (batch.length) self.postMessage({ type: 'batch', records: batch, count, matchedRecords, matchedParts });
+    if (batch.length) await emitBatch(batch, count, matchedRecords, matchedParts);
     self.postMessage({ type: 'done', count, matchedRecords, matchedParts, fileName, uncompressedBytes: entry.uncompressedSize, compressedBytes: entry.compressedSize, fileBytes: fileSize });
   } catch (error) {
     self.postMessage({ type: 'error', message: workerCancelled ? 'Import byl zrušen. Již uložené dávky zůstávají zachovány.' : (error && error.message ? error.message : String(error)) });
