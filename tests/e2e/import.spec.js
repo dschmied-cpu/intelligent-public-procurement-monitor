@@ -403,7 +403,7 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
       return;
     }
     const range = request.headers().range || '';
-    const match = /^bytes=(\\d+)-(\\d+)$/.exec(range);
+    const match = /^bytes=(\d+)-(\d+)$/.exec(range);
     if (!match) {
       await route.fulfill({ status: 400, body: 'Range required' });
       return;
