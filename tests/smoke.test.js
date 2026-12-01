@@ -364,3 +364,17 @@ test('Content Security Policy explicitly permits Supabase within connect-src',()
  assert.ok(connect.includes('https://frwzuqwcugghpiysxfbo.supabase.co'),'Supabase host must be part of connect-src');
  assert.equal(policy.includes('; https://frwzuqwcugghpiysxfbo.supabase.co'),false,'Supabase host must not be emitted as an invalid standalone directive');
 });
+
+
+test('cloud restore creates a durable local backup before replacing local evidence',()=>{
+ assert.match(html,/async function backupBeforeCloudReplace\(reason,revision\)/);
+ assert.match(html,/objectStore\('kv'\)\.put\(snapshot,key\)/);
+ assert.match(html,/localStorage\.setItem\('ippm_pre_cloud_restore_backup',serialized\)/);
+ assert.match(html,/throw new Error\('Místní zálohu před přepsáním se nepodařilo bezpečně uložit/);
+ const pull=html.match(/async function cloudPull\(showMessage=true\)\{([\s\S]*?)\nasync function enableCloudSync/ )?.[1];
+ assert.ok(pull,'cloudPull function must exist');
+ assert.ok(pull.indexOf('backupBeforeCloudReplace')<pull.indexOf('cloudApplyingRemote=true'),'manual restore must back up before replacing local state');
+ const poll=html.match(/async function pollCloud\(\)\{([\s\S]*?)\nfunction startCloudPolling/ )?.[1];
+ assert.ok(poll,'pollCloud function must exist');
+ assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('cloudApplyingRemote=true'),'automatic refresh must back up before replacing local state');
+});
