@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
   const candidates = archiveMonthCandidates();
   let months = candidates;
   if (requestedMonth) {
-    if (!/^\\d{4}-(0[1-9]|1[0-2])$/.test(requestedMonth) || !candidates.includes(requestedMonth)) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(requestedMonth) || !candidates.includes(requestedMonth)) {
       return errorResponse("Proxy accepts only the latest three available monthly archives", 400);
     }
     months = [requestedMonth];
