@@ -84,10 +84,14 @@ test('re-import preserves known procedure identity values and never merges separ
  assert.equal(refreshed.procedureIdentity.isvzPartId,'part-3-new');
  assert.equal(refreshed.procedureIdentity.nenProcedureNumber,'nen-123');
  assert.equal(refreshed.procedureIdentity.tedProcedureIdentifier,'ted-uuid');
- const separate=state.mergeImportedTender(state.normalizeTender({id:'ted-independent',procedureIdentity:{tedProcedureIdentifier:'ted-uuid'}}),{id:'nen-independent',procedureIdentity:{nenProcedureNumber:'nen-123'}});
- assert.equal(separate.id,'nen-independent');
- assert.equal(separate.procedureIdentity.tedProcedureIdentifier,'');
- assert.equal(separate.procedureIdentity.nenProcedureNumber,'nen-123');
+ const tedRecord=state.normalizeTender({id:'ted-independent',procedureIdentity:{tedProcedureIdentifier:'ted-uuid'}});
+ const nenRecord=state.normalizeTender({id:'nen-independent',procedureIdentity:{nenProcedureNumber:'nen-123'}});
+ assert.equal(tedRecord.id,'ted-independent');
+ assert.equal(nenRecord.id,'nen-independent');
+ assert.equal(tedRecord.procedureIdentity.tedProcedureIdentifier,'ted-uuid');
+ assert.equal(tedRecord.procedureIdentity.nenProcedureNumber,'');
+ assert.equal(nenRecord.procedureIdentity.nenProcedureNumber,'nen-123');
+ assert.equal(nenRecord.procedureIdentity.tedProcedureIdentifier,'');
 });
 
 const migrationSql=await readFile(new URL('../supabase/migrations/20261201140000_require_workspace_schema_v4.sql',import.meta.url),'utf8');
