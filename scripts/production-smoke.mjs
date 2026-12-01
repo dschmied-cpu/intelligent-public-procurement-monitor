@@ -105,6 +105,27 @@ for (const target of targets) {
 // This checks the live CORS-independent server path without downloading the archive.
 const ISVZ_PROXY_URL = process.env.ISVZ_ARCHIVE_URL ||
   'https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive';
+const proxyRange = await fetch(ISVZ_PROXY_URL, {
+  headers: { Range: 'bytes=0-31' },
+  cache: 'no-store',
+  signal: AbortSignal.timeout(30000)
+});
+if (proxyRange.status !== 206) {
+  const detail = (await proxyRange.text()).slice(0, 400);
+  throw new Error('ISVZ Edge Function Range check failed: HTTP ' + proxyRange.status + ' · ' + detail);
+}
+const rangeArchiveName = proxyRange.headers.get('x-archive-name') || '';
+if (!/^bytes 0-31\/\d+$/.test(proxyRange.headers.get('content-range') || '') ||
+    !/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(rangeArchiveName)) {
+  throw new Error('ISVZ Edge Function returned invalid Range metadata.');
+}
+const zipPrefix = new Uint8Array(await proxyRange.arrayBuffer());
+if (zipPrefix.length !== 32 || zipPrefix[0] !== 0x50 || zipPrefix[1] !== 0x4b ||
+    zipPrefix[2] !== 0x03 || zipPrefix[3] !== 0x04) {
+  throw new Error('ISVZ Edge Function did not return the expected ZIP signature for bytes 0-31.');
+}
+console.log('ISVZ proxy Range: HTTP 206 · ' + rangeArchiveName + ' · 32 bytes verified');
+
 const proxyHead = await fetch(ISVZ_PROXY_URL, {
   method: 'HEAD',
   cache: 'no-store',
@@ -120,22 +141,4 @@ if (!/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(archiveName) ||
   throw new Error('ISVZ Edge Function did not expose the selected archive filename.');
 }
 console.log('ISVZ proxy HEAD: ' + archiveName + ' · HTTP ' + proxyHead.status);
-
-const proxyRange = await fetch(ISVZ_PROXY_URL, {
-  headers: { Range: 'bytes=0-31' },
-  cache: 'no-store',
-  signal: AbortSignal.timeout(30000)
-});
-const rangeArchiveName = proxyRange.headers.get('x-archive-name') || '';
-if (proxyRange.status !== 206 ||
-    !/^bytes 0-31\/\d+$/.test(proxyRange.headers.get('content-range') || '') ||
-    !/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(rangeArchiveName)) {
-  throw new Error('ISVZ Edge Function Range check failed: HTTP ' + proxyRange.status);
-}
-const zipPrefix = new Uint8Array(await proxyRange.arrayBuffer());
-if (zipPrefix.length !== 32 || zipPrefix[0] !== 0x50 || zipPrefix[1] !== 0x4b ||
-    zipPrefix[2] !== 0x03 || zipPrefix[3] !== 0x04) {
-  throw new Error('ISVZ Edge Function did not return the expected ZIP signature for bytes 0-31.');
-}
-console.log('ISVZ proxy Range: HTTP 206 · ' + rangeArchiveName + ' · 32 bytes verified');
 console.log('Production smoke test passed.');
