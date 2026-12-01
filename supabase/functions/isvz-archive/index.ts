@@ -51,7 +51,7 @@ Deno.serve(async (req: Request) => {
     upstreamHeaders.set("Range", incomingRange);
   }
   const incomingIfRange = req.headers.get("if-range");
-  if (incomingIfRange && incomingIfRange.length <= 256 && !/[\\r\\n]/.test(incomingIfRange)) {
+  if (incomingIfRange && incomingIfRange.length <= 256 && !/[\r\n]/.test(incomingIfRange)) {
     upstreamHeaders.set("If-Range", incomingIfRange);
   }
 
