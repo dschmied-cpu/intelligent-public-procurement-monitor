@@ -87,7 +87,7 @@ async function findZipEntryRemote(url) {
       throw error;
     } finally {
       clearTimeout(timeout);
-      controller.signal.removeEventListener('abort', abortFromWorker);
+      // Keep the worker-cancel link alive while the response body is being streamed.
     }
   };
   const limitStreamBuffer = body => {
