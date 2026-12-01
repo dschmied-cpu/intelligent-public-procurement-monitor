@@ -48,7 +48,7 @@ test('one-tap ISVZ import keeps its duplicate-run lock until the worker complete
 });
 
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
-test('app keeps its UI inline and loads only the first-party tender domain module',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
+test('app keeps its UI inline and loads only first-party tender domain modules',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.match(html,/<script src="\.\/scripts\/isvz-tender-mapper\.js"><\/script>/);assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
 test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/(^|[^0-9])2\*1024\*1024/)});
@@ -68,8 +68,7 @@ test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()
  assert.match(html,/function mapIsvzRecord\(raw,archiveName=/);
  assert.match(html,/data-page="archive"/);
  assert.match(html,/data-action="unarchive"/);
- assert.match(html,/function mapIsvzRecord\\(raw,archiveName=/);
- assert.match(html,/IPPMIsvzMapper\\.mapRecord/);
+ assert.match(html,/IPPMIsvzMapper\.mapRecord/);
  assert.match(isvzMapper,/identifikator_NIPEZ/);
  new vm.Script(worker);
 });
