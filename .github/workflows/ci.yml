@@ -26,14 +26,27 @@ jobs:
       - run: python3 -m py_compile scripts/inspect-isvz-archive.py
       - run: npm test
   browsers:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium webkit
+      - name: Install Playwright browsers and system dependencies (retry transient apt failures)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if npx playwright install --with-deps chromium webkit; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Playwright dependency installation failed (attempt $attempt/3); retrying in 15 seconds."
+              sleep 15
+            fi
+          done
+          echo "Playwright browser/dependency installation failed after 3 attempts."
+          exit 1
       - run: npm run test:e2e
 
 
