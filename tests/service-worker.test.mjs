@@ -33,7 +33,7 @@ function createWorkerContext({ fetchImpl, cached = new Map() } = {}) {
     },
     fetch: fetchImpl || (async () => { throw new Error('offline'); }),
     location: { origin: 'https://app.test' },
-    URL, Request, Response, Headers, Promise, JSON,
+    URL, Request: class TestRequest { constructor(input, init = {}) { this.url = new URL(input, 'https://app.test').href; Object.assign(this, init); } }, Response, Headers, Promise, JSON,
     AbortSignal
   };
   vm.runInNewContext(source, context);
