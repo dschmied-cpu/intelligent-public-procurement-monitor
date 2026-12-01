@@ -63,6 +63,33 @@ test('manual archive and lifecycle status remain independent of source status',(
  assert.equal(merged.seen,true);
 });
 
+test('procedureIdentity is normalized without changing the existing tender id',()=>{
+ const empty=state.normalizeTender({id:'isvz-part-1',sourceId:'part-1'});
+ assert.equal(empty.id,'isvz-part-1');
+ assert.deepEqual(JSON.parse(JSON.stringify(empty.procedureIdentity)),{
+  isvzProcedureId:'',isvzPartId:'',nenProcedureNumber:'',tedProcedureIdentifier:'',tedInternalIdentifier:''
+ });
+ const populated=state.normalizeTender({id:'isvz-part-2',procedureIdentity:{isvzProcedureId:'procedure-2',isvzPartId:'part-2',tedInternalIdentifier:'candidate-22'}});
+ assert.equal(populated.id,'isvz-part-2');
+ assert.equal(populated.procedureIdentity.isvzProcedureId,'procedure-2');
+ assert.equal(populated.procedureIdentity.isvzPartId,'part-2');
+ assert.equal(populated.procedureIdentity.tedInternalIdentifier,'candidate-22');
+});
+
+test('re-import preserves known procedure identity values and never merges separate tender ids',()=>{
+ const old=state.normalizeTender({id:'isvz-part-3',procedureIdentity:{isvzProcedureId:'proc-3',isvzPartId:'part-3',tedProcedureIdentifier:'ted-uuid'}});
+ const refreshed=state.mergeImportedTender(old,{id:'isvz-part-3',procedureIdentity:{isvzProcedureId:'',isvzPartId:'part-3-new',nenProcedureNumber:'nen-123'}});
+ assert.equal(refreshed.id,'isvz-part-3');
+ assert.equal(refreshed.procedureIdentity.isvzProcedureId,'proc-3');
+ assert.equal(refreshed.procedureIdentity.isvzPartId,'part-3-new');
+ assert.equal(refreshed.procedureIdentity.nenProcedureNumber,'nen-123');
+ assert.equal(refreshed.procedureIdentity.tedProcedureIdentifier,'ted-uuid');
+ const separate=state.mergeImportedTender(state.normalizeTender({id:'ted-independent',procedureIdentity:{tedProcedureIdentifier:'ted-uuid'}}),{id:'nen-independent',procedureIdentity:{nenProcedureNumber:'nen-123'}});
+ assert.equal(separate.id,'nen-independent');
+ assert.equal(separate.procedureIdentity.tedProcedureIdentifier,'');
+ assert.equal(separate.procedureIdentity.nenProcedureNumber,'nen-123');
+});
+
 const migrationSql=await readFile(new URL('../supabase/migrations/20261201140000_require_workspace_schema_v4.sql',import.meta.url),'utf8');
 test('database blocks schema v3 through both RPC and direct table writes',()=>{
  assert.match(migrationSql,/workspace_schema_version_unsupported/);
