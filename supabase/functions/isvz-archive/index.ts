@@ -2,7 +2,7 @@ const OFFICIAL_BASE = "https://isvz.nipez.cz/sites/default/files/content/opendat
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
-  "Access-Control-Allow-Headers": "Range, Content-Type",
+  "Access-Control-Allow-Headers": "Range, If-Range, Content-Type",
   "Access-Control-Expose-Headers": "Content-Disposition, Content-Length, Content-Range, Last-Modified, ETag",
   "X-Content-Type-Options": "nosniff"
 };
@@ -49,6 +49,10 @@ Deno.serve(async (req: Request) => {
   const incomingRange = req.headers.get("range");
   if (incomingRange && /^bytes=[0-9]+-[0-9]*$/.test(incomingRange)) {
     upstreamHeaders.set("Range", incomingRange);
+  }
+  const incomingIfRange = req.headers.get("if-range");
+  if (incomingIfRange && incomingIfRange.length <= 256 && !/[\\r\\n]/.test(incomingIfRange)) {
+    upstreamHeaders.set("If-Range", incomingIfRange);
   }
 
   try {
