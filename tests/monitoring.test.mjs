@@ -110,6 +110,80 @@ test('production smoke verifies the current worker cache and public source-healt
 
 
 
+test('push and pull-request CI runs have distinct concurrency groups', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  const group = 'group: ippm-ci-' + '
+  const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
+  const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
+  assert.ok(proxy.includes('https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/'));
+  assert.ok(proxy.includes('req.headers.get("range")'));
+  assert.ok(proxy.includes('Content-Disposition'));
+  assert.ok(proxy.includes('AbortSignal.timeout(120000)'));
+  assert.ok(proxy.includes('"content-length"'));
+  assert.ok(proxy.includes('latest three monthly archives'));
+  assert.ok(proxy.includes('application/zip'));
+  assert.ok(config.includes('[functions.isvz-archive]'));
+  assert.ok(config.includes('verify_jwt = false'));
+});
+
+
+test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
+  assert.match(app,/ISVZ:\\s\*\(\\d\+\) nových/);
+  assert.match(app,/lokálně importovaných/);
+  assert.match(app,/Automatická synchronizace ISVZ není aktivní/);
+});
+
+
+test('Hlídač quota exhaustion is passed to the source-health updater as a typed failure reason', async () => {
+  const fetcher=await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs',import.meta.url),'utf8');
+  const updater=await readFile(new URL('../scripts/update-monitoring-status.mjs',import.meta.url),'utf8');
+  const workflow=await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml',import.meta.url),'utf8');
+  assert.match(fetcher,/failure_reason=quota_exhausted/);
+  assert.match(workflow,/IPP_MONITOR_FAILURE_REASON: \$\{\{ steps\.fetch\.outputs\.failure_reason \}\}/);
+  assert.match(updater,/const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted'/);
+  assert.match(updater,/bezplatná kvóta 50 požadavků API veřejných zakázek byla vyčerpána/);
+  assert.doesNotMatch(updater,/například kvůli kvótě nebo nedostupnosti zdroje/);
+});
+ + '{{ github.event_name }}-' + '
+  const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
+  const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
+  assert.ok(proxy.includes('https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/'));
+  assert.ok(proxy.includes('req.headers.get("range")'));
+  assert.ok(proxy.includes('Content-Disposition'));
+  assert.ok(proxy.includes('AbortSignal.timeout(120000)'));
+  assert.ok(proxy.includes('"content-length"'));
+  assert.ok(proxy.includes('latest three monthly archives'));
+  assert.ok(proxy.includes('application/zip'));
+  assert.ok(config.includes('[functions.isvz-archive]'));
+  assert.ok(config.includes('verify_jwt = false'));
+});
+
+
+test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
+  assert.match(app,/ISVZ:\\s\*\(\\d\+\) nových/);
+  assert.match(app,/lokálně importovaných/);
+  assert.match(app,/Automatická synchronizace ISVZ není aktivní/);
+});
+
+
+test('Hlídač quota exhaustion is passed to the source-health updater as a typed failure reason', async () => {
+  const fetcher=await readFile(new URL('../scripts/fetch-hlidac-tenders.mjs',import.meta.url),'utf8');
+  const updater=await readFile(new URL('../scripts/update-monitoring-status.mjs',import.meta.url),'utf8');
+  const workflow=await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml',import.meta.url),'utf8');
+  assert.match(fetcher,/failure_reason=quota_exhausted/);
+  assert.match(workflow,/IPP_MONITOR_FAILURE_REASON: \$\{\{ steps\.fetch\.outputs\.failure_reason \}\}/);
+  assert.match(updater,/const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted'/);
+  assert.match(updater,/bezplatná kvóta 50 požadavků API veřejných zakázek byla vyčerpána/);
+  assert.doesNotMatch(updater,/například kvůli kvótě nebo nedostupnosti zdroje/);
+});
+ + '{{ github.ref }}';
+  assert.ok(workflow.includes(group));
+});
+
 test('ISVZ Edge Function streams only the fixed official monthly ZIP and supports range downloads', async () => {
   const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
   const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
