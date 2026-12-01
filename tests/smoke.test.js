@@ -29,7 +29,8 @@ test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/function archiveMonthCandidates\(\)/);
  assert.match(isvzProxy,/if \(candidate\.status === 404\)/);
  assert.match(isvzProxy,/headers\.set\("X-Archive-Name", fileName\)/);
- assert.match(isvzProxy,/}, 15000\)/);
+ assert.match(isvzProxy,/}, 20000\)/);
+ assert.match(isvzProxy,/Oficiální ISVZ neodpověděl do 20 sekund/);
  assert.match(isvzProxy,/clearTimeout\(upstreamTimeout\)/);
  assert.match(isvzProxy,/upstreamHeaders\.set\("Range", "bytes=0-0"\)/);
  assert.match(isvzProxy,/const upstreamMethod = req\.method === "HEAD" \? "GET" : req\.method/);
