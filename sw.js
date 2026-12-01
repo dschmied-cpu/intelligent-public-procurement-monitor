@@ -1,8 +1,7 @@
-const CACHE = 'ippm-shell-v7';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
-// Files that make up the application itself. They are fetched network-first so a deployed release
-// reaches installed PWAs on the next launch; the cache is only the offline fallback.
-const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
+const CACHE = 'ippm-shell-v8';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/tender-state.js', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
+// Application files are network-first so installed PWAs receive releases on their next launch.
+const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/tender-state.js', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
 const NETWORK_TIMEOUT_MS = 6000;
 
 async function cacheSuccessfulResponse(cache, request, response) {
@@ -25,11 +24,22 @@ function timeoutSignal() {
     : undefined;
 }
 
-// Only page navigations may fall back to the app shell; a script or JSON request must never receive HTML.
+// Only navigations may fall back to the app shell. Assets must use their exact cached response.
 async function cachedCopy(cache, request) {
   const exact = await cache.match(request, { ignoreSearch: true });
   if (exact || request.mode !== 'navigate') return exact;
   return cache.match('./index.html');
+}
+
+function unavailableAssetResponse() {
+  return new Response('Požadovaný soubor aplikace není dostupný. Zkontrolujte připojení a obnovte stránku.', {
+    status: 503,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-IPPM-Offline': 'unavailable'
+    }
+  });
 }
 
 async function networkFirst(request) {
@@ -47,15 +57,12 @@ async function networkFirst(request) {
   } catch {
     const cached = await cachedCopy(cache, request);
     if (cached) return cached;
-    return new Response('Aplikace je offline a její soubory nejsou v zařízení uloženy.', {
-      status: 503,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
-    });
+    return unavailableAssetResponse();
   }
 }
 
 self.addEventListener('install', event => {
-  // cache: 'reload' bypasses the HTTP cache so a new worker never precaches a stale copy of the shell.
+  // cache: 'reload' bypasses the HTTP cache so a new worker never precaches a stale shell.
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(path => new Request(path, { cache: 'reload' })))));
   self.skipWaiting();
 });
@@ -115,7 +122,7 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.open(CACHE).then(cache => cache.match(event.request).then(hit =>
       hit || fetch(event.request).then(response => cacheSuccessfulResponse(cache, event.request, response))
-        .catch(() => cache.match('./index.html'))
+        .catch(async () => (await cachedCopy(cache, event.request)) || unavailableAssetResponse())
     ))
   );
 });
