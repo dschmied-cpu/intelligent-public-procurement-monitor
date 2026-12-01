@@ -53,8 +53,9 @@ const validationError = outcome === 'success' && (!feed || !Array.isArray(feed.r
   ? 'Fetch krok skončil úspěšně, ale feed nemá platný fetchedAt a records.'
   : null;
 const success = outcome === 'success' && !feedError && !validationError;
+const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted';
 const lastSuccessAt = success ? validDate(feed.fetchedAt) : validDate(previous.lastSuccessAt);
-const state = freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
+const state = quotaPaused ? 'paused' : freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
 status.sources[source] = {
   label: config.label,
   freshnessHours: config.freshnessHours,
@@ -64,7 +65,7 @@ status.sources[source] = {
   recordCount: success ? feed.records.length : Number(previous.recordCount) || 0,
   reportedTotal: success ? (Number.isFinite(Number(feed.reportedTotal)) ? Number(feed.reportedTotal) : feed.records.length) : (previous.reportedTotal ?? null),
   state,
-  outcome: success ? 'success' : 'failure',
+  outcome: success ? 'success' : quotaPaused ? 'quota_exhausted' : 'failure',
   workflowRunUrl: runUrl || previous.workflowRunUrl || '',
   message: success
     ? 'Zdroj byl načten a feed prošel základní kontrolou struktury.'
@@ -72,8 +73,8 @@ status.sources[source] = {
       ? validationError + ' Poslední platná data zůstávají zachována.'
       : feedError
         ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
-        : failureReason === 'quota_exhausted'
-        ? 'Hlídač státu odmítl dotaz kvůli vyčerpané kvótě placené databáze; poslední platný feed zůstal zachován. K obnovení je nutný reset kvóty nebo aktivní předplatné/token.'
+        : quotaPaused
+        ? 'Volitelný doplňkový zdroj je pozastaven: bezplatná kvóta 50 požadavků API veřejných zakázek byla vyčerpána. Poslední platný feed zůstává zachován; automatické dotazy jsou vypnuté.'
         : outcome === 'failure'
           ? 'Poslední pokus o aktualizaci selhal; poslední platná data zůstávají zachována.'
           : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
