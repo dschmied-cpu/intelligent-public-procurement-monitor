@@ -76,6 +76,8 @@ test('source health monitor records stale and failed fetches without changing th
   assert.match(healthScript, /outcome === 'failure'/);
   assert.match(healthScript, /feedFetchedAt/);
   assert.match(healthScript, /manual_import_required/);
+  assert.match(healthScript, /Supabase Edge Function/);
+  assert.match(healthScript, /Plánovaný import bez zásahu uživatele zatím není aktivní/);
   assert.match(healthScript, /freshnessHours/);
 });
 
