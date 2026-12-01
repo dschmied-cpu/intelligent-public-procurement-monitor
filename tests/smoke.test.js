@@ -447,3 +447,13 @@ test('re-import preserves user seen and manual archive state through the extract
  assert.equal(autoArchived.seen,true);
  assert.equal(autoArchived.archived,false,'source refresh may reopen a system-expired record when its deadline changes');
 });
+
+
+test('production smoke checker verifies the live ISVZ proxy with HEAD and a 32-byte Range request',async()=>{
+ const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
+ assert.match(checker,/method: 'HEAD'/);
+ assert.match(checker,/headers: \{ Range: 'bytes=0-31' \}/);
+ assert.match(checker,/proxyRange\.status !== 206/);
+ assert.match(checker,/x-archive-name/);
+ assert.match(checker,/zipPrefix\[0\] !== 0x50/);
+});
