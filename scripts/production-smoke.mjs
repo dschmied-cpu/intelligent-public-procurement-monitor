@@ -104,7 +104,7 @@ for (const target of targets) {
 // Verify the deployed ISVZ Edge Function itself with a tiny Range request.
 // This checks the live CORS-independent server path without downloading the archive.
 const ISVZ_PROXY_URL = process.env.ISVZ_ARCHIVE_URL ||
-  'https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive';
+  'https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1';
 const proxyRange = await fetch(ISVZ_PROXY_URL, {
   headers: { Range: 'bytes=0-31' },
   cache: 'no-store',
@@ -115,7 +115,8 @@ if (proxyRange.status !== 206) {
   throw new Error('ISVZ Edge Function Range check failed: HTTP ' + proxyRange.status + ' · ' + detail);
 }
 const rangeArchiveName = proxyRange.headers.get('x-archive-name') || '';
-if (!/^bytes 0-31\/\d+$/.test(proxyRange.headers.get('content-range') || '') ||
+if (proxyRange.headers.get('x-sb-edge-region') !== 'eu-central-1' ||
+    !/^bytes 0-31\/\d+$/.test(proxyRange.headers.get('content-range') || '') ||
     !/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(rangeArchiveName)) {
   throw new Error('ISVZ Edge Function returned invalid Range metadata.');
 }
@@ -131,7 +132,7 @@ const proxyHead = await fetch(ISVZ_PROXY_URL, {
   cache: 'no-store',
   signal: AbortSignal.timeout(20000)
 });
-if (!proxyHead.ok ||
+if (!proxyHead.ok || proxyHead.headers.get('x-sb-edge-region') !== 'eu-central-1' ||
     !(proxyHead.headers.get('content-type') || '').toLowerCase().includes('application/zip')) {
   throw new Error('ISVZ Edge Function HEAD check failed: HTTP ' + proxyHead.status);
 }
