@@ -56,11 +56,25 @@ Deno.serve(async (req: Request) => {
       const [year, monthNumber] = month.split("-");
       const fileName = "VZ-" + monthNumber + "-" + year + ".zip";
       const sourceUrl = OFFICIAL_BASE + fileName;
-      const candidate = await fetch(sourceUrl, {
-        method: req.method,
-        headers: upstreamHeaders,
-        signal: AbortSignal.timeout(20000)
-      });
+      const upstreamController = new AbortController();
+      let upstreamTimedOut = false;
+      const upstreamTimeout = setTimeout(() => {
+        upstreamTimedOut = true;
+        upstreamController.abort();
+      }, 15000);
+      let candidate;
+      try {
+        candidate = await fetch(sourceUrl, {
+          method: req.method,
+          headers: upstreamHeaders,
+          signal: upstreamController.signal
+        });
+      } catch (error) {
+        if (upstreamTimedOut) throw new Error("Oficiální ISVZ neodpověděl do 15 sekund.");
+        throw error;
+      } finally {
+        clearTimeout(upstreamTimeout);
+      }
       if (candidate.status === 404) {
         lastNotFound = candidate;
         continue;
