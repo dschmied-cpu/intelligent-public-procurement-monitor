@@ -1,5 +1,5 @@
 export const PAGE_SIZE = 50;
-export const MAX_PAGES = 3;
+export const MAX_PAGES = 10;
 
 /**
  * Return the number of pages required for a complete result set.
