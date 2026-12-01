@@ -101,13 +101,22 @@ test('both source workflows publish a health result even when a fetch fails', as
 
 test('production smoke verifies the current worker cache and public source-health snapshot', async () => {
   const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
-  assert.match(smoke,/ippm-shell-v6/);
-  assert.doesNotMatch(smoke,/ippm-shell-v5/);
+  assert.match(smoke,/ippm-shell-v7/);
+  assert.doesNotMatch(smoke,/ippm-shell-v6/);
   assert.match(smoke,/data\/monitoring-status\.json/);
   assert.match(smoke,/kind: 'health'/);
   assert.match(smoke,/health\.sources\[key\]/);
 });
 
+
+
+test('ISVZ connectivity is probed from a free ARM-hosted runner as an alternate egress path', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /isvz-connectivity-diagnostic-arm:/);
+  assert.match(workflow, /runs-on: ubuntu-24\\.04-arm/);
+  assert.match(workflow, /github\.event\.pull_request\.number == 99/);
+  assert.match(workflow, /VZ-10-2026\.zip/);
+});
 
 test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
   const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
