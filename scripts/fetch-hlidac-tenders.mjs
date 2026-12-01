@@ -11,7 +11,7 @@ const CPV_CODES = ['7730','7731','7734','7721'];
 const publishedFromDate = (() => { const date = new Date(); date.setUTCDate(date.getUTCDate() - 180); return date.toISOString().slice(0,10); })();
 const token = process.env.HLIDAC_STATU_API_TOKEN;
 const maxPages = Number.parseInt(process.env.IPP_MAX_PAGES || '3', 10);
-if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 3) throw new Error('IPP_MAX_PAGES musí být celé číslo 1 až 3.');
+if (!Number.isInteger(maxPages) || maxPages < 1 || maxPages > 10) throw new Error('IPP_MAX_PAGES musí být celé číslo 1 až 10.');
 if (!token) throw new Error('Chybí GitHub Actions secret HLIDAC_STATU_API_TOKEN.');
 
 function parseBody(body) {
