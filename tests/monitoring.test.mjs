@@ -124,7 +124,7 @@ test('Hlídač quota exhaustion is passed to the source-health updater as a type
   const workflow=await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml',import.meta.url),'utf8');
   assert.match(fetcher,/failure_reason=quota_exhausted/);
   assert.match(workflow,/IPP_MONITOR_FAILURE_REASON: \$\{\{ steps\.fetch\.outputs\.failure_reason \}\}/);
-  assert.match(updater,/failureReason === 'quota_exhausted'/);
-  assert.match(updater,/vyčerpané kvótě placené databáze/);
+  assert.match(updater,/const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted'/);
+  assert.match(updater,/bezplatná kvóta 50 požadavků API veřejných zakázek byla vyčerpána/);
   assert.doesNotMatch(updater,/například kvůli kvótě nebo nedostupnosti zdroje/);
 });
