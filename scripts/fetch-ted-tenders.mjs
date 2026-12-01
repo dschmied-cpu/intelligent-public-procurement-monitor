@@ -169,6 +169,7 @@ function normalize(notice){
     source:'TED – Tenders Electronic Daily',
     sourceLicense:'EU Publications Office – reuse with source attribution; check notice-specific rights',
     sourceStatus,
+    verificationStatus:'Neověřeno',
     status:sourceStatus,
     publishedAt,
     fetchedAt:new Date().toISOString()
