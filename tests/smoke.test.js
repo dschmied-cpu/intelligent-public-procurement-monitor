@@ -5,8 +5,8 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 test('ISVZ import offers a direct monthly ZIP link with an official fallback',()=>{
- assert.match(html,/const isvzArchiveDate=new Date\\(isvzNow\\.getFullYear\\(\\),isvzNow\\.getMonth\\(\\)-\\(isvzNow\\.getDate\\(\\)>=7\\?1:2\\),1\\)/);
- assert.match(html,/VZ-'.*isvzArchiveMonth.*isvzArchiveYear.*\\\\.zip/);
+ assert.ok(html.includes('const isvzArchiveDate=new Date(isvzNow.getFullYear(),isvzNow.getMonth()-(isvzNow.getDate()>=7?1:2),1)'));
+ assert.ok(html.includes("'/VZ-'+isvzArchiveMonth+'-'+isvzArchiveYear+'.zip'"));
  assert.match(html,/Stáhnout ZIP ISVZ/);
  assert.match(html,/Ověřit na oficiálním portálu/);
  assert.match(html,/Po stažení se vraťte do této aplikace/);
