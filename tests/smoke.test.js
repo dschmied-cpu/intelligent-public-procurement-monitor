@@ -410,12 +410,15 @@ test('cloud restore creates a durable local backup before replacing local eviden
  assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('cloudApplyingRemote=true'),'automatic refresh must back up before replacing local state');
 });
 
-test('re-import preserves user seen and manual archive state while refreshing source-managed fields',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'inline application script must exist');
- const match=script.match(/function mergeImportedTender[\s\S]*?(?=\nfunction dedupeKey)/);
- assert.ok(match,'import merge helper must exist');
- const merge=vm.runInNewContext('('+match[0]+')');
+test('re-import preserves user seen and manual archive state through the extracted domain module',async()=>{
+ const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const moduleSource=await readFile(new URL('../scripts/tender-state.js',import.meta.url),'utf8');
+ assert.match(app,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);
+ assert.match(app,/script-src 'self' 'unsafe-inline'/);
+ const context={window:{}};
+ vm.runInNewContext(moduleSource,context);
+ const merge=context.window.IPPMTenderState.mergeImportedTender;
+ assert.equal(typeof merge,'function');
  const manuallyArchived=merge(
   {id:'isvz-1',seen:true,archived:true,archiveReason:'manual',archivedAt:'2026-11-20T10:00:00Z',createdAt:'2026-10-01T10:00:00Z',manualRestoredDeadline:'2026-11-30'},
   {id:'isvz-1',seen:false,archived:false,archiveReason:'',title:'Aktualizovaný název',deadline:'2026-12-20',createdAt:'2026-12-01'}
