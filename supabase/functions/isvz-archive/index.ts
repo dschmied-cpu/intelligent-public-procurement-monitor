@@ -36,9 +36,11 @@ Deno.serve(async (req: Request) => {
   const year = Number(parts[0]);
   const monthNumber = Number(parts[1]);
   const now = new Date();
-  if (year < 2024 || year > now.getUTCFullYear() ||
-      (year === now.getUTCFullYear() && monthNumber > now.getUTCMonth() + 1)) {
-    return errorResponse("Requested archive month is outside the supported range", 400);
+  const requestedDate = new Date(Date.UTC(year, monthNumber - 1, 1));
+  const earliestAllowed = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1));
+  const latestAllowed = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  if (requestedDate < earliestAllowed || requestedDate > latestAllowed) {
+    return errorResponse("Proxy accepts only the latest three monthly archives", 400);
   }
 
   const fileName = "VZ-" + parts[1] + "-" + parts[0] + ".zip";
@@ -63,6 +65,10 @@ Deno.serve(async (req: Request) => {
           : "Oficiální ISVZ vrátil HTTP " + upstream.status,
         upstream.status
       );
+    }
+    const upstreamType = (upstream.headers.get("content-type") || "").toLowerCase();
+    if (!upstreamType.includes("application/zip")) {
+      return errorResponse("Oficiální server nevrátil ZIP archiv.", 502);
     }
 
     const headers = new Headers(CORS);
