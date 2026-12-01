@@ -3,6 +3,7 @@
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAX_JSON_BYTES = 1024 * 1024 * 1024;
 const BATCH_SIZE = 150;
+const REMOTE_SEGMENT_BYTES = 4 * 1024 * 1024;
 
 function findZipEntry(file) {
   return file.slice(Math.max(0, file.size - 65557)).arrayBuffer().then(buffer => {
@@ -70,15 +71,77 @@ async function findZipEntryRemote(url) {
     if (!match) throw new Error('ISVZ proxy nevrátil platnou hlavičku Content-Range.');
     return { start: Number(match[1]), end: Number(match[2]), total: Number(match[3]) };
   };
+  const fetchSegment = async init => {
+    const segmentController = new AbortController();
+    const abortFromWorker = () => segmentController.abort();
+    controller.signal.addEventListener('abort', abortFromWorker, { once: true });
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; segmentController.abort(); }, 25000);
+    try {
+      return await fetch(url, { ...init, signal: segmentController.signal });
+    } catch (error) {
+      if (controller.signal.aborted || (error && error.name === 'AbortError' && workerCancelled)) {
+        throw new Error('Import byl zrušen.');
+      }
+      if (timedOut) throw new Error('ISVZ segment neodpověděl do 25 sekund. Import lze bezpečně opakovat.');
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+      // Keep the worker-cancel link alive while the response body is being streamed.
+    }
+  };
+  const limitStreamBuffer = body => {
+    const reader = body.getReader();
+    return new ReadableStream({
+      async pull(streamController) {
+        let timeout;
+        try {
+          const result = await Promise.race([
+            reader.read(),
+            new Promise((_, reject) => {
+              timeout = setTimeout(() => reject(new Error('Čtení segmentu ISVZ se na 30 sekund zastavilo. Import lze bezpečně opakovat.')), 30000);
+            })
+          ]);
+          if (result.done) streamController.close();
+          else streamController.enqueue(result.value);
+        } catch (error) {
+          await reader.cancel(error).catch(() => {});
+          streamController.error(error);
+        } finally {
+          clearTimeout(timeout);
+        }
+      },
+      cancel(reason) { return reader.cancel(reason); }
+    }, { highWaterMark: 1 });
+  };
+  const readSegmentBytes = async body => {
+    const reader = limitStreamBuffer(body).getReader();
+    const chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const result = await reader.read();
+        if (result.done) break;
+        chunks.push(result.value);
+        total += result.value.byteLength;
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return bytes.buffer;
+  };
   const requestRange = async (start, end, stream = false) => {
     const headers = { Range: 'bytes=' + start + '-' + end };
     if (validator) headers['If-Range'] = validator.value;
     let response;
     try {
-      response = await fetch(url, { method: 'GET', headers, cache: 'no-store', signal: controller.signal });
+      response = await fetchSegment({ method: 'GET', headers, cache: 'no-store' });
     } catch (error) {
-      if (error && error.name === 'AbortError') throw new Error('Import byl zrušen.');
-      throw new Error('Spojení s ISVZ se přerušilo. Import lze bezpečně opakovat; již uložené záznamy se nezdvojí.');
+      if (error && error.message === 'Import byl zrušen.') throw error;
+      throw new Error(error && error.message ? error.message : 'Spojení s ISVZ se přerušilo. Import lze bezpečně opakovat; již uložené záznamy se nezdvojí.');
     }
     if (response.status === 416) throw new Error('ISVZ odmítl požadovaný rozsah (HTTP 416). Archiv mohl být změněn nebo je neúplný. Spusťte import znovu.');
     if (response.status === 200) throw new Error(validator ? 'Archiv ISVZ se během stahování změnil (If-Range vrátil celý soubor). Import byl bezpečně zastaven.' : 'Proxy nebo server ISVZ nepodporuje požadované HTTP Range. Celý ZIP nebude stahován do paměti.');
@@ -93,16 +156,16 @@ async function findZipEntryRemote(url) {
     }
     if (stream) {
       if (!response.body) throw new Error('Prohlížeč neposkytl stream odpovědi ISVZ.');
-      return response.body;
+      return limitStreamBuffer(response.body);
     }
-    const bytes = await response.arrayBuffer();
+    const bytes = await readSegmentBytes(response.body);
     if (bytes.byteLength !== end - start + 1) throw new Error('ISVZ vrátil neúplný datový rozsah.');
     return bytes;
   };
 
   let probe;
   try {
-    probe = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' }, cache: 'no-store', signal: controller.signal });
+    probe = await fetchSegment({ method: 'GET', headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
   } catch (error) {
     throw new Error('Nelze navázat spojení s ISVZ: ' + (error?.message || String(error)));
   }
@@ -117,10 +180,12 @@ async function findZipEntryRemote(url) {
   const modified = probe.headers.get('last-modified');
   if (etag) validator = { name: 'etag', value: etag };
   else if (modified) validator = { name: 'last-modified', value: modified };
+  const archiveName = probe.headers.get('x-archive-name') || '';
   const disposition = probe.headers.get('content-disposition') || '';
   const fileMatch = /filename="?([^";]+)"?/i.exec(disposition);
-  if (fileMatch) fileName = fileMatch[1];
-  await probe.arrayBuffer();
+  if (archiveName) fileName = archiveName;
+  else if (fileMatch) fileName = fileMatch[1];
+  await readSegmentBytes(probe.body);
 
   const tailStart = Math.max(0, size - 65557);
   const tailBuffer = await requestRange(tailStart, size - 1);
@@ -174,7 +239,40 @@ async function findZipEntryRemote(url) {
   return {
     entry, dataOffset, fileSize: size, fileName,
     async openDataStream() {
-      return requestRange(dataOffset, dataOffset + entry.compressedSize - 1, true);
+      const finalOffset = dataOffset + entry.compressedSize - 1;
+      let nextOffset = dataOffset;
+      let segmentEnd = -1;
+      let segmentReader = null;
+      return new ReadableStream({
+        async pull(streamController) {
+          try {
+            while (true) {
+              if (!segmentReader) {
+                if (nextOffset > finalOffset) {
+                  streamController.close();
+                  return;
+                }
+                segmentEnd = Math.min(nextOffset + REMOTE_SEGMENT_BYTES - 1, finalOffset);
+                const segment = await requestRange(nextOffset, segmentEnd, true);
+                segmentReader = segment.getReader();
+              }
+              const result = await segmentReader.read();
+              if (result.done) {
+                segmentReader = null;
+                nextOffset = segmentEnd + 1;
+                continue;
+              }
+              streamController.enqueue(result.value);
+              return;
+            }
+          } catch (error) {
+            streamController.error(error);
+          }
+        },
+        async cancel(reason) {
+          if (segmentReader) await segmentReader.cancel(reason);
+        }
+      }, { highWaterMark: 1 });
     }
   };
 }
@@ -300,6 +398,7 @@ self.onmessage = async event => {
       compressed = file.slice(dataOffset, dataOffset + entry.compressedSize).stream();
     }
     if (workerCancelled) throw new Error('Import byl zrušen.');
+    self.postMessage({ type: 'archive', fileName });
     const stream = entry.method === 8 ? compressed.pipeThrough(new DecompressionStream('deflate-raw')) : compressed;
     let batch = [];
     let count = 0;

@@ -6,13 +6,17 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const isvzProxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
 test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=>{
- assert.ok(html.includes('function getLatestIsvzArchiveInfo(){'));
- assert.ok(html.includes("functions/v1/isvz-archive?month='+isvzArchive.year+'-'+isvzArchive.month"));
+ assert.ok(html.includes("const isvzArchiveUrl='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive'"));
+ assert.ok(html.includes('Načíst a importovat poslední dostupný ISVZ archiv'));
+ assert.doesNotMatch(html,/functions\/v1\/isvz-archive\?month=/);
  assert.ok(html.includes('data-action="importLatestIsvz"'));
  assert.ok(html.includes('Stáhnout ZIP do Souborů'));
  assert.ok(html.includes('Oficiální portál ISVZ'));
- assert.ok(html.includes('readIsvzZip(null,{url,fileName'));
+ assert.ok(html.includes('readIsvzZip(null,{url,confirmed:true'));
  assert.ok(html.includes('requireBatchAck:true'));
+ assert.match(html,/navigator\.wakeLock\.request\('screen'\)/);
+ assert.match(html,/document\.addEventListener\('visibilitychange',onVisibilityChange\)/);
+ assert.match(html,/Nechte aplikaci otevřenou/);
  assert.ok(html.includes('persist({sync:false})'));
  assert.doesNotMatch(html,/new File\(chunks,fileName/);
 });
@@ -21,7 +25,12 @@ test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/Access-Control-Allow-Headers.*Range, If-Range/);
  assert.match(isvzProxy,/upstreamHeaders\.set\("If-Range", incomingIfRange\)/);
  assert.match(isvzProxy,/!\/\[\\r\\n\]\/\.test\(incomingIfRange\)/);
- assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag/);
+ assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag.*X-Archive-Name/);
+ assert.match(isvzProxy,/function archiveMonthCandidates\(\)/);
+ assert.match(isvzProxy,/if \(candidate\.status === 404\)/);
+ assert.match(isvzProxy,/headers\.set\("X-Archive-Name", fileName\)/);
+ assert.match(isvzProxy,/}, 15000\)/);
+ assert.match(isvzProxy,/clearTimeout\(upstreamTimeout\)/);
 });
 
 test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{

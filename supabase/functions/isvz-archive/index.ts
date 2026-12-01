@@ -3,15 +3,18 @@ const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
   "Access-Control-Allow-Headers": "Range, If-Range, Content-Type",
-  "Access-Control-Expose-Headers": "Content-Disposition, Content-Length, Content-Range, Last-Modified, ETag",
+  "Access-Control-Expose-Headers": "Content-Disposition, Content-Length, Content-Range, Last-Modified, ETag, X-Archive-Name",
   "X-Content-Type-Options": "nosniff"
 };
 
-function latestPublishedMonth() {
+function archiveMonthCandidates() {
   const now = new Date();
   const offset = now.getUTCDate() >= 7 ? 1 : 2;
-  const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1));
-  return date.getUTCFullYear() + "-" + String(date.getUTCMonth() + 1).padStart(2, "0");
+  const latest = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - offset, 1));
+  return [0, 1, 2].map(delta => {
+    const date = new Date(Date.UTC(latest.getUTCFullYear(), latest.getUTCMonth() - delta, 1));
+    return date.getUTCFullYear() + "-" + String(date.getUTCMonth() + 1).padStart(2, "0");
+  });
 }
 
 function errorResponse(message: string, status: number) {
@@ -26,25 +29,15 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "GET" && req.method !== "HEAD") return errorResponse("Method not allowed", 405);
 
   const requestUrl = new URL(req.url);
-  const month = requestUrl.searchParams.get("month") || latestPublishedMonth();
-  const parts = month.split("-");
-  if (parts.length !== 2 || parts[0].length !== 4 || !/^[0-9]{4}$/.test(parts[0]) ||
-      !/^(0[1-9]|1[0-2])$/.test(parts[1])) {
-    return errorResponse("Month must use YYYY-MM format", 400);
+  const requestedMonth = requestUrl.searchParams.get("month");
+  const candidates = archiveMonthCandidates();
+  let months = candidates;
+  if (requestedMonth) {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(requestedMonth) || !candidates.includes(requestedMonth)) {
+      return errorResponse("Proxy accepts only the latest three available monthly archives", 400);
+    }
+    months = [requestedMonth];
   }
-
-  const year = Number(parts[0]);
-  const monthNumber = Number(parts[1]);
-  const now = new Date();
-  const requestedDate = new Date(Date.UTC(year, monthNumber - 1, 1));
-  const earliestAllowed = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 2, 1));
-  const latestAllowed = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
-  if (requestedDate < earliestAllowed || requestedDate > latestAllowed) {
-    return errorResponse("Proxy accepts only the latest three monthly archives", 400);
-  }
-
-  const fileName = "VZ-" + parts[1] + "-" + parts[0] + ".zip";
-  const sourceUrl = OFFICIAL_BASE + fileName;
   const upstreamHeaders = new Headers();
   const incomingRange = req.headers.get("range");
   if (incomingRange && /^bytes=[0-9]+-[0-9]*$/.test(incomingRange)) {
@@ -56,28 +49,60 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const upstream = await fetch(sourceUrl, {
-      method: req.method,
-      headers: upstreamHeaders,
-      signal: AbortSignal.timeout(120000)
-    });
-
-    if (!upstream.ok && upstream.status !== 206) {
+    let upstream = null;
+    let selectedMonth = "";
+    let lastNotFound = null;
+    for (const month of months) {
+      const [year, monthNumber] = month.split("-");
+      const fileName = "VZ-" + monthNumber + "-" + year + ".zip";
+      const sourceUrl = OFFICIAL_BASE + fileName;
+      const upstreamController = new AbortController();
+      let upstreamTimedOut = false;
+      const upstreamTimeout = setTimeout(() => {
+        upstreamTimedOut = true;
+        upstreamController.abort();
+      }, 15000);
+      let candidate;
+      try {
+        candidate = await fetch(sourceUrl, {
+          method: req.method,
+          headers: upstreamHeaders,
+          signal: upstreamController.signal
+        });
+      } catch (error) {
+        if (upstreamTimedOut) throw new Error("Oficiální ISVZ neodpověděl do 15 sekund.");
+        throw error;
+      } finally {
+        clearTimeout(upstreamTimeout);
+      }
+      if (candidate.status === 404) {
+        lastNotFound = candidate;
+        continue;
+      }
+      upstream = candidate;
+      selectedMonth = month;
+      break;
+    }
+    if (!upstream) {
       return errorResponse(
-        upstream.status === 404
-          ? "Měsíční archiv zatím není zveřejněn. Ověřte dostupný měsíc na oficiálním portálu ISVZ."
-          : "Oficiální ISVZ vrátil HTTP " + upstream.status,
-        upstream.status
+        "V posledních třech očekávaných měsících nebyl archiv ISVZ nalezen. Zkuste import později nebo použijte oficiální portál.",
+        lastNotFound?.status || 404
       );
+    }
+    if (!upstream.ok && upstream.status !== 206) {
+      return errorResponse("Oficiální ISVZ vrátil HTTP " + upstream.status, upstream.status);
     }
     const upstreamType = (upstream.headers.get("content-type") || "").toLowerCase();
     if (!upstreamType.includes("application/zip")) {
       return errorResponse("Oficiální server nevrátil ZIP archiv.", 502);
     }
 
+    const [year, monthNumber] = selectedMonth.split("-");
+    const fileName = "VZ-" + monthNumber + "-" + year + ".zip";
     const headers = new Headers(CORS);
     headers.set("Content-Type", upstream.headers.get("content-type") || "application/zip");
     headers.set("Content-Disposition", 'attachment; filename="' + fileName + '"');
+    headers.set("X-Archive-Name", fileName);
     headers.set("Cache-Control", upstream.status === 206 ? "no-store" : "public, max-age=3600");
     headers.set("Vary", "Range");
     for (const name of ["content-length", "content-range", "accept-ranges", "last-modified", "etag"]) {

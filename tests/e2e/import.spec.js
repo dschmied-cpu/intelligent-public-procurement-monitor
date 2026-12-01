@@ -388,7 +388,7 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
       }
     }]
   }));
-  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?month=*', async route => {
+  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive', async route => {
     const request = route.request();
     if (request.method() === 'OPTIONS') {
       await route.fulfill({
@@ -419,18 +419,19 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
       status: 206,
       headers: {
         'access-control-allow-origin': '*',
-        'access-control-expose-headers': 'Content-Length, Content-Disposition, Content-Range, ETag, Last-Modified',
+        'access-control-expose-headers': 'Content-Length, Content-Disposition, Content-Range, ETag, Last-Modified, X-Archive-Name',
         'content-type': 'application/zip',
         'content-length': String(chunk.length),
         'content-range': 'bytes ' + start + '-' + end + '/' + zip.length,
         'content-disposition': 'attachment; filename="VZ-10-2026.zip"',
+        'x-archive-name': 'VZ-10-2026.zip',
         etag: '"e2e-v1"'
       },
       body: chunk
     });
   });
   page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: /Načíst a importovat poslední ISVZ/ }).click();
+  await page.getByRole('button', { name: 'Načíst a importovat poslední dostupný ISVZ archiv' }).click();
   await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
   await page.locator('nav button[data-page="tenders"]').click();
   await expect(page.getByRole('button', { name: 'ISVZ – automatický import Tábor' })).toBeVisible();

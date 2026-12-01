@@ -67,8 +67,8 @@ async function runWorker(file) {
   const self = { postMessage(message) { messages.push(message); } };
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
-    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array
+    DecompressionStream, TextEncoder, ReadableStream, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, setTimeout, clearTimeout
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { file } });
@@ -141,7 +141,7 @@ async function runRemoteWorker(file, fetchImpl) {
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
     DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array, AbortController, fetch: fetchImpl
+    Math, Number, Object, Array, AbortController, ReadableStream, setTimeout, clearTimeout, fetch: fetchImpl
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip' } });
@@ -186,8 +186,8 @@ test('ISVZ worker waits for durable batch acknowledgement before continuing', as
   } };
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
-    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array, AbortController, fetch: rangeFetchFor(archive)
+    DecompressionStream, TextEncoder, ReadableStream, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, AbortController, setTimeout, clearTimeout, fetch: rangeFetchFor(archive)
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip', requireBatchAck: true } });
@@ -214,6 +214,7 @@ test('ISVZ worker downloads remote ZIP by byte ranges and streams its JSON witho
   assert.equal(messages.at(-1).type, 'done');
   assert.equal(messages.at(-1).count, 2);
   assert.equal(messages.at(-1).matchedRecords, 1);
+  assert.equal(messages.find(message => message.type === 'archive')?.fileName, 'VZ-10-2026.zip');
   assert.ok(calls.length >= 4);
   assert.ok(calls.every(call => call.range));
   assert.ok(calls.slice(1).every(call => call.ifRange === '"v1"'));
@@ -252,4 +253,40 @@ test('ISVZ worker gives a clear ZIP64 error for remote archives', async () => {
   const messages = await runRemoteWorker(blob, rangeFetchFor(blob));
   assert.equal(messages.at(-1).type, 'error');
   assert.match(messages.at(-1).message, /ZIP64/);
+});
+
+
+test('ISVZ remote stream applies bounded backpressure and per-segment timeout guards', async () => {
+  assert.match(workerSource, /new ReadableStream\([\s\S]*?highWaterMark: 1/);
+  assert.match(workerSource, /setTimeout\(\(\) => \{ timedOut = true; segmentController\.abort\(\); \}, 25000\)/);
+  assert.match(workerSource, /Čtení segmentu ISVZ se na 30 sekund zastavilo/);
+});
+
+
+test('ISVZ remote JSON payload is fetched in sequential bounded 4 MiB ranges', async () => {
+  const largeRecord = {
+    verejna_zakazka: {
+      predmet: { hlavni_kod_CPV: '77310000-6' },
+      casti_verejne_zakazky: []
+    },
+    payloadForSegmentBoundary: 'x'.repeat(5 * 1024 * 1024)
+  };
+  const archive = makeStoredZip('data.json', JSON.stringify({ verze: '2.10.2', data: [largeRecord] }));
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    const range = init.headers.Range;
+    calls.push(range);
+    return rangeFetchFor(archive)(url, init);
+  };
+  const messages = await runRemoteWorker(archive, fetchImpl);
+  assert.equal(messages.at(-1).type, 'done');
+  assert.equal(messages.at(-1).count, 1);
+  assert.equal(messages.at(-1).matchedRecords, 1);
+  const lengths = calls.map(value => {
+    const match = /^bytes=(\d+)-(\d+)$/.exec(value);
+    return Number(match[2]) - Number(match[1]) + 1;
+  });
+  assert.ok(lengths.includes(4 * 1024 * 1024));
+  assert.ok(lengths.filter(length => length > 1024).length >= 2);
+  assert.ok(lengths.every(length => length <= 4 * 1024 * 1024));
 });
