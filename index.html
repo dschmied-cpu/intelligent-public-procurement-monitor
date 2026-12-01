@@ -547,9 +547,9 @@ async function readIsvzZip(file,options={}){
  target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress indeterminate" id="importProgress" role="progressbar" aria-label="Probíhá zpracování archivu ISVZ"><span></span></div><div class="toolbar"><button type="button" class="danger" id="cancelIsvzImport">Zrušit import</button></div><p class="small muted">Import lze bezpečně opakovat. Již uložené dávky zůstávají zachovány a opakovaný import aktualizuje stejné identifikátory místo vytváření duplicit. Nechte aplikaci otevřenou; po návratu do aplikace se ochrana displeje zkusí znovu aktivovat.</p>';
  const status=$('#isvzStatus'),bar=$('#importProgress span'),cancelButton=$('#cancelIsvzImport');
  let settled=false;
- let wakeLock=null;
+ let wakeLock=null,wakeLockRequest=null;
  const releaseWakeLock=async()=>{if(wakeLock){const current=wakeLock;wakeLock=null;try{await current.release()}catch{}}};
- const acquireWakeLock=async()=>{if(!options.url||settled||document.visibilityState!=='visible'||!navigator.wakeLock?.request)return;try{wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null},{once:true})}catch{}};
+ const acquireWakeLock=async()=>{if(!options.url||settled||wakeLock||wakeLockRequest||document.visibilityState!=='visible'||!navigator.wakeLock?.request)return;wakeLockRequest=(async()=>{try{const requested=await navigator.wakeLock.request('screen');if(settled){try{await requested.release()}catch{};return}wakeLock=requested;requested.addEventListener('release',()=>{if(wakeLock===requested)wakeLock=null},{once:true})}catch{}finally{wakeLockRequest=null}})();return wakeLockRequest};
  const onVisibilityChange=()=>{if(document.visibilityState==='visible')acquireWakeLock()};
  if(options.url){document.addEventListener('visibilitychange',onVisibilityChange);acquireWakeLock()}
  const finish=async(message,isError=false)=>{
