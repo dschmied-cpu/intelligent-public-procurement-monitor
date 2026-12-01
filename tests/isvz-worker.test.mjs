@@ -214,6 +214,7 @@ test('ISVZ worker downloads remote ZIP by byte ranges and streams its JSON witho
   assert.equal(messages.at(-1).type, 'done');
   assert.equal(messages.at(-1).count, 2);
   assert.equal(messages.at(-1).matchedRecords, 1);
+  assert.equal(messages.find(message => message.type === 'archive')?.fileName, 'VZ-10-2026.zip');
   assert.ok(calls.length >= 4);
   assert.ok(calls.every(call => call.range));
   assert.ok(calls.slice(1).every(call => call.ifRange === '"v1"'));
