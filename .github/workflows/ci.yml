@@ -55,3 +55,18 @@ jobs:
             if [ -f "/tmp/isvz-ip${FAMILY}.headers" ]; then tail -n 8 "/tmp/isvz-ip${FAMILY}.headers"; fi
             if [ -f "/tmp/isvz-ip${FAMILY}.prefix" ]; then od -An -tx1 -N4 "/tmp/isvz-ip${FAMILY}.prefix"; fi
           done
+
+  isvz-connectivity-diagnostic-arm:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 99
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Probe official ISVZ archive from ARM runner
+        run: |
+          echo "Runner architecture: $(uname -m)"
+          echo "DNS IPv4:"
+          getent ahostsv4 isvz.nipez.cz || true
+          URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/VZ-10-2026.zip"
+          echo "Testing bounded official ZIP range request from ARM egress"
+          curl -4 --silent --show-error --location --range 0-1023 --connect-timeout 10 --max-time 35 --max-filesize 1048576 --dump-header /tmp/isvz-arm.headers --output /tmp/isvz-arm.prefix --write-out "HTTP %{http_code}; remote %{remote_ip}; bytes %{size_download}\\n" "$URL" || echo "ISVZ_ARM_PROBE_FAILED"
+          if [ -f /tmp/isvz-arm.headers ]; then tail -n 8 /tmp/isvz-arm.headers; fi
+          if [ -f /tmp/isvz-arm.prefix ]; then od -An -tx1 -N4 /tmp/isvz-arm.prefix; fi
