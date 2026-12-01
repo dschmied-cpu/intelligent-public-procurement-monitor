@@ -39,7 +39,7 @@
       "state": "manual",
       "outcome": "manual_import_required",
       "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/46437453220",
-      "message": "Ověřeno: GitHub-hosted runner přeloží isvz.nipez.cz na 212.24.148.44, ale TCP spojení na HTTPS port 443 končí timeoutem; IPv6 není dostupné. Oficiální ZIP lze importovat ručně. Automatické stahování z tohoto prostředí zůstává vypnuté."
+      "message": "Oficiální měsíční ZIP lze stáhnout a importovat jedním klepnutím v aplikaci přes Supabase Edge Function. Plánovaný import bez zásahu uživatele zatím není aktivní."
     }
   }
 }
