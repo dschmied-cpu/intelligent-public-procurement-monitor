@@ -186,8 +186,8 @@ test('ISVZ worker waits for durable batch acknowledgement before continuing', as
   } };
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
-    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array, AbortController, fetch: rangeFetchFor(archive)
+    DecompressionStream, TextEncoder, ReadableStream, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, AbortController, setTimeout, clearTimeout, fetch: rangeFetchFor(archive)
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip', requireBatchAck: true } });
