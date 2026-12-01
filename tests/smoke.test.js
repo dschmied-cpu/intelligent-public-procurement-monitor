@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+const isvzProxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
 test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=>{
  assert.ok(html.includes('function getLatestIsvzArchiveInfo(){'));
  assert.ok(html.includes("functions/v1/isvz-archive?month='+isvzArchive.year+'-'+isvzArchive.month"));
@@ -14,6 +15,12 @@ test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=
  assert.ok(html.includes('requireBatchAck:true'));
  assert.ok(html.includes('persist({sync:false})'));
  assert.doesNotMatch(html,/new File\(chunks,fileName/);
+});
+
+test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
+ assert.match(isvzProxy,/Access-Control-Allow-Headers.*Range, If-Range/);
+ assert.match(isvzProxy,/upstreamHeaders\.set\("If-Range", incomingIfRange\)/);
+ assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag/);
 });
 
 test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{
