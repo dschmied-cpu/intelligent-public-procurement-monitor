@@ -411,9 +411,9 @@ test('cloud restore creates a durable local backup before replacing local eviden
 });
 
 test('re-import preserves user seen and manual archive state while refreshing source-managed fields',()=>{
- const script=html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
  assert.ok(script,'inline application script must exist');
- const match=script.match(/function mergeImportedTender\\(old,incoming\\)\\{[\\s\\S]*?\\n?\\}/);
+ const match=script.match(/function mergeImportedTender\(old,incoming\)\{[\s\S]*?\n?\}/);
  assert.ok(match,'import merge helper must exist');
  const merge=vm.runInNewContext('('+match[0]+')');
  const manuallyArchived=merge(
