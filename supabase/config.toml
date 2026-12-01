@@ -1,0 +1,4 @@
+project_id = "frwzuqwcugghpiysxfbo"
+
+[functions.isvz-archive]
+verify_jwt = false
