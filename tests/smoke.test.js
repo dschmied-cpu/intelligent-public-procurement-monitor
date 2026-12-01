@@ -4,12 +4,13 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-test('ISVZ import offers a direct monthly ZIP link with an official fallback',()=>{
- assert.ok(html.includes('const isvzArchiveDate=new Date(isvzNow.getFullYear(),isvzNow.getMonth()-(isvzNow.getDate()>=7?1:2),1)'));
- assert.ok(html.includes("VZ-'+isvzArchiveMonth+'-'+isvzArchiveYear+'.zip'"));
- assert.match(html,/Stáhnout ZIP ISVZ/);
- assert.match(html,/Ověřit na oficiálním portálu/);
- assert.match(html,/Po stažení se vraťte do této aplikace/);
+test('ISVZ import offers one-tap streaming download through the Supabase proxy',()=>{
+ assert.match(html,/function getLatestIsvzArchiveInfo\\(\\)/);
+ assert.match(html,/functions\\/v1\\/isvz-archive\\?month=/);
+ assert.match(html,/data-action="importLatestIsvz"/);
+ assert.match(html,/Stáhnout ZIP do Souborů/);
+ assert.match(html,/Oficiální portál ISVZ/);
+ assert.match(html,/new File\\(chunks,fileName/);
 });
 
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
