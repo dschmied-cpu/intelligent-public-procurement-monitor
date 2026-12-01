@@ -69,7 +69,7 @@ test('live monitoring UI describes the actual connectors, schedules and health s
  assert.match(html,/Doplňkový zdroj · Hlídač státu/);
  assert.match(html,/bezplatný přístup k API veřejných zakázek/i);
  assert.match(html,/automatická aktualizace probíhá denně v 06:41 UTC/i);
- assert.match(html,/Živé zakázky · TED \\(EU\\)/);
+ assert.match(html,/Živé zakázky · TED \(EU\)/);
  assert.match(html,/ISVZ – oficiální nová Open Data/);
  assert.match(html,/Stav datového monitoringu/);
  assert.match(html,/monitoring-status\.json/);
