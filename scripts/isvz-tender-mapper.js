@@ -10,7 +10,7 @@
   'CZ063':'Kraj Vysočina','CZ064':'Jihomoravský kraj','CZ071':'Olomoucký kraj',
   'CZ072':'Zlínský kraj','CZ080':'Moravskoslezský kraj'
  });
- const fieldKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const fieldKey=value=>String(value||'').split(':').pop().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const defaultDate=value=>value?new Date(value).toLocaleDateString('cs-CZ'):'Neuvedeno';
  function mapRecord(raw,archiveName='ISVZ ZIP',options={}){
   const vz=raw?.verejna_zakazka;
