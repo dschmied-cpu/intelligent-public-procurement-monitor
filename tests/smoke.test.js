@@ -34,7 +34,7 @@ test('one-tap ISVZ import keeps its duplicate-run lock until the worker complete
 });
 
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
-test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
+test('app keeps its UI inline and loads only the first-party tender domain module',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
 test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/(^|[^0-9])2\*1024\*1024/)});
@@ -77,7 +77,7 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
  assert.ok(policy,'CSP meta policy must exist');
  for(const directive of [
   "default-src 'none'",
-  "script-src 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'unsafe-inline'",
   "img-src 'self' data:",
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
@@ -257,7 +257,7 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
 test('procurement values preserve currency and never present unknown zero as a real price',()=>{
  const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
  assert.ok(script,'inline application script must exist');
- const parse=script.match(/function parseCzkNumber\(value\)\{[\s\S]*?\n\}/)?.[0];
+ const parse=script.match(/function parseCzkNumber\(value\)\{[^\n]*\}/)?.[0];
  const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
  const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
  assert.ok(parse&&clean&&valueText,'value normalization helpers must exist');
@@ -410,12 +410,15 @@ test('cloud restore creates a durable local backup before replacing local eviden
  assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('cloudApplyingRemote=true'),'automatic refresh must back up before replacing local state');
 });
 
-test('re-import preserves user seen and manual archive state while refreshing source-managed fields',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'inline application script must exist');
- const match=script.match(/function mergeImportedTender[\s\S]*?(?=\nfunction dedupeKey)/);
- assert.ok(match,'import merge helper must exist');
- const merge=vm.runInNewContext('('+match[0]+')');
+test('re-import preserves user seen and manual archive state through the extracted domain module',async()=>{
+ const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const moduleSource=await readFile(new URL('../scripts/tender-state.js',import.meta.url),'utf8');
+ assert.match(app,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);
+ assert.match(app,/script-src 'self' 'unsafe-inline'/);
+ const context={window:{}};
+ vm.runInNewContext(moduleSource,context);
+ const merge=context.window.IPPMTenderState.mergeImportedTender;
+ assert.equal(typeof merge,'function');
  const manuallyArchived=merge(
   {id:'isvz-1',seen:true,archived:true,archiveReason:'manual',archivedAt:'2026-11-20T10:00:00Z',createdAt:'2026-10-01T10:00:00Z',manualRestoredDeadline:'2026-11-30'},
   {id:'isvz-1',seen:false,archived:false,archiveReason:'',title:'Aktualizovaný název',deadline:'2026-12-20',createdAt:'2026-12-01'}
