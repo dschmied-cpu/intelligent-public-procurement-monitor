@@ -4,6 +4,14 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+test('ISVZ import offers a direct monthly ZIP link with an official fallback',()=>{
+ assert.match(html,/const isvzArchiveDate=new Date\\(isvzNow\\.getFullYear\\(\\),isvzNow\\.getMonth\\(\\)-\\(isvzNow\\.getDate\\(\\)>=7\\?1:2\\),1\\)/);
+ assert.match(html,/VZ-'.*isvzArchiveMonth.*isvzArchiveYear.*\\\\.zip/);
+ assert.match(html,/Stáhnout ZIP ISVZ/);
+ assert.match(html,/Ověřit na oficiálním portálu/);
+ assert.match(html,/Po stažení se vraťte do této aplikace/);
+});
+
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
 test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
