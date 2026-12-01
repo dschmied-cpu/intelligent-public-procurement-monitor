@@ -67,7 +67,7 @@ function legacyMap(raw,archiveName='ISVZ ZIP'){
  }
  return out;
 }
-const fieldKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const fieldKey=value=>String(value||'').split(':').pop().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 
 const samples=[
  {verejna_zakazka:{
