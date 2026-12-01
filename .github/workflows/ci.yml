@@ -55,18 +55,3 @@ jobs:
             if [ -f "/tmp/isvz-ip${FAMILY}.headers" ]; then tail -n 8 "/tmp/isvz-ip${FAMILY}.headers"; fi
             if [ -f "/tmp/isvz-ip${FAMILY}.prefix" ]; then od -An -tx1 -N4 "/tmp/isvz-ip${FAMILY}.prefix"; fi
           done
-
-  isvz-connectivity-diagnostic-macos:
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 99
-    runs-on: macos-26
-    steps:
-      - name: Probe official ISVZ archive from macOS runner
-        run: |
-          echo "Runner architecture: $(uname -m)"
-          echo "DNS:"
-          dscacheutil -q host -a name isvz.nipez.cz || true
-          URL="https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/VZ-10-2026.zip"
-          echo "Testing bounded official ZIP range request from macOS egress"
-          curl -4 --silent --show-error --location --range 0-1023 --connect-timeout 10 --max-time 35 --max-filesize 1048576 --dump-header /tmp/isvz-macos.headers --output /tmp/isvz-macos.prefix --write-out "HTTP %{http_code}; remote %{remote_ip}; bytes %{size_download}\\n" "$URL" || echo "ISVZ_MACOS_PROBE_FAILED"
-          if [ -f /tmp/isvz-macos.headers ]; then tail -n 8 /tmp/isvz-macos.headers; fi
-          if [ -f /tmp/isvz-macos.prefix ]; then od -An -tx1 -N4 /tmp/isvz-macos.prefix; fi
