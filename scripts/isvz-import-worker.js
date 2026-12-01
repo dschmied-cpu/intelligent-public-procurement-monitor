@@ -113,6 +113,25 @@ async function findZipEntryRemote(url) {
       cancel(reason) { return reader.cancel(reason); }
     }, { highWaterMark: 1 });
   };
+  const readSegmentBytes = async body => {
+    const reader = limitStreamBuffer(body).getReader();
+    const chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const result = await reader.read();
+        if (result.done) break;
+        chunks.push(result.value);
+        total += result.value.byteLength;
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return bytes.buffer;
+  };
   const requestRange = async (start, end, stream = false) => {
     const headers = { Range: 'bytes=' + start + '-' + end };
     if (validator) headers['If-Range'] = validator.value;
@@ -138,7 +157,7 @@ async function findZipEntryRemote(url) {
       if (!response.body) throw new Error('Prohlížeč neposkytl stream odpovědi ISVZ.');
       return limitStreamBuffer(response.body);
     }
-    const bytes = await response.arrayBuffer();
+    const bytes = await readSegmentBytes(response.body);
     if (bytes.byteLength !== end - start + 1) throw new Error('ISVZ vrátil neúplný datový rozsah.');
     return bytes;
   };
@@ -165,7 +184,7 @@ async function findZipEntryRemote(url) {
   const fileMatch = /filename="?([^";]+)"?/i.exec(disposition);
   if (archiveName) fileName = archiveName;
   else if (fileMatch) fileName = fileMatch[1];
-  await probe.arrayBuffer();
+  await readSegmentBytes(probe.body);
 
   const tailStart = Math.max(0, size - 65557);
   const tailBuffer = await requestRange(tailStart, size - 1);
