@@ -71,4 +71,10 @@ test('database blocks schema v3 through both RPC and direct table writes',()=>{
  assert.match(migrationSql,/CREATE TRIGGER enforce_user_workspace_schema_version/);
  assert.match(migrationSql,/BEFORE INSERT OR UPDATE ON public\.user_workspaces/);
  assert.doesNotMatch(migrationSql,/SECURITY DEFINER/i);
+ assert.match(migrationSql,/WHEN coalesce\(OLD\.payload->>'version', ''\) ~ '\^\[0-9\]\{1,9\}\
+\s+THEN \(OLD\.payload->>'version'\)::integer/);
+ assert.equal((migrationSql.match(/CREATE TRIGGER enforce_user_workspace_schema_version/g)||[]).length,1);
+ assert.equal((migrationSql.match(/DROP TRIGGER IF EXISTS enforce_user_workspace_schema_version/g)||[]).length,1);
+ assert.equal((migrationSql.match(/\$trigger\$/g)||[]).length,2);
+ assert.doesNotMatch(migrationSql,/\^\[0-9\]\{1,9\}\nEND;/);
 });
