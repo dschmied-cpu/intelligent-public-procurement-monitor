@@ -388,7 +388,7 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
       }
     }]
   }));
-  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive', async route => {
+  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1', async route => {
     const request = route.request();
     if (request.method() === 'OPTIONS') {
       await route.fulfill({
