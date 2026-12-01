@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
 
     if (req.method === "HEAD") {
       const contentRange = upstream.headers.get("content-range") || "";
-      const totalMatch = /^bytes 0-0\\/(\\d+)$/.exec(contentRange);
+      const totalMatch = /^bytes 0-0\/(\d+)$/.exec(contentRange);
       if (totalMatch) headers.set("Content-Length", totalMatch[1]);
       headers.delete("Content-Range");
       try {
