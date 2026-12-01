@@ -557,19 +557,20 @@ async function importLatestIsvzArchive(){
   }
   if(!file.size)throw new Error('Stažený archiv je prázdný.');
   if(!$('#preview'))setPage('data');
-  await readIsvzZip(file,{confirmed:true});
+  await readIsvzZip(file,{confirmed:true,onFinished:()=>{isvzDownloadRunning=false}});
  }catch(error){
+  isvzDownloadRunning=false;
   const current=$('#preview');
   if(current)current.innerHTML='<h3>Stažení ISVZ se nezdařilo</h3><p>'+esc(error.message)+'</p><p><a href="https://isvz.nipez.cz/opendata/nova" target="_blank" rel="noopener noreferrer">Otevřít oficiální portál ISVZ</a> nebo použít ruční výběr ZIP souboru.</p>';
- }finally{isvzDownloadRunning=false}
+ }
 }
 
 async function readIsvzZip(file,options={}){
  const target=$('#preview');
  if(!options.confirmed&&!confirm('Spustit streamovaný import ISVZ archivu '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB)? Záznamy budou zpracovány po dávkách a přidány do lokální evidence.'))return;
- if(typeof Worker==='undefined'){target.textContent='Tento prohlížeč nepodporuje Web Workers. Aktualizujte Safari.';return}
+ if(typeof Worker==='undefined'){target.textContent='Tento prohlížeč nepodporuje Web Workers. Aktualizujte Safari.';options.onFinished?.();return}
  let worker;
- try{worker=new Worker('./scripts/isvz-import-worker.js')}catch(error){target.textContent='Importní modul nelze spustit: '+error.message;return}
+ try{worker=new Worker('./scripts/isvz-import-worker.js')}catch(error){target.textContent='Importní modul nelze spustit: '+error.message;options.onFinished?.();return}
  const totals={added:0,updated:0,duplicates:0,parsed:0,matched:0};const indexes={byId:new Map(db.tenders.map(t=>[t.id,t])),byKey:new Map(db.tenders.map(t=>[dedupeKey(t),t]))};
  target.innerHTML='<h3>Import ISVZ probíhá</h3><p id="isvzStatus" class="small muted">Připravuji archiv…</p><div class="progress indeterminate" id="importProgress" role="progressbar" aria-label="Probíhá zpracování archivu" aria-valuetext="Průběh importu se zobrazuje bez odhadovaného procenta"><span></span></div><p class="small muted">Nezavírejte tuto stránku, dokud import neskončí. Při přerušení zůstane již uložená evidence zachována.</p>';
  const status=$('#isvzStatus'),bar=$('#importProgress span');
@@ -578,7 +579,7 @@ async function readIsvzZip(file,options={}){
   if(settled)return;settled=true;worker.terminate();
   if(totals.added+totals.updated>0){log('isvz-import','ISVZ: '+totals.added+' nových, '+totals.updated+' aktualizovaných; '+totals.duplicates+' duplicit.');await persist()}
   const resultHtml='<h3>'+(isError?'Import nedokončen':'Import dokončen')+'</h3><p>'+esc(message)+'</p><p class="small muted">Zpracováno '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů · '+(totals.matched||0).toLocaleString('cs-CZ')+' částí odpovídajících CPV · '+totals.added+' nových · '+totals.updated+' aktualizovaných · '+totals.duplicates+' duplicit.</p>';
-  render();const resultTarget=$('#preview');if(resultTarget)resultTarget.innerHTML=resultHtml;
+  render();const resultTarget=$('#preview');if(resultTarget)resultTarget.innerHTML=resultHtml;options.onFinished?.();
  };
  worker.onmessage=async event=>{
   const msg=event.data||{};
