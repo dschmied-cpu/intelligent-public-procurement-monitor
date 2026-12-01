@@ -76,7 +76,7 @@ const cacheText = async (worker, url) => worker.stores['ippm-shell-v8'].get(url)
 
 test('shell cache generation is v8 and activation removes only older IPPM caches', async () => {
   assert.match(source, /const CACHE = 'ippm-shell-v8'/);
-  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v5': new Map(), 'ippm-shell-v6': new Map(), 'ippm-shell-v8': new Map(), 'other-app': new Map() } });
+  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v5': new Map(), 'ippm-shell-v6': new Map(), 'ippm-shell-v7': new Map(), 'ippm-shell-v8': new Map(), 'other-app': new Map() } });
   let done;
   worker.handlers.activate({ waitUntil(value) { done = value; } });
   await done;
