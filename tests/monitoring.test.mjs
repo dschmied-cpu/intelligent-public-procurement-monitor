@@ -119,6 +119,19 @@ test('ISVZ connectivity is probed from a free macOS-hosted runner as an alternat
 });
 
 
+
+test('ISVZ Edge Function streams only the fixed official monthly ZIP and supports range downloads', async () => {
+  const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
+  const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
+  assert.match(proxy, /https:\\/\\/isvz\\.nipez\\.cz\\/sites\\/default\\/files\\/content\\/opendata-rvz\\//);
+  assert.match(proxy, /req\\.headers\\.get\\("range"\\)/);
+  assert.match(proxy, /Content-Disposition/);
+  assert.match(proxy, /AbortSignal\\.timeout\\(120000\\)/);
+  assert.match(proxy, /Content-Length/);
+  assert.match(config, /\\[functions\\.isvz-archive\\]/);
+  assert.match(config, /verify_jwt = false/);
+});
+
 test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
   const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
   assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
