@@ -34,7 +34,7 @@ test('one-tap ISVZ import keeps its duplicate-run lock until the worker complete
 });
 
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
-test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
+test('app keeps its UI inline and loads only the first-party tender domain module',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
 test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/(^|[^0-9])2\*1024\*1024/)});
