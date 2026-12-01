@@ -27,7 +27,7 @@
     /^Aktivní dle TED scope ACTIVE/.test(legacy)||
     /^Užší řízení – žádosti o účast do /.test(legacy)||
     /^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(legacy)||
-    (/ISVZ|TED/i.test(String(t.source||''))&&!VERIFICATION_VALUES.has(legacy))
+    (/ISVZ|TED/i.test(String(t.source||''))&&!VERIFICATION_VALUES.has(legacy)&&legacy!=='Po termínu')
   ))sourceStatus=legacy;
   if(!verificationStatus){
    if(legacy&&legacy!=='Po termínu')verificationStatus=legacy;
@@ -54,7 +54,7 @@
   merged.lifecycleStatus=old.lifecycleStatus||incoming.lifecycleStatus||'';
   const overrides={...(old.userOverrides||{})};
   const sourceSnapshot={...(old.sourceSnapshot||{})};
-  const legacyWithoutProvenance=!oldInput?.sourceSnapshot&&!oldInput?.userOverrides;
+  const legacyWithoutProvenance=!oldInput?.sourceSnapshot||Object.keys(oldInput.sourceSnapshot||{}).length===0;
   for(const key of USER_FIELDS){
    const hasOld=Object.prototype.hasOwnProperty.call(oldInput||{},key);
    const hasIncoming=Object.prototype.hasOwnProperty.call(incomingInput||{},key);
