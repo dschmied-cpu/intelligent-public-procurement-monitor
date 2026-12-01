@@ -181,6 +181,7 @@ body[data-theme="dark"] .tender-title,body[data-theme="dark"] .tender-metrics b{
 <button data-page="overview" aria-current="page">Přehled</button><button data-page="tenders">Zakázky</button><button data-page="new">Nové</button><button data-page="archive">Archiv</button><button data-page="data">Import</button><button data-page="settings">Nastavení</button>
 </nav>
 <dialog id="modal"></dialog><section id="printRoot" aria-hidden="true"></section>
+<script src="./scripts/isvz-tender-mapper.js"></script>
 <script src="./scripts/tender-state.js"></script>
 <script>
 'use strict';
@@ -469,59 +470,7 @@ function print(){
 }
 function preview(){try{pending=parseImport($('#paste').value,'');if(!pending.length)throw Error('Nebyl rozpoznán žádný záznam.');$('#preview').innerHTML='<h3>Náhled – '+pending.length+' záznamů</h3>'+pending.slice(0,5).map(x=>'<article class="card"><b>'+esc(x.title||x.name||'Bez názvu')+'</b><p>'+esc(x.authority||x.contracting_authority||'')+'</p></article>').join('')+'<button class="primary" data-action="confirmImport">Potvrdit import</button> <button data-action="cancelImport">Zrušit</button>'}catch(e){$('#preview').textContent='Chyba importu: '+e.message}}
 function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
- const vz=raw?.verejna_zakazka;if(!vz||typeof vz!=='object')return null;
- const parts=Array.isArray(vz.casti_verejne_zakazky)&&vz.casti_verejne_zakazky.length?vz.casti_verejne_zakazky:[null];
- const procedures=Array.isArray(vz.zadavaci_postupy)?vz.zadavaci_postupy:[];
- const authorityRows=procedures.flatMap(p=>p?.zadavatel_zadavaciho_postupu?.zadavatele||[]);const authorityRow=authorityRows.find(x=>x?.zadava_zadavaci_postup===true&&x?.subjekt?.nazev_subjektu)||authorityRows.find(x=>x?.subjekt?.nazev_subjektu);
- const authority=authorityRow?.subjekt||{};const out=[];const today=new Date().toISOString().slice(0,10);
- const parentSubject=vz.predmet||{};
- const parentCpv=[parentSubject.hlavni_kod_CPV,...(parentSubject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
- const parentRelevant=parentCpv.some(code=>/^(7730|7731|7734|7721)/.test(code));
- for(const part of parts){
-  const subject=part?.predmet||parentSubject;
-  const partCpv=[subject.hlavni_kod_CPV,...(subject.vedlejsi_kod_CPV||[])].filter(Boolean).map(String);
-  if(!parentRelevant&&!partCpv.some(code=>/^(7730|7731|7734|7721)/.test(code)))continue;
-  const cpv=[...new Set([...parentCpv,...partCpv])];
-  const procedure=part?.zadavaci_postup_pro_cast||{};
-  const deadlines=Array.isArray(procedure.lhuty)?procedure.lhuty:[];
-  const offers=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodaninabidky');
-  const selected=offers.find(x=>x.aktivni===true)||offers[0];
-  const deadline=String(selected?.datum_a_cas_konce_lhuty||'').slice(0,10);
-  const applications=deadlines.filter(x=>fieldKey(x?.druh_lhuty||'')==='lhutapropodanizadostioucast');
-  const selectedApplication=applications.find(x=>x.aktivni===true)||applications[0];
-  const participationDeadline=String(selectedApplication?.datum_a_cas_konce_lhuty||'').slice(0,10);
-  const procedureType=String(procedure.druh_zadavaciho_postupu||'');
-  const restricted=fieldKey(procedureType)==='uzsirizeni';
-  const effectiveDeadline=deadline||(restricted?participationDeadline:'');
-  const closed=/^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(String(procedure.stav||'').trim());
-  const current=Boolean(effectiveDeadline&&effectiveDeadline>=today&&!closed);
-  const czkValue=part?.predpokladana_hodnota_casti_bez_DPH_v_CZK??vz.predpokladana_hodnota_bez_DPH_v_CZK;
-  const rawValue=czkValue??part?.predpokladana_hodnota_casti_bez_DPH??vz.predpokladana_hodnota_bez_DPH;
-  const currency=String(part?.predpokladana_hodnota_casti_bez_DPH_mena||vz.predpokladana_hodnota_bez_DPH_mena||(czkValue!=null?'CZK':'')).toUpperCase();
-  const value=rawValue==null?NaN:Number(rawValue);
-  const places=Array.isArray(subject.mista_plneni)?subject.mista_plneni:[];
-  const nuts=[...new Set(places.map(x=>String(x?.nuts||'').trim()).filter(Boolean))];
-  const regions=[...new Set(nuts.map(code=>NUTS3_NAMES[code]).filter(Boolean))];
-  const sourceId=String(part?.identifikator_NIPEZ||vz.identifikator_NIPEZ||'').trim();
-  const title=String(part?.nazev_casti_verejne_zakazky||vz.nazev_verejne_zakazky||'').trim();
-  if(!sourceId||!title)continue;
-  out.push({
-   id:'isvz-'+sourceId,sourceId,parentId:String(vz.identifikator_NIPEZ||''),procedureIdentity:{isvzProcedureId:String(vz.identifikator_NIPEZ||''),isvzPartId:sourceId},title,
-   authority:String(authority.nazev_subjektu||''),ico:String(authority.ico||''),
-   description:String(subject.popis_predmetu||''),cpv,
-   location:regions.join(', ')||nuts.join(', '),placeOfPerformance:nuts,
-   valueCzk:Number.isFinite(value)&&currency==='CZK'?value:null,
-   estimatedValue:Number.isFinite(value)?value:null,estimatedCurrency:currency,
-   valueType:Number.isFinite(value)?'estimated':'missing_or_ambiguous',
-   deadline,participationDeadline,procedureType,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
-   source:'ISVZ Open Data · '+String(archiveName).replace(/\.zip$/i,''),
-   sourceStatus:current?(deadline?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):'Žádosti o účast do '+date(participationDeadline)):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
-    verificationStatus:'Neověřeno',
-    status:current?(deadline?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):'Žádosti o účast do '+date(participationDeadline)):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
-   archived:!current,seen:false
-  });
- }
- return out;
+ return window.IPPMIsvzMapper.mapRecord(raw,archiveName,{date,today:new Date().toISOString().slice(0,10),nuts3Names:NUTS3_NAMES});
 }
 
 let isvzDownloadRunning=false;
