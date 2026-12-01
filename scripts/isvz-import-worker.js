@@ -60,6 +60,7 @@ function findZipEntry(file) {
 
 async function findZipEntryRemote(url) {
   const controller = new AbortController();
+  activeWorkerAbort = controller;
   let validator = null;
   let size = 0;
   let fileName = 'ISVZ ZIP';
