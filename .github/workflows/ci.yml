@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 concurrency:
-  group: ippm-ci-${{ github.ref }}
+  group: ippm-ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
