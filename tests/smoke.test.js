@@ -68,7 +68,9 @@ test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()
  assert.match(html,/function mapIsvzRecord\(raw,archiveName=/);
  assert.match(html,/data-page="archive"/);
  assert.match(html,/data-action="unarchive"/);
- assert.match(html,/function mapIsvzRecord\\(raw,archiveName=/);\n assert.match(html,/IPPMIsvzMapper\\.mapRecord/);\n assert.match(isvzMapper,/identifikator_NIPEZ/);
+ assert.match(html,/function mapIsvzRecord\\(raw,archiveName=/);
+ assert.match(html,/IPPMIsvzMapper\\.mapRecord/);
+ assert.match(isvzMapper,/identifikator_NIPEZ/);
  new vm.Script(worker);
 });
 test('CSV export normalizes Czech text and declares semicolon separator',()=>{
