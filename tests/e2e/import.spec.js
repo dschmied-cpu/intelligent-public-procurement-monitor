@@ -376,7 +376,7 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
         predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
         casti_verejne_zakazky: [{
           identifikator_NIPEZ: 'RVZAUTO001/001',
-          nazev_casti_verejne_zakazky: 'Sečení parků',
+          nazev_casti_verejne_zakazky: 'ISVZ – automatický import Tábor',
           predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
           predpokladana_hodnota_casti_bez_DPH_v_CZK: 125000,
           zadavaci_postup_pro_cast: {
