@@ -20,17 +20,20 @@
   let sourceStatus=String(t.sourceStatus||'').trim();
   let verificationStatus=String(t.verificationStatus||'').trim();
   let lifecycleStatus=String(t.lifecycleStatus||'').trim();
-  if(!lifecycleStatus&&legacy==='Po termínu')lifecycleStatus='Po termínu';
-  if(!sourceStatus&&legacy&&(
-    SOURCE_STATUS_VALUES.has(legacy)||
+  const sourceOnlyStatus=Boolean(legacy&&(
+    legacy==='Ověřená aktivní lhůta'||
+    legacy==='Historický záznam – bez aktuální lhůty'||
     /^Žádosti o účast do /.test(legacy)||
     /^Aktivní dle TED scope ACTIVE/.test(legacy)||
     /^Užší řízení – žádosti o účast do /.test(legacy)||
-    /^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(legacy)||
-    (/ISVZ|TED/i.test(String(t.source||''))&&!VERIFICATION_VALUES.has(legacy)&&legacy!=='Po termínu')
-  ))sourceStatus=legacy;
+    (t.procedureStatus&&String(t.procedureStatus).trim()===legacy)
+  ));
+  if(!lifecycleStatus&&legacy==='Po termínu')lifecycleStatus='Po termínu';
+  if(!sourceStatus&&sourceOnlyStatus)sourceStatus=legacy;
+  if(!sourceStatus&&legacy==='Vyžaduje kontrolu')sourceStatus=legacy;
   if(!verificationStatus){
-   if(legacy&&legacy!=='Po termínu')verificationStatus=legacy;
+   if(VERIFICATION_VALUES.has(legacy))verificationStatus=legacy;
+   else if(legacy&&legacy!=='Po termínu'&&!sourceOnlyStatus)verificationStatus=legacy;
    else verificationStatus='Neověřeno';
   }
   t.sourceStatus=sourceStatus;
