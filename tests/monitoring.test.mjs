@@ -127,7 +127,9 @@ test('ISVZ Edge Function streams only the fixed official monthly ZIP and support
   assert.ok(proxy.includes('https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/'));
   assert.ok(proxy.includes('req.headers.get("range")'));
   assert.ok(proxy.includes('Content-Disposition'));
-  assert.ok(proxy.includes('AbortSignal.timeout(20000)'));
+  assert.ok(proxy.includes('setTimeout(() => {'));
+  assert.ok(proxy.includes('}, 15000)'));
+  assert.ok(proxy.includes('clearTimeout(upstreamTimeout)'));
   assert.ok(proxy.includes('"content-length"'));
   assert.ok(proxy.includes('latest three available monthly archives'));
   assert.ok(proxy.includes('application/zip'));
