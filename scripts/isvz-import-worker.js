@@ -364,6 +364,7 @@ self.onmessage = async event => {
       compressed = file.slice(dataOffset, dataOffset + entry.compressedSize).stream();
     }
     if (workerCancelled) throw new Error('Import byl zrušen.');
+    self.postMessage({ type: 'archive', fileName });
     const stream = entry.method === 8 ? compressed.pipeThrough(new DecompressionStream('deflate-raw')) : compressed;
     let batch = [];
     let count = 0;
