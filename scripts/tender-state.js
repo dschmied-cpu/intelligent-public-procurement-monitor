@@ -54,7 +54,8 @@
   const old=normalizeTender(oldInput),incoming=normalizeTender(incomingInput);
   const merged={...old,...incoming};
   merged.verificationStatus=old.verificationStatus||incoming.verificationStatus||'Neověřeno';
-  merged.lifecycleStatus=old.lifecycleStatus||incoming.lifecycleStatus||'';
+  merged.sourceStatus=incoming.sourceStatus||old.sourceStatus||'';
+  merged.lifecycleStatus=incoming.lifecycleStatus||'';
   const overrides={...(old.userOverrides||{})};
   const sourceSnapshot={...(old.sourceSnapshot||{})};
   const legacyWithoutProvenance=!oldInput?.sourceSnapshot||Object.keys(oldInput.sourceSnapshot||{}).length===0;
