@@ -6,7 +6,8 @@ const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const isvzProxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
 test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=>{
- assert.ok(html.includes("const isvzArchiveUrl='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive'"));
+ assert.ok(html.includes("const isvzArchiveUrl='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1'"));
+ assert.ok(html.includes("const url='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1'"));
  assert.ok(html.includes('Načíst a importovat poslední dostupný ISVZ archiv'));
  assert.doesNotMatch(html,/functions\/v1\/isvz-archive\?month=/);
  assert.ok(html.includes('data-action="importLatestIsvz"'));
@@ -455,6 +456,8 @@ test('re-import preserves user seen and manual archive state through the extract
 test('production smoke checker verifies the live ISVZ proxy with HEAD and a 32-byte Range request',async()=>{
  const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
  assert.match(checker,/method: 'HEAD'/);
+ assert.match(checker,/forceFunctionRegion=eu-central-1/);
+ assert.match(checker,/x-sb-edge-region/);
  assert.match(checker,/headers: \{ Range: 'bytes=0-31' \}/);
  assert.match(checker,/proxyRange\.status !== 206/);
  assert.match(checker,/x-archive-name/);
