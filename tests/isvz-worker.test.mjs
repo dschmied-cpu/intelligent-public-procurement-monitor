@@ -67,8 +67,8 @@ async function runWorker(file) {
   const self = { postMessage(message) { messages.push(message); } };
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
-    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array
+    DecompressionStream, TextEncoder, ReadableStream, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, setTimeout, clearTimeout
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { file } });
@@ -141,7 +141,7 @@ async function runRemoteWorker(file, fetchImpl) {
   const context = {
     self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
     DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
-    Math, Number, Object, Array, AbortController, fetch: fetchImpl
+    Math, Number, Object, Array, AbortController, ReadableStream, setTimeout, clearTimeout, fetch: fetchImpl
   };
   vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
   await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip' } });
@@ -252,4 +252,11 @@ test('ISVZ worker gives a clear ZIP64 error for remote archives', async () => {
   const messages = await runRemoteWorker(blob, rangeFetchFor(blob));
   assert.equal(messages.at(-1).type, 'error');
   assert.match(messages.at(-1).message, /ZIP64/);
+});
+
+
+test('ISVZ remote stream applies bounded backpressure and per-segment timeout guards', async () => {
+  assert.match(workerSource, /new ReadableStream\([\s\S]*?highWaterMark: 1/);
+  assert.match(workerSource, /setTimeout\(\(\) => \{ timedOut = true; segmentController\.abort\(\); \}, 25000\)/);
+  assert.match(workerSource, /Čtení segmentu ISVZ se na 30 sekund zastavilo/);
 });
