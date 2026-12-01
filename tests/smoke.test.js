@@ -29,7 +29,8 @@ test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/function archiveMonthCandidates\(\)/);
  assert.match(isvzProxy,/if \(candidate\.status === 404\)/);
  assert.match(isvzProxy,/headers\.set\("X-Archive-Name", fileName\)/);
- assert.match(isvzProxy,/AbortSignal\.timeout\(20000\)/);
+ assert.match(isvzProxy,/}, 15000\)/);
+ assert.match(isvzProxy,/clearTimeout\(upstreamTimeout\)/);
 });
 
 test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{
