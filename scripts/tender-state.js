@@ -39,6 +39,14 @@
   t.sourceStatus=sourceStatus;
   t.verificationStatus=verificationStatus;
   t.lifecycleStatus=lifecycleStatus;
+  const identity=t.procedureIdentity&&typeof t.procedureIdentity==='object'&&!Array.isArray(t.procedureIdentity)?t.procedureIdentity:{};
+  t.procedureIdentity={
+   isvzProcedureId:String(identity.isvzProcedureId||'').trim(),
+   isvzPartId:String(identity.isvzPartId||'').trim(),
+   nenProcedureNumber:String(identity.nenProcedureNumber||'').trim(),
+   tedProcedureIdentifier:String(identity.tedProcedureIdentifier||'').trim(),
+   tedInternalIdentifier:String(identity.tedInternalIdentifier||'').trim()
+  };
   t.userOverrides=t.userOverrides&&typeof t.userOverrides==='object'?{...t.userOverrides}:{};
   t.status=statusFor(t);
   return t;
@@ -53,6 +61,11 @@
  function mergeImportedTender(oldInput,incomingInput){
   const old=normalizeTender(oldInput),incoming=normalizeTender(incomingInput);
   const merged={...old,...incoming};
+  const oldIdentity=old.procedureIdentity||{},incomingIdentity=incoming.procedureIdentity||{};
+  merged.procedureIdentity={};
+  for(const key of ['isvzProcedureId','isvzPartId','nenProcedureNumber','tedProcedureIdentifier','tedInternalIdentifier']){
+   merged.procedureIdentity[key]=incomingIdentity[key]||oldIdentity[key]||'';
+  }
   merged.verificationStatus=old.verificationStatus||incoming.verificationStatus||'Neověřeno';
   merged.sourceStatus=incoming.sourceStatus||old.sourceStatus||'';
   merged.lifecycleStatus=incoming.lifecycleStatus||'';
