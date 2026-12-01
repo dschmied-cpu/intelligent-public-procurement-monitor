@@ -118,6 +118,8 @@ test('ISVZ Edge Function streams only the fixed official monthly ZIP and support
   assert.ok(proxy.includes('Content-Disposition'));
   assert.ok(proxy.includes('AbortSignal.timeout(120000)'));
   assert.ok(proxy.includes('"content-length"'));
+  assert.ok(proxy.includes('latest three monthly archives'));
+  assert.ok(proxy.includes('application/zip'));
   assert.ok(config.includes('[functions.isvz-archive]'));
   assert.ok(config.includes('verify_jwt = false'));
 });
