@@ -40,13 +40,13 @@ function createWorkerContext({ fetchImpl, cached = new Map() } = {}) {
   return { handlers, precached, cache };
 }
 
-test('service worker v8 precaches tender-state module and retires older IPPM caches', async () => {
+test('service worker v9 precaches tender-state and shared ISVZ mapper modules', async () => {
   const { handlers, precached } = createWorkerContext();
   let installPromise;
   handlers.get('install')({ waitUntil(promise) { installPromise = promise; } });
   await installPromise;
-  assert.ok(precached.some(url => url.endsWith('/scripts/tender-state.js')));
-  assert.ok(source.includes("const CACHE = 'ippm-shell-v8'"));
+  assert.ok(precached.some(url => url.endsWith('/scripts/tender-state.js')));\n  assert.ok(precached.some(url => url.endsWith('/scripts/isvz-tender-mapper.js')));
+  assert.ok(source.includes("const CACHE = 'ippm-shell-v9'"));
 });
 
 test('offline script request returns exact cached script or 503, never the HTML shell', async () => {
