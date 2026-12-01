@@ -70,15 +70,58 @@ async function findZipEntryRemote(url) {
     if (!match) throw new Error('ISVZ proxy nevrátil platnou hlavičku Content-Range.');
     return { start: Number(match[1]), end: Number(match[2]), total: Number(match[3]) };
   };
+  const fetchSegment = async init => {
+    const segmentController = new AbortController();
+    const abortFromWorker = () => segmentController.abort();
+    controller.signal.addEventListener('abort', abortFromWorker, { once: true });
+    let timedOut = false;
+    const timeout = setTimeout(() => { timedOut = true; segmentController.abort(); }, 25000);
+    try {
+      return await fetch(url, { ...init, signal: segmentController.signal });
+    } catch (error) {
+      if (controller.signal.aborted || (error && error.name === 'AbortError' && workerCancelled)) {
+        throw new Error('Import byl zrušen.');
+      }
+      if (timedOut) throw new Error('ISVZ segment neodpověděl do 25 sekund. Import lze bezpečně opakovat.');
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+      controller.signal.removeEventListener('abort', abortFromWorker);
+    }
+  };
+  const limitStreamBuffer = body => {
+    const reader = body.getReader();
+    return new ReadableStream({
+      async pull(streamController) {
+        let timeout;
+        try {
+          const result = await Promise.race([
+            reader.read(),
+            new Promise((_, reject) => {
+              timeout = setTimeout(() => reject(new Error('Čtení segmentu ISVZ se na 30 sekund zastavilo. Import lze bezpečně opakovat.')), 30000);
+            })
+          ]);
+          if (result.done) streamController.close();
+          else streamController.enqueue(result.value);
+        } catch (error) {
+          await reader.cancel(error).catch(() => {});
+          streamController.error(error);
+        } finally {
+          clearTimeout(timeout);
+        }
+      },
+      cancel(reason) { return reader.cancel(reason); }
+    }, { highWaterMark: 1 });
+  };
   const requestRange = async (start, end, stream = false) => {
     const headers = { Range: 'bytes=' + start + '-' + end };
     if (validator) headers['If-Range'] = validator.value;
     let response;
     try {
-      response = await fetch(url, { method: 'GET', headers, cache: 'no-store', signal: controller.signal });
+      response = await fetchSegment({ method: 'GET', headers, cache: 'no-store' });
     } catch (error) {
-      if (error && error.name === 'AbortError') throw new Error('Import byl zrušen.');
-      throw new Error('Spojení s ISVZ se přerušilo. Import lze bezpečně opakovat; již uložené záznamy se nezdvojí.');
+      if (error && error.message === 'Import byl zrušen.') throw error;
+      throw new Error(error && error.message ? error.message : 'Spojení s ISVZ se přerušilo. Import lze bezpečně opakovat; již uložené záznamy se nezdvojí.');
     }
     if (response.status === 416) throw new Error('ISVZ odmítl požadovaný rozsah (HTTP 416). Archiv mohl být změněn nebo je neúplný. Spusťte import znovu.');
     if (response.status === 200) throw new Error(validator ? 'Archiv ISVZ se během stahování změnil (If-Range vrátil celý soubor). Import byl bezpečně zastaven.' : 'Proxy nebo server ISVZ nepodporuje požadované HTTP Range. Celý ZIP nebude stahován do paměti.');
@@ -93,7 +136,7 @@ async function findZipEntryRemote(url) {
     }
     if (stream) {
       if (!response.body) throw new Error('Prohlížeč neposkytl stream odpovědi ISVZ.');
-      return response.body;
+      return limitStreamBuffer(response.body);
     }
     const bytes = await response.arrayBuffer();
     if (bytes.byteLength !== end - start + 1) throw new Error('ISVZ vrátil neúplný datový rozsah.');
@@ -102,7 +145,7 @@ async function findZipEntryRemote(url) {
 
   let probe;
   try {
-    probe = await fetch(url, { method: 'GET', headers: { Range: 'bytes=0-0' }, cache: 'no-store', signal: controller.signal });
+    probe = await fetchSegment({ method: 'GET', headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
   } catch (error) {
     throw new Error('Nelze navázat spojení s ISVZ: ' + (error?.message || String(error)));
   }
@@ -117,9 +160,11 @@ async function findZipEntryRemote(url) {
   const modified = probe.headers.get('last-modified');
   if (etag) validator = { name: 'etag', value: etag };
   else if (modified) validator = { name: 'last-modified', value: modified };
+  const archiveName = probe.headers.get('x-archive-name') || '';
   const disposition = probe.headers.get('content-disposition') || '';
   const fileMatch = /filename="?([^";]+)"?/i.exec(disposition);
-  if (fileMatch) fileName = fileMatch[1];
+  if (archiveName) fileName = archiveName;
+  else if (fileMatch) fileName = fileMatch[1];
   await probe.arrayBuffer();
 
   const tailStart = Math.max(0, size - 65557);
