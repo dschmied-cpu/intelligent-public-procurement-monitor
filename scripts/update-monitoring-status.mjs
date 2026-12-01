@@ -90,8 +90,11 @@ status.sources.isvz ||= {
   state: 'manual',
   outcome: 'manual_import_required',
   workflowRunUrl: '',
-  message: 'Automatické stahování není aktivní. Oficiální měsíční ZIP lze zatím importovat ručně; přístup GitHub Actions k hostiteli ISVZ musí být nejprve spolehlivě ověřen.'
+  message: ''
 };
+status.sources.isvz.state = 'manual';
+status.sources.isvz.outcome = 'manual_import_required';
+status.sources.isvz.message = 'Oficiální měsíční ZIP lze stáhnout a importovat jedním klepnutím v aplikaci přes Supabase Edge Function. Plánovaný import bez zásahu uživatele zatím není aktivní.';
 status.updatedAt = new Date().toISOString();
 await mkdir(dirname(new URL(STATUS_PATH).pathname), { recursive: true });
 await writeFile(STATUS_PATH, JSON.stringify(status, null, 2) + '\n', 'utf8');
