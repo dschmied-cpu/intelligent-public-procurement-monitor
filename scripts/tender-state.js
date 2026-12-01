@@ -27,11 +27,10 @@
     /^Aktivní dle TED scope ACTIVE/.test(legacy)||
     /^Užší řízení – žádosti o účast do /.test(legacy)||
     /^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(legacy)||
-    /ISVZ|TED/i.test(String(t.source||''))
+    (/ISVZ|TED/i.test(String(t.source||''))&&!VERIFICATION_VALUES.has(legacy))
   ))sourceStatus=legacy;
   if(!verificationStatus){
-   if(VERIFICATION_VALUES.has(legacy))verificationStatus=legacy;
-   else if(!t.sourceStatus&&legacy&&legacy!=='Po termínu')verificationStatus=legacy;
+   if(legacy&&legacy!=='Po termínu')verificationStatus=legacy;
    else verificationStatus='Neověřeno';
   }
   t.sourceStatus=sourceStatus;
