@@ -53,8 +53,9 @@ const validationError = outcome === 'success' && (!feed || !Array.isArray(feed.r
   ? 'Fetch krok skončil úspěšně, ale feed nemá platný fetchedAt a records.'
   : null;
 const success = outcome === 'success' && !feedError && !validationError;
+const quotaPaused = source === 'hlidac' && failureReason === 'quota_exhausted';
 const lastSuccessAt = success ? validDate(feed.fetchedAt) : validDate(previous.lastSuccessAt);
-const state = freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
+const state = quotaPaused ? 'paused' : freshness(lastSuccessAt, config.freshnessHours, success ? 'success' : 'failure');
 status.sources[source] = {
   label: config.label,
   freshnessHours: config.freshnessHours,
