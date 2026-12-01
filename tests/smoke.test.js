@@ -77,7 +77,7 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
  assert.ok(policy,'CSP meta policy must exist');
  for(const directive of [
   "default-src 'none'",
-  "script-src 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'unsafe-inline'",
   "img-src 'self' data:",
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
