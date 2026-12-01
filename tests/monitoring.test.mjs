@@ -93,6 +93,7 @@ test('both source workflows publish a health result even when a fetch fails', as
     assert.match(workflow, /node scripts\/update-monitoring-status\.mjs/);
   }
   assert.match(hlidac, /workflow_dispatch:/);
+  assert.doesNotMatch(hlidac, /^\\s{2}(?:push|schedule):/m);
   assert.doesNotMatch(hlidac, /17 5 \\* \\* 0/);
   assert.match(ted, /41 6 \* \* \*/);
 });
