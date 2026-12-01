@@ -9,12 +9,6 @@
   'Vyžaduje kontrolu',
   'Historický záznam – bez aktuální lhůty'
  ]);
- function sourceValue(t,key){return t?.[key]}
- function copySourceFields(t){
-  const out={};
-  for(const key of USER_FIELDS)if(Object.prototype.hasOwnProperty.call(t||{},key))out[key]=t[key];
-  return out;
- }
  function statusFor(t){
   if(t.lifecycleStatus)return String(t.lifecycleStatus);
   if(t.verificationStatus&&t.verificationStatus!=='Neověřeno')return String(t.verificationStatus);
@@ -32,11 +26,12 @@
     /^Žádosti o účast do /.test(legacy)||
     /^Aktivní dle TED scope ACTIVE/.test(legacy)||
     /^Užší řízení – žádosti o účast do /.test(legacy)||
-    /^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(legacy)
-  )||/ISVZ|TED/i.test(String(t.source||'')))sourceStatus=legacy;
+    /^(dokončen\/zadán|ukončeno plnění smlouvy|zrušen)$/i.test(legacy)||
+    /ISVZ|TED/i.test(String(t.source||''))
+  ))sourceStatus=legacy;
   if(!verificationStatus){
    if(VERIFICATION_VALUES.has(legacy))verificationStatus=legacy;
-   else if(legacy&&legacy!=='Po termínu')verificationStatus=legacy;
+   else if(!t.sourceStatus&&legacy&&legacy!=='Po termínu')verificationStatus=legacy;
    else verificationStatus='Neověřeno';
   }
   t.sourceStatus=sourceStatus;
@@ -56,6 +51,8 @@
  function mergeImportedTender(oldInput,incomingInput){
   const old=normalizeTender(oldInput),incoming=normalizeTender(incomingInput);
   const merged={...old,...incoming};
+  merged.verificationStatus=old.verificationStatus||incoming.verificationStatus||'Neověřeno';
+  merged.lifecycleStatus=old.lifecycleStatus||incoming.lifecycleStatus||'';
   const overrides={...(old.userOverrides||{})};
   const sourceSnapshot={...(old.sourceSnapshot||{})};
   const legacyWithoutProvenance=!oldInput?.sourceSnapshot&&!oldInput?.userOverrides;
