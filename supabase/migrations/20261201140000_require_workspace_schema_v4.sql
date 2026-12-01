@@ -74,3 +74,41 @@ BEGIN
   RAISE EXCEPTION USING errcode = 'P0002', message = 'workspace_not_found';
 END;
 $function$;
+
+-- Enforce the same minimum version for direct PostgREST table writes,
+-- not only for clients that call the RPC.
+CREATE OR REPLACE FUNCTION public.enforce_workspace_schema_version()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $trigger$
+DECLARE
+  v_schema_version integer;
+BEGIN
+  IF NEW.payload IS NULL OR jsonb_typeof(NEW.payload) <> 'object' THEN
+    RAISE EXCEPTION USING errcode = '22023', message = 'workspace_payload_must_be_object';
+  END IF;
+
+  IF jsonb_typeof(NEW.payload->'tenders') IS DISTINCT FROM 'array' THEN
+    RAISE EXCEPTION USING errcode = '22023', message = 'workspace_tenders_must_be_array';
+  END IF;
+
+  v_schema_version := CASE
+    WHEN coalesce(NEW.payload->>'version', '') ~ '^[0-9]{1,9}$'
+      THEN (NEW.payload->>'version')::integer
+    ELSE 0
+  END;
+
+  IF v_schema_version < 4 THEN
+    RAISE EXCEPTION USING errcode = '22023', message = 'workspace_schema_version_unsupported';
+  END IF;
+
+  RETURN NEW;
+END;
+$trigger$;
+
+DROP TRIGGER IF EXISTS enforce_user_workspace_schema_version ON public.user_workspaces;
+CREATE TRIGGER enforce_user_workspace_schema_version
+BEFORE INSERT OR UPDATE ON public.user_workspaces
+FOR EACH ROW
+EXECUTE FUNCTION public.enforce_workspace_schema_version();
