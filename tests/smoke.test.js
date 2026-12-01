@@ -409,3 +409,28 @@ test('cloud restore creates a durable local backup before replacing local eviden
  assert.ok(poll,'pollCloud function must exist');
  assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('cloudApplyingRemote=true'),'automatic refresh must back up before replacing local state');
 });
+
+test('re-import preserves user seen and manual archive state while refreshing source-managed fields',()=>{
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ assert.ok(script,'inline application script must exist');
+ const match=script.match(/function mergeImportedTender[\s\S]*?(?=\nfunction dedupeKey)/);
+ assert.ok(match,'import merge helper must exist');
+ const merge=vm.runInNewContext('('+match[0]+')');
+ const manuallyArchived=merge(
+  {id:'isvz-1',seen:true,archived:true,archiveReason:'manual',archivedAt:'2026-11-20T10:00:00Z',createdAt:'2026-10-01T10:00:00Z',manualRestoredDeadline:'2026-11-30'},
+  {id:'isvz-1',seen:false,archived:false,archiveReason:'',title:'Aktualizovaný název',deadline:'2026-12-20',createdAt:'2026-12-01'}
+ );
+ assert.equal(manuallyArchived.seen,true);
+ assert.equal(manuallyArchived.archived,true);
+ assert.equal(manuallyArchived.archiveReason,'manual');
+ assert.equal(manuallyArchived.archivedAt,'2026-11-20T10:00:00Z');
+ assert.equal(manuallyArchived.createdAt,'2026-10-01T10:00:00Z');
+ assert.equal(manuallyArchived.manualRestoredDeadline,'2026-11-30');
+ assert.equal(manuallyArchived.title,'Aktualizovaný název');
+ const autoArchived=merge(
+  {id:'isvz-2',seen:true,archived:true,archiveReason:'deadline_expired',archivedAt:'2026-11-01'},
+  {id:'isvz-2',seen:false,archived:false,archiveReason:'',deadline:'2027-01-15'}
+ );
+ assert.equal(autoArchived.seen,true);
+ assert.equal(autoArchived.archived,false,'source refresh may reopen a system-expired record when its deadline changes');
+});
