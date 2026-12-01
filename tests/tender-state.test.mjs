@@ -13,7 +13,7 @@ test('schema v3 migration separates source, verification and lifecycle status',(
   {id:'ted-1',source:'TED – Tenders Electronic Daily',status:'Aktivní dle TED scope ACTIVE'},
   {id:'manual-1',source:'Ruční zadání',status:'Ověřeno ručně'},
   {id:'isvz-1',source:'ISVZ Open Data · 2026-10',status:'Vyžaduje kontrolu'},
-  {id:'isvz-2',source:'ISVZ Open Data · 2026-10',status:'Dokončen / zadán'},
+  {id:'isvz-2',source:'ISVZ Open Data · 2026-10',procedureStatus:'Dokončen / zadán',status:'Dokončen / zadán'},
   {id:'expired-1',source:'TED',status:'Po termínu'}
  ]});
  assert.equal(db.version,4);
@@ -23,7 +23,7 @@ test('schema v3 migration separates source, verification and lifecycle status',(
  assert.equal(db.tenders[2].sourceStatus,'Vyžaduje kontrolu');
  assert.equal(db.tenders[2].verificationStatus,'Vyžaduje kontrolu');
  assert.equal(db.tenders[3].sourceStatus,'Dokončen / zadán');
- assert.equal(db.tenders[3].verificationStatus,'Dokončen / zadán');
+ assert.equal(db.tenders[3].verificationStatus,'Neověřeno');
  assert.equal(db.tenders[4].lifecycleStatus,'Po termínu');
  assert.equal(db.tenders[4].verificationStatus,'Neověřeno');
 });
