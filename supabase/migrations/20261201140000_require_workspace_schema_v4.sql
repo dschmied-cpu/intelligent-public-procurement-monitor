@@ -84,6 +84,7 @@ SET search_path TO ''
 AS $trigger$
 DECLARE
   v_schema_version integer;
+  v_old_schema_version integer;
 BEGIN
   IF NEW.payload IS NULL OR jsonb_typeof(NEW.payload) <> 'object' THEN
     RAISE EXCEPTION USING errcode = '22023', message = 'workspace_payload_must_be_object';
@@ -101,6 +102,26 @@ BEGIN
 
   IF v_schema_version < 4 THEN
     RAISE EXCEPTION USING errcode = '22023', message = 'workspace_schema_version_unsupported';
+  END IF;
+
+  IF TG_OP = 'UPDATE' THEN
+    v_old_schema_version := CASE
+      WHEN coalesce(OLD.payload->>'version', '') ~ '^[0-9]{1,9}
+END;
+$trigger$;
+
+DROP TRIGGER IF EXISTS enforce_user_workspace_schema_version ON public.user_workspaces;
+CREATE TRIGGER enforce_user_workspace_schema_version
+BEFORE INSERT OR UPDATE ON public.user_workspaces
+FOR EACH ROW
+EXECUTE FUNCTION public.enforce_workspace_schema_version();
+
+        THEN (OLD.payload->>'version')::integer
+      ELSE 0
+    END;
+    IF v_schema_version < v_old_schema_version THEN
+      RAISE EXCEPTION USING errcode = '22023', message = 'workspace_schema_downgrade_forbidden';
+    END IF;
   END IF;
 
   RETURN NEW;
