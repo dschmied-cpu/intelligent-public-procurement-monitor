@@ -73,8 +73,8 @@ status.sources[source] = {
       ? validationError + ' Poslední platná data zůstávají zachována.'
       : feedError
         ? 'Feed nelze přečíst; poslední platná data zůstávají zachována.'
-        : failureReason === 'quota_exhausted'
-        ? 'Hlídač státu odmítl dotaz kvůli vyčerpané kvótě placené databáze; poslední platný feed zůstal zachován. K obnovení je nutný reset kvóty nebo aktivní předplatné/token.'
+        : quotaPaused
+        ? 'Volitelný doplňkový zdroj je pozastaven: bezplatná kvóta 50 požadavků API veřejných zakázek byla vyčerpána. Poslední platný feed zůstává zachován; automatické dotazy jsou vypnuté.'
         : outcome === 'failure'
           ? 'Poslední pokus o aktualizaci selhal; poslední platná data zůstávají zachována.'
           : 'Aktualizace nebyla potvrzena; poslední platná data zůstávají zachována.'
