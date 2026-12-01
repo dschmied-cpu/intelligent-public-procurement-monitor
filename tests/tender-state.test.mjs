@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const source=await readFile(new URL('../scripts/tender-state.js',import.meta.url),'utf8');
+const context={window:{}};
+vm.runInNewContext(source,context);
+const state=context.window.IPPMTenderState;
+
+test('schema v3 migration separates source, verification and lifecycle status',()=>{
+ const db=state.migrateDatabase({version:3,tenders:[
+  {id:'ted-1',source:'TED – Tenders Electronic Daily',status:'Aktivní dle TED scope ACTIVE'},
+  {id:'manual-1',source:'Ruční zadání',status:'Ověřeno ručně'},
+  {id:'isvz-1',source:'ISVZ Open Data · 2026-10',status:'Vyžaduje kontrolu'},
+  {id:'isvz-2',source:'ISVZ Open Data · 2026-10',status:'Dokončen / zadán'},
+  {id:'expired-1',source:'TED',status:'Po termínu'}
+ ]});
+ assert.equal(db.version,4);
+ assert.equal(db.tenders[0].sourceStatus,'Aktivní dle TED scope ACTIVE');
+ assert.equal(db.tenders[0].verificationStatus,'Neověřeno');
+ assert.equal(db.tenders[1].verificationStatus,'Ověřeno ručně');
+ assert.equal(db.tenders[2].sourceStatus,'Vyžaduje kontrolu');
+ assert.equal(db.tenders[2].verificationStatus,'Vyžaduje kontrolu');
+ assert.equal(db.tenders[3].sourceStatus,'Dokončen / zadán');
+ assert.equal(db.tenders[3].verificationStatus,'Dokončen / zadán');
+ assert.equal(db.tenders[4].lifecycleStatus,'Po termínu');
+ assert.equal(db.tenders[4].verificationStatus,'Neověřeno');
+});
+
+test('legacy user edits win when old data has no provenance snapshot',()=>{
+ const old=state.normalizeTender({id:'1',source:'TED',title:'Ručně upravený název',authority:'Původní zadavatel',status:'Ověřeno ručně',seen:true});
+ const merged=state.mergeImportedTender(old,{id:'1',source:'TED',title:'Nový název ze zdroje',authority:'Původní zadavatel',sourceStatus:'Aktivní dle TED scope ACTIVE',status:'Aktivní dle TED scope ACTIVE'});
+ assert.equal(merged.title,'Ručně upravený název');
+ assert.equal(merged.userOverrides.title,'Ručně upravený název');
+ assert.equal(merged.authority,'Původní zadavatel');
+ assert.equal(merged.sourceSnapshot.title,'Nový název ze zdroje');
+ assert.equal(merged.verificationStatus,'Ověřeno ručně');
+ assert.equal(merged.sourceStatus,'Aktivní dle TED scope ACTIVE');
+ assert.equal(merged.seen,true);
+});
+
+test('explicit edits are retained while unchanged source fields can refresh',()=>{
+ const old=state.normalizeTender({id:'2',source:'ISVZ Open Data',title:'Starý název',authority:'Zadavatel A',sourceSnapshot:{title:'Starý název',authority:'Zadavatel A'}});
+ const edited=state.applyUserEdits(old,{...old,title:'Můj název',verificationStatus:'Ověřeno ručně'});
+ assert.equal(edited.userOverrides.title,'Můj název');
+ assert.equal(edited.verificationStatus,'Ověřeno ručně');
+ const merged=state.mergeImportedTender(edited,{id:'2',source:'ISVZ Open Data',title:'Nový název ze zdroje',authority:'Zadavatel B',sourceStatus:'Ověřená aktivní lhůta'});
+ assert.equal(merged.title,'Můj název');
+ assert.equal(merged.authority,'Zadavatel B');
+ assert.equal(merged.sourceStatus,'Ověřená aktivní lhůta');
+ assert.equal(merged.verificationStatus,'Ověřeno ručně');
+});
+
+test('manual archive and lifecycle status remain independent of source status',()=>{
+ const old=state.normalizeTender({id:'3',source:'TED',sourceStatus:'Aktivní dle TED scope ACTIVE',status:'Ověřeno ručně',seen:true,archived:true,archiveReason:'manual',archivedAt:'2026-11-30T12:00:00Z'});
+ const merged=state.mergeImportedTender(old,{id:'3',source:'TED',sourceStatus:'Aktivní dle TED scope ACTIVE – termín podání neověřen',status:'Aktivní dle TED scope ACTIVE – termín podání neověřen',archived:false});
+ assert.equal(merged.archived,true);
+ assert.equal(merged.archiveReason,'manual');
+ assert.equal(merged.archivedAt,'2026-11-30T12:00:00Z');
+ assert.equal(merged.sourceStatus,'Aktivní dle TED scope ACTIVE – termín podání neověřen');
+ assert.equal(merged.verificationStatus,'Ověřeno ručně');
+ assert.equal(merged.seen,true);
+});
