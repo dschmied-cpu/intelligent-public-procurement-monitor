@@ -516,6 +516,7 @@ function mapIsvzRecord(raw,archiveName='ISVZ ZIP'){
    deadline,participationDeadline,procedureType,procedureStatus:String(procedure.stav||''),url:String(procedure.odkaz_na_profil||''),
    source:'ISVZ Open Data · '+String(archiveName).replace(/\.zip$/i,''),
    sourceStatus:current?(deadline?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):'Žádosti o účast do '+date(participationDeadline)):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
+    verificationStatus:'Neověřeno',
     status:current?(deadline?(selected?.aktivni===true?'Ověřená aktivní lhůta':'Vyžaduje kontrolu'):'Žádosti o účast do '+date(participationDeadline)):String(procedure.stav||'Historický záznam – bez aktuální lhůty'),
    archived:!current,seen:false
   });
