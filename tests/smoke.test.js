@@ -5,6 +5,7 @@ import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const isvzProxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
+const isvzMapper = await readFile(new URL('../scripts/isvz-tender-mapper.js', import.meta.url), 'utf8');
 test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=>{
  assert.ok(html.includes("const isvzArchiveUrl='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1'"));
  assert.ok(html.includes("const url='https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1'"));
@@ -67,7 +68,7 @@ test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()
  assert.match(html,/function mapIsvzRecord\(raw,archiveName=/);
  assert.match(html,/data-page="archive"/);
  assert.match(html,/data-action="unarchive"/);
- assert.match(html,/identifikator_NIPEZ/);
+ assert.match(html,/function mapIsvzRecord\\(raw,archiveName=/);\n assert.match(html,/IPPMIsvzMapper\\.mapRecord/);\n assert.match(isvzMapper,/identifikator_NIPEZ/);
  new vm.Script(worker);
 });
 test('CSV export normalizes Czech text and declares semicolon separator',()=>{
