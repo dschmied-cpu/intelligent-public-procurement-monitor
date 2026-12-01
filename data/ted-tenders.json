@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-01T01:23:08.454Z",
+  "fetchedAt": "2026-12-01T01:47:14.280Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -33,49 +33,6 @@
   "reportedTotal": 90,
   "excludedExpiredCount": 71,
   "records": [
-    {
-      "id": "ted-834943-2026",
-      "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-06",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Nové Město nad Metují",
-      "description": "Předmětem veřejné zakázky jsou stavební práce a související dodávky a služby v rámci realizace akce „Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II“.",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45233100",
-        "77310000",
-        "45112710",
-        "45316100",
-        "45231300",
-        "45110000",
-        "45311100"
-      ],
-      "valueCzk": 36410532.9,
-      "estimatedValue": 36410532.9,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2027-01-06",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ052",
-        "CZE"
-      ],
-      "buyerCity": "Nové Město nad Metují",
-      "url": "https://ted.europa.eu/en/notice/-/detail/834943-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
-    },
     {
       "id": "ted-832609-2026",
       "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
@@ -118,7 +75,50 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
+    },
+    {
+      "id": "ted-834943-2026",
+      "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-06",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Nové Město nad Metují",
+      "description": "Předmětem veřejné zakázky jsou stavební práce a související dodávky a služby v rámci realizace akce „Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II“.",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45233100",
+        "77310000",
+        "45112710",
+        "45316100",
+        "45231300",
+        "45110000",
+        "45311100"
+      ],
+      "valueCzk": 36410532.9,
+      "estimatedValue": 36410532.9,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-06",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ052",
+        "CZE"
+      ],
+      "buyerCity": "Nové Město nad Metují",
+      "url": "https://ted.europa.eu/en/notice/-/detail/834943-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-01",
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-827258-2026",
@@ -159,7 +159,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-827278-2026",
@@ -194,7 +194,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-825037-2026",
@@ -239,7 +239,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-827337-2026",
@@ -274,7 +274,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-821518-2026",
@@ -315,7 +315,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-821884-2026",
@@ -356,7 +356,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-12-01T01:23:08.449Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-811480-2026",
@@ -395,7 +395,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-808959-2026",
@@ -431,7 +431,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.277Z"
     },
     {
       "id": "ted-800187-2026",
@@ -473,7 +473,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-795888-2026",
@@ -508,7 +508,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-791990-2026",
@@ -553,7 +553,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-792233-2026",
@@ -589,7 +589,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-769861-2026",
@@ -624,7 +624,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-764756-2026",
@@ -659,7 +659,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-765203-2026",
@@ -701,7 +701,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-01T01:23:08.450Z"
+      "fetchedAt": "2026-12-01T01:47:14.278Z"
     },
     {
       "id": "ted-745955-2026",
@@ -740,7 +740,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-12-01T01:23:08.452Z"
+      "fetchedAt": "2026-12-01T01:47:14.279Z"
     },
     {
       "id": "ted-621129-2026",
@@ -777,7 +777,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-01T01:23:08.452Z"
+      "fetchedAt": "2026-12-01T01:47:14.280Z"
     }
   ]
 }
