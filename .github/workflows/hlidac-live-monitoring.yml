@@ -1,13 +1,5 @@
 name: Hlídač státu – živé zakázky
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/fetch-hlidac-tenders.mjs'
-      - 'scripts/tender-pagination.mjs'
-      - 'scripts/hlidac-errors.mjs'
-      - 'scripts/update-monitoring-status.mjs'
-      - '.github/workflows/hlidac-live-monitoring.yml'
   workflow_dispatch:
     inputs:
       max_pages:
