@@ -388,17 +388,47 @@ test('one-tap ISVZ action fetches the proxy archive and imports without a file p
       }
     }]
   }));
-  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?month=*', route => route.fulfill({
-    status: 200,
-    headers: {
-      'access-control-allow-origin': '*',
-      'access-control-expose-headers': 'Content-Length, Content-Disposition',
-      'content-type': 'application/zip',
-      'content-length': String(zip.length),
-      'content-disposition': 'attachment; filename="VZ-10-2026.zip"'
-    },
-    body: zip
-  }));
+  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?month=*', async route => {
+    const request = route.request();
+    if (request.method() === 'OPTIONS') {
+      await route.fulfill({
+        status: 204,
+        headers: {
+          'access-control-allow-origin': '*',
+          'access-control-allow-methods': 'GET, HEAD, OPTIONS',
+          'access-control-allow-headers': 'Range, If-Range, Content-Type',
+          'access-control-max-age': '600'
+        }
+      });
+      return;
+    }
+    const range = request.headers().range || '';
+    const match = /^bytes=(\\d+)-(\\d+)$/.exec(range);
+    if (!match) {
+      await route.fulfill({ status: 400, body: 'Range required' });
+      return;
+    }
+    const start = Number(match[1]);
+    const end = Number(match[2]);
+    if (start >= zip.length || end >= zip.length) {
+      await route.fulfill({ status: 416, headers: { 'content-range': 'bytes */' + zip.length } });
+      return;
+    }
+    const chunk = zip.subarray(start, end + 1);
+    await route.fulfill({
+      status: 206,
+      headers: {
+        'access-control-allow-origin': '*',
+        'access-control-expose-headers': 'Content-Length, Content-Disposition, Content-Range, ETag, Last-Modified',
+        'content-type': 'application/zip',
+        'content-length': String(chunk.length),
+        'content-range': 'bytes ' + start + '-' + end + '/' + zip.length,
+        'content-disposition': 'attachment; filename="VZ-10-2026.zip"',
+        etag: '"e2e-v1"'
+      },
+      body: chunk
+    });
+  });
   page.once('dialog', dialog => dialog.accept());
   await page.getByRole('button', { name: /Načíst a importovat poslední ISVZ/ }).click();
   await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
