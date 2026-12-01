@@ -684,8 +684,9 @@ async function loadLiveTenders(){
   let added=0,updated=0;
   for(const raw of valid){
    const old=db.tenders.find(x=>x.id===String(raw.id)||x.url===raw.url);
-   if(old){Object.assign(old,cleanTender({...raw,seen:old.seen,archived:old.archived,createdAt:old.createdAt}));updated++}
-   else{db.tenders.unshift(cleanTender({...raw,seen:false,archived:false}));added++}
+   const incoming=cleanTender({...raw,sourceStatus:raw.sourceStatus||raw.status||'',verificationStatus:raw.verificationStatus||'Neověřeno'});
+   if(old){Object.assign(old,mergeImportedTender(old,incoming));updated++}
+   else{db.tenders.unshift(cleanTender({...incoming,seen:false,archived:false}));added++}
   }
   autoArchiveExpired();log('live-import','Hlídač státu: '+added+' nových, '+updated+' aktualizovaných; '+duplicates+' duplicit vynecháno.');
   await persist();
@@ -709,8 +710,9 @@ async function loadTedTenders(){
   let added=0,updated=0;
   for(const raw of valid){
    const old=db.tenders.find(x=>x.id===String(raw.id)||x.url===raw.url);
-   if(old){Object.assign(old,cleanTender({...raw,seen:old.seen,archived:old.archived,createdAt:old.createdAt}));updated++}
-   else{db.tenders.unshift(cleanTender({...raw,seen:false,archived:false}));added++}
+   const incoming=cleanTender({...raw,sourceStatus:raw.sourceStatus||raw.status||'',verificationStatus:raw.verificationStatus||'Neověřeno'});
+   if(old){Object.assign(old,mergeImportedTender(old,incoming));updated++}
+   else{db.tenders.unshift(cleanTender({...incoming,seen:false,archived:false}));added++}
   }
   autoArchiveExpired();log('live-import','TED: '+added+' nových, '+updated+' aktualizovaných.');
   await persist();
