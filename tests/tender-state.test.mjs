@@ -66,6 +66,7 @@ test('manual archive and lifecycle status remain independent of source status',(
 const migrationSql=await readFile(new URL('../supabase/migrations/20261201140000_require_workspace_schema_v4.sql',import.meta.url),'utf8');
 test('database blocks schema v3 through both RPC and direct table writes',()=>{
  assert.match(migrationSql,/workspace_schema_version_unsupported/);
+ assert.match(migrationSql,/workspace_schema_downgrade_forbidden/);
  assert.match(migrationSql,/v_schema_version < 4/);
  assert.match(migrationSql,/CREATE TRIGGER enforce_user_workspace_schema_version/);
  assert.match(migrationSql,/BEFORE INSERT OR UPDATE ON public\.user_workspaces/);
