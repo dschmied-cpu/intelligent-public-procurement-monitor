@@ -535,7 +535,7 @@ async function importLatestIsvzArchive(){
 }
 
 async function readIsvzZip(file,options={}){
- const sourceName=options.fileName||file?.name||'ISVZ ZIP';
+ let sourceName=options.fileName||file?.name||'ISVZ ZIP';
  let target=$('#preview');
  if(!target){setPage('data');target=$('#preview')}
  if(!options.confirmed&&!confirm('Spustit streamovaný import ISVZ archivu '+sourceName+(file?' ('+(file.size/1024/1024).toFixed(1)+' MB)':'')+'? Záznamy budou zpracovány po dávkách a přidány do lokální evidence.'))return;
@@ -599,6 +599,9 @@ async function readIsvzZip(file,options={}){
     worker.postMessage({type:'cancel'});
     await finish('Uložení dávky selhalo: '+error.message,true);
    }
+  }else if(msg.type==='archive'){
+   if(msg.fileName)sourceName=msg.fileName;
+   if(status)status.textContent='Archiv nalezen: '+sourceName+' · připravuji stream';
   }else if(msg.type==='progress'){
    totals.parsed=msg.count||totals.parsed;
    if(status)status.textContent='Čtu a rozbaluji JSON · '+totals.parsed.toLocaleString('cs-CZ')+' zdrojových záznamů';
