@@ -79,7 +79,7 @@ test('source health monitor records stale and failed fetches without changing th
   assert.match(healthScript, /freshnessHours/);
 });
 
-test('both scheduled source workflows publish a health result even when a fetch fails', async () => {
+test('both source workflows publish a health result even when a fetch fails', async () => {
   const hlidac = await readFile(new URL('../.github/workflows/hlidac-live-monitoring.yml', import.meta.url), 'utf8');
   const ted = await readFile(new URL('../.github/workflows/ted-live-monitoring.yml', import.meta.url), 'utf8');
   for (const workflow of [hlidac, ted]) {
@@ -92,7 +92,8 @@ test('both scheduled source workflows publish a health result even when a fetch 
     assert.match(workflow, /for attempt in 1 2 3/);
     assert.match(workflow, /node scripts\/update-monitoring-status\.mjs/);
   }
-  assert.match(hlidac, /17 5 \* \* 0/);
+  assert.match(hlidac, /workflow_dispatch:/);
+  assert.doesNotMatch(hlidac, /17 5 \\* \\* 0/);
   assert.match(ted, /41 6 \* \* \*/);
 });
 

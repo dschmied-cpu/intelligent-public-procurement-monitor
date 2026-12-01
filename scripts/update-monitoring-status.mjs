@@ -4,7 +4,7 @@ import { dirname } from 'node:path';
 const ROOT = new URL('../', import.meta.url);
 const STATUS_PATH = new URL('../data/monitoring-status.json', import.meta.url);
 const FEEDS = {
-  hlidac: { path: new URL('../data/live-tenders.json', import.meta.url), label: 'Hlídač státu', freshnessHours: 8 * 24 },
+  hlidac: { path: new URL('../data/live-tenders.json', import.meta.url), label: 'Hlídač státu (volitelný)', freshnessHours: 90 * 24 },
   ted: { path: new URL('../data/ted-tenders.json', import.meta.url), label: 'TED – EU', freshnessHours: 48 }
 };
 const source = process.env.IPP_MONITOR_SOURCE;
