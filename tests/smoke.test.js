@@ -4,11 +4,29 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+test('ISVZ import offers one-tap streaming download through the Supabase proxy',()=>{
+ assert.ok(html.includes('function getLatestIsvzArchiveInfo(){'));
+ assert.ok(html.includes("functions/v1/isvz-archive?month='+isvzArchive.year+'-'+isvzArchive.month"));
+ assert.ok(html.includes('data-action="importLatestIsvz"'));
+ assert.ok(html.includes('Stáhnout ZIP do Souborů'));
+ assert.ok(html.includes('Oficiální portál ISVZ'));
+ assert.ok(html.includes('new File(chunks,fileName'));
+});
+
+test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{
+ const start=html.indexOf('async function importLatestIsvzArchive');
+ const end=html.indexOf('async function readIsvzZip',start);
+ const download=html.slice(start,end);
+ assert.ok(download.includes('onFinished:()=>{isvzDownloadRunning=false}'));
+ assert.doesNotMatch(download,/finally\\{isvzDownloadRunning=false\\}/);
+ assert.ok(html.slice(end).includes('options.onFinished?.()'));
+});
+
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
 test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
-test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/2\*1024\*1024/)});
+test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/(^|[^0-9])2\*1024\*1024/)});
 test('large ISVZ ZIP import uses a streaming worker and bounded batches',async()=>{
  const worker=await readFile(new URL('../scripts/isvz-import-worker.js',import.meta.url),'utf8');
  assert.match(html,/new Worker\('\.\/scripts\/isvz-import-worker\.js'\)/);

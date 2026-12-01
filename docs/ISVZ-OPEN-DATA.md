@@ -67,9 +67,24 @@ Oficiální katalog nyní potvrzuje přesné URL ročních archivů, jejich form
 - stabilní identifikátory a vazby mezi zakázkou, postupem, částí a oznámením;
 - přesnou sémantiku stavu, data uveřejnění, lhůty, místa plnění a hodnot;
 - zda a jak jsou roční archivy opravovány a jak se oznamují nové verze;
-- zda existuje samostatná průběžná nebo měsíční distribuce pro aktuální zakázky.
+- formální publikační kalendář měsíčních archivů a případné zpětné opravy starších měsíců.
 
 Katalogová metadata uvádějí roční periodicitu; nelze z nich vyvozovat měsíční aktualizaci. Neoficiální technické rozbory mohou sloužit pouze jako investigativní vodítko, nikoli jako produkční kontrakt.
+
+
+## Provozní ověření měsíčního archivu a serverového přenosu – 1. 12. 2026
+
+Byl ověřen konkrétní oficiální měsíční archiv **VZ-10-2026.zip** na hostiteli ISVZ:
+
+- HTTP HEAD: **200 OK**.
+- `Content-Type`: `application/zip`.
+- `Content-Length`: **27 619 653 bajtů**.
+- `Accept-Ranges`: `bytes`; omezený GET vrátil HTTP **206 Partial Content** a platnou ZIP signaturu `50 4B 03 04`.
+- Přímý HTTPS přístup z GitHub-hosted Ubuntu x64, Ubuntu ARM64 i macOS ARM64 runnerů končil timeoutem TCP/443. Supabase Postgres i Supabase Edge Function však stejný oficiální hostitel úspěšně dosáhly.
+- Funkce `supabase/functions/isvz-archive/index.ts` proto slouží jako úzce vymezený streamovací most: přijímá pouze měsíc `YYYY-MM`, sama sestaví pevnou cestu k souboru `VZ-MM-YYYY.zip` na oficiálním hostiteli a přeposílá původní bajty včetně podpory HTTP Range. Není to obecný proxy server a neprovádí scraping.
+- V PWA je připraveno tlačítko pro stažení a přímé předání ZIP do stávajícího lokálního streamovaného importu. Alternativně lze ZIP stáhnout do Souborů.
+
+Toto ověření potvrzuje dostupnost konkrétního měsíčního archivu a funkčnost serverového přenosu. **Neznamená automatický měsíční import na pozadí**: uživatel stále spouští import výslovným stisknutím tlačítka. Publikační datum dalšího měsíce zůstává heuristické; při nedostupném archivu aplikace nabídne oficiální portál.
 
 ## Podmínky pro bezpečnou implementaci konektoru
 

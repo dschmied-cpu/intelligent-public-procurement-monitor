@@ -72,15 +72,15 @@ function dispatch(worker, request) {
 const navigation = path => ({ method: 'GET', mode: 'navigate', url: ORIGIN + path });
 const asset = path => ({ method: 'GET', mode: 'same-origin', url: ORIGIN + path });
 const entry = text => new Response(text, { status: 200 });
-const cacheText = async (worker, url) => worker.stores['ippm-shell-v6'].get(url).text();
+const cacheText = async (worker, url) => worker.stores['ippm-shell-v7'].get(url).text();
 
-test('shell cache generation is v6 and activation removes only older IPPM caches', async () => {
-  assert.match(source, /const CACHE = 'ippm-shell-v6'/);
-  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v5': new Map(), 'ippm-shell-v6': new Map(), 'other-app': new Map() } });
+test('shell cache generation is v7 and activation removes only older IPPM caches', async () => {
+  assert.match(source, /const CACHE = 'ippm-shell-v7'/);
+  const worker = createWorker({ stores: { 'ippm-shell-v4': new Map(), 'ippm-shell-v5': new Map(), 'ippm-shell-v6': new Map(), 'ippm-shell-v7': new Map(), 'other-app': new Map() } });
   let done;
   worker.handlers.activate({ waitUntil(value) { done = value; } });
   await done;
-  assert.deepEqual(worker.deleted, ['ippm-shell-v4', 'ippm-shell-v5']);
+  assert.deepEqual(worker.deleted, ['ippm-shell-v4', 'ippm-shell-v5', 'ippm-shell-v6']);
   assert.ok(worker.claimed());
 });
 
@@ -98,34 +98,34 @@ test('install precaches the shell bypassing the HTTP cache and activates immedia
 
 test('a new worker serves fresh HTML from the network and never the previous cache generation', async () => {
   const worker = createWorker({
-    stores: { 'ippm-shell-v4': new Map([[ORIGIN + '/', entry('OLD-V4')]]), 'ippm-shell-v6': new Map([[ORIGIN + '/', entry('OLD-V5')]]) },
+    stores: { 'ippm-shell-v4': new Map([[ORIGIN + '/', entry('OLD-V4')]]), 'ippm-shell-v6': new Map([[ORIGIN + '/', entry('OLD-V6')]]) },
     fetchImpl: async () => new Response('NEW', { status: 200 })
   });
   const response = await dispatch(worker, navigation('/'));
   assert.equal(await response.text(), 'NEW');
   assert.equal(await cacheText(worker, ORIGIN + '/'), 'NEW');
   assert.equal(worker.fetchCalls[0][1].cache, 'no-cache');
-  assert.deepEqual([...new Set(worker.opened)], ['ippm-shell-v6']);
+  assert.deepEqual([...new Set(worker.opened)], ['ippm-shell-v7']);
 });
 
 test('application worker, manifest and detail metadata are network-first with cached fallback', async () => {
   for (const path of ['/index.html', '/manifest.webmanifest', '/scripts/isvz-import-worker.js', '/data/tender-details.json']) {
-    const online = createWorker({ stores: { 'ippm-shell-v6': new Map([[ORIGIN + path, entry('OLD')]]) }, fetchImpl: async () => new Response('NEW', { status: 200 }) });
+    const online = createWorker({ stores: { 'ippm-shell-v7': new Map([[ORIGIN + path, entry('OLD')]]) }, fetchImpl: async () => new Response('NEW', { status: 200 }) });
     assert.equal(await (await dispatch(online, asset(path))).text(), 'NEW', path);
-    const offline = createWorker({ stores: { 'ippm-shell-v6': new Map([[ORIGIN + path, entry('OLD')]]) } });
+    const offline = createWorker({ stores: { 'ippm-shell-v7': new Map([[ORIGIN + path, entry('OLD')]]) } });
     assert.equal(await (await dispatch(offline, asset(path))).text(), 'OLD', path);
   }
 });
 
 test('offline navigation stays usable from the cached shell, including query strings and unknown paths', async () => {
-  const worker = createWorker({ stores: { 'ippm-shell-v6': new Map([[ORIGIN + '/', entry('SHELL')], [ORIGIN + '/index.html', entry('INDEX')]]) } });
+  const worker = createWorker({ stores: { 'ippm-shell-v7': new Map([[ORIGIN + '/', entry('SHELL')], [ORIGIN + '/index.html', entry('INDEX')]]) } });
   assert.equal(await (await dispatch(worker, navigation('/'))).text(), 'SHELL');
   assert.equal(await (await dispatch(worker, navigation('/?source=pwa'))).text(), 'SHELL');
   assert.equal(await (await dispatch(worker, navigation('/unknown'))).text(), 'INDEX');
 });
 
 test('a server error does not replace a cached shell, and offline without cache returns 503', async () => {
-  const failing = createWorker({ stores: { 'ippm-shell-v6': new Map([[ORIGIN + '/', entry('SHELL')]]) }, fetchImpl: async () => new Response('boom', { status: 500 }) });
+  const failing = createWorker({ stores: { 'ippm-shell-v7': new Map([[ORIGIN + '/', entry('SHELL')]]) }, fetchImpl: async () => new Response('boom', { status: 500 }) });
   assert.equal(await (await dispatch(failing, navigation('/'))).text(), 'SHELL');
   assert.equal(await cacheText(failing, ORIGIN + '/'), 'SHELL');
   const empty = createWorker();
@@ -133,6 +133,6 @@ test('a server error does not replace a cached shell, and offline without cache 
 });
 
 test('a missing script or JSON file never falls back to HTML', async () => {
-  const worker = createWorker({ stores: { 'ippm-shell-v6': new Map([[ORIGIN + '/index.html', entry('INDEX')]]) } });
+  const worker = createWorker({ stores: { 'ippm-shell-v7': new Map([[ORIGIN + '/index.html', entry('INDEX')]]) } });
   assert.equal((await dispatch(worker, asset('/scripts/isvz-import-worker.js'))).status, 503);
 });

@@ -76,6 +76,8 @@ test('source health monitor records stale and failed fetches without changing th
   assert.match(healthScript, /outcome === 'failure'/);
   assert.match(healthScript, /feedFetchedAt/);
   assert.match(healthScript, /manual_import_required/);
+  assert.match(healthScript, /Supabase Edge Function/);
+  assert.match(healthScript, /Plánovaný import bez zásahu uživatele zatím není aktivní/);
   assert.match(healthScript, /freshnessHours/);
 });
 
@@ -101,11 +103,34 @@ test('both source workflows publish a health result even when a fetch fails', as
 
 test('production smoke verifies the current worker cache and public source-health snapshot', async () => {
   const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
-  assert.match(smoke,/ippm-shell-v6/);
-  assert.doesNotMatch(smoke,/ippm-shell-v5/);
+  assert.match(smoke,/ippm-shell-v7/);
+  assert.doesNotMatch(smoke,/ippm-shell-v6/);
   assert.match(smoke,/data\/monitoring-status\.json/);
   assert.match(smoke,/kind: 'health'/);
   assert.match(smoke,/health\.sources\[key\]/);
+});
+
+
+
+test('push and pull-request CI runs have distinct concurrency groups', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
+  const group = 'group: ippm-ci-' + '$' + '{{ github.event_name }}-' + '$' + '{{ github.ref }}';
+  assert.ok(workflow.includes(group));
+});
+
+
+test('ISVZ Edge Function streams only the fixed official monthly ZIP and supports range downloads', async () => {
+  const proxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
+  const config = await readFile(new URL('../supabase/config.toml', import.meta.url), 'utf8');
+  assert.ok(proxy.includes('https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/'));
+  assert.ok(proxy.includes('req.headers.get("range")'));
+  assert.ok(proxy.includes('Content-Disposition'));
+  assert.ok(proxy.includes('AbortSignal.timeout(120000)'));
+  assert.ok(proxy.includes('"content-length"'));
+  assert.ok(proxy.includes('latest three monthly archives'));
+  assert.ok(proxy.includes('application/zip'));
+  assert.ok(config.includes('[functions.isvz-archive]'));
+  assert.ok(config.includes('verify_jwt = false'));
 });
 
 

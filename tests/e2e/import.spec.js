@@ -359,6 +359,54 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await expect(page.getByRole('button', { name: 'Historická zakázka na údržbu zeleně' })).toBeVisible();
 });
 
+test('one-tap ISVZ action fetches the proxy archive and imports without a file picker', async ({ page }) => {
+  await openImport(page);
+  const zip = makeDeflatedZip('VZ-10-2026.json', JSON.stringify({
+    obdobi_od: '2026-10-01T00:00:00',
+    obdobi_do: '2026-10-31T23:59:59',
+    verze: '2.10.2',
+    data: [{
+      verejna_zakazka: {
+        identifikator_NIPEZ: 'RVZAUTO001',
+        nazev_verejne_zakazky: 'ISVZ – automatický import Tábor',
+        zadavaci_postupy: [{ zadavatel_zadavaciho_postupu: { zadavatele: [{
+          zadava_zadavaci_postup: true,
+          subjekt: { nazev_subjektu: 'Město Tábor', ico: '00234567' }
+        }] } }],
+        predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
+        casti_verejne_zakazky: [{
+          identifikator_NIPEZ: 'RVZAUTO001/001',
+          nazev_casti_verejne_zakazky: 'ISVZ – automatický import Tábor',
+          predmet: { hlavni_kod_CPV: '77310000', popis_predmetu: 'Sečení travnatých ploch', mista_plneni: [{ nuts: 'CZ031' }] },
+          predpokladana_hodnota_casti_bez_DPH_v_CZK: 125000,
+          zadavaci_postup_pro_cast: {
+            stav: 'Aktivní/Neukončen',
+            odkaz_na_profil: 'https://nen.nipez.cz/Zadavaci_postup/RVZAUTO001',
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání nabídky', datum_a_cas_konce_lhuty: '2026-12-17T10:00:00', aktivni: true }]
+          }
+        }]
+      }
+    }]
+  }));
+  await page.route('https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?month=*', route => route.fulfill({
+    status: 200,
+    headers: {
+      'access-control-allow-origin': '*',
+      'access-control-expose-headers': 'Content-Length, Content-Disposition',
+      'content-type': 'application/zip',
+      'content-length': String(zip.length),
+      'content-disposition': 'attachment; filename="VZ-10-2026.zip"'
+    },
+    body: zip
+  }));
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: /Načíst a importovat poslední ISVZ/ }).click();
+  await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.getByRole('button', { name: 'ISVZ – automatický import Tábor' })).toBeVisible();
+  await expect(page.locator('#app')).toContainText('Město Tábor');
+});
+
 test('CSV export uses Czech headers and normalized text', async ({ page }) => {
   await openImport(page);
   await preview(page, JSON.stringify([{ title: 'Údržba  zeleně v Táboře', authority: 'Město Tábor' }]));
