@@ -14,7 +14,7 @@ test('ISVZ import offers one-tap Range streaming through the Supabase proxy',()=
  assert.ok(html.includes('Oficiální portál ISVZ'));
  assert.ok(html.includes('readIsvzZip(null,{url,confirmed:true'));
  assert.ok(html.includes('requireBatchAck:true'));
- assert.match(html,/navigator\.wakeLock\?\.request\('screen'\)/);
+ assert.match(html,/navigator\.wakeLock\.request\('screen'\)/);
  assert.match(html,/document\.addEventListener\('visibilitychange',onVisibilityChange\)/);
  assert.match(html,/Nechte aplikaci otevřenou/);
  assert.ok(html.includes('persist({sync:false})'));
