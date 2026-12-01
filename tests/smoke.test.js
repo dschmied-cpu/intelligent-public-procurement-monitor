@@ -13,6 +13,15 @@ test('ISVZ import offers one-tap streaming download through the Supabase proxy',
  assert.ok(html.includes('new File(chunks,fileName'));
 });
 
+test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{
+ const start=html.indexOf('async function importLatestIsvzArchive');
+ const end=html.indexOf('async function readIsvzZip',start);
+ const download=html.slice(start,end);
+ assert.ok(download.includes('onFinished:()=>{isvzDownloadRunning=false}'));
+ assert.doesNotMatch(download,/finally\\{isvzDownloadRunning=false\\}/);
+ assert.ok(html.slice(end).includes('options.onFinished?.()'));
+});
+
 test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
 test('single-file app has CSP and no external scripts',()=>{assert.match(html,/Content-Security-Policy/);assert.doesNotMatch(html,/<script[^>]+src=/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
