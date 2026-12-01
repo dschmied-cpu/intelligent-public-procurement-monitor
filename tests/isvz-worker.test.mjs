@@ -174,6 +174,28 @@ function rangeFetchFor(blob, options = {}) {
   };
 }
 
+test('ISVZ worker waits for durable batch acknowledgement before continuing', async () => {
+  const record = { verejna_zakazka: { predmet: { hlavni_kod_CPV: '77310000-6' }, casti_verejne_zakazky: [] } };
+  const json = JSON.stringify({ verze: '2.10.2', data: Array.from({ length: 151 }, () => record) });
+  const archive = makeStoredZip('data.json', json);
+  const messages = [];
+  let worker;
+  const self = { postMessage(message) {
+    messages.push(message);
+    if (message.type === 'batch') setImmediate(() => self.onmessage({ data: { type: 'ack' } }));
+  } };
+  const context = {
+    self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
+    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, AbortController, fetch: rangeFetchFor(archive)
+  };
+  vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
+  await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip', requireBatchAck: true } });
+  assert.equal(messages.filter(message => message.type === 'batch').length, 2);
+  assert.equal(messages.at(-1).type, 'done');
+  assert.equal(messages.filter(message => message.type === 'batch').reduce((sum, message) => sum + message.records.length, 0), 151);
+});
+
 test('ISVZ worker downloads remote ZIP by byte ranges and streams its JSON without a full archive Blob', async () => {
   const json = JSON.stringify({
     verze: '2.10.2',
