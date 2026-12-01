@@ -133,3 +133,123 @@ test('ISVZ worker preserves every matching record across batch boundaries and re
   assert.equal(progress[0].count, 1000);
   assert.equal(progress[0].matchedRecords, 1000);
 });
+
+
+async function runRemoteWorker(file, fetchImpl) {
+  const messages = [];
+  const self = { postMessage(message) { messages.push(message); } };
+  const context = {
+    self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
+    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, AbortController, fetch: fetchImpl
+  };
+  vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
+  await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip' } });
+  return messages;
+}
+
+function rangeFetchFor(blob, options = {}) {
+  const bytesPromise = blob.arrayBuffer();
+  return async (_url, init = {}) => {
+    const bytes = new Uint8Array(await bytesPromise);
+    const range = init.headers?.Range || init.headers?.range || '';
+    const match = /^bytes=(\d+)-(\d+)$/.exec(range);
+    if (!match) return new Response('Range required', { status: 400 });
+    const start = Number(match[1]);
+    const end = Number(match[2]);
+    if (options.firstStatus && start === 0 && end === 0) return new Response('', { status: options.firstStatus });
+    if (options.changeOnSecond && start !== 0) return new Response(bytes, { status: 200, headers: { ETag: '"v2"' } });
+    if (start >= bytes.length || end >= bytes.length) return new Response('', { status: 416 });
+    const chunk = bytes.slice(start, end + 1);
+    return new Response(chunk, {
+      status: 206,
+      headers: {
+        'Content-Range': 'bytes ' + start + '-' + end + '/' + bytes.length,
+        'Content-Length': String(chunk.length),
+        'Content-Type': 'application/zip',
+        'ETag': '"v1"',
+        'Content-Disposition': 'attachment; filename="VZ-10-2026.zip"'
+      }
+    });
+  };
+}
+
+test('ISVZ worker waits for durable batch acknowledgement before continuing', async () => {
+  const record = { verejna_zakazka: { predmet: { hlavni_kod_CPV: '77310000-6' }, casti_verejne_zakazky: [] } };
+  const json = JSON.stringify({ verze: '2.10.2', data: Array.from({ length: 151 }, () => record) });
+  const archive = makeStoredZip('data.json', json);
+  const messages = [];
+  let worker;
+  const self = { postMessage(message) {
+    messages.push(message);
+    if (message.type === 'batch') setImmediate(() => self.onmessage({ data: { type: 'ack' } }));
+  } };
+  const context = {
+    self, Blob, TextDecoder, DataView, Uint8Array, ArrayBuffer,
+    DecompressionStream, TextEncoder, Promise, Error, RegExp, String,
+    Math, Number, Object, Array, AbortController, fetch: rangeFetchFor(archive)
+  };
+  vm.runInNewContext(workerSource, context, { filename: 'isvz-import-worker.js' });
+  await self.onmessage({ data: { url: 'https://proxy.example.test/archive.zip', requireBatchAck: true } });
+  assert.equal(messages.filter(message => message.type === 'batch').length, 2);
+  assert.equal(messages.at(-1).type, 'done');
+  assert.equal(messages.filter(message => message.type === 'batch').reduce((sum, message) => sum + message.records.length, 0), 151);
+});
+
+test('ISVZ worker downloads remote ZIP by byte ranges and streams its JSON without a full archive Blob', async () => {
+  const json = JSON.stringify({
+    verze: '2.10.2',
+    data: [
+      { verejna_zakazka: { predmet: { hlavni_kod_CPV: '77310000-6' }, casti_verejne_zakazky: [] } },
+      { verejna_zakazka: { predmet: { hlavni_kod_CPV: '45110000-1' }, casti_verejne_zakazky: [] } }
+    ]
+  });
+  const archive = makeStoredZip('data.json', json);
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ range: init.headers.Range, ifRange: init.headers['If-Range'] });
+    return rangeFetchFor(archive)(url, init);
+  };
+  const messages = await runRemoteWorker(archive, fetchImpl);
+  assert.equal(messages.at(-1).type, 'done');
+  assert.equal(messages.at(-1).count, 2);
+  assert.equal(messages.at(-1).matchedRecords, 1);
+  assert.ok(calls.length >= 4);
+  assert.ok(calls.every(call => call.range));
+  assert.ok(calls.slice(1).every(call => call.ifRange === '"v1"'));
+});
+
+test('ISVZ worker reports HTTP 416 without emitting any records', async () => {
+  const messages = await runRemoteWorker(new Blob([]), async () => new Response('', { status: 416 }));
+  assert.equal(messages.at(-1).type, 'error');
+  assert.match(messages.at(-1).message, /HTTP 416/);
+  assert.equal(messages.filter(message => message.type === 'batch').length, 0);
+});
+
+test('ISVZ worker stops when If-Range detects that the archive changed', async () => {
+  const json = JSON.stringify({ verze: '2.10.2', data: [] });
+  const archive = makeStoredZip('data.json', json);
+  let calls = 0;
+  const fetchImpl = async (url, init) => {
+    calls++;
+    const response = await rangeFetchFor(archive, { changeOnSecond: true })(url, init);
+    return response;
+  };
+  const messages = await runRemoteWorker(archive, fetchImpl);
+  assert.equal(messages.at(-1).type, 'error');
+  assert.match(messages.at(-1).message, /změnil/);
+});
+
+test('ISVZ worker gives a clear ZIP64 error for remote archives', async () => {
+  const bytes = new Uint8Array(80);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(58, 0x06054b50, true);
+  view.setUint16(66, 0xffff, true);
+  view.setUint16(68, 0xffff, true);
+  view.setUint32(70, 0xffffffff, true);
+  view.setUint32(74, 0xffffffff, true);
+  const blob = new Blob([bytes]);
+  const messages = await runRemoteWorker(blob, rangeFetchFor(blob));
+  assert.equal(messages.at(-1).type, 'error');
+  assert.match(messages.at(-1).message, /ZIP64/);
+});
