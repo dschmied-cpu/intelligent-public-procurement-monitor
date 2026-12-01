@@ -8,24 +8,27 @@ test('pagination uses one page for zero or up to 50 results', () => {
   assert.equal(resolvePageCount(1), 1);
   assert.equal(resolvePageCount(50), 1);
 });
-test('pagination includes every page up to the configured three-page cap', () => {
+test('pagination includes every page up to the configured ten-page cap', () => {
   assert.equal(resolvePageCount(51), 2);
   assert.equal(resolvePageCount(100), 2);
   assert.equal(resolvePageCount(101), 3);
   assert.equal(resolvePageCount(150), 3);
+  assert.equal(resolvePageCount(151), 4);
+  assert.equal(resolvePageCount(250), 5);
+  assert.equal(resolvePageCount(500), 10);
   assert.equal(PAGE_SIZE, 50);
 });
 test('pagination refuses to silently truncate results beyond the cap', () => {
-  assert.throws(() => resolvePageCount(151), /exceeding the safe limit/);
+  assert.throws(() => resolvePageCount(501), /exceeding the safe limit/);
   assert.throws(() => resolvePageCount(151, 50, 2), /exceeding the safe limit/);
 });
 test('pagination validates API totals and limits', () => {
-  assert.equal(resolvePageCount(null), 3);
+  assert.equal(resolvePageCount(null), 10);
   assert.equal(resolvePageCount(null, 50, 1), 1);
   assert.throws(() => resolvePageCount(-1), /non-negative/);
   assert.throws(() => resolvePageCount(Number.NaN), /non-negative/);
   assert.throws(() => resolvePageCount(1, 0), /pageSize/);
-  assert.throws(() => resolvePageCount(1, 50, 4), /between 1 and 3/);
+  assert.throws(() => resolvePageCount(1, 50, 11), /between 1 and 10/);
 });
 
 test('offline feed fallback never reports an uncached empty feed as a successful response', async () => {
