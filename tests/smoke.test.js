@@ -239,7 +239,8 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
  const context={
   db:{tenders:records},
   effectiveTenderDeadline:t=>t.deadline||'',
-  log:()=>{}
+  log:()=>{},
+  window:{IPPMTenderState:{statusFor:t=>t.lifecycleStatus||t.verificationStatus||t.sourceStatus||'Neověřeno'}}
  };
  const archive=vm.runInNewContext('('+helper+')',context);
  assert.equal(archive(new Date('2026-11-30T12:00:00Z')),true);
@@ -261,7 +262,7 @@ test('procurement values preserve currency and never present unknown zero as a r
  const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
  const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
  assert.ok(parse&&clean&&valueText,'value normalization helpers must exist');
- const context={id:()=> 'test-id',parseCzkNumber:null,money:v=>v==null?'Neuvedeno':String(v)+' Kč',Intl};
+ const context={id:()=> 'test-id',parseCzkNumber:null,money:v=>v==null?'Neuvedeno':String(v)+' Kč',Intl,window:{IPPMTenderState:{normalizeTender:t=>({...t,sourceStatus:t.sourceStatus||'',verificationStatus:t.verificationStatus||t.status||'Neověřeno',status:t.status||t.sourceStatus||t.verificationStatus||'Neověřeno'})}}};
  const api=vm.runInNewContext('(()=>{'+parse+';'+clean+';'+valueText+';return {cleanTender,tenderValueText}})()',context);
  const zero=api.cleanTender({title:'Neznámá cena',valueCzk:0});
  assert.equal(zero.valueCzk,null);
