@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-11-30T20:43:25.106Z",
+  "fetchedAt": "2026-12-01T01:15:27.061Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260603",
+    "publicationDateFrom": "20260604",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,97 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 20,
+  "count": 19,
   "reportedTotal": 90,
-  "excludedExpiredCount": 70,
+  "excludedExpiredCount": 71,
   "records": [
+    {
+      "id": "ted-832609-2026",
+      "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-07",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Kopřivnice",
+      "description": "Předmětem veřejné zakázky jsou stavební práce spočívající v rekonstrukci přístavby ZŠ Náměstí v Kopřivnici na byty a přestavbě ZŠ Náměstí v Kopřivnici na knihovnu. Rekonstrukce přístavby ZŠ Náměstí na byty Předmětem plnění je komplexní rekonstrukce přístavby stávající budovy bývalé základní školy spočívající ve změně užívání na bytový dům, včetně realizace nástavby, podzemního parkování a související technické a dopravní infrastruktury. Součástí plnění jsou zejména bourací práce, úpravy nosných i nenosných konstrukcí, výměna výplní otvorů, zateplení a sanace objektu, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, zařízení pro hospodaření se srážkovými vodami, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Přestavba ZŠ Náměstí na knihovnu Předmětem plnění je komplexní rekonstrukce původní stávající budovy bývalé základní školy spočívající v přestavbě na městskou knihovnu s odpovídajícím zázemím pro návštěvníky a zaměstnance, včetně prostor pro kulturní, vzdělávací a volnočasové aktivity. Součástí plnění jsou zejména stavební a sanační práce, úpravy nosných a nenosných konstrukcí, výměna výplní otvorů, odstranění vlhkosti zdiva, opravy a sanace omítek, obnova štukových plastik a prvků fasády, výměna střešní krytiny, doplnění historických replik, výměna nebo odborné ošetření poškozených dřevěných konstrukcí, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Výše uvedené části veřejné zakázky nejsou částmi veřejné zakázky ve smyslu § 101 ZZVZ. V případě použití pojmu „část veřejné zakázky“ v zadávací dokumentaci či jejích přílohách se nejedná o část veřejné zakázky ve smyslu § 101 ZZVZ.",
+      "cpv": [
+        "45000000",
+        "45212330",
+        "45211341",
+        "45214200",
+        "45110000",
+        "45300000",
+        "45233100",
+        "45233160",
+        "45316100",
+        "77300000"
+      ],
+      "valueCzk": 373208396.32,
+      "estimatedValue": 373208396.32,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-07",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ080",
+        "CZE"
+      ],
+      "buyerCity": "Kopřivnice",
+      "url": "https://ted.europa.eu/en/notice/-/detail/832609-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-01",
+      "fetchedAt": "2026-12-01T01:15:27.057Z"
+    },
+    {
+      "id": "ted-834943-2026",
+      "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-06",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Nové Město nad Metují",
+      "description": "Předmětem veřejné zakázky jsou stavební práce a související dodávky a služby v rámci realizace akce „Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II“.",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45233100",
+        "77310000",
+        "45112710",
+        "45316100",
+        "45231300",
+        "45110000",
+        "45311100"
+      ],
+      "valueCzk": 36410532.9,
+      "estimatedValue": 36410532.9,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-06",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ052",
+        "CZE"
+      ],
+      "buyerCity": "Nové Město nad Metují",
+      "url": "https://ted.europa.eu/en/notice/-/detail/834943-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-01",
+      "fetchedAt": "2026-12-01T01:15:27.057Z"
+    },
     {
       "id": "ted-827258-2026",
       "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
@@ -72,7 +159,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T20:43:25.100Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-827278-2026",
@@ -107,51 +194,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T20:43:25.100Z"
-    },
-    {
-      "id": "ted-825328-2026",
-      "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-04",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Kopřivnice",
-      "description": "Předmětem veřejné zakázky jsou stavební práce spočívající v rekonstrukci přístavby ZŠ Náměstí v Kopřivnici na byty a přestavbě ZŠ Náměstí v Kopřivnici na knihovnu. Rekonstrukce přístavby ZŠ Náměstí na byty Předmětem plnění je komplexní rekonstrukce přístavby stávající budovy bývalé základní školy spočívající ve změně užívání na bytový dům, včetně realizace nástavby, podzemního parkování a související technické a dopravní infrastruktury. Součástí plnění jsou zejména bourací práce, úpravy nosných i nenosných konstrukcí, výměna výplní otvorů, zateplení a sanace objektu, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, zařízení pro hospodaření se srážkovými vodami, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Přestavba ZŠ Náměstí na knihovnu Předmětem plnění je komplexní rekonstrukce původní stávající budovy bývalé základní školy spočívající v přestavbě na městskou knihovnu s odpovídajícím zázemím pro návštěvníky a zaměstnance, včetně prostor pro kulturní, vzdělávací a volnočasové aktivity. Součástí plnění jsou zejména stavební a sanační práce, úpravy nosných a nenosných konstrukcí, výměna výplní otvorů, odstranění vlhkosti zdiva, opravy a sanace omítek, obnova štukových plastik a prvků fasády, výměna střešní krytiny, doplnění historických replik, výměna nebo odborné ošetření poškozených dřevěných konstrukcí, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Výše uvedené části veřejné zakázky nejsou částmi veřejné zakázky ve smyslu § 101 ZZVZ. V případě použití pojmu „část veřejné zakázky“ v zadávací dokumentaci či jejích přílohách se nejedná o část veřejné zakázky ve smyslu § 101 ZZVZ.",
-      "cpv": [
-        "45000000",
-        "45212330",
-        "45211341",
-        "45214200",
-        "45110000",
-        "45300000",
-        "45233100",
-        "45233160",
-        "45316100",
-        "77300000"
-      ],
-      "valueCzk": 373208396.32,
-      "estimatedValue": 373208396.32,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-04",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Kopřivnice",
-      "url": "https://ted.europa.eu/en/notice/-/detail/825328-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T20:43:25.100Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-825037-2026",
@@ -196,7 +239,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T20:43:25.101Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-827337-2026",
@@ -231,7 +274,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-11-30T20:43:25.101Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-821518-2026",
@@ -272,7 +315,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T20:43:25.101Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-821884-2026",
@@ -313,7 +356,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-11-30T20:43:25.101Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-811480-2026",
@@ -352,7 +395,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-11-30T20:43:25.101Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-808959-2026",
@@ -388,44 +431,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
-    },
-    {
-      "id": "ted-806807-2026",
-      "title": "Česko – Zahradnické služby – Údržba zeleně a úklid veřejných prostranství ve správě MČ Praha 12 – lokalita č. 3 a lokalita č. 9",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-11-30",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Městská část Praha 12",
-      "description": "Předmětem veřejné zakázky (lokalita č. 3 a lokalita č. 9) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Veřejná zakázka je rozdělena na 9 částí podle lokalit plnění, a to následovně: Části veřejné zakázky, které jsou obsahem této zadávací dokumentace • Lokalita č. 3 – Údržba veřejné zeleně a úklid veřejných prostranství (Durychova, Šatrova, U Vodojemu, Novodvorská, Smotlachova, Zelenkova a Generála Šišky) (dále jen „lokalita č. 3“) • Lokalita č. 9 – Údržba veřejné zeleně a úklid veřejných prostranství (Generála Šišky, Čs. Exilu a K Vystrkovu v části Modřan, plocha v Komořanech, Cholupicích a Točné) (dále jen „lokalita č. 9“) o Zadavatel upozorňuje, že v rámci lokality č. 9 bude plocha v Cholupicích a Točné realizována dodavatelem pouze v období od 1.3.2027- 30.6.2027. Ostatních 7 částí (lokalit) bude předmětem samostatného zadávacího řízení.\n\nPředmětem veřejné zakázky (lokalita č. 3) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Lokalita č. 3 – Údržba veřejné zeleně a úklid veřejných prostranství (Durychova, Šatrova, U Vodojemu, Novodvorská, Smotlachova, Zelenkova a Generála Šišky), Předmětem veřejné zakázky (lokalita č. 9) je běžná a odborná údržba veřejné zeleně a kontrola a údržba dětských hřišť ve správě městské části Praha 12 podle vymezené lokality. Bližší specifikace předmětu každé lokality je uvedena v příloze č. 1, v příloze č. 4 a v příloze č. 5 zadávací dokumentace. Lokalita č. 9 – Údržba veřejné zeleně a úklid veřejných prostranství (Generála Šišky, Čs. Exilu a K Vystrkovu v části Modřan, plocha v Komořanech, Cholupicích a Točné)",
-      "cpv": [
-        "77300000",
-        "45452000",
-        "45112700"
-      ],
-      "valueCzk": 49413604,
-      "estimatedValue": 49413604,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-11-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ010",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/806807-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-19",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-800187-2026",
@@ -467,7 +473,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-795888-2026",
@@ -502,7 +508,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-791990-2026",
@@ -547,42 +553,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
-    },
-    {
-      "id": "ted-792703-2026",
-      "title": "Česko – Kácení stromů – I/57 Opava, jižní obchvat, Olomoucká – Bruntálská a I/45 Nové Heřminovy - Zátor, I. etapa; kácení mimolesní zeleně",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-11-30",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace staveb „I/57 Opava, jižní obchvat, Olomoucká – Bruntálská“ a „I/45 Nové Heřminovy - Zátor, I. etapa“. Příprava území se skládá z kácení vzrostlých stromů, smýcení keřů a souvislých porostů v rozsahu stavby včetně zpracování vykácené dřevní hmoty, dopravy, odstranění pařezů a kořenů (vykopání nebo vytrháním) a zásypu jam po pařezech.",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 5713000,
-      "estimatedValue": 5713000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-11-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/792703-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-792233-2026",
@@ -618,7 +589,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-769861-2026",
@@ -653,7 +624,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-11-30T20:43:25.102Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-764756-2026",
@@ -688,7 +659,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T20:43:25.103Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-765203-2026",
@@ -730,7 +701,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-11-30T20:43:25.103Z"
+      "fetchedAt": "2026-12-01T01:15:27.058Z"
     },
     {
       "id": "ted-745955-2026",
@@ -769,7 +740,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-11-30T20:43:25.103Z"
+      "fetchedAt": "2026-12-01T01:15:27.059Z"
     },
     {
       "id": "ted-621129-2026",
@@ -806,7 +777,7 @@
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-11-30T20:43:25.105Z"
+      "fetchedAt": "2026-12-01T01:15:27.060Z"
     }
   ]
 }
