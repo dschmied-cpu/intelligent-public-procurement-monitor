@@ -98,7 +98,7 @@ test('install precaches the shell bypassing the HTTP cache and activates immedia
 
 test('a new worker serves fresh HTML from the network and never the previous cache generation', async () => {
   const worker = createWorker({
-    stores: { 'ippm-shell-v4': new Map([[ORIGIN + '/', entry('OLD-V4')]]), 'ippm-shell-v7': new Map([[ORIGIN + '/', entry('OLD-V5')]]) },
+    stores: { 'ippm-shell-v4': new Map([[ORIGIN + '/', entry('OLD-V4')]]), 'ippm-shell-v6': new Map([[ORIGIN + '/', entry('OLD-V6')]]) },
     fetchImpl: async () => new Response('NEW', { status: 200 })
   });
   const response = await dispatch(worker, navigation('/'));
