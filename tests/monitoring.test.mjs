@@ -128,7 +128,8 @@ test('ISVZ Edge Function streams only the fixed official monthly ZIP and support
   assert.ok(proxy.includes('req.headers.get("range")'));
   assert.ok(proxy.includes('Content-Disposition'));
   assert.ok(proxy.includes('setTimeout(() => {'));
-  assert.ok(proxy.includes('}, 15000)'));
+  assert.ok(proxy.includes('}, 20000)'));
+  assert.ok(proxy.includes('Oficiální ISVZ neodpověděl do 20 sekund.'));
   assert.ok(proxy.includes('clearTimeout(upstreamTimeout)'));
   assert.ok(proxy.includes('"content-length"'));
   assert.ok(proxy.includes('latest three available monthly archives'));
