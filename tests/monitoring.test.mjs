@@ -110,10 +110,10 @@ test('production smoke verifies the current worker cache and public source-healt
 
 
 
-test('ISVZ connectivity is probed from a free ARM-hosted runner as an alternate egress path', async () => {
+test('ISVZ connectivity is probed from a free macOS-hosted runner as an alternate egress path', async () => {
   const workflow = await readFile(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8');
-  assert.ok(workflow.includes('isvz-connectivity-diagnostic-arm:'));
-  assert.ok(workflow.includes('runs-on: ubuntu-24.04-arm'));
+  assert.ok(workflow.includes('isvz-connectivity-diagnostic-macos:'));
+  assert.ok(workflow.includes('runs-on: macos-26'));
   assert.ok(workflow.includes('github.event.pull_request.number == 99'));
   assert.ok(workflow.includes('VZ-10-2026.zip'));
 });
