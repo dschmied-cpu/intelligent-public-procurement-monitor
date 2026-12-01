@@ -115,7 +115,7 @@ if (!proxyHead.ok ||
   throw new Error('ISVZ Edge Function HEAD check failed: HTTP ' + proxyHead.status);
 }
 const archiveName = proxyHead.headers.get('x-archive-name') || '';
-if (!/^VZ-(0[1-9]|1[0-2])-\\d{4}\\.zip$/.test(archiveName) ||
+if (!/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(archiveName) ||
     !proxyHead.headers.get('content-disposition')) {
   throw new Error('ISVZ Edge Function did not expose the selected archive filename.');
 }
@@ -127,7 +127,7 @@ const proxyRange = await fetch(ISVZ_PROXY_URL, {
   signal: AbortSignal.timeout(30000)
 });
 if (proxyRange.status !== 206 ||
-    !/^bytes 0-31\\/\\d+$/.test(proxyRange.headers.get('content-range') || '') ||
+    !/^bytes 0-31\/\d+$/.test(proxyRange.headers.get('content-range') || '') ||
     proxyRange.headers.get('x-archive-name') !== archiveName) {
   throw new Error('ISVZ Edge Function Range check failed: HTTP ' + proxyRange.status);
 }
