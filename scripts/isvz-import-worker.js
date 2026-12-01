@@ -3,6 +3,7 @@
 const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
 const MAX_JSON_BYTES = 1024 * 1024 * 1024;
 const BATCH_SIZE = 150;
+const REMOTE_SEGMENT_BYTES = 4 * 1024 * 1024;
 
 function findZipEntry(file) {
   return file.slice(Math.max(0, file.size - 65557)).arrayBuffer().then(buffer => {
@@ -238,7 +239,40 @@ async function findZipEntryRemote(url) {
   return {
     entry, dataOffset, fileSize: size, fileName,
     async openDataStream() {
-      return requestRange(dataOffset, dataOffset + entry.compressedSize - 1, true);
+      const finalOffset = dataOffset + entry.compressedSize - 1;
+      let nextOffset = dataOffset;
+      let segmentEnd = -1;
+      let segmentReader = null;
+      return new ReadableStream({
+        async pull(streamController) {
+          try {
+            while (true) {
+              if (!segmentReader) {
+                if (nextOffset > finalOffset) {
+                  streamController.close();
+                  return;
+                }
+                segmentEnd = Math.min(nextOffset + REMOTE_SEGMENT_BYTES - 1, finalOffset);
+                const segment = await requestRange(nextOffset, segmentEnd, true);
+                segmentReader = segment.getReader();
+              }
+              const result = await segmentReader.read();
+              if (result.done) {
+                segmentReader = null;
+                nextOffset = segmentEnd + 1;
+                continue;
+              }
+              streamController.enqueue(result.value);
+              return;
+            }
+          } catch (error) {
+            streamController.error(error);
+          }
+        },
+        async cancel(reason) {
+          if (segmentReader) await segmentReader.cancel(reason);
+        }
+      }, { highWaterMark: 1 });
     }
   };
 }
