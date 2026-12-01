@@ -66,7 +66,7 @@ Deno.serve(async (req: Request) => {
       const upstreamTimeout = setTimeout(() => {
         upstreamTimedOut = true;
         upstreamController.abort();
-      }, 15000);
+      }, 20000);
       let candidate;
       try {
         candidate = await fetch(sourceUrl, {
@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
           signal: upstreamController.signal
         });
       } catch (error) {
-        if (upstreamTimedOut) throw new Error("Oficiální ISVZ neodpověděl do 15 sekund.");
+        if (upstreamTimedOut) throw new Error("Oficiální ISVZ neodpověděl do 20 sekund.");
         throw error;
       } finally {
         clearTimeout(upstreamTimeout);
