@@ -143,6 +143,7 @@ function normalize(notice){
   const buyerCity=pick(notice['buyer-city']);
   const publishedAt=dateValue(notice['publication-date']);
   const url='https://ted.europa.eu/en/notice/-/detail/'+encodeURIComponent(publicationNumber);
+  const sourceStatus=deadline?'Aktivní dle TED scope ACTIVE':procedureType==='restricted'&&participationDeadline?'Užší řízení – žádosti o účast do '+participationDeadline:'Aktivní dle TED scope ACTIVE – termín podání neověřen';
   return {
     id:'ted-'+publicationNumber,
     title,
@@ -167,7 +168,9 @@ function normalize(notice){
     url,
     source:'TED – Tenders Electronic Daily',
     sourceLicense:'EU Publications Office – reuse with source attribution; check notice-specific rights',
-    status:deadline?'Aktivní dle TED scope ACTIVE':procedureType==='restricted'&&participationDeadline?'Užší řízení – žádosti o účast do '+participationDeadline:'Aktivní dle TED scope ACTIVE – termín podání neověřen',
+    sourceStatus,
+    verificationStatus:'Neověřeno',
+    status:sourceStatus,
     publishedAt,
     fetchedAt:new Date().toISOString()
   };
