@@ -61,12 +61,43 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
     headers: { Range: 'bytes=0-31' },
     cache: 'no-store'
   });
-  if (probe.status !== 206) {\n    await probe.body?.cancel().catch(() => {});\n    throw new Error('Range probe očekával HTTP 206, obdržel ' + probe.status);\n  }
+  if (probe.status !== 206) {
+    await probe.body?.cancel().catch(() => {});
+    throw new Error('Range probe očekával HTTP 206, obdržel ' + probe.status);
+  }
   const contentRange = probe.headers.get('content-range') || '';
   const expectedRange = 'bytes 0-31/' + metadata.archiveBytes;
-  if (contentRange !== expectedRange) throw new Error('Neplatný Content-Range: ' + contentRange + '; očekáváno ' + expectedRange);
-  const bytes = new Uint8Array(await probe.arrayBuffer());
-  if (bytes.byteLength !== 32) throw new Error('Range probe nevrátil přesně 32 bajtů.');
+  if (contentRange !== expectedRange) {
+    await probe.body?.cancel().catch(() => {});
+    throw new Error('Neplatný Content-Range: ' + contentRange + '; očekáváno ' + expectedRange);
+  }
+  if (!probe.body) throw new Error('Range probe nemá čitelné tělo odpovědi.');
+
+  const reader = probe.body.getReader();
+  const chunks = [];
+  let received = 0;
+  try {
+    while (received < 33) {
+      const part = await reader.read();
+      if (part.done) break;
+      received += part.value.byteLength;
+      if (received > 32) throw new Error('Range probe překročil limit 32 bajtů; tělo bylo zrušeno.');
+      chunks.push(part.value);
+    }
+  } catch (error) {
+    await reader.cancel(error).catch(() => {});
+    throw error;
+  } finally {
+    reader.releaseLock();
+  }
+  if (received !== 32) throw new Error('Range probe nevrátil přesně 32 bajtů.');
+
+  const bytes = new Uint8Array(32);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
   if (!ZIP_PREFIX.every((value, index) => bytes[index] === value)) {
     throw new Error('Odpověď nemá očekávanou ZIP lokální signaturu.');
   }
