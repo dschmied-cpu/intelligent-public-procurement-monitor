@@ -84,3 +84,26 @@ test('proxy diagnostic rejects mismatched archive month and bad ZIP signature', 
   });
   await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: fetchWrongMonth }), /jiný archiv/);
 });
+
+test('proxy diagnostic cancels oversized bodies and rejects invalid ZIP signatures', async () => {
+  const head = {
+    status: 200,
+    headers: headers({
+      'content-type': 'application/zip',
+      'content-length': '1000',
+      'x-archive-name': 'VZ-10-2026.zip',
+      'accept-ranges': 'bytes'
+    })
+  };
+  const oversized = async (_url, init) => init.method === 'HEAD' ? head : new Response(new Uint8Array(64), {
+    status: 206,
+    headers: { 'content-range': 'bytes 0-31/1000' }
+  });
+  await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: oversized }), /překročil limit 32 bajtů/);
+
+  const invalidSignature = async (_url, init) => init.method === 'HEAD' ? head : new Response(new Uint8Array(32), {
+    status: 206,
+    headers: { 'content-range': 'bytes 0-31/1000' }
+  });
+  await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: invalidSignature }), /ZIP lokální signaturu/);
+});
