@@ -77,7 +77,7 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
   const chunks = [];
   let received = 0;
   try {
-    while (received < 33) {
+    while (received < 32) {
       const part = await reader.read();
       if (part.done) break;
       received += part.value.byteLength;
