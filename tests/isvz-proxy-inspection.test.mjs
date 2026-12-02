@@ -6,6 +6,25 @@ function headers(values) {
   return new Headers(values);
 }
 
+function headResponse(archiveName = 'VZ-10-2026.zip') {
+  return {
+    status: 200,
+    headers: headers({
+      'content-type': 'application/zip',
+      'content-length': '1000',
+      'x-archive-name': archiveName,
+      'accept-ranges': 'bytes'
+    })
+  };
+}
+
+function zipPrefixResponse(bytes = Uint8Array.from([0x50, 0x4b, 0x03, 0x04, ...new Array(28).fill(0)])) {
+  return new Response(bytes, {
+    status: 206,
+    headers: { 'content-range': 'bytes 0-31/1000' }
+  });
+}
+
 test('inspection arguments validate optional month and output path', () => {
   assert.deepEqual(parseArgs(['--month', '2026-10', '--output', 'report.json']), {
     month: '2026-10', output: 'report.json'
@@ -45,22 +64,7 @@ test('proxy diagnostic downloads only 32 bytes and verifies the ZIP signature', 
   const calls = [];
   const fetchImpl = async (_url, init) => {
     calls.push(init);
-    if (init.method === 'HEAD') return {
-      status: 200,
-      headers: headers({
-        'content-type': 'application/zip',
-        'content-length': '1000',
-        'x-archive-name': 'VZ-10-2026.zip',
-        'accept-ranges': 'bytes'
-      })
-    };
-    return {
-      status: 206,
-      headers: headers({ 'content-range': 'bytes 0-31/1000' }),
-      arrayBuffer: async () => Uint8Array.from([
-        0x50,0x4b,0x03,0x04, ...new Array(28).fill(0)
-      ]).buffer
-    };
+    return init.method === 'HEAD' ? headResponse() : zipPrefixResponse();
   };
   const report = await inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl });
   assert.equal(report.archiveMonth, '2026-10');
@@ -72,38 +76,19 @@ test('proxy diagnostic downloads only 32 bytes and verifies the ZIP signature', 
   assert.equal(calls[1].headers.Range, 'bytes=0-31');
 });
 
-test('proxy diagnostic rejects mismatched archive month and bad ZIP signature', async () => {
-  const fetchWrongMonth = async (_url, init) => ({
-    status: 200,
-    headers: headers({
-      'content-type': 'application/zip',
-      'content-length': '1000',
-      'x-archive-name': 'VZ-09-2026.zip',
-      'accept-ranges': 'bytes'
-    })
-  });
-  await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: fetchWrongMonth }), /jiný archiv/);
+test('proxy diagnostic rejects mismatched archive month', async () => {
+  const fetchImpl = async () => headResponse('VZ-09-2026.zip');
+  await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl }), /jiný archiv/);
 });
 
 test('proxy diagnostic cancels oversized bodies and rejects invalid ZIP signatures', async () => {
-  const head = {
-    status: 200,
-    headers: headers({
-      'content-type': 'application/zip',
-      'content-length': '1000',
-      'x-archive-name': 'VZ-10-2026.zip',
-      'accept-ranges': 'bytes'
-    })
-  };
-  const oversized = async (_url, init) => init.method === 'HEAD' ? head : new Response(new Uint8Array(64), {
-    status: 206,
-    headers: { 'content-range': 'bytes 0-31/1000' }
-  });
+  const oversized = async (_url, init) => init.method === 'HEAD'
+    ? headResponse()
+    : zipPrefixResponse(new Uint8Array(64));
   await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: oversized }), /překročil limit 32 bajtů/);
 
-  const invalidSignature = async (_url, init) => init.method === 'HEAD' ? head : new Response(new Uint8Array(32), {
-    status: 206,
-    headers: { 'content-range': 'bytes 0-31/1000' }
-  });
+  const invalidSignature = async (_url, init) => init.method === 'HEAD'
+    ? headResponse()
+    : zipPrefixResponse(new Uint8Array(32));
   await assert.rejects(inspectProxy({ endpoint: 'https://example.test/proxy', month: '2026-10', fetchImpl: invalidSignature }), /ZIP lokální signaturu/);
 });
