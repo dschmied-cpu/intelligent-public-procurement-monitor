@@ -31,7 +31,7 @@ Současná Edge Function povoluje pouze tři poslední měsíční archivy. To n
 
 Backfill se nejprve provede jako diagnostický běh bez publikace. Změří se velikost archivů, doba přenosu a skutečný egress Supabase. Teprve podle výsledků se stanoví bezpečná velikost dávek a rozsah historie. Měsíční archiv se považuje za opravovatelný snapshot svého období; opakovaný import stejného měsíce proto musí být idempotentní a aktualizovat odpovídající ID.
 
-Egress automatického běhu se bude počítat z reálně přenesených bajtů a evidovat v metadatech běhu. Egress ručního importu musí být samostatně měřitelný na hranici Edge Function; samotná velikost archivu v klientu není úplnou metrikou, protože klient může přenos opakovat nebo zrušit.
+Egress automatického i ručního importu lze měřit bez nové databázové tabulky: Supabase unified Edge logs zaznamenávají u každé odpovědi `response.headers.content_length`. Součet těchto hodnot podle cesty funkce a časového okna zachytí skutečně odeslané bajty přes Edge Function, včetně opakovaných Range požadavků a přerušených importů. Workflow navíc uloží vlastní počet přijatých bajtů do metadat běhu. Tím se oddělí přenos přes Supabase od případných opakování a ztrát na klientovi.
 
 ## Nasazovací pořadí
 
