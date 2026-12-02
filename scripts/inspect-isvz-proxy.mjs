@@ -84,6 +84,7 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
       if (received > 32) throw new Error('Range probe překročil limit 32 bajtů; tělo bylo zrušeno.');
       chunks.push(part.value);
     }
+    if (received === 32) await reader.cancel();
   } catch (error) {
     await reader.cancel(error).catch(() => {});
     throw error;
