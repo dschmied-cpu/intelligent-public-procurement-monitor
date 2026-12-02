@@ -13,7 +13,7 @@ export function parseArgs(argv) {
     else if (arg === '--output') options.output = argv[++index] || options.output;
     else throw new Error('Neznámý argument: ' + arg);
   }
-  if (options.month && !/^\\d{4}-(0[1-9]|1[0-2])$/.test(options.month)) {
+  if (options.month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(options.month)) {
     throw new Error('Měsíc musí mít formát YYYY-MM.');
   }
   return options;
@@ -31,7 +31,7 @@ export function validateHead(response) {
   if (!type.includes('application/zip')) throw new Error('Proxy nepotvrdila ZIP Content-Type.');
   const archiveName = response.headers.get('x-archive-name') || '';
   const size = Number(response.headers.get('content-length'));
-  if (!/^VZ-(0[1-9]|1[0-2])-\\d{4}\\.zip$/.test(archiveName)) throw new Error('Proxy nevrátila platný X-Archive-Name.');
+  if (!/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(archiveName)) throw new Error('Proxy nevrátila platný X-Archive-Name.');
   if (!Number.isSafeInteger(size) || size < 22 || size > MAX_ARCHIVE_BYTES) {
     throw new Error('Velikost archivu chybí, je neplatná nebo překračuje limit 512 MiB.');
   }
@@ -40,7 +40,7 @@ export function validateHead(response) {
   }
   return {
     archiveName,
-    archiveMonth: archiveName.match(/^VZ-(\\d{2})-(\\d{4})\\.zip$/).slice(1).reverse().join('-'),
+    archiveMonth: archiveName.match(/^VZ-(\d{2})-(\d{4})\.zip$/).slice(1).reverse().join('-'),
     archiveBytes: size,
     contentType: type,
     etag: response.headers.get('etag'),
@@ -86,14 +86,14 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const report = await inspectProxy({ month: options.month });
-  const serialized = JSON.stringify(report, null, 2) + '\\n';
+  const serialized = JSON.stringify(report, null, 2) + '\n';
   await writeFile(options.output, serialized, 'utf8');
   process.stdout.write(serialized);
 }
 
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
   main().catch(error => {
-    process.stderr.write('ISVZ proxy inspection failed: ' + error.message + '\\n');
+    process.stderr.write('ISVZ proxy inspection failed: ' + error.message + '\n');
     process.exitCode = 1;
   });
 }
