@@ -50,3 +50,10 @@ Egress automatického i ručního importu lze měřit bez nové databázové tab
 - Žádný zápis do lokální/cloud databáze při automatickém běhu.
 - Žádné spuštění Hlídače na pozadí ani spotřeba jeho kvóty.
 - Žádná publikace částečného, neověřeného nebo prázdného feedu.
+
+
+## Diagnostika proxy bez stahování archivu
+
+Ve větvi `feat/isvz-monthly-feed` je připraven samostatný ručně spouštěný workflow `.github/workflows/isvz-proxy-diagnostic.yml` a skript `scripts/inspect-isvz-proxy.mjs`. Používají výhradně existující oficiální ISVZ Edge Function. Kontrola provede HEAD (Edge Function upstreamově ověřuje jeden bajt), následně stáhne přes Range pouze prvních 32 bajtů a ověří ZIP signaturu, název archivu, měsíc, velikost, Content-Range a podporu Range. Maximální akceptovaná velikost odpovídá limitu importního klienta 512 MiB.
+
+Diagnostika nestahuje celý archiv, nečte ani nemapuje JSON, nic neukládá do databáze a nic nepublikuje. Report obsahuje pouze technická metadata. Parametr měsíce je záměrně omezen na tři měsíce, které aktuálně povoluje Edge Function. Tímto nástrojem proto nelze prokázat historickou dostupnost starších archivů; k tomu bude nutné nejprve ověřit oficiální katalog/distribuce a připravit úzce omezené rozšíření proxy.
