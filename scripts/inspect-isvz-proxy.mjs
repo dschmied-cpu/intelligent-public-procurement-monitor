@@ -61,7 +61,7 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
     headers: { Range: 'bytes=0-31' },
     cache: 'no-store'
   });
-  if (probe.status !== 206) throw new Error('Range probe očekával HTTP 206, obdržel ' + probe.status);
+  if (probe.status !== 206) {\n    await probe.body?.cancel().catch(() => {});\n    throw new Error('Range probe očekával HTTP 206, obdržel ' + probe.status);\n  }
   const contentRange = probe.headers.get('content-range') || '';
   const expectedRange = 'bytes 0-31/' + metadata.archiveBytes;
   if (contentRange !== expectedRange) throw new Error('Neplatný Content-Range: ' + contentRange + '; očekáváno ' + expectedRange);
