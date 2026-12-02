@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-01T13:56:19.644Z",
+  "fetchedAt": "2026-12-02T09:10:56.036Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260604",
+    "publicationDateFrom": "20260605",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -30,54 +30,99 @@
     "maxPages": 100
   },
   "count": 19,
-  "reportedTotal": 90,
-  "excludedExpiredCount": 71,
+  "reportedTotal": 89,
+  "excludedExpiredCount": 70,
   "records": [
     {
-      "id": "ted-832609-2026",
-      "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
+      "id": "ted-837339-2026",
+      "title": "Česko – Zahradnické služby – Údržba zeleně pro město Žatec – opakovaná VZ",
       "noticeType": "cn-standard",
       "noticeSubtype": "16",
       "procedureType": "open",
       "dpsUsage": [
         "none"
       ],
-      "participationDeadline": "2026-12-07",
+      "participationDeadline": "2027-01-06",
       "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Kopřivnice",
-      "description": "Předmětem veřejné zakázky jsou stavební práce spočívající v rekonstrukci přístavby ZŠ Náměstí v Kopřivnici na byty a přestavbě ZŠ Náměstí v Kopřivnici na knihovnu. Rekonstrukce přístavby ZŠ Náměstí na byty Předmětem plnění je komplexní rekonstrukce přístavby stávající budovy bývalé základní školy spočívající ve změně užívání na bytový dům, včetně realizace nástavby, podzemního parkování a související technické a dopravní infrastruktury. Součástí plnění jsou zejména bourací práce, úpravy nosných i nenosných konstrukcí, výměna výplní otvorů, zateplení a sanace objektu, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, zařízení pro hospodaření se srážkovými vodami, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Přestavba ZŠ Náměstí na knihovnu Předmětem plnění je komplexní rekonstrukce původní stávající budovy bývalé základní školy spočívající v přestavbě na městskou knihovnu s odpovídajícím zázemím pro návštěvníky a zaměstnance, včetně prostor pro kulturní, vzdělávací a volnočasové aktivity. Součástí plnění jsou zejména stavební a sanační práce, úpravy nosných a nenosných konstrukcí, výměna výplní otvorů, odstranění vlhkosti zdiva, opravy a sanace omítek, obnova štukových plastik a prvků fasády, výměna střešní krytiny, doplnění historických replik, výměna nebo odborné ošetření poškozených dřevěných konstrukcí, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Výše uvedené části veřejné zakázky nejsou částmi veřejné zakázky ve smyslu § 101 ZZVZ. V případě použití pojmu „část veřejné zakázky“ v zadávací dokumentaci či jejích přílohách se nejedná o část veřejné zakázky ve smyslu § 101 ZZVZ.",
+      "authority": "Město Žatec",
+      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti. Rozdělení předmětu veřejné zakázky do jednotlivých částí veřejné zakázky je následující: Část 1 VZ „Zakládání a péče o trvalkové záhony“. Část 2 VZ „Ořezy dřevin různého charakteru“. Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.\n\nČást 1 VZ „Zakládání a péče o trvalkové záhony“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 2 VZ „Ořezy dřevin různého charakteru“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.",
       "cpv": [
-        "45000000",
-        "45212330",
-        "45211341",
-        "45214200",
-        "45110000",
-        "45300000",
-        "45233100",
-        "45233160",
-        "45316100",
-        "77300000"
+        "77300000",
+        "77312000",
+        "77310000",
+        "77313000",
+        "77211600",
+        "77211400",
+        "77341000",
+        "77340000"
       ],
-      "valueCzk": 373208396.32,
-      "estimatedValue": 373208396.32,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-07",
+      "valueCzk": null,
+      "estimatedValue": null,
+      "estimatedCurrency": "Neuvedena",
+      "valueType": "missing_or_ambiguous",
+      "deadline": "2027-01-06",
       "deadlineVerification": "verified_from_search_result",
       "location": "",
       "placeOfPerformance": [
-        "CZ080",
+        "CZ042",
         "CZE"
       ],
-      "buyerCity": "Kopřivnice",
-      "url": "https://ted.europa.eu/en/notice/-/detail/832609-2026",
+      "buyerCity": "Žatec",
+      "url": "https://ted.europa.eu/en/notice/-/detail/837339-2026",
       "source": "TED – Tenders Electronic Daily",
       "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
       "sourceStatus": "Aktivní dle TED scope ACTIVE",
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-01T13:56:19.639Z"
+      "publishedAt": "2026-12-02",
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
+    },
+    {
+      "id": "ted-839129-2026",
+      "title": "Česko – Výstavba společenských, správních a kulturních center – „Muzeum a galerie v Prostějově – Hvězdárna“ – Stavební práce",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-12",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Olomoucký kraj",
+      "description": "Předmětem zakázky je demolice stávající hvězdárny a výstavba nové. Nová hvězdárna rozm. 64,6 m x 14,6 m x 11,3 m, bude mít kapacitu max. 200 osob, jedno podzemní a 3 nadzemní podlaží. Napojí se kompletně novými inženýrskými sítěmi – přípojkami, na stávající technickou infrastrukturu v Kolářových sadech a okolí.",
+      "cpv": [
+        "45215222",
+        "45220000",
+        "45111220",
+        "45111100",
+        "45262426",
+        "45311000",
+        "45331000",
+        "45332000",
+        "77310000",
+        "71250000",
+        "71320000"
+      ],
+      "valueCzk": 340241216.54,
+      "estimatedValue": 340241216.54,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-12",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ071",
+        "CZE"
+      ],
+      "buyerCity": "Olomouc",
+      "url": "https://ted.europa.eu/en/notice/-/detail/839129-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-02",
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
     },
     {
       "id": "ted-834943-2026",
@@ -122,7 +167,53 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-01T13:56:19.639Z"
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
+    },
+    {
+      "id": "ted-832609-2026",
+      "title": "Česko – Stavební práce – Rekonstrukce přístavby ZŠ Náměstí na byty a Přestavba ZŠ Náměstí na knihovnu",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-07",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Kopřivnice",
+      "description": "Předmětem veřejné zakázky jsou stavební práce spočívající v rekonstrukci přístavby ZŠ Náměstí v Kopřivnici na byty a přestavbě ZŠ Náměstí v Kopřivnici na knihovnu. Rekonstrukce přístavby ZŠ Náměstí na byty Předmětem plnění je komplexní rekonstrukce přístavby stávající budovy bývalé základní školy spočívající ve změně užívání na bytový dům, včetně realizace nástavby, podzemního parkování a související technické a dopravní infrastruktury. Součástí plnění jsou zejména bourací práce, úpravy nosných i nenosných konstrukcí, výměna výplní otvorů, zateplení a sanace objektu, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, zařízení pro hospodaření se srážkovými vodami, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Přestavba ZŠ Náměstí na knihovnu Předmětem plnění je komplexní rekonstrukce původní stávající budovy bývalé základní školy spočívající v přestavbě na městskou knihovnu s odpovídajícím zázemím pro návštěvníky a zaměstnance, včetně prostor pro kulturní, vzdělávací a volnočasové aktivity. Součástí plnění jsou zejména stavební a sanační práce, úpravy nosných a nenosných konstrukcí, výměna výplní otvorů, odstranění vlhkosti zdiva, opravy a sanace omítek, obnova štukových plastik a prvků fasády, výměna střešní krytiny, doplnění historických replik, výměna nebo odborné ošetření poškozených dřevěných konstrukcí, realizace nových technických a technologických zařízení budovy, domovních rozvodů a přípojek k inženýrským sítím, vybudování zpevněných ploch, terénní a vegetační úpravy, jakož i další stavební, montážní a technologické práce nezbytné k řádnému dokončení a užívání stavby v souladu s projektovými dokumentacemi a příslušnými právními a technickými předpisy. Výše uvedené části veřejné zakázky nejsou částmi veřejné zakázky ve smyslu § 101 ZZVZ. V případě použití pojmu „část veřejné zakázky“ v zadávací dokumentaci či jejích přílohách se nejedná o část veřejné zakázky ve smyslu § 101 ZZVZ.",
+      "cpv": [
+        "45000000",
+        "45212330",
+        "45211341",
+        "45214200",
+        "45110000",
+        "45300000",
+        "45233100",
+        "45233160",
+        "45316100",
+        "77300000"
+      ],
+      "valueCzk": 373208396.32,
+      "estimatedValue": 373208396.32,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-07",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ080",
+        "CZE"
+      ],
+      "buyerCity": "Kopřivnice",
+      "url": "https://ted.europa.eu/en/notice/-/detail/832609-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-01",
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
     },
     {
       "id": "ted-827258-2026",
@@ -165,7 +256,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T13:56:19.639Z"
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
     },
     {
       "id": "ted-827278-2026",
@@ -202,7 +293,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T13:56:19.639Z"
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
     },
     {
       "id": "ted-825037-2026",
@@ -249,7 +340,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T13:56:19.639Z"
+      "fetchedAt": "2026-12-02T09:10:56.032Z"
     },
     {
       "id": "ted-827337-2026",
@@ -286,7 +377,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-821518-2026",
@@ -329,7 +420,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-821884-2026",
@@ -372,7 +463,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-811480-2026",
@@ -413,7 +504,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-808959-2026",
@@ -451,7 +542,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-800187-2026",
@@ -495,7 +586,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-795888-2026",
@@ -532,54 +623,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
-    },
-    {
-      "id": "ted-791990-2026",
-      "title": "Česko – Výstavba společenských, správních a kulturních center – „Muzeum a galerie v Prostějově – Hvězdárna“ – Stavební práce",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-04",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Olomoucký kraj",
-      "description": "Předmětem zakázky je demolice stávající hvězdárny a výstavba nové. Nová hvězdárna rozm. 64,6 m x 14,6 m x 11,3 m, bude mít kapacitu max. 200 osob, jedno podzemní a 3 nadzemní podlaží. Napojí se kompletně novými inženýrskými sítěmi – přípojkami, na stávající technickou infrastrukturu v Kolářových sadech a okolí.",
-      "cpv": [
-        "45215222",
-        "45220000",
-        "45111220",
-        "45111100",
-        "45262426",
-        "45311000",
-        "45331000",
-        "45332000",
-        "77310000",
-        "71250000",
-        "71320000"
-      ],
-      "valueCzk": 340241216.54,
-      "estimatedValue": 340241216.54,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2027-01-04",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ071",
-        "CZE"
-      ],
-      "buyerCity": "Olomouc",
-      "url": "https://ted.europa.eu/en/notice/-/detail/791990-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-792233-2026",
@@ -617,7 +661,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-769861-2026",
@@ -654,7 +698,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-764756-2026",
@@ -691,51 +735,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-01T13:56:19.640Z"
-    },
-    {
-      "id": "ted-765203-2026",
-      "title": "Česko – Zahradnické služby – Údržba zeleně pro město Žatec – opakovaná VZ",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-04",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Žatec",
-      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti. Rozdělení předmětu veřejné zakázky do jednotlivých částí veřejné zakázky je následující: Část 1 VZ „Zakládání a péče o trvalkové záhony“. Část 2 VZ „Ořezy dřevin různého charakteru“. Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.\n\nČást 1 VZ „Zakládání a péče o trvalkové záhony“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 2 VZ „Ořezy dřevin různého charakteru“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.",
-      "cpv": [
-        "77300000",
-        "77312000",
-        "77310000",
-        "77313000",
-        "77211600",
-        "77211400",
-        "77341000",
-        "77340000"
-      ],
-      "valueCzk": null,
-      "estimatedValue": null,
-      "estimatedCurrency": "Neuvedena",
-      "valueType": "missing_or_ambiguous",
-      "deadline": "2026-12-04",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ042",
-        "CZE"
-      ],
-      "buyerCity": "Žatec",
-      "url": "https://ted.europa.eu/en/notice/-/detail/765203-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-01T13:56:19.641Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-745955-2026",
@@ -776,7 +776,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-03",
       "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-12-01T13:56:19.642Z"
+      "fetchedAt": "2026-12-02T09:10:56.033Z"
     },
     {
       "id": "ted-621129-2026",
@@ -815,7 +815,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-01T13:56:19.643Z"
+      "fetchedAt": "2026-12-02T09:10:56.035Z"
     }
   ]
 }
