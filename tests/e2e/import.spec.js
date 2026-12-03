@@ -720,3 +720,24 @@ test('settings show the application version and build date', async ({ page }) =>
   await expect(panel).toContainText('Datum sestavení:');
   await expect(panel).not.toContainText('Invalid Date');
 });
+
+
+test('external app assets load under strict CSP without browser violations', async ({ page }) => {
+  const violations = [];
+  page.on('console', message => {
+    if (message.type() === 'error' && /Content Security Policy|Refused to (?:load|execute|apply)/i.test(message.text())) {
+      violations.push(message.text());
+    }
+  });
+  const appResponse = page.waitForResponse(response => response.url().endsWith('/src/app.js'));
+  const cssResponse = page.waitForResponse(response => response.url().endsWith('/css/app.css'));
+  await page.goto('/');
+  expect((await appResponse).ok()).toBeTruthy();
+  expect((await cssResponse).ok()).toBeTruthy();
+  await expect(page.locator('nav button[data-page="settings"]')).toBeVisible();
+  expect(violations).toEqual([]);
+  const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+  expect(csp).toContain("script-src 'self'");
+  expect(csp).toContain("style-src 'self'");
+  expect(csp).not.toContain('unsafe-inline');
+});
