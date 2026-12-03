@@ -1,7 +1,7 @@
-const CACHE = 'ippm-shell-v9';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/tender-state.js', './scripts/isvz-tender-mapper.js', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
+const CACHE = 'ippm-shell-v10';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/apple-touch-icon.png', './scripts/tender-state.js', './src/app.js', './css/app.css', './scripts/isvz-tender-mapper.js', './scripts/isvz-import-worker.js', './data/tender-details.json', './data/ted-tenders.json', './data/monitoring-status.json'];
 // Application files are network-first so installed PWAs receive releases on their next launch.
-const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/tender-state.js', '/scripts/isvz-tender-mapper.js', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
+const FRESH_PATHS = ['/index.html', '/manifest.webmanifest', '/scripts/tender-state.js', '/src/app.js', '/css/app.css', '/scripts/isvz-tender-mapper.js', '/scripts/isvz-import-worker.js', '/data/tender-details.json'];
 const NETWORK_TIMEOUT_MS = 6000;
 
 async function cacheSuccessfulResponse(cache, request, response) {
