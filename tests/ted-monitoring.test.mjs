@@ -43,7 +43,7 @@ test('TED connector does not use a client-side secret or an unofficial scraping 
 });
 
 test('TED feed is independently available in the import UI and offline cache', async () => {
-  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
   const worker=await readFile(new URL('../sw.js',import.meta.url),'utf8');
   assert.ok(app.includes('data-action="loadTed"'));
   assert.ok(app.includes('./data/ted-tenders.json'));
@@ -52,7 +52,7 @@ test('TED feed is independently available in the import UI and offline cache', a
 });
 
 test('TED estimated values are labelled as estimates and non-CZK currencies remain visible', async () => {
-  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
   assert.ok(app.includes('function tenderValueText(t)'));
   assert.ok(app.includes('Předpokládaná hodnota'));
   assert.ok(app.includes('Hodnota neuvedena / nejednoznačná'));
@@ -61,7 +61,7 @@ test('TED estimated values are labelled as estimates and non-CZK currencies rema
 });
 
 test('TED NUTS 3 place-of-performance codes are rendered as verified Czech regions', async () => {
-  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
   assert.ok(app.includes("'CZ031':'Jihočeský kraj'"));
   assert.ok(app.includes("'CZ010':'Hlavní město Praha'"));
   assert.ok(app.includes('function tenderLocationText(t)'));
@@ -122,7 +122,7 @@ test('TED connector retains procedure, DPS and separate participation deadline m
 
 
 test('TED UI displays participation deadlines and explicit DPS metadata separately from offer deadlines', async () => {
- const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  assert.ok(app.includes('Podání nabídky:'));
  assert.ok(app.includes('Žádost o účast:'));
  assert.ok(app.includes('Lhůta pro podání nabídky'));
