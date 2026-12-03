@@ -1,0 +1,80 @@
+# IPPM v1.0 – release checklist
+
+Jediný zdroj pravdy pro rozsah, stav a akceptaci vydání v1.0.
+Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatickém ověření; uživatelské chování na iPhonu potvrzuje uživatel na konci milníku.
+
+## Pevné hranice
+- Žádná ztráta uživatelských dat: záloha, migrace a regresní testy před změnou datového modelu.
+- Žádné obcházení kvót ani pravidel zdrojů. Hlídač se nespouští bez výslovného souhlasu.
+- Feed se publikuje jen po úplné validaci; při chybě zůstává poslední platný feed.
+- Produkční Supabase funkce a migrace vyžadují výslovné schválení.
+- Nejvýše jeden otevřený PR. Rutinní bezpečné PR slučuji po zeleném CI a produkčním smoke testu.
+- Skutečný test iPhone Safari/PWA proběhne na konci každého milníku.
+
+## Stavové značky
+- [x] HOTOVO – ověřeno.
+- [~] ČÁSTEČNĚ – základ existuje, akceptace není splněna.
+- [ ] NEHOTOVO – zbývá implementovat nebo ověřit.
+- [>] BLOKOVÁNO – čeká na výslovné schválení nebo externí podmínku.
+
+## Krok 0 – vstupní inventura (3 položky)
+- [x] K0-01 Inventura repozitáře a porovnání rozsahu v1.0.
+- [x] K0-02 Identifikovat existující funkce, které se nemají duplikovat: schéma v4, oddělené sourceStatus/verificationStatus, ruční ISVZ import, lokální záloha/obnova, ICS export a stav zdrojů.
+- [x] K0-03 Založit tento dokument jako jediný zdroj pravdy pro release.
+
+## M0 – úklid (3 položky)
+- [x] M0-01 Uzavřít PR #114 bez sloučení s vysvětlením; žádné volání Hlídače ani spotřeba kvóty.
+- [x] M0-02 Zmrazit mimo v1.0: ISVZ roční archiv, diagnostiky, benchmarky a NEN XML. Stávající schválené dokumenty ISVZ ponechat beze změn.
+- [~] M0-03 V Nastavení → O aplikaci je doplněna verze aplikace 1.0.0 a datum sestavení dokumentu; čeká ověření v CI a iPhone akceptaci.
+
+## M1 – stabilní jádro (8 položek)
+- [ ] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
+- [ ] M1-02 Přesunout inline CSS do css/ beze změny vzhledu a chování.
+- [ ] M1-03 Zpřísnit CSP: script-src bez unsafe-inline; style-src bez unsafe-inline, pokud to dovolí implementace.
+- [ ] M1-04 Nahradit testy regexů nad HTML testy skutečného načtení souborů a chování aplikace.
+- [ ] M1-05 Zprovoznit režim vzhledu auto podle prefers-color-scheme, včetně změny systémového režimu.
+- [ ] M1-06 Debounce vyhledávání a memoizace výpočtu skóre s testy správnosti.
+- [ ] M1-07 Stránkování seznamu zakázek s přístupným ovládáním a zachováním filtrů/řazení.
+- [x] M1-08 Zachovat migraci uživatelských dat v4 a samostatné sourceStatus/verificationStatus; regresní testy již existují, při refaktoru musí zůstat zelené.
+
+## M2 – pracovní nástroj (6 položek)
+- [ ] M2-01 Pipeline: Zajímá mě → Připravuji → Podáno → Vyhráno/Prohráno/Nezájem.
+- [ ] M2-02 Poznámky a uživatelský checklist u zakázky.
+- [ ] M2-03 Vysvětlení „Proč X/100“ s rozpisem dílčích faktorů.
+- [ ] M2-04 Uložené filtry.
+- [ ] M2-05 Nové a změněné od poslední návštěvy přes firstSeenAt/lastVisitedAt.
+- [ ] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, bez ručního porovnání celého datasetu.
+
+## M3 – vzhled a ovládání (7 položek)
+- [ ] M3-01 Sjednotit design tokeny pro světlý/tmavý režim a kontrast.
+- [ ] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky.
+- [ ] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone.
+- [ ] M3-04 Ověřit dotykové plochy, focus, klávesnici, VoiceOver a bezpečné oblasti iOS.
+- [ ] M3-05 Prázdné, chybové, načítací a offline stavy.
+- [ ] M3-06 První spuštění: onboarding výběru krajů a CPV s možností pozdější změny.
+- [ ] M3-07 Dokončit ikony, splash/PWA instalaci a jemné funkční animace s respektováním reduced-motion.
+
+## M4 – data (3 položky)
+- [ ] M4-01 ISVZ měsíční feed přes existující proxy; limit nejvýše 3 PR. Při nespolehlivosti zůstává v1.0 jednoklepnutý import a feed se odkládá.
+- [x] M4-02 Export termínů do data/deadlines.ics a základ odběru v iPhone Kalendáři již existuje; ověřit obsah, časová pásma a aktualizaci.
+- [~] M4-03 Přehled stavu zdrojů existuje; ověřit přesnost, stáří dat, chybové stavy a srozumitelnost v UI.
+
+## M5 – vydání (5 položek)
+- [ ] M5-01 README jako úplná uživatelská příručka v češtině.
+- [ ] M5-02 CHANGELOG se změnami v1.0.
+- [ ] M5-03 axe-core bez kritických a závažných přístupnostních chyb.
+- [ ] M5-04 Lighthouse PWA skóre alespoň 90; otestovat zálohu a obnovu na čistém profilu bez ztráty dat.
+- [ ] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu a iPhone akceptaci.
+
+## Zmrazený backlog po v1.0
+- ISVZ roční archivy a historické doplňování.
+- Rozšířené diagnostiky, benchmarky a NEN XML profily.
+- Automatický ISVZ měsíční feed, pokud neprojde limitem tří PR a spolehlivostními testy.
+- Hlídač: jakékoli další stránkování, automatizace nebo běh až po obnovení kvóty a výslovném souhlasu.
+
+## Aktuální release gate
+- Krok 0: HOTOVO.
+- M0: implementace dokončena, čeká zelené CI, produkční smoke a iPhone akceptace.
+- M1: probíhá po dokončení M0.
+- M2–M5: nehotovo / čeká na předchozí milníky.
+- Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
