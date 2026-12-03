@@ -27,8 +27,8 @@ test('broad CPV-only TED matches rank below tenders with direct green-maintenanc
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
-    { settings }, norm, () => '', () => '', () => 99
+  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99, new Map()
   );
   const construction = score({ title:'Stavební práce – rekonstrukce školy', description:'', cpv:['45000000','77300000'], authority:'Město', url:'https://example.test', valueCzk:null, deadline:'' });
   const mowing = score({ title:'Kosení travních porostů podél komunikací', description:'Údržba travních porostů a příkopů', cpv:['77314000'], authority:'Správa silnic', url:'https://example.test', valueCzk:null, deadline:'' });
@@ -44,8 +44,8 @@ test('incidental mention of tree felling in a construction description is downra
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
   const norm = value => String(value || '').toLowerCase();
-  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
-    { settings }, norm, () => '', () => '', () => 99
+  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99, new Map()
   );
   const incidental = score({
     title:'Rekonstrukce školní budovy',
@@ -70,8 +70,8 @@ test('negative keywords still apply after splitting title and description signal
     minValue: 50000, maxValue: 50000000, regions: []
   };
   const norm = value => String(value || '').toLowerCase();
-  const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${source}; return score;`)(
-    { settings }, norm, () => '', () => '', () => 99
+  const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${source}; return score;`)(
+    { settings }, norm, () => '', () => '', () => 99, new Map()
   );
   const tender = {
     title:'Údržba zeleně – stavební práce',

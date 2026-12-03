@@ -160,3 +160,26 @@ body[data-theme="dark"] .tender-title,body[data-theme="dark"] .tender-metrics b{
 /* CSP-safe progress indicators */
 .score-progress{display:block;width:100%;height:7px;margin:10px 0;border:0;border-radius:99px;overflow:hidden;background:#e8eee9;appearance:none;-webkit-appearance:none}.score-progress::-webkit-progress-bar{background:#e8eee9;border-radius:99px}.score-progress::-webkit-progress-value{background:linear-gradient(90deg,#23865a,#73bd8d);border-radius:99px}.score-progress::-moz-progress-bar{background:linear-gradient(90deg,#23865a,#73bd8d);border-radius:99px}.source-status-panel{margin:8px 0;padding:11px}#importProgress.is-complete span{width:100%}
 body[data-theme=dark] .score-progress,body[data-theme=dark] .score-progress::-webkit-progress-bar{background:#36443a}
+
+
+/* Automatic theme follows the operating system without overriding an explicit choice. */
+@media (prefers-color-scheme: dark){
+ body[data-theme="auto"]{
+  color-scheme:dark;
+  --bg:#111915;--panel:#1b2620;--ink:#edf5ee;--muted:#aab8ad;
+  --accent:#70d095;--line:#36443a;--shadow:0 3px 14px #0003;
+  background:var(--bg);color:var(--ink);
+ }
+ body[data-theme="auto"] .panel,body[data-theme="auto"] .card{
+  background:var(--panel);color:var(--ink);border-color:var(--line);
+ }
+ body[data-theme="auto"] button,body[data-theme="auto"] .button,
+ body[data-theme="auto"] input,body[data-theme="auto"] textarea,body[data-theme="auto"] select{
+  background:#202d25;color:var(--ink);border-color:#3a5142;
+ }
+ body[data-theme="auto"] .tabs{background:rgba(27,38,32,.96);border-color:#36443a}
+ body[data-theme="auto"] .tabs button[aria-current=page]{background:#263d2e;color:#8ce0aa}
+ body[data-theme="auto"] .muted{color:var(--muted)}
+ body[data-theme="auto"] .tender-title,body[data-theme="auto"] .stats{color:#8ce0aa}
+ body[data-theme="auto"] .badge{background:#24352a;color:#c5d8ca;border-color:#405748}
+}
