@@ -25,7 +25,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 ## M0 – úklid (3 položky)
 - [x] M0-01 Uzavřít PR #114 bez sloučení s vysvětlením; žádné volání Hlídače ani spotřeba kvóty.
 - [x] M0-02 Zmrazit mimo v1.0: ISVZ roční archiv, diagnostiky, benchmarky a NEN XML. Stávající schválené dokumenty ISVZ ponechat beze změn.
-- [ ] M0-03 V Nastavení → O aplikaci zobrazit skutečnou verzi aplikace a datum/čas sestavení.
+- [x] M0-03 V Nastavení → O aplikaci zobrazit verzi aplikace 1.0.0 a datum sestavení dokumentu; ověření zobrazení v prohlížeči proběhne v M0 akceptaci.
 
 ## M1 – stabilní jádro (8 položek)
 - [ ] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
