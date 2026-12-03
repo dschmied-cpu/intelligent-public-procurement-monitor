@@ -25,7 +25,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 ## M0 – úklid (3 položky)
 - [x] M0-01 Uzavřít PR #114 bez sloučení s vysvětlením; žádné volání Hlídače ani spotřeba kvóty.
 - [x] M0-02 Zmrazit mimo v1.0: ISVZ roční archiv, diagnostiky, benchmarky a NEN XML. Stávající schválené dokumenty ISVZ ponechat beze změn.
-- [x] M0-03 V Nastavení → O aplikaci zobrazit verzi aplikace 1.0.0 a datum sestavení dokumentu; ověření zobrazení v prohlížeči proběhne v M0 akceptaci.
+- [~] M0-03 V Nastavení → O aplikaci je doplněna verze aplikace 1.0.0 a datum sestavení dokumentu; čeká ověření v CI a iPhone akceptaci.
 
 ## M1 – stabilní jádro (8 položek)
 - [ ] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
@@ -74,7 +74,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 
 ## Aktuální release gate
 - Krok 0: HOTOVO.
-- M0: probíhá; čeká M0-03.
+- M0: implementace dokončena, čeká zelené CI, produkční smoke a iPhone akceptace.
 - M1: probíhá po dokončení M0.
 - M2–M5: nehotovo / čeká na předchozí milníky.
 - Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
