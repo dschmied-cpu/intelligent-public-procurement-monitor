@@ -141,7 +141,7 @@ test('ISVZ Edge Function streams only the fixed official monthly ZIP and support
 
 
 test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
-  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
   assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
   assert.match(app,/ISVZ:\\s\*\(\\d\+\) nových/);
   assert.match(app,/lokálně importovaných/);
