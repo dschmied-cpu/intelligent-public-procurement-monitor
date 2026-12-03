@@ -29,8 +29,8 @@ test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/!\/\[\\r\\n\]\/\.test\(incomingIfRange\)/);
  assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag.*X-Archive-Name/);
  assert.match(isvzProxy,/function archiveMonthCandidates\(\)/);
- assert.match(isvzProxy,/if \(candidate\.status === 404\)/);
- assert.match(isvzProxy,/headers\.set\("X-Archive-Name", fileName\)/);
+ assert.match(isvzProxy,/if \(candidate\.status === 404 && !requestedAnnualYear && !requestedMonth\)/);
+ assert.match(isvzProxy,/headers\.set\("X-Archive-Name", selectedArchiveName\)/);
  assert.match(isvzProxy,/}, 20000\)/);
  assert.match(isvzProxy,/Oficiální ISVZ neodpověděl do 20 sekund/);
  assert.match(isvzProxy,/clearTimeout\(upstreamTimeout\)/);
