@@ -708,3 +708,15 @@ test('Supabase account sign-in and first cloud backup use the authenticated revi
   expect(rpcPayload.p_expected_revision).toBe(0);
   expect(rpcPayload.p_payload.tenders).toEqual([]);
 });
+
+
+test('settings show the application version and build date', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav button[data-page="settings"]').click();
+  const about = page.locator('#app').getByRole('heading', { name: 'O aplikaci' });
+  await expect(about).toBeVisible();
+  const panel = about.locator('xpath=..');
+  await expect(panel).toContainText('Verze aplikace: 1.0.0');
+  await expect(panel).toContainText('Datum sestavení:');
+  await expect(panel).not.toContainText('Invalid Date');
+});
