@@ -38,7 +38,7 @@ test('offline feed fallback never reports an uncached empty feed as a successful
 
 
 test('live feed status exposes field-level data quality instead of implying complete records', async () => {
-  const app = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const app = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   assert.ok(app.includes('function feedQualitySummary(records)'));
   assert.ok(app.includes('lhůta pro nabídku ověřena '));
   assert.ok(app.includes('lhůta pro nabídku chybí/neověřena '));
@@ -103,7 +103,7 @@ test('both source workflows publish a health result even when a fetch fails', as
 
 test('production smoke verifies the current worker cache and public source-health snapshot', async () => {
   const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
-  assert.match(smoke,/ippm-shell-v9/);
+  assert.match(smoke,/ippm-shell-v10/);
   assert.match(smoke,/scripts\/isvz-tender-mapper\.js/);
   assert.match(smoke,/scripts\/tender-state\.js/);
   assert.match(smoke,/X-IPPM-Offline/);
