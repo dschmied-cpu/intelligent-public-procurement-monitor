@@ -1,0 +1,44 @@
+name: ISVZ proxy bounded diagnostic
+
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Optional month YYYY-MM (must be among the proxy's currently allowed months)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isvz-proxy-diagnostic
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate diagnostic script
+        run: node --check scripts/inspect-isvz-proxy.mjs
+      - name: Inspect HEAD and 32-byte ZIP prefix through the approved proxy
+        env:
+          MONTH: ${{ inputs.month }}
+        run: |
+          if [ -n "$MONTH" ]; then
+            node scripts/inspect-isvz-proxy.mjs --month "$MONTH" --output isvz-proxy-inspection.json
+          else
+            node scripts/inspect-isvz-proxy.mjs --output isvz-proxy-inspection.json
+          fi
+      - name: Upload sanitized diagnostic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: isvz-proxy-diagnostic
+          path: isvz-proxy-inspection.json
+          if-no-files-found: error
+          retention-days: 7
