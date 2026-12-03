@@ -18,7 +18,7 @@ test('TED remains the scheduled free live source', async () => {
 });
 
 test('monitoring UI explains optional Hlídač and exposes official ISVZ data', async () => {
-  const html = await read('index.html');
+  const html = await read('index.html') + '\n' + await read('src/app.js');
   assert.match(html, /Doplňkový zdroj · Hlídač státu/);
   assert.match(html, /Bezplatný přístup k API veřejných zakázek/i);
   assert.match(html, /POZASTAVENO/);
