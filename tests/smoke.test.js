@@ -2,7 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const documentHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const appSource = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+const cssSource = await readFile(new URL('../css/app.css', import.meta.url), 'utf8');
+const html = documentHtml + '\n' + appSource + '\n' + cssSource;
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
 const isvzProxy = await readFile(new URL('../supabase/functions/isvz-archive/index.ts', import.meta.url), 'utf8');
 const isvzMapper = await readFile(new URL('../scripts/isvz-tender-mapper.js', import.meta.url), 'utf8');
@@ -47,8 +50,8 @@ test('one-tap ISVZ import keeps its duplicate-run lock until the worker complete
  assert.ok(html.slice(end).includes('options.onFinished?.()'));
 });
 
-test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
-test('app keeps its UI inline and loads only first-party tender domain modules',()=>{assert.match(html,/Content-Security-Policy/);assert.match(html,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.match(html,/<script src="\.\/scripts\/isvz-tender-mapper\.js"><\/script>/);assert.doesNotMatch(html,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(html,/<link[^>]+stylesheet[^>]+href="https?:/i)});
+test('HTML shell is Czech and mobile ready',()=>{assert.match(documentHtml,/<html lang="cs">/);assert.match(documentHtml,/name="viewport"/)});
+test('app loads external first-party assets with strict CSP',()=>{assert.match(documentHtml,/Content-Security-Policy/);assert.match(documentHtml,/<script src="\.\/src\/app\.js"><\/script>/);assert.match(documentHtml,/<link rel="stylesheet" href="\.\/css\/app\.css">/);assert.match(documentHtml,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.match(documentHtml,/<script src="\.\/scripts\/isvz-tender-mapper\.js"><\/script>/);assert.doesNotMatch(documentHtml,/<script>/);assert.doesNotMatch(documentHtml,/<style>/);assert.doesNotMatch(documentHtml,/\sstyle=/i);assert.doesNotMatch(documentHtml,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(documentHtml,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
 test('import safety limits and XML entity protection exist',()=>{assert.match(html,/DOCTYPE|ENTITY/);assert.match(html,/5\*1024\*1024/);assert.doesNotMatch(html,/(^|[^0-9])2\*1024\*1024/)});
@@ -86,14 +89,14 @@ test('print export builds a dedicated tender-only document',()=>{
 });
 test('exports and local-only data model exist',()=>{for(const token of ['function backup','function csv','function ics','indexedDB.open'])assert.ok(html.includes(token),token)});
 test('NEN automation is constrained to machine-readable sources',()=>{assert.match(readme,/ISVZ/);assert.match(readme,/XML/);assert.match(readme,/iOS Safari/);assert.doesNotMatch(html,/AbortSignal/)});
-test('user content is escaped and app JavaScript parses',()=>{assert.match(html,/const esc=/);const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1])});
+test('user content is escaped and external app JavaScript parses',()=>{assert.match(appSource,/const esc=/);new vm.Script(appSource)});
 test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
- const policy=html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ const policy=documentHtml.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
  assert.ok(policy,'CSP meta policy must exist');
  for(const directive of [
   "default-src 'none'",
-  "script-src 'self' 'unsafe-inline'",
-  "style-src 'unsafe-inline'",
+  "script-src 'self'",
+  "style-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self' https://api.hlidacstatu.cz https://www.hlidacstatu.cz https://nen.nipez.cz https://isvz.nipez.cz",
   "worker-src 'self'",
@@ -107,7 +110,7 @@ test('PWA manifest and service worker registration are present',()=>{
  assert.match(html,/manifest\.webmanifest/);
  assert.match(html,/serviceWorker\.register/);
 });
-test('one-file application stays below 150 kB',()=>{assert.ok(Buffer.byteLength(html,'utf8')<=150*1024)});
+test('external application assets remain below the 150 kB transfer budget',()=>{assert.ok(Buffer.byteLength(documentHtml,'utf8')+Buffer.byteLength(appSource,'utf8')+Buffer.byteLength(cssSource,'utf8')<=150*1024)});
 
 test('live monitoring UI describes the actual connectors, schedules and health status accurately',()=>{
  assert.match(html,/Doplňkový zdroj · Hlídač státu/);
@@ -138,8 +141,8 @@ test('live feed status distinguishes eligible records from expired API results',
 });
 
 test('Hlídač feed removes duplicate source IDs and URLs before local upsert',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'inline application script must exist');
+ const script=appSource;
+ assert.ok(script,'external application source must exist');
  const match=script.match(/function uniqueFeedRecords\(records\)\{[\s\S]*?\n\}/);
  assert.ok(match,'feed deduplication helper must exist');
  const uniqueFeedRecords=vm.runInNewContext('('+match[0]+')');
@@ -205,8 +208,8 @@ test('service worker completes feed fetch only after the successful response is 
 
 
 test('cross-source grouping merges only unique exact title and authority matches',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'inline application script must exist');
+ const script=appSource;
+ assert.ok(script,'external application source must exist');
  const normSource=script.match(/const norm=v=>[^;]+;/)?.[0];
  assert.ok(normSource,'normalization helper must exist');
  const helperSource=script.match(/function crossSourceTitleKey\(t\)[\s\S]*?function crossSourceRecordsFor\(record\)[\s\S]*?\n\}/)?.[0];
@@ -240,7 +243,7 @@ test('cross-source grouping merges only unique exact title and authority matches
 
 
 test('expired tenders auto-archive but missing dates and manual restores stay visible',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ const script=appSource;
  const helper=script.match(/function autoArchiveExpired\(now=new Date\(\)\)\{[^\n]*\}/)?.[0];
  assert.ok(helper,'automatic archive helper must exist');
  const records=[
@@ -271,8 +274,8 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
 
 
 test('procurement values preserve currency and never present unknown zero as a real price',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
- assert.ok(script,'inline application script must exist');
+ const script=appSource;
+ assert.ok(script,'external application source must exist');
  const parse=script.match(/function parseCzkNumber\(value\)\{[^\n]*\}/)?.[0];
  const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
  const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
@@ -328,7 +331,7 @@ test('production smoke checker covers the deployed shell, PWA assets and both pu
 
 
 test('restricted TED procedures use their participation deadline when no offer deadline exists',()=>{
- const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+ const script=appSource;
  const helper=script.match(/function effectiveTenderDeadline\(t\)\{[^\n]*\}/)?.[0];
  assert.ok(helper,'effective deadline helper must exist');
  const fieldKey=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -404,7 +407,7 @@ test('Supabase cloud sync uses authenticated per-user workspace and optimistic r
 
 
 test('Content Security Policy explicitly permits Supabase within connect-src',()=>{
- const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
+ const policy=documentHtml.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
  assert.ok(policy,'CSP meta policy must exist');
  const connect=policy.split(';').map(part=>part.trim()).find(part=>part.startsWith('connect-src '));
  assert.ok(connect,'connect-src directive must exist');
@@ -427,10 +430,10 @@ test('cloud restore creates a durable local backup before replacing local eviden
 });
 
 test('re-import preserves user seen and manual archive state through the extracted domain module',async()=>{
- const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const app=await readFile(new URL('../index.html',import.meta.url),'utf8');
  const moduleSource=await readFile(new URL('../scripts/tender-state.js',import.meta.url),'utf8');
  assert.match(app,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);
- assert.match(app,/script-src 'self' 'unsafe-inline'/);
+  assert.match(app,/script-src 'self'; style-src 'self'/);
  const context={window:{}};
  vm.runInNewContext(moduleSource,context);
  const merge=context.window.IPPMTenderState.mergeImportedTender;

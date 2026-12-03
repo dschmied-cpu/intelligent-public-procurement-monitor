@@ -19,7 +19,7 @@ function extractFunction(source, name) {
 }
 
 test('broad CPV-only TED matches rank below tenders with direct green-maintenance relevance', async () => {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   const source = extractFunction(html, 'score');
   const settings = {
     cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
@@ -36,7 +36,7 @@ test('broad CPV-only TED matches rank below tenders with direct green-maintenanc
 });
 
 test('incidental mention of tree felling in a construction description is downranked', async () => {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   const source = extractFunction(html, 'score');
   const settings = {
     cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
@@ -63,7 +63,7 @@ test('incidental mention of tree felling in a construction description is downra
 });
 
 test('negative keywords still apply after splitting title and description signals', async () => {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   const source = extractFunction(html, 'score');
   const base = {
     cpv: ['77300000'], keywords: ['údržba zeleně'], negative: [],
