@@ -50,7 +50,7 @@ test('one-tap ISVZ import keeps its duplicate-run lock until the worker complete
  assert.ok(html.slice(end).includes('options.onFinished?.()'));
 });
 
-test('HTML is Czech and mobile ready',()=>{assert.match(html,/<html lang="cs">/);assert.match(html,/name="viewport"/)});
+test('HTML shell is Czech and mobile ready',()=>{assert.match(documentHtml,/<html lang="cs">/);assert.match(documentHtml,/name="viewport"/)});
 test('app loads external first-party assets with strict CSP',()=>{assert.match(documentHtml,/Content-Security-Policy/);assert.match(documentHtml,/<script src="\.\/src\/app\.js"><\/script>/);assert.match(documentHtml,/<link rel="stylesheet" href="\.\/css\/app\.css">/);assert.match(documentHtml,/<script src="\.\/scripts\/tender-state\.js"><\/script>/);assert.match(documentHtml,/<script src="\.\/scripts\/isvz-tender-mapper\.js"><\/script>/);assert.doesNotMatch(documentHtml,/<script>/);assert.doesNotMatch(documentHtml,/<style>/);assert.doesNotMatch(documentHtml,/\sstyle=/i);assert.doesNotMatch(documentHtml,/<script[^>]+src=["']https?:/i);assert.doesNotMatch(documentHtml,/<link[^>]+stylesheet[^>]+href="https?:/i)});
 test('local database and fallback exist',()=>{assert.match(html,/indexedDB\.open/);assert.match(html,/localStorage\.setItem/)});
 test('import parsers cover JSON, CSV, XML, HTML and text',()=>{for(const token of ['collectJsonRecords','parseCSV','parseXML','parseHTMLTable','parseText','function parseImport'])assert.ok(html.includes(token),token)});
@@ -142,7 +142,7 @@ test('live feed status distinguishes eligible records from expired API results',
 
 test('Hlídač feed removes duplicate source IDs and URLs before local upsert',()=>{
  const script=appSource;
- assert.ok(script,'inline application script must exist');
+ assert.ok(script,'external application source must exist');
  const match=script.match(/function uniqueFeedRecords\(records\)\{[\s\S]*?\n\}/);
  assert.ok(match,'feed deduplication helper must exist');
  const uniqueFeedRecords=vm.runInNewContext('('+match[0]+')');
@@ -209,7 +209,7 @@ test('service worker completes feed fetch only after the successful response is 
 
 test('cross-source grouping merges only unique exact title and authority matches',()=>{
  const script=appSource;
- assert.ok(script,'inline application script must exist');
+ assert.ok(script,'external application source must exist');
  const normSource=script.match(/const norm=v=>[^;]+;/)?.[0];
  assert.ok(normSource,'normalization helper must exist');
  const helperSource=script.match(/function crossSourceTitleKey\(t\)[\s\S]*?function crossSourceRecordsFor\(record\)[\s\S]*?\n\}/)?.[0];
@@ -275,7 +275,7 @@ test('expired tenders auto-archive but missing dates and manual restores stay vi
 
 test('procurement values preserve currency and never present unknown zero as a real price',()=>{
  const script=appSource;
- assert.ok(script,'inline application script must exist');
+ assert.ok(script,'external application source must exist');
  const parse=script.match(/function parseCzkNumber\(value\)\{[^\n]*\}/)?.[0];
  const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
  const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
