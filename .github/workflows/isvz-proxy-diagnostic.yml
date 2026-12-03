@@ -7,6 +7,10 @@ on:
         description: Optional month YYYY-MM (must be among the proxy's currently allowed months)
         required: false
         type: string
+      annual_year:
+        description: Optional official annual VZ archive year (currently only 2025)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -29,8 +33,14 @@ jobs:
       - name: Inspect HEAD and 32-byte ZIP prefix through the approved proxy
         env:
           MONTH: ${{ inputs.month }}
+          ANNUAL_YEAR: ${{ inputs.annual_year }}
         run: |
-          if [ -n "$MONTH" ]; then
+          if [ -n "$MONTH" ] && [ -n "$ANNUAL_YEAR" ]; then
+            echo "Choose either month or annual_year, not both." >&2
+            exit 2
+          elif [ -n "$ANNUAL_YEAR" ]; then
+            node scripts/inspect-isvz-proxy.mjs --annual-year "$ANNUAL_YEAR" --output isvz-proxy-inspection.json
+          elif [ -n "$MONTH" ]; then
             node scripts/inspect-isvz-proxy.mjs --month "$MONTH" --output isvz-proxy-inspection.json
           else
             node scripts/inspect-isvz-proxy.mjs --output isvz-proxy-inspection.json
