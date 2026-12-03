@@ -29,13 +29,13 @@ test('ISVZ proxy forwards If-Range and exposes range validator headers',()=>{
  assert.match(isvzProxy,/!\/\[\\r\\n\]\/\.test\(incomingIfRange\)/);
  assert.match(isvzProxy,/Access-Control-Expose-Headers.*Content-Range.*ETag.*X-Archive-Name/);
  assert.match(isvzProxy,/function archiveMonthCandidates\(\)/);
- assert.match(isvzProxy,/if \(candidate\.status === 404\)/);
- assert.match(isvzProxy,/headers\.set\("X-Archive-Name", fileName\)/);
+ assert.match(isvzProxy,/if \(candidate\.status === 404 && !requestedAnnualYear && !requestedMonth\)/);
+ assert.match(isvzProxy,/headers\.set\("X-Archive-Name", selectedArchiveName\)/);
  assert.match(isvzProxy,/}, 20000\)/);
  assert.match(isvzProxy,/Oficiální ISVZ neodpověděl do 20 sekund/);
  assert.match(isvzProxy,/clearTimeout\(upstreamTimeout\)/);
  assert.match(isvzProxy,/upstreamHeaders\.set\("Range", "bytes=0-0"\)/);
- assert.match(isvzProxy,/const upstreamMethod = req\.method === "HEAD" \? "GET" : req\.method/);
+ assert.match(isvzProxy,/method: req\.method === "HEAD" \? "GET" : req\.method/);
 });
 
 test('one-tap ISVZ import keeps its duplicate-run lock until the worker completes',()=>{

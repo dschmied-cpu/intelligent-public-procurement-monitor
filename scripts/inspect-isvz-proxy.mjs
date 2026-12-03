@@ -2,45 +2,61 @@
 import { writeFile } from 'node:fs/promises';
 
 const DEFAULT_ENDPOINT = 'https://frwzuqwcugghpiysxfbo.supabase.co/functions/v1/isvz-archive?forceFunctionRegion=eu-central-1';
-const MAX_ARCHIVE_BYTES = 512 * 1024 * 1024;
+const MAX_ARCHIVE_BYTES = 8 * 1024 * 1024 * 1024;
 const ZIP_PREFIX = [0x50, 0x4b, 0x03, 0x04];
 
 export function parseArgs(argv) {
-  const options = { month: null, output: 'isvz-proxy-inspection.json' };
+  const options = { month: null, annualYear: null, output: 'isvz-proxy-inspection.json' };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     if (arg === '--month') options.month = argv[++index] || null;
+    else if (arg === '--annual-year') options.annualYear = argv[++index] || null;
     else if (arg === '--output') options.output = argv[++index] || options.output;
     else throw new Error('Neznámý argument: ' + arg);
   }
   if (options.month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(options.month)) {
     throw new Error('Měsíc musí mít formát YYYY-MM.');
   }
+  if (options.annualYear && options.annualYear !== '2025') {
+    throw new Error('Roční archiv je povolen pouze pro oficiálně katalogovaný rok 2025.');
+  }
+  if (options.month && options.annualYear) {
+    throw new Error('Zadejte buď --month, nebo --annual-year, nikoli obojí.');
+  }
   return options;
 }
 
-export function buildEndpoint(base, month) {
+export function buildEndpoint(base, month, annualYear = null) {
   const url = new URL(base);
   if (month) url.searchParams.set('month', month);
+  if (annualYear) url.searchParams.set('annualYear', annualYear);
   return url.toString();
 }
 
-export function validateHead(response) {
+export function validateHead(response, expectedArchiveName = null) {
   if (response.status !== 200) throw new Error('ISVZ proxy HEAD selhal: HTTP ' + response.status);
   const type = (response.headers.get('content-type') || '').toLowerCase();
   if (!type.includes('application/zip')) throw new Error('Proxy nepotvrdila ZIP Content-Type.');
   const archiveName = response.headers.get('x-archive-name') || '';
   const size = Number(response.headers.get('content-length'));
-  if (!/^VZ-(0[1-9]|1[0-2])-\d{4}\.zip$/.test(archiveName)) throw new Error('Proxy nevrátila platný X-Archive-Name.');
+  if (!/^VZ-(?:(0[1-9]|1[0-2])-\d{4}|\d{4}_rocni)\.zip$/.test(archiveName)) {
+    throw new Error('Proxy nevrátila platný X-Archive-Name.');
+  }
   if (!Number.isSafeInteger(size) || size < 22 || size > MAX_ARCHIVE_BYTES) {
-    throw new Error('Velikost archivu chybí, je neplatná nebo překračuje limit 512 MiB.');
+    throw new Error('Velikost archivu chybí, je neplatná nebo překračuje diagnostický limit 8 GiB.');
   }
   if ((response.headers.get('accept-ranges') || '').toLowerCase() !== 'bytes') {
     throw new Error('Oficiální archiv nepotvrdil podporu HTTP Range.');
   }
+  if (expectedArchiveName && archiveName !== expectedArchiveName) {
+    throw new Error('Proxy vrátila jiný archiv: ' + archiveName + '; očekáváno ' + expectedArchiveName);
+  }
+  const monthly = archiveName.match(/^VZ-(\d{2})-(\d{4})\.zip$/);
+  const annual = archiveName.match(/^VZ-(\d{4})_rocni\.zip$/);
   return {
     archiveName,
-    archiveMonth: archiveName.match(/^VZ-(\d{2})-(\d{4})\.zip$/).slice(1).reverse().join('-'),
+    archiveMonth: monthly ? monthly.slice(1).reverse().join('-') : null,
+    archiveYear: annual ? annual[1] : null,
     archiveBytes: size,
     contentType: type,
     etag: response.headers.get('etag'),
@@ -48,12 +64,17 @@ export function validateHead(response) {
   };
 }
 
-export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, fetchImpl = fetch }) {
-  const url = buildEndpoint(endpoint, month);
+export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, annualYear = null, fetchImpl = fetch }) {
+  if (month && annualYear) throw new Error('Nelze kombinovat měsíční a roční archiv.');
+  if (annualYear && annualYear !== '2025') throw new Error('Roční archiv je povolen pouze pro rok 2025.');
+  const expectedArchiveName = annualYear
+    ? 'VZ-' + annualYear + '_rocni.zip'
+    : null;
+  const url = buildEndpoint(endpoint, month, annualYear);
   const head = await fetchImpl(url, { method: 'HEAD', cache: 'no-store' });
-  const metadata = validateHead(head);
+  const metadata = validateHead(head, expectedArchiveName);
   if (month && metadata.archiveMonth !== month) {
-    throw new Error('Proxy vrátila jiný archiv, než byl požadován: ' + metadata.archiveMonth);
+    throw new Error('Proxy vrátila jiný archivní měsíc: ' + metadata.archiveMonth);
   }
 
   const probe = await fetchImpl(url, {
@@ -117,7 +138,7 @@ export async function inspectProxy({ endpoint = DEFAULT_ENDPOINT, month = null, 
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const report = await inspectProxy({ month: options.month });
+  const report = await inspectProxy({ month: options.month, annualYear: options.annualYear });
   const serialized = JSON.stringify(report, null, 2) + '\n';
   await writeFile(options.output, serialized, 'utf8');
   process.stdout.write(serialized);

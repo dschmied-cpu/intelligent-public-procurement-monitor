@@ -1,4 +1,5 @@
 const OFFICIAL_BASE = "https://isvz.nipez.cz/sites/default/files/content/opendata-rvz/";
+const OFFICIAL_ANNUAL_YEARS = new Set(["2025"]);
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
@@ -30,14 +31,29 @@ Deno.serve(async (req: Request) => {
 
   const requestUrl = new URL(req.url);
   const requestedMonth = requestUrl.searchParams.get("month");
+  const requestedAnnualYear = requestUrl.searchParams.get("annualYear");
+  if (requestedMonth && requestedAnnualYear) {
+    return errorResponse("Choose either a monthly archive or an annual archive, not both.", 400);
+  }
+
   const candidates = archiveMonthCandidates();
-  let months = candidates;
-  if (requestedMonth) {
+  let archives: Array<{ name: string; month?: string }> = candidates.map(month => {
+    const [year, monthNumber] = month.split("-");
+    return { name: "VZ-" + monthNumber + "-" + year + ".zip", month };
+  });
+
+  if (requestedAnnualYear) {
+    if (!/^\d{4}$/.test(requestedAnnualYear) || !OFFICIAL_ANNUAL_YEARS.has(requestedAnnualYear)) {
+      return errorResponse("Proxy accepts only officially catalogued annual VZ archives.", 400);
+    }
+    archives = [{ name: "VZ-" + requestedAnnualYear + "_rocni.zip" }];
+  } else if (requestedMonth) {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(requestedMonth) || !candidates.includes(requestedMonth)) {
       return errorResponse("Proxy accepts only the latest three available monthly archives", 400);
     }
-    months = [requestedMonth];
+    archives = archives.filter(archive => archive.month === requestedMonth);
   }
+
   const upstreamHeaders = new Headers();
   const incomingRange = req.headers.get("range");
   if (req.method === "HEAD") {
@@ -47,30 +63,27 @@ Deno.serve(async (req: Request) => {
   } else if (incomingRange && /^bytes=[0-9]+-[0-9]*$/.test(incomingRange)) {
     upstreamHeaders.set("Range", incomingRange);
   }
-  const upstreamMethod = req.method === "HEAD" ? "GET" : req.method;
   const incomingIfRange = req.headers.get("if-range");
   if (incomingIfRange && incomingIfRange.length <= 256 && !/[\r\n]/.test(incomingIfRange)) {
     upstreamHeaders.set("If-Range", incomingIfRange);
   }
 
   try {
-    let upstream = null;
-    let selectedMonth = "";
-    let lastNotFound = null;
-    for (const month of months) {
-      const [year, monthNumber] = month.split("-");
-      const fileName = "VZ-" + monthNumber + "-" + year + ".zip";
-      const sourceUrl = OFFICIAL_BASE + fileName;
+    let upstream: Response | null = null;
+    let selectedArchiveName = "";
+    let lastNotFound: Response | null = null;
+    for (const archive of archives) {
+      const sourceUrl = OFFICIAL_BASE + archive.name;
       const upstreamController = new AbortController();
       let upstreamTimedOut = false;
       const upstreamTimeout = setTimeout(() => {
         upstreamTimedOut = true;
         upstreamController.abort();
       }, 20000);
-      let candidate;
+      let candidate: Response;
       try {
         candidate = await fetch(sourceUrl, {
-          method: upstreamMethod,
+          method: req.method === "HEAD" ? "GET" : req.method,
           headers: upstreamHeaders,
           signal: upstreamController.signal
         });
@@ -80,12 +93,12 @@ Deno.serve(async (req: Request) => {
       } finally {
         clearTimeout(upstreamTimeout);
       }
-      if (candidate.status === 404) {
+      if (candidate.status === 404 && !requestedAnnualYear && !requestedMonth) {
         lastNotFound = candidate;
         continue;
       }
       upstream = candidate;
-      selectedMonth = month;
+      selectedArchiveName = archive.name;
       break;
     }
     if (!upstream) {
@@ -102,12 +115,10 @@ Deno.serve(async (req: Request) => {
       return errorResponse("Oficiální server nevrátil ZIP archiv.", 502);
     }
 
-    const [year, monthNumber] = selectedMonth.split("-");
-    const fileName = "VZ-" + monthNumber + "-" + year + ".zip";
     const headers = new Headers(CORS);
     headers.set("Content-Type", upstream.headers.get("content-type") || "application/zip");
-    headers.set("Content-Disposition", 'attachment; filename="' + fileName + '"');
-    headers.set("X-Archive-Name", fileName);
+    headers.set("Content-Disposition", 'attachment; filename="' + selectedArchiveName + '"');
+    headers.set("X-Archive-Name", selectedArchiveName);
     headers.set("Cache-Control", upstream.status === 206 ? "no-store" : "public, max-age=3600");
     headers.set("Vary", "Range");
     for (const name of ["content-length", "content-range", "accept-ranges", "last-modified", "etag"]) {
