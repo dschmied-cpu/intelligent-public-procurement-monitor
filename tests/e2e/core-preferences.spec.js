@@ -159,8 +159,7 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('#regionFilter').selectOption('Jihočeský kraj');
   await page.locator('#sort').selectOption('deadline');
   await page.locator('#savedFilterName').fill('Jihočeské sečení');
-  await page.locator('#search').dispatchEvent('input');
-  await page.waitForTimeout(220);
+  await page.getByRole('button', { name: 'Uložit filtr' }).click();
   await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
   await page.reload();
   const persistedFilters = await page.evaluate(() => new Promise((resolve, reject) => {
