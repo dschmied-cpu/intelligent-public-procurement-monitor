@@ -40,3 +40,43 @@ test('tender search is debounced and preserves focus and cursor', async ({ page 
   await expect(search).toHaveValue('Arbor');
   await expect.poll(() => search.evaluate(el => el.selectionStart)).toBe(5);
 });
+
+
+test('tender list paginates, loads more, and resets after search and filter changes', async ({ page }) => {
+  await page.goto('/');
+  const records = Array.from({ length: 25 }, (_, index) => ({
+    title: `Tender pagination test ${String(index + 1).padStart(2, '0')}`,
+    authority: 'Testovací zadavatel',
+    description: 'Údržba zeleně a sečení travních porostů',
+    cpv: ['77310000'],
+    location: 'Jihočeský kraj',
+    url: `https://example.test/tender/${index + 1}`
+  }));
+
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify(records));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+
+  await expect(page.locator('#tenderResults article')).toHaveCount(20);
+  await expect(page.locator('.result-summary')).toContainText('zobrazeno 20 z 25');
+  await page.getByRole('button', { name: 'Načíst dalších 5 zakázek' }).click();
+  await expect(page.locator('#tenderResults article')).toHaveCount(25);
+  await expect(page.locator('[data-action="loadMore"]')).toHaveCount(0);
+
+  await page.locator('#search').fill('Tender pagination test 25');
+  await expect(page.locator('#tenderResults article')).toHaveCount(1);
+  await expect(page.locator('.result-summary')).toContainText('zobrazeno 1 z 1');
+
+  await page.locator('#search').fill('Tender pagination test');
+  await expect(page.locator('#tenderResults article')).toHaveCount(20);
+  await expect(page.locator('.result-summary')).toContainText('zobrazeno 20 z 25');
+  await page.locator('#regionFilter').selectOption('Jihočeský kraj');
+  await expect(page.locator('#tenderResults article')).toHaveCount(20);
+  await expect(page.locator('.result-summary')).toContainText('zobrazeno 20 z 25');
+  await page.locator('#sort').selectOption('deadline');
+  await expect(page.locator('#sort')).toHaveValue('deadline');
+  await expect(page.locator('#regionFilter')).toHaveValue('Jihočeský kraj');
+  await expect(page.locator('#tenderResults article')).toHaveCount(20);
+});
