@@ -75,6 +75,6 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 ## Aktuální release gate
 - Krok 0: HOTOVO.
 - M0: HOTOVO – zelené CI, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
-- M1: automatická ověření HOTOVO; čeká na závěrečnou iPhone Safari/PWA akceptaci.
+- M1: HOTOVO – zelené CI, Chromium/WebKit, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
 - M2–M5: nehotovo / čeká na předchozí milníky.
 - Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
