@@ -109,6 +109,25 @@ test('database blocks schema v3 through both RPC and direct table writes',()=>{
  assert.doesNotMatch(migrationSql,/\^\[0-9\]\{1,9\}\nEND;/);
 });
 
+test('first appearance is stable and source changes are timestamped only when values change',()=>{
+ const first=state.normalizeTender({
+  id:'timeline-1',createdAt:'2026-12-01T10:00:00.000Z',firstSeenAt:'2026-12-01T10:00:00.000Z',
+  title:'Sečení zeleně',deadline:'2026-12-20',
+  sourceSnapshot:{title:'Sečení zeleně',deadline:'2026-12-20'}
+ });
+ const changed=state.mergeImportedTender(first,{
+  id:'timeline-1',title:'Sečení zeleně – rozšířený rozsah',deadline:'2026-12-22'
+ });
+ assert.equal(changed.firstSeenAt,'2026-12-01T10:00:00.000Z');
+ assert.ok(Date.parse(changed.lastChangedAt)>0);
+ const changedAt=changed.lastChangedAt;
+ const unchanged=state.mergeImportedTender(changed,{
+  id:'timeline-1',title:'Sečení zeleně – rozšířený rozsah',deadline:'2026-12-22'
+ });
+ assert.equal(unchanged.firstSeenAt,'2026-12-01T10:00:00.000Z');
+ assert.equal(unchanged.lastChangedAt,changedAt);
+});
+ 
 test('workflow status, notes and checklist survive source re-imports',()=>{
  const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
  const refreshed=state.mergeImportedTender(old,{id:'work-1',title:'Sečení zeleně – aktualizace',sourceStatus:'Ověřená aktivní lhůta'});
