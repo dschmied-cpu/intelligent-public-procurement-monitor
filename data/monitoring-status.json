@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T19:55:22.835Z",
+  "updatedAt": "2026-12-04T08:06:11.577Z",
   "sources": {
     "hlidac": {
       "label": "Hlídač státu (volitelný)",
@@ -18,14 +18,14 @@
     "ted": {
       "label": "TED – EU",
       "freshnessHours": 48,
-      "lastAttemptAt": "2026-12-03T19:55:22.833Z",
-      "lastSuccessAt": "2026-12-03T19:55:20.759Z",
-      "feedFetchedAt": "2026-12-03T19:55:20.759Z",
-      "recordCount": 19,
+      "lastAttemptAt": "2026-12-04T08:06:11.575Z",
+      "lastSuccessAt": "2026-12-04T08:06:09.543Z",
+      "feedFetchedAt": "2026-12-04T08:06:09.543Z",
+      "recordCount": 18,
       "reportedTotal": 89,
       "state": "fresh",
       "outcome": "success",
-      "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/47190262931",
+      "workflowRunUrl": "https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/47294598218",
       "message": "Zdroj byl načten a feed prošel základní kontrolou struktury."
     },
     "isvz": {
