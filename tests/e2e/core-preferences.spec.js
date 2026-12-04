@@ -186,6 +186,17 @@ test('saved tender filters persist and restore search, region and sort', async (
   console.log('SAVED_FILTER_DIAGNOSTICS', JSON.stringify(diagnostics));
   await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
   await page.reload();
+  const persistedFilters = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => { resolve(read.result?.savedFilters || []); database.close(); };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }));
+  expect(persistedFilters.find(item => item.name === 'Jihočeské sečení')?.filter).toBe('Sečení');
   await page.locator('nav button[data-page="tenders"]').click();
   await page.locator('#search').fill('Arboristika');
   await page.locator('#regionFilter').selectOption('Hlavní město Praha');
