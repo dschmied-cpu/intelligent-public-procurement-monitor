@@ -21,7 +21,6 @@ function extractFunction(source, name) {
 test('broad CPV-only TED matches rank below tenders with direct green-maintenance relevance', async () => {
   const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   const breakdown = extractFunction(html, 'scoreBreakdown');
-  const breakdown = extractFunction(html, 'scoreBreakdown');
   const source = extractFunction(html, 'score');
   const settings = {
     cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
