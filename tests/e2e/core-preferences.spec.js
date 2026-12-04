@@ -139,7 +139,6 @@ test('tender detail explains every relevance score contribution', async ({ page 
   await expect(breakdown).toContainText('Hodnota zakázky');
   await expect(breakdown).toContainText('Preferovaný kraj');
   await expect(breakdown.locator('.score-factor')).toHaveCount(9);
-  const cardScore = await page.locator('.tender-card .card-score').first().textContent().catch(() => null);
   const detailScore = await breakdown.locator('h3').textContent();
   expect(detailScore).toMatch(/Proč \d+\/100\?/);
 });
