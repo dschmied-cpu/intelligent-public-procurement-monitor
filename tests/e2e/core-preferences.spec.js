@@ -142,3 +142,50 @@ test('tender detail explains every relevance score contribution', async ({ page 
   const detailScore = await breakdown.locator('h3').textContent();
   expect(detailScore).toMatch(/Proč \d+\/100\?/);
 });
+
+
+test('saved tender filters persist and restore search, region and sort', async ({ page }) => {
+  await page.goto('/');
+  const records = [
+    { id: 'saved-filter-1', title: 'Sečení trávy – Tábor', authority: 'Město Tábor', cpv: ['77310000'], location: 'Jihočeský kraj', url: 'https://example.test/saved-filter-1' },
+    { id: 'saved-filter-2', title: 'Arboristika – Praha', authority: 'Město Praha', cpv: ['77340000'], location: 'Hlavní město Praha', url: 'https://example.test/saved-filter-2' }
+  ];
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify(records));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.locator('#search').fill('Sečení');
+  await page.locator('#regionFilter').selectOption('Jihočeský kraj');
+  await page.locator('#sort').selectOption('deadline');
+  await page.locator('#savedFilterName').fill('Jihočeské sečení');
+  await page.getByRole('button', { name: 'Uložit filtr' }).click();
+  await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
+  await page.reload();
+  const persistedFilters = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => { resolve(read.result?.savedFilters || []); database.close(); };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }));
+  expect(persistedFilters.find(item => item.name === 'Jihočeské sečení')?.filter).toBe('Sečení');
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.locator('#search').fill('Arboristika');
+  await page.locator('#regionFilter').selectOption('Hlavní město Praha');
+  await page.locator('#sort').selectOption('value');
+  await page.locator('#savedFilterSelect').selectOption({ label: 'Jihočeské sečení' });
+  await page.locator('[data-action="applyFilter"]').click();
+  await expect(page.locator('#search')).toHaveValue('Sečení');
+  await expect(page.locator('#regionFilter')).toHaveValue('Jihočeský kraj');
+  await expect(page.locator('#sort')).toHaveValue('deadline');
+  await expect(page.locator('#tenderResults article')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Sečení trávy – Tábor' })).toBeVisible();
+  await page.locator('#savedFilterSelect').selectOption({ label: 'Jihočeské sečení' });
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('[data-action="deleteFilter"]').click();
+  await expect(page.locator('#savedFilterSelect option')).toHaveCount(1);
+});
