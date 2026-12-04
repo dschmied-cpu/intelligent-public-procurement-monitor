@@ -11,6 +11,17 @@ async function preview(page, source) {
   await page.getByRole('button', { name: 'Zkontrolovat import' }).click();
   await expect(page.locator('#preview')).toContainText('Náhled');
 }
+
+async function revealTender(page, title) {
+  const tender = page.getByRole('button', { name: title, exact: true });
+  for (let batch = 0; batch < 100 && await tender.count() === 0; batch++) {
+    const loadMore = page.locator('[data-action="loadMore"]');
+    if (await loadMore.count() === 0) break;
+    await loadMore.click();
+  }
+  await expect(tender).toBeVisible();
+  return tender;
+}
 test('JSON import preview', async ({ page }) => {
   await openImport(page);
   await preview(page, JSON.stringify([{ title: 'Sečení zeleně', authority: 'Město Tábor', cpv: ['77310000'] }]));
@@ -99,8 +110,7 @@ test('Hlídač tender detail exposes verified procurement document links', async
   await openImport(page);
   await page.getByRole('button', { name: 'Načíst poslední uložený feed' }).click();
   await page.locator('nav button[data-page="tenders"]').click();
-  const tender = page.getByRole('button', { name: 'Rekonstrukce vybraných alejí na Novoborsku - komunikace č. II/263 Kravaře', exact: true });
-  await expect(tender).toBeVisible();
+  const tender = await revealTender(page, 'Rekonstrukce vybraných alejí na Novoborsku - komunikace č. II/263 Kravaře');
   await tender.click();
   const dialog = page.locator('#modal');
   await expect(dialog.getByRole('link', { name: 'Otevřít profil zadavatele' })).toHaveAttribute('href', 'https://profily.proebiz.com/profile/70946078');
@@ -344,8 +354,8 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   });
   await expect(page.locator('#preview')).toContainText('Import dokončen', { timeout: 15000 });
   await page.locator('nav button[data-page="tenders"]').click();
-  await expect(page.getByRole('button', { name: 'ISVZ – údržba zeleně Tábor' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Zeleň – žádosti o účast' })).toBeVisible();
+  await revealTender(page, 'ISVZ – údržba zeleně Tábor');
+  await revealTender(page, 'Zeleň – žádosti o účast');
   await expect(page.locator('#app')).toContainText('Žádosti o účast do 3. 12. 2026');
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
