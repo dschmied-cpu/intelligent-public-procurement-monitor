@@ -34,7 +34,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M1-04 Nahradit testy regexů nad HTML testy skutečného načtení souborů a chování aplikace.
 - [x] M1-05 Zprovoznit režim vzhledu auto podle prefers-color-scheme, včetně změny systémového režimu.
 - [x] M1-06 Debounce vyhledávání a memoizace výpočtu skóre s testy správnosti.
-- [ ] M1-07 Stránkování seznamu zakázek s přístupným ovládáním a zachováním filtrů/řazení.
+- [x] M1-07 Stránkování seznamu zakázek s přístupným ovládáním a zachováním filtrů/řazení; CI, Chromium/WebKit a produkční smoke ověřeny po nasazení.
 - [x] M1-08 Zachovat migraci uživatelských dat v4 a samostatné sourceStatus/verificationStatus; regresní testy již existují, při refaktoru musí zůstat zelené.
 
 ## M2 – pracovní nástroj (6 položek)
@@ -75,6 +75,6 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 ## Aktuální release gate
 - Krok 0: HOTOVO.
 - M0: HOTOVO – zelené CI, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
-- M1: probíhá – stabilizace aplikačního jádra.
+- M1: automatická ověření HOTOVO; čeká na závěrečnou iPhone Safari/PWA akceptaci.
 - M2–M5: nehotovo / čeká na předchozí milníky.
 - Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
