@@ -21,6 +21,7 @@ function extractFunction(source, name) {
 test('broad CPV-only TED matches rank below tenders with direct green-maintenance relevance', async () => {
   const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
   const breakdown = extractFunction(html, 'scoreBreakdown');
+  const breakdown = extractFunction(html, 'scoreBreakdown');
   const source = extractFunction(html, 'score');
   const settings = {
     cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
@@ -38,6 +39,7 @@ test('broad CPV-only TED matches rank below tenders with direct green-maintenanc
 
 test('incidental mention of tree felling in a construction description is downranked', async () => {
   const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+  const breakdown = extractFunction(html, 'scoreBreakdown');
   const source = extractFunction(html, 'score');
   const settings = {
     cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
@@ -45,7 +47,7 @@ test('incidental mention of tree felling in a construction description is downra
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
   const norm = value => String(value || '').toLowerCase();
-  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${source}; return score;`)(
+  const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${breakdown}; ${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99, new Map()
   );
   const incidental = score({
@@ -65,13 +67,14 @@ test('incidental mention of tree felling in a construction description is downra
 
 test('negative keywords still apply after splitting title and description signals', async () => {
   const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+  const breakdown = extractFunction(html, 'scoreBreakdown');
   const source = extractFunction(html, 'score');
   const base = {
     cpv: ['77300000'], keywords: ['údržba zeleně'], negative: [],
     minValue: 50000, maxValue: 50000000, regions: []
   };
   const norm = value => String(value || '').toLowerCase();
-  const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${source}; return score;`)(
+  const makeScore = settings => new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${breakdown}; ${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99, new Map()
   );
   const tender = {
