@@ -160,7 +160,7 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('#sort').selectOption('deadline');
   await page.locator('#savedFilterName').fill('Jihočeské sečení');
   await page.locator('[data-action="saveFilter"]').click();
-  await expect(page.locator('#savedFilterSelect')).toContainText('Jihočeské sečení');
+  await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
   await page.reload();
   await page.locator('nav button[data-page="tenders"]').click();
   await page.locator('#search').fill('Arboristika');
