@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-03T19:55:20.759Z",
+  "fetchedAt": "2026-12-04T08:06:09.543Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260606",
+    "publicationDateFrom": "20260607",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,57 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 19,
+  "count": 18,
   "reportedTotal": 89,
-  "excludedExpiredCount": 70,
+  "excludedExpiredCount": 71,
   "records": [
+    {
+      "id": "ted-845823-2026",
+      "title": "Česko – Rekonstrukce budov – „Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou a Středisko sociální prevence Olomouc – pobočka Přerov“",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-10",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Olomoucký kraj",
+      "description": "Předmětem zakázky jsou stavební práce na kompletní rekonstrukci tří budov bývalé mateřské školy Pod Skalkou č. p. 50 v Přerově – Předmostí. Ve dvou objektech na parc. č. st. 725 a 728 bude vybudován domov pro osoby se zdravotním postižením se zázemím pro stálou službu v rámci transformace Domova Na zámečku Rokytnice, p.o. (SO 01, SO 02, SO 04). V objektu na parc. č. st. 726 budou vytvořeny nové prostory pro přerovskou pobočku Střediska sociální prevence, p.o. (SO 03). Na přilehlých ostatních plochách parc.č. 30/107 a 30/106 budou vybudovány chodníky, parkoviště a vysázena zeleň.",
+      "cpv": [
+        "45454100",
+        "45111220",
+        "45111100",
+        "45215200",
+        "45220000",
+        "45311000",
+        "45331000",
+        "45332000",
+        "77310000",
+        "71250000",
+        "71320000"
+      ],
+      "valueCzk": 135455094.25,
+      "estimatedValue": 135455094.25,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2026-12-10",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ071",
+        "CZE"
+      ],
+      "buyerCity": "Olomouc",
+      "url": "https://ted.europa.eu/en/notice/-/detail/845823-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-04",
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
+    },
     {
       "id": "ted-840744-2026",
       "title": "Česko – Výstavba mostů – Napojení silnice II/312 na D35 MÚK Vysoké Mýto – západ – I. a II. etapa",
@@ -74,7 +121,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-03",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-837339-2026",
@@ -118,7 +165,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-839129-2026",
@@ -165,52 +212,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
-    },
-    {
-      "id": "ted-834943-2026",
-      "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-06",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Nové Město nad Metují",
-      "description": "Předmětem veřejné zakázky jsou stavební práce a související dodávky a služby v rámci realizace akce „Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II“.",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45233100",
-        "77310000",
-        "45112710",
-        "45316100",
-        "45231300",
-        "45110000",
-        "45311100"
-      ],
-      "valueCzk": 36410532.9,
-      "estimatedValue": 36410532.9,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2027-01-06",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ052",
-        "CZE"
-      ],
-      "buyerCity": "Nové Město nad Metují",
-      "url": "https://ted.europa.eu/en/notice/-/detail/834943-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-832609-2026",
@@ -256,7 +258,52 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
+    },
+    {
+      "id": "ted-834943-2026",
+      "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-06",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Nové Město nad Metují",
+      "description": "Předmětem veřejné zakázky jsou stavební práce a související dodávky a služby v rámci realizace akce „Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II“.",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45233100",
+        "77310000",
+        "45112710",
+        "45316100",
+        "45231300",
+        "45110000",
+        "45311100"
+      ],
+      "valueCzk": 36410532.9,
+      "estimatedValue": 36410532.9,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-06",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ052",
+        "CZE"
+      ],
+      "buyerCity": "Nové Město nad Metují",
+      "url": "https://ted.europa.eu/en/notice/-/detail/834943-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-01",
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-827258-2026",
@@ -299,7 +346,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-827278-2026",
@@ -336,54 +383,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-03T19:55:20.754Z"
-    },
-    {
-      "id": "ted-825037-2026",
-      "title": "Česko – Rekonstrukce budov – „Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou a Středisko sociální prevence Olomouc – pobočka Přerov“",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-03",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Olomoucký kraj",
-      "description": "Předmětem zakázky jsou stavební práce na kompletní rekonstrukci tří budov bývalé mateřské školy Pod Skalkou č. p. 50 v Přerově – Předmostí. Ve dvou objektech na parc. č. st. 725 a 728 bude vybudován domov pro osoby se zdravotním postižením se zázemím pro stálou službu v rámci transformace Domova Na zámečku Rokytnice, p.o. (SO 01, SO 02, SO 04). V objektu na parc. č. st. 726 budou vytvořeny nové prostory pro přerovskou pobočku Střediska sociální prevence, p.o. (SO 03). Na přilehlých ostatních plochách parc.č. 30/107 a 30/106 budou vybudovány chodníky, parkoviště a vysázena zeleň.",
-      "cpv": [
-        "45454100",
-        "45111220",
-        "45111100",
-        "45215200",
-        "45220000",
-        "45311000",
-        "45331000",
-        "45332000",
-        "77310000",
-        "71250000",
-        "71320000"
-      ],
-      "valueCzk": 135455094.25,
-      "estimatedValue": 135455094.25,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-03",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ071",
-        "CZE"
-      ],
-      "buyerCity": "Olomouc",
-      "url": "https://ted.europa.eu/en/notice/-/detail/825037-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-827337-2026",
@@ -420,7 +420,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-821518-2026",
@@ -463,7 +463,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-26",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-811480-2026",
@@ -504,7 +504,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-808959-2026",
@@ -542,7 +542,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-800187-2026",
@@ -586,7 +586,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-18",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-795888-2026",
@@ -623,7 +623,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-792233-2026",
@@ -661,7 +661,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-769861-2026",
@@ -698,7 +698,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-05",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-764756-2026",
@@ -735,48 +735,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-03T19:55:20.755Z"
-    },
-    {
-      "id": "ted-745955-2026",
-      "title": "Česko – Krajinné úpravy zelených ploch – Část A: Zelená infrastruktura 2 – městské parky – Americký park (zpevněné plochy, veřejné osvětlení a elektroinstalace), Holešov, revitalizace zeleně – 2. etapa, lokalita 13 - CPS (zpevněné plochy) Část B. Zelená infrastruktura Holešov – městské parky (vegetační úpravy)",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-03",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Holešov",
-      "description": "Část A. Zelená infrastruktura 2 – městské parky – Americký park (zpevněné plochy, veřejné osvětlení a elektroinstalace) zpevněné plochy, umístění mobiliáře a doplnění veřejného osvětlení včetně přípravy pro kamerový systém a připoložení vedení NN pro zásuvku. Parametry stavby: Zpevněná plocha – povrch vsakovací dlažba 1050 m2 Zpevněná plocha – mlatový povrch 790 m2 Plocha pod konstrukci pro popínavé rostliny (kačírek) 20 m2 Počet nových laviček 19 ks Počet nových odpadkových košů 9 ks Počet nových stojanů na kola 2 ks Počet nových šachových stolků 2 ks Počet nových informačních tabulí 3 ks Počet nových lavic z masivu 4 ks Kovová konstrukce pro popínavé rostliny 1 ks Počet nových světelných míst 19 ks Počet míst na přípravu pro instalaci digitálních kamer 4 ks Počet zásuvkových pilířů 2 ks Část B. Zelená infrastruktura Holešov – městské parky (vegetační úpravy) Komplexní zhodnocení veřejného prostranství a návrh celkové regenerace prostoru za účelem obnovy a posílení funkčnosti zelené infrastruktury ve veřejném prostranství a posílení ekosystémových služeb sídelní zeleně, zejména ke zvýšení potenciálu adaptace sídla ke změnám klimatu jako je zadržování vláhy, ochlazování svého okolí, zmírnění teplotních extrémů – zejména zadržením vody v území s přeměnou nepropustných povrchů za propustné. Americký park V lokalitě je nutné provést kácení provozně nebezpečných dřevin a dále dřevin za účelem rozvolnění hustého zápoje a zejména uvolnění hodnotnějších stromů a zejména redukce stanovištně nevhodných invazivních akátů. Pro uvolnění pro novou výsadbu je také nezbytné kácení řady nekoncepčně vysazených keřů a náletů. Podrobně viz dendrologický průzkum uvedený v tabulkové části. - Celkem bude káceno 87 ks stromů a 2 493 ks keřů a náletů, téměř třetinu tvoří invazivní akát. - Náhradní výsadba bude obsahovat 46 ks stromů, které vytvoří kostru porostů v dosud nefungujících částech parku, výrazně bude posíleno keřové patro s výsadbou 6540ks keřů a růží. - Bylinné patro bude zastoupeno 2400 m2 druhově pestrých lučních směsí. V rámci ošetření dřevin budou u mladých výsadeb provedeny výchovné řezy, u starších pak zdravotní a bezpečnostní řezy, redukční řezy z důvodu stabilizace, směrem k překážce a úpravou průjezdního profilu, dále obvodové redukce a u senescentních stromů také přírodě blízká redukce koruny. U několika stromů bude instalována bezpečnostní vazba, dále revize bezpečnostní vazby u dubů. U stromu č. 310 Abies nordmaniana je nutné provést přístrojovou tahovou zkoušku. V rámci výsadby je navržena celková obnova vegetačních prvků v parku za účelem obnovy celé kompozice a vytvoření jednotlivých kompozičních celků. Provedena bude dosadba kosterních dřevin, zejména rozšíření druhové skladby stromů, dojde k významnému posílení keřového patra v podobě domácích i okrasných druhů a zejména založení chybějícího bylinného patra v podobě trvalkových záhonů, záhonů růží a druhově pestrých lučních trávníků. Dojde tak k výraznému zvýšení druhové pestrosti a posílení biologické hodnoty plochy. Vybraný dodavatel je povinen v rámci plnění předmětu zakázky zajistit plnění principů DNSH – pravidla ochrany životního prostředí vyžadovaná při realizaci díla. Veškeré aktivity projektu musí být realizovány v souladu s cíli a zásadami udržitelného rozvoje a zásadou „významně nepoškozovat“ (dále jen „DNSH“) v oblasti životního prostředí.\n\nČást A: Zelená infrastruktura 2 – městské parky – Americký park (zpevněné plochy, veřejné osvětlení a elektroinstalace), Holešov, revitalizace zeleně – 2. etapa, lokalita 13 - CPS (zpevněné plochy), Část B. Zelená infrastruktura Holešov – městské parky (vegetační úpravy)",
-      "cpv": [
-        "45112710",
-        "77310000",
-        "45233160",
-        "77300000",
-        "45316100"
-      ],
-      "valueCzk": null,
-      "estimatedValue": null,
-      "estimatedCurrency": "Neuvedena",
-      "valueType": "missing_or_ambiguous",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ072",
-        "CZE"
-      ],
-      "buyerCity": "Holešov",
-      "url": "https://ted.europa.eu/en/notice/-/detail/745955-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Užší řízení – žádosti o účast do 2026-12-03",
-      "verificationStatus": "Neověřeno",
-      "status": "Užší řízení – žádosti o účast do 2026-12-03",
-      "publishedAt": "2026-10-28",
-      "fetchedAt": "2026-12-03T19:55:20.756Z"
+      "fetchedAt": "2026-12-04T08:06:09.541Z"
     },
     {
       "id": "ted-621129-2026",
@@ -815,7 +774,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-03T19:55:20.758Z"
+      "fetchedAt": "2026-12-04T08:06:09.543Z"
     }
   ]
 }
