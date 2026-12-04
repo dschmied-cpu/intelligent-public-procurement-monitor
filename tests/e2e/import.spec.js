@@ -341,7 +341,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
           predmet: { hlavni_kod_CPV: '77310000' },
           zadavaci_postup_pro_cast: {
             druh_zadavaciho_postupu: 'Užší řízení',
-            lhuty: [{ druh_lhuty: 'Lhůta pro podání žádosti o účast', datum_a_cas_konce_lhuty: '2026-12-03T09:00:00' }]
+            lhuty: [{ druh_lhuty: 'Lhůta pro podání žádosti o účast', datum_a_cas_konce_lhuty: '2026-12-17T09:00:00' }]
           }
         }]
       } }
@@ -356,7 +356,7 @@ test('large ISVZ ZIP archive is streamed and imported in batches', async ({ page
   await page.locator('nav button[data-page="tenders"]').click();
   await revealTender(page, 'ISVZ – údržba zeleně Tábor');
   await revealTender(page, 'Zeleň – žádosti o účast');
-  await expect(page.locator('#app')).toContainText('Žádosti o účast do 3. 12. 2026');
+  await expect(page.locator('#app')).toContainText('Žádosti o účast do 17. 12. 2026');
   await expect(page.locator('#app')).toContainText('Město Tábor');
   await expect(page.locator('#app')).not.toContainText('Nesouvisející zakázka');
   await expect(page.locator('#app')).not.toContainText('Historická zakázka na údržbu zeleně');
