@@ -28,12 +28,12 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M0-03 Verze aplikace 1.0.0 a datum sestavení jsou zobrazeny v Nastavení → O aplikaci; CI, produkční smoke a iPhone akceptace úspěšně dokončeny.
 
 ## M1 – stabilní jádro (8 položek)
-- [ ] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
-- [ ] M1-02 Přesunout inline CSS do css/ beze změny vzhledu a chování.
-- [ ] M1-03 Zpřísnit CSP: script-src bez unsafe-inline; style-src bez unsafe-inline, pokud to dovolí implementace.
-- [ ] M1-04 Nahradit testy regexů nad HTML testy skutečného načtení souborů a chování aplikace.
-- [ ] M1-05 Zprovoznit režim vzhledu auto podle prefers-color-scheme, včetně změny systémového režimu.
-- [ ] M1-06 Debounce vyhledávání a memoizace výpočtu skóre s testy správnosti.
+- [x] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
+- [x] M1-02 Přesunout inline CSS do css/ beze změny vzhledu a chování.
+- [x] M1-03 Zpřísnit CSP: script-src bez unsafe-inline; style-src bez unsafe-inline, pokud to dovolí implementace.
+- [x] M1-04 Nahradit testy regexů nad HTML testy skutečného načtení souborů a chování aplikace.
+- [x] M1-05 Zprovoznit režim vzhledu auto podle prefers-color-scheme, včetně změny systémového režimu.
+- [x] M1-06 Debounce vyhledávání a memoizace výpočtu skóre s testy správnosti.
 - [ ] M1-07 Stránkování seznamu zakázek s přístupným ovládáním a zachováním filtrů/řazení.
 - [x] M1-08 Zachovat migraci uživatelských dat v4 a samostatné sourceStatus/verificationStatus; regresní testy již existují, při refaktoru musí zůstat zelené.
 
