@@ -108,3 +108,14 @@ test('database blocks schema v3 through both RPC and direct table writes',()=>{
  assert.equal((migrationSql.match(/\$trigger\$/g)||[]).length,2);
  assert.doesNotMatch(migrationSql,/\^\[0-9\]\{1,9\}\nEND;/);
 });
+
+test('workflow status, notes and checklist survive source re-imports',()=>{
+ const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
+ const refreshed=state.mergeImportedTender(old,{id:'work-1',title:'Sečení zeleně – aktualizace',sourceStatus:'Ověřená aktivní lhůta'});
+ assert.equal(refreshed.workStatus,'Připravuji');
+ assert.equal(refreshed.workNotes,'Čekám na rozpočet');
+ assert.deepEqual(JSON.parse(JSON.stringify(refreshed.workChecklist)),{documents:true,pricing:true});
+ const fresh=state.normalizeTender({id:'work-2'});
+ assert.equal(fresh.workStatus,'Zajímá mě');
+ assert.equal(fresh.workNotes,'');
+});

@@ -4,6 +4,7 @@
  const SCHEMA_VERSION=4;
  const USER_FIELDS=Object.freeze(['title','authority','description','valueCzk','deadline','cpv','location','url','source']);
  const VERIFICATION_VALUES=new Set(['Neověřeno','Ověřeno ručně','Vyžaduje kontrolu','Uzavřeno','DEMO']);
+ const WORKFLOW_VALUES=new Set(['Zajímá mě','Připravuji','Podáno','Vyhráno','Prohráno','Nezájem']);
  const SOURCE_STATUS_VALUES=new Set([
   'Ověřená aktivní lhůta',
   'Vyžaduje kontrolu',
@@ -48,6 +49,9 @@
    tedInternalIdentifier:String(identity.tedInternalIdentifier||'').trim()
   };
   t.userOverrides=t.userOverrides&&typeof t.userOverrides==='object'?{...t.userOverrides}:{};
+  t.workStatus=WORKFLOW_VALUES.has(String(t.workStatus||''))?String(t.workStatus):'Zajímá mě';
+  t.workNotes=String(t.workNotes||'');
+  t.workChecklist=t.workChecklist&&typeof t.workChecklist==='object'&&!Array.isArray(t.workChecklist)?{...t.workChecklist}:{};
   t.status=statusFor(t);
   return t;
  }
@@ -67,6 +71,9 @@
    merged.procedureIdentity[key]=incomingIdentity[key]||oldIdentity[key]||'';
   }
   merged.verificationStatus=old.verificationStatus||incoming.verificationStatus||'Neověřeno';
+  merged.workStatus=old.workStatus||incoming.workStatus||'Zajímá mě';
+  merged.workNotes=old.workNotes??incoming.workNotes??'';
+  merged.workChecklist={...(incoming.workChecklist||{}),...(old.workChecklist||{})};
   merged.sourceStatus=incoming.sourceStatus||old.sourceStatus||'';
   merged.lifecycleStatus=incoming.lifecycleStatus||'';
   const overrides={...(old.userOverrides||{})};

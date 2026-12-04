@@ -80,3 +80,28 @@ test('tender list paginates, loads more, and resets after search and filter chan
   await expect(page.locator('#regionFilter')).toHaveValue('Jihočeský kraj');
   await expect(page.locator('#tenderResults article')).toHaveCount(20);
 });
+
+
+test('tender work pipeline, notes and checklist persist after reload', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([{ id: 'workflow-tender-1', title: 'Pracovní test – údržba zeleně', authority: 'Město Tábor', cpv: ['77310000'], location: 'Jihočeský kraj', url: 'https://example.test/workflow-tender-1' }]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: 'Pracovní test – údržba zeleně' }).click();
+  await page.locator('#workStatus').selectOption('Připravuji');
+  await page.locator('#workNotes').fill('Vyžádat cenovou nabídku od subdodavatele.');
+  await page.locator('[data-work-check="documents"]').check();
+  await page.locator('[data-work-check="pricing"]').check();
+  await page.getByRole('button', { name: 'Uložit pracovní stav' }).click();
+  await expect(page.locator('#workStatus')).toHaveValue('Připravuji');
+  await expect(page.locator('#workNotes')).toHaveValue('Vyžádat cenovou nabídku od subdodavatele.');
+  await page.reload();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: 'Pracovní test – údržba zeleně' }).click();
+  await expect(page.locator('#workStatus')).toHaveValue('Připravuji');
+  await expect(page.locator('#workNotes')).toHaveValue('Vyžádat cenovou nabídku od subdodavatele.');
+  await expect(page.locator('[data-work-check="documents"]')).toBeChecked();
+  await expect(page.locator('[data-work-check="pricing"]')).toBeChecked();
+});
