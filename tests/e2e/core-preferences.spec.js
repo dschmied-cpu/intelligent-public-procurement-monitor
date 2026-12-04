@@ -105,3 +105,41 @@ test('tender work pipeline, notes and checklist persist after reload', async ({ 
   await expect(page.locator('[data-work-check="documents"]')).toBeChecked();
   await expect(page.locator('[data-work-check="pricing"]')).toBeChecked();
 });
+
+
+test('tender detail explains every relevance score contribution', async ({ page }) => {
+  await page.goto('/');
+  const deadline = new Date();
+  deadline.setDate(deadline.getDate() + 9);
+  const tender = {
+    id: 'score-explanation-1',
+    title: 'Sečení trávy a údržba příkopů – Tábor',
+    authority: 'Město Tábor',
+    description: 'Údržba zeleně a travních porostů.',
+    valueCzk: 850000,
+    deadline: deadline.toISOString().slice(0, 10),
+    cpv: ['77310000'],
+    location: 'Jihočeský kraj',
+    url: 'https://example.test/score-explanation-1'
+  };
+
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([tender]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: tender.title }).click();
+
+  const breakdown = page.locator('.score-breakdown');
+  await expect(breakdown).toBeVisible();
+  await expect(breakdown).toContainText('Proč ');
+  await expect(breakdown).toContainText('CPV kódy');
+  await expect(breakdown).toContainText('Přesná shoda s nastaveným CPV');
+  await expect(breakdown).toContainText('Klíčová slova v názvu');
+  await expect(breakdown).toContainText('Hodnota zakázky');
+  await expect(breakdown).toContainText('Preferovaný kraj');
+  await expect(breakdown.locator('.score-factor')).toHaveCount(9);
+  const cardScore = await page.locator('.tender-card .card-score').first().textContent().catch(() => null);
+  const detailScore = await breakdown.locator('h3').textContent();
+  expect(detailScore).toMatch(/Proč \d+\/100\?/);
+});
