@@ -52,6 +52,8 @@
   t.workStatus=WORKFLOW_VALUES.has(String(t.workStatus||''))?String(t.workStatus):'Zajímá mě';
   t.workNotes=String(t.workNotes||'');
   t.workChecklist=t.workChecklist&&typeof t.workChecklist==='object'&&!Array.isArray(t.workChecklist)?{...t.workChecklist}:{};
+  t.firstSeenAt=String(t.firstSeenAt||t.createdAt||'');
+  t.lastChangedAt=String(t.lastChangedAt||'');
   t.status=statusFor(t);
   return t;
  }
@@ -64,6 +66,11 @@
  function equal(a,b){return JSON.stringify(a)===JSON.stringify(b)}
  function mergeImportedTender(oldInput,incomingInput){
   const old=normalizeTender(oldInput),incoming=normalizeTender(incomingInput);
+  const previousSnapshot=old.sourceSnapshot&&typeof old.sourceSnapshot==='object'?old.sourceSnapshot:{};
+  let sourceChanged=false;
+  for(const key of USER_FIELDS){
+   if(Object.prototype.hasOwnProperty.call(incomingInput||{},key)&&Object.prototype.hasOwnProperty.call(previousSnapshot,key)&&!equal(previousSnapshot[key],incomingInput[key]))sourceChanged=true;
+  }
   const merged={...old,...incoming};
   const oldIdentity=old.procedureIdentity||{},incomingIdentity=incoming.procedureIdentity||{};
   merged.procedureIdentity={};
@@ -88,6 +95,8 @@
   }
   merged.userOverrides=overrides;
   merged.sourceSnapshot=sourceSnapshot;
+  merged.firstSeenAt=old.firstSeenAt||old.createdAt||incoming.firstSeenAt||incoming.createdAt||new Date().toISOString();
+  merged.lastChangedAt=sourceChanged?new Date().toISOString():(old.lastChangedAt||incoming.lastChangedAt||'');
   merged.seen=Boolean(old.seen);
   const manualArchive=Boolean(old.archived)&&old.archiveReason!=='deadline_expired';
   if(manualArchive){
