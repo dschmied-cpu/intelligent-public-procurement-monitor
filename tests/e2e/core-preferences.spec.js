@@ -161,29 +161,6 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('#savedFilterName').fill('Jihočeské sečení');
   await page.locator('#search').dispatchEvent('input');
   await page.waitForTimeout(220);
-  await page.evaluate(() => {
-    window.__savedFilterDiagnostics = { clicks: 0, handlerCalls: 0, errors: [] };
-    document.addEventListener('click', event => {
-      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-      if (target?.closest('[data-action="saveFilter"]')) window.__savedFilterDiagnostics.clicks++;
-    }, true);
-    window.addEventListener('error', event => window.__savedFilterDiagnostics.errors.push(String(event.message)));
-    const original = window.saveCurrentFilter;
-    if (typeof original === 'function') {
-      window.saveCurrentFilter = async function (...args) {
-        window.__savedFilterDiagnostics.handlerCalls++;
-        return original.apply(this, args);
-      };
-    }
-  });
-  await page.locator('[data-action="saveFilter"]').click();
-  const diagnostics = await page.evaluate(() => ({
-    ...window.__savedFilterDiagnostics,
-    optionTexts: Array.from(document.querySelectorAll('#savedFilterSelect option')).map(option => option.textContent),
-    button: document.querySelector('[data-action="saveFilter"]')?.outerHTML,
-    nameValue: document.querySelector('#savedFilterName')?.value
-  }));
-  console.log('SAVED_FILTER_DIAGNOSTICS', JSON.stringify(diagnostics));
   await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
   await page.reload();
   const persistedFilters = await page.evaluate(() => new Promise((resolve, reject) => {
