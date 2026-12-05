@@ -103,7 +103,7 @@ test('both source workflows publish a health result even when a fetch fails', as
 
 test('production smoke verifies the current worker cache and public source-health snapshot', async () => {
   const smoke=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
-  assert.match(smoke,/ippm-shell-v10/);
+  assert.match(smoke,/ippm-shell-v11/);
   assert.match(smoke,/scripts\/isvz-tender-mapper\.js/);
   assert.match(smoke,/scripts\/tender-state\.js/);
   assert.match(smoke,/X-IPPM-Offline/);
