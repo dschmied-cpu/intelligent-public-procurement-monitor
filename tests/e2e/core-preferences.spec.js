@@ -164,6 +164,24 @@ test('new and source-changed tenders appear in the inbox since the previous visi
   await page.locator('nav button[data-page="tenders"]').click();
   await page.getByRole('button', { name: original.title }).click();
   await page.locator('#modal [data-action="seen"]').click();
+  await expect(page.locator('.tender-card').filter({ hasText: original.title })).toContainText('Viděná');
+
+  const initialState = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => {
+        const tender = read.result?.tenders?.find(item => item.id === 'visit-timeline-1');
+        resolve({ seen: tender?.seen, sourceTitle: tender?.sourceSnapshot?.title });
+        database.close();
+      };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }));
+  expect(initialState.seen).toBe(true);
+  expect(initialState.sourceTitle).toBe(original.title);
 
   await page.evaluate(() => {
     localStorage.setItem('ippm_last_visit_at', new Date(Date.now() - 60_000).toISOString());
