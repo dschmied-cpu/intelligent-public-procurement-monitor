@@ -56,7 +56,7 @@ for (const target of targets) {
       }
     }
     if (target.kind === 'worker' &&
-        (!body.includes('ippm-shell-v10') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes('X-IPPM-Offline'))) {
+        (!body.includes('ippm-shell-v11') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes('X-IPPM-Offline'))) {
       throw new Error('Production service worker is missing expected runtime handlers.');
     }
     if (target.kind === 'svg' &&
