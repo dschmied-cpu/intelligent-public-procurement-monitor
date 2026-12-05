@@ -162,6 +162,12 @@ const FIELD_ALIASES={
 };
 function mapImportObject(obj){
  const flat={};if(!obj||typeof obj!=='object'||Array.isArray(obj))return flat;
+ // Preserve stable identifiers supplied by JSON feeds/backups so re-imports update
+ // the existing record instead of creating a second tender when its title changes.
+ for(const key of ['id','sourceId','source']){
+  const value=obj[key]??obj[key==='sourceId'?'source_id':key];
+  if(value!=null&&String(value).trim())flat[key]=String(value).trim();
+ }
  for(const [k,v] of Object.entries(obj)){
   const key=fieldKey(k);
   if(key==='zadavatel'&&v&&typeof v==='object'){flat.authority=String(v.Jmeno||v.Nazev||v.Name||v.nazev||'');if(v.ICO||v.ico)flat.ico=String(v.ICO||v.ico);continue}
