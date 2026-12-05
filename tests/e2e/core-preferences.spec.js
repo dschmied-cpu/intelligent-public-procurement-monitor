@@ -202,7 +202,8 @@ test('new and source-changed tenders appear in the inbox since the previous visi
   const card = page.locator('.tender-card').filter({ hasText: updated.title });
   await expect(card).toBeVisible();
   await expect(card).toContainText('Změněná od poslední návštěvy');
-  await expect(card).toContainText('Rozšíření údržby o další plochy.');
+  await card.locator('[data-action="detail"]').click();
+  await expect(page.locator('#modal')).toContainText('Rozšíření údržby o další plochy.');
 
   const timestamps = await page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open('ippm-local', 1);
