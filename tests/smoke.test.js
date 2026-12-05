@@ -280,7 +280,7 @@ test('procurement values preserve currency and never present unknown zero as a r
  const clean=script.match(/function cleanTender\(x\)\{[^\n]*\}/)?.[0];
  const valueText=script.match(/function tenderValueText\(t\)\{[^\n]*\}/)?.[0];
  assert.ok(parse&&clean&&valueText,'value normalization helpers must exist');
- const context={id:()=> 'test-id',parseCzkNumber:null,money:v=>v==null?'Neuvedeno':String(v)+' Kč',Intl,window:{IPPMTenderState:{normalizeTender:t=>({...t,sourceStatus:t.sourceStatus||'',verificationStatus:t.verificationStatus||t.status||'Neověřeno',status:t.status||t.sourceStatus||t.verificationStatus||'Neověřeno'})}}};
+ const context={id:()=> 'test-id',parseCzkNumber:null,money:v=>v==null?'Neuvedeno':String(v)+' Kč',Intl,window:{IPPMTenderState:{USER_FIELDS:['title','authority','description','valueCzk','deadline','cpv','location','url','source'],normalizeTender:t=>({...t,sourceStatus:t.sourceStatus||'',verificationStatus:t.verificationStatus||t.status||'Neověřeno',status:t.status||t.sourceStatus||t.verificationStatus||'Neověřeno'})}}};
  const api=vm.runInNewContext('(()=>{'+parse+';'+clean+';'+valueText+';return {cleanTender,tenderValueText}})()',context);
  const zero=api.cleanTender({title:'Neznámá cena',valueCzk:0});
  assert.equal(zero.valueCzk,null);

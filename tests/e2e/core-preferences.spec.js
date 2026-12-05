@@ -144,6 +144,86 @@ test('tender detail explains every relevance score contribution', async ({ page 
 });
 
 
+test('new and source-changed tenders appear in the inbox since the previous visit', async ({ page }) => {
+  const original = {
+    id: 'visit-timeline-1',
+    title: 'Sečení zeleně – původní rozsah',
+    authority: 'Město Tábor',
+    description: 'Pravidelná údržba travních porostů.',
+    cpv: ['77310000'],
+    location: 'Jihočeský kraj',
+    deadline: '2027-01-20',
+    url: 'https://example.test/visit-timeline-1'
+  };
+
+  await page.goto('/');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([original]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: original.title }).click();
+  await page.locator('#modal [data-action="seen"]').click();
+  await expect(page.locator('.tender-card').filter({ hasText: original.title })).toContainText('Viděná');
+
+  const initialState = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => {
+        const tender = read.result?.tenders?.find(item => item.id === 'visit-timeline-1');
+        resolve({ seen: tender?.seen, sourceTitle: tender?.sourceSnapshot?.title });
+        database.close();
+      };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }));
+  expect(initialState.seen).toBe(true);
+  expect(initialState.sourceTitle).toBe(original.title);
+
+  await page.evaluate(() => {
+    localStorage.setItem('ippm_last_visit_at', new Date(Date.now() - 60_000).toISOString());
+  });
+  await page.reload();
+
+  const updated = {
+    ...original,
+    title: 'Sečení zeleně – rozšířený rozsah',
+    description: 'Rozšíření údržby o další plochy.'
+  };
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([updated]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="new"]').click();
+
+  const card = page.locator('.tender-card').filter({ hasText: updated.title });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Změněná od poslední návštěvy');
+  await card.locator('[data-action="detail"]').click();
+  await expect(page.locator('#modal')).toContainText('Rozšíření údržby o další plochy.');
+
+  const timestamps = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => {
+        const tender = read.result?.tenders?.find(item => item.id === 'visit-timeline-1');
+        resolve({ firstSeenAt: tender?.firstSeenAt, lastChangedAt: tender?.lastChangedAt, seen: tender?.seen });
+        database.close();
+      };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }));
+  expect(timestamps.firstSeenAt).toBeTruthy();
+  expect(timestamps.lastChangedAt).toBeTruthy();
+  expect(timestamps.seen).toBe(true);
+});
+
 test('saved tender filters persist and restore search, region and sort', async ({ page }) => {
   await page.goto('/');
   const records = [
