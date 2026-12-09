@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-08T08:02:59.036Z",
+  "fetchedAt": "2026-12-09T08:43:28.962Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260611",
+    "publicationDateFrom": "20260612",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,57 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 16,
-  "reportedTotal": 87,
+  "count": 14,
+  "reportedTotal": 85,
   "excludedExpiredCount": 71,
   "records": [
+    {
+      "id": "ted-855430-2026",
+      "title": "Česko – Rekonstrukce budov – „Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou a Středisko sociální prevence Olomouc – pobočka Přerov“",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-11",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Olomoucký kraj",
+      "description": "Předmětem zakázky jsou stavební práce na kompletní rekonstrukci tří budov bývalé mateřské školy Pod Skalkou č. p. 50 v Přerově – Předmostí. Ve dvou objektech na parc. č. st. 725 a 728 bude vybudován domov pro osoby se zdravotním postižením se zázemím pro stálou službu v rámci transformace Domova Na zámečku Rokytnice, p.o. (SO 01, SO 02, SO 04). V objektu na parc. č. st. 726 budou vytvořeny nové prostory pro přerovskou pobočku Střediska sociální prevence, p.o. (SO 03). Na přilehlých ostatních plochách parc.č. 30/107 a 30/106 budou vybudovány chodníky, parkoviště a vysázena zeleň.",
+      "cpv": [
+        "45454100",
+        "45111220",
+        "45111100",
+        "45215200",
+        "45220000",
+        "45311000",
+        "45331000",
+        "45332000",
+        "77310000",
+        "71250000",
+        "71320000"
+      ],
+      "valueCzk": 135455094.25,
+      "estimatedValue": 135455094.25,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-11",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ071",
+        "CZE"
+      ],
+      "buyerCity": "Olomouc",
+      "url": "https://ted.europa.eu/en/notice/-/detail/855430-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-09",
+      "fetchedAt": "2026-12-09T08:43:28.957Z"
+    },
     {
       "id": "ted-847542-2026",
       "title": "Česko – Služby při údržbě pozemků – RD - D6 + I/6 kosení travních porostů 2027-2028 - oblast I",
@@ -68,7 +115,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.957Z"
     },
     {
       "id": "ted-850497-2026",
@@ -112,7 +159,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.957Z"
     },
     {
       "id": "ted-848887-2026",
@@ -155,98 +202,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
-    },
-    {
-      "id": "ted-845823-2026",
-      "title": "Česko – Rekonstrukce budov – „Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou a Středisko sociální prevence Olomouc – pobočka Přerov“",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-10",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Olomoucký kraj",
-      "description": "Předmětem zakázky jsou stavební práce na kompletní rekonstrukci tří budov bývalé mateřské školy Pod Skalkou č. p. 50 v Přerově – Předmostí. Ve dvou objektech na parc. č. st. 725 a 728 bude vybudován domov pro osoby se zdravotním postižením se zázemím pro stálou službu v rámci transformace Domova Na zámečku Rokytnice, p.o. (SO 01, SO 02, SO 04). V objektu na parc. č. st. 726 budou vytvořeny nové prostory pro přerovskou pobočku Střediska sociální prevence, p.o. (SO 03). Na přilehlých ostatních plochách parc.č. 30/107 a 30/106 budou vybudovány chodníky, parkoviště a vysázena zeleň.",
-      "cpv": [
-        "45454100",
-        "45111220",
-        "45111100",
-        "45215200",
-        "45220000",
-        "45311000",
-        "45331000",
-        "45332000",
-        "77310000",
-        "71250000",
-        "71320000"
-      ],
-      "valueCzk": 135455094.25,
-      "estimatedValue": 135455094.25,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-10",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ071",
-        "CZE"
-      ],
-      "buyerCity": "Olomouc",
-      "url": "https://ted.europa.eu/en/notice/-/detail/845823-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-04",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
-    },
-    {
-      "id": "ted-837339-2026",
-      "title": "Česko – Zahradnické služby – Údržba zeleně pro město Žatec – opakovaná VZ",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-06",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Žatec",
-      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti. Rozdělení předmětu veřejné zakázky do jednotlivých částí veřejné zakázky je následující: Část 1 VZ „Zakládání a péče o trvalkové záhony“. Část 2 VZ „Ořezy dřevin různého charakteru“. Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.\n\nČást 1 VZ „Zakládání a péče o trvalkové záhony“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 2 VZ „Ořezy dřevin různého charakteru“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.",
-      "cpv": [
-        "77300000",
-        "77312000",
-        "77310000",
-        "77313000",
-        "77211600",
-        "77211400",
-        "77341000",
-        "77340000"
-      ],
-      "valueCzk": null,
-      "estimatedValue": null,
-      "estimatedCurrency": "Neuvedena",
-      "valueType": "missing_or_ambiguous",
-      "deadline": "2027-01-06",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ042",
-        "CZE"
-      ],
-      "buyerCity": "Žatec",
-      "url": "https://ted.europa.eu/en/notice/-/detail/837339-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.957Z"
     },
     {
       "id": "ted-839129-2026",
@@ -293,7 +249,51 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
+    },
+    {
+      "id": "ted-837339-2026",
+      "title": "Česko – Zahradnické služby – Údržba zeleně pro město Žatec – opakovaná VZ",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-06",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Žatec",
+      "description": "Předmětem veřejné zakázky jsou služby spočívající v zajištění údržby veřejné zeleně, dřevin a květin na území města Žatce a to zejm. údržba veřejné zeleně, dřevin a květin, zajištění arboristických prací, zajištění výsadby a údržby květin a další související činnosti. Rozdělení předmětu veřejné zakázky do jednotlivých částí veřejné zakázky je následující: Část 1 VZ „Zakládání a péče o trvalkové záhony“. Část 2 VZ „Ořezy dřevin různého charakteru“. Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.\n\nČást 1 VZ „Zakládání a péče o trvalkové záhony“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 3 VZ „Květinová výzdoba ve městě“ - (záhony, nádoby - sezónní letničky). Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2., Část 2 VZ „Ořezy dřevin různého charakteru“. Orientační celková plocha města Žatec, v rámci které bude prováděna údržba veřejné zeleně, dřevin a květin a souvisejících činností činí: 1.300.000 m2. Předpokládaný orientační celkový rozsah pro arboristické práce činí: 9 000 ks stromů.",
+      "cpv": [
+        "77300000",
+        "77312000",
+        "77310000",
+        "77313000",
+        "77211600",
+        "77211400",
+        "77341000",
+        "77340000"
+      ],
+      "valueCzk": null,
+      "estimatedValue": null,
+      "estimatedCurrency": "Neuvedena",
+      "valueType": "missing_or_ambiguous",
+      "deadline": "2027-01-06",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ042",
+        "CZE"
+      ],
+      "buyerCity": "Žatec",
+      "url": "https://ted.europa.eu/en/notice/-/detail/837339-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-02",
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-834943-2026",
@@ -338,7 +338,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-827258-2026",
@@ -381,44 +381,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
-    },
-    {
-      "id": "ted-827278-2026",
-      "title": "Česko – Kácení stromů – I/45 Krnov – západní obchvat, kácení mimolesní zeleně",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-08",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "Předmětem veřejné zakázky je příprava území před zahájením realizace stavby silnice I/45 Krnov – západní obchvat. Příprava území se skládá z kácení vzrostlé mimolesní zeleně, mýcení keřů a souvisejících porostů v rozsahu trvalého a dočasného záboru stavby, odstranění pařezů (vykopání a vytrhání), vč. odvozu (dopravy) a zásypu jam (řádné zhutnění a úprava terénu), zpracování vykácené dřevní hmoty.",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 42157000,
-      "estimatedValue": 42157000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-08",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ080",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827278-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-827337-2026",
@@ -455,7 +418,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-811480-2026",
@@ -496,7 +459,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-08T08:02:59.033Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-808959-2026",
@@ -534,7 +497,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-08T08:02:59.034Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-795888-2026",
@@ -571,7 +534,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-08T08:02:59.034Z"
+      "fetchedAt": "2026-12-09T08:43:28.958Z"
     },
     {
       "id": "ted-792233-2026",
@@ -609,44 +572,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-08T08:02:59.034Z"
-    },
-    {
-      "id": "ted-764756-2026",
-      "title": "Česko – Kácení stromů – D7 Postoloprty, zkapacitnění obchvatu - Kácení dřevin v prostoru staveniště",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-08",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "Předmětem zakázky je odstranění dřevin a křovin v prostoru stavby D7 Postoloprty, zkapacitnění obchvatu. Předmětem stavebního objektu jsou přípravné práce spočívající v odstranění stromů, keřů a souvislých mimolesních porostů, které se nacházejí v prostoru staveniště a dalších ploch nezbytných pro provedení stavby „D7 Postoloprty – zkapacitnění obchvatu“. Kácení bude provedeno v době vegetačního klidu a před hnízděním ptactva.",
-      "cpv": [
-        "77211400"
-      ],
-      "valueCzk": 9845000,
-      "estimatedValue": 9845000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-08",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ042",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/764756-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-04",
-      "fetchedAt": "2026-12-08T08:02:59.034Z"
+      "fetchedAt": "2026-12-09T08:43:28.959Z"
     },
     {
       "id": "ted-621129-2026",
@@ -685,7 +611,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-08T08:02:59.035Z"
+      "fetchedAt": "2026-12-09T08:43:28.961Z"
     }
   ]
 }
