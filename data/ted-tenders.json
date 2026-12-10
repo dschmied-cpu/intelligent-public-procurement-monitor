@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-09T08:43:28.962Z",
+  "fetchedAt": "2026-12-10T08:54:20.299Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260612",
+    "publicationDateFrom": "20260613",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -30,9 +30,100 @@
     "maxPages": 100
   },
   "count": 14,
-  "reportedTotal": 85,
-  "excludedExpiredCount": 71,
+  "reportedTotal": 84,
+  "excludedExpiredCount": 70,
   "records": [
+    {
+      "id": "ted-859504-2026",
+      "title": "Česko – Stavební práce – Revitalizace sadu Svobody ve Zlíně",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-15",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Statutární město Zlín",
+      "description": "Předmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě části tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti. Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla Podrobnosti stanoví zadávací dokumentace, zveřejněná na profilu zadavatele\n\nPředmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě zakázky tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla. Podrobnosti plnění stanoví zadávací dokumentace",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45110000",
+        "77310000",
+        "45314000",
+        "45112700",
+        "45211360",
+        "45316100"
+      ],
+      "valueCzk": 187000000,
+      "estimatedValue": 187000000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-15",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ072",
+        "CZE"
+      ],
+      "buyerCity": "Zlín",
+      "url": "https://ted.europa.eu/en/notice/-/detail/859504-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-10",
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
+    },
+    {
+      "id": "ted-859711-2026",
+      "title": "Česko – Výstavba společenských, správních a kulturních center – „Muzeum a galerie v Prostějově – Hvězdárna“ – Stavební práce",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-20",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Olomoucký kraj",
+      "description": "Předmětem zakázky je demolice stávající hvězdárny a výstavba nové. Nová hvězdárna rozm. 64,6 m x 14,6 m x 11,3 m, bude mít kapacitu max. 200 osob, jedno podzemní a 3 nadzemní podlaží. Napojí se kompletně novými inženýrskými sítěmi – přípojkami, na stávající technickou infrastrukturu v Kolářových sadech a okolí.",
+      "cpv": [
+        "45215222",
+        "45220000",
+        "45111220",
+        "45111100",
+        "45262426",
+        "45311000",
+        "45331000",
+        "45332000",
+        "77310000",
+        "71250000",
+        "71320000"
+      ],
+      "valueCzk": 340241216.54,
+      "estimatedValue": 340241216.54,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-20",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ071",
+        "CZE"
+      ],
+      "buyerCity": "Olomouc",
+      "url": "https://ted.europa.eu/en/notice/-/detail/859711-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-10",
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
+    },
     {
       "id": "ted-855430-2026",
       "title": "Česko – Rekonstrukce budov – „Transformace příspěvkové organizace Domov Na zámečku Rokytnice – objekt Přerov, Pod Skalkou a Středisko sociální prevence Olomouc – pobočka Přerov“",
@@ -78,7 +169,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-09T08:43:28.957Z"
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
     },
     {
       "id": "ted-847542-2026",
@@ -115,51 +206,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-09T08:43:28.957Z"
-    },
-    {
-      "id": "ted-850497-2026",
-      "title": "Česko – Stavební práce – Revitalizace sadu Svobody ve Zlíně",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-12",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Statutární město Zlín",
-      "description": "Předmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě části tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti. Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla Podrobnosti stanoví zadávací dokumentace, zveřejněná na profilu zadavatele\n\nPředmětem veřejné zakázky je realizace stavebního záměru „Revitalizace sadu Svobody ve Zlíně“, která bude realizována souběžně a v úzké věcné, prostorové a časové vazbě na stavbu „Revitalizace zlínského zámku – I. etapa“. Stavba řeší komplexní obnovu veřejného parku a bezprostředního okolí nemovité kulturní památky Zlínského zámku, a to zejména v rozsahu nových zpevněných a mlatových ploch pro pěší a obslužnou dopravu, veřejného osvětlení, vodních prvků, závlahových systémů, krajinářských a sadových úprav, městského mobiliáře, slaboproudých technologií a souvisejících přeložek a přípojek inženýrských sítí. Stavba je rozdělena na část Park a část Okolí Zlínského zámku, přičemž obě zakázky tvoří jeden funkční a provozní celek a budou realizovány ve vzájemné časové a technologické návaznosti Součástí předmětu veřejné zakázky jsou rovněž terénní a sadové úpravy včetně následné pětileté péče o výsadbu a terénní úpravy. Plnění předmětu veřejné zakázky bude probíhat za provozu staveniště, sdíleného s dalšími stavebními záměry téhož zadavatele a s činnostmi třetích osob. Součástí plnění je následná péče o výsadbu v trvání 5 let od předání a převzetí stavební části díla. Podrobnosti plnění stanoví zadávací dokumentace",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45110000",
-        "77310000",
-        "45314000",
-        "45112700",
-        "45211360",
-        "45316100"
-      ],
-      "valueCzk": 187000000,
-      "estimatedValue": 187000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2027-01-12",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ072",
-        "CZE"
-      ],
-      "buyerCity": "Zlín",
-      "url": "https://ted.europa.eu/en/notice/-/detail/850497-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-09T08:43:28.957Z"
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
     },
     {
       "id": "ted-848887-2026",
@@ -202,54 +249,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-09T08:43:28.957Z"
-    },
-    {
-      "id": "ted-839129-2026",
-      "title": "Česko – Výstavba společenských, správních a kulturních center – „Muzeum a galerie v Prostějově – Hvězdárna“ – Stavební práce",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-12",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Olomoucký kraj",
-      "description": "Předmětem zakázky je demolice stávající hvězdárny a výstavba nové. Nová hvězdárna rozm. 64,6 m x 14,6 m x 11,3 m, bude mít kapacitu max. 200 osob, jedno podzemní a 3 nadzemní podlaží. Napojí se kompletně novými inženýrskými sítěmi – přípojkami, na stávající technickou infrastrukturu v Kolářových sadech a okolí.",
-      "cpv": [
-        "45215222",
-        "45220000",
-        "45111220",
-        "45111100",
-        "45262426",
-        "45311000",
-        "45331000",
-        "45332000",
-        "77310000",
-        "71250000",
-        "71320000"
-      ],
-      "valueCzk": 340241216.54,
-      "estimatedValue": 340241216.54,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2027-01-12",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ071",
-        "CZE"
-      ],
-      "buyerCity": "Olomouc",
-      "url": "https://ted.europa.eu/en/notice/-/detail/839129-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
     },
     {
       "id": "ted-837339-2026",
@@ -293,7 +293,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
     },
     {
       "id": "ted-834943-2026",
@@ -338,7 +338,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.296Z"
     },
     {
       "id": "ted-827258-2026",
@@ -381,7 +381,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-827337-2026",
@@ -418,7 +418,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-811480-2026",
@@ -459,7 +459,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-808959-2026",
@@ -497,7 +497,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-795888-2026",
@@ -534,7 +534,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-09T08:43:28.958Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-792233-2026",
@@ -572,7 +572,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-09T08:43:28.959Z"
+      "fetchedAt": "2026-12-10T08:54:20.297Z"
     },
     {
       "id": "ted-621129-2026",
@@ -611,7 +611,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-09T08:43:28.961Z"
+      "fetchedAt": "2026-12-10T08:54:20.299Z"
     }
   ]
 }
