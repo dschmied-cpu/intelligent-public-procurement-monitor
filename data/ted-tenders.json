@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-11T08:37:20.422Z",
+  "fetchedAt": "2026-12-12T08:26:46.448Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260614",
+    "publicationDateFrom": "20260615",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -75,7 +75,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-859711-2026",
@@ -122,7 +122,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-855430-2026",
@@ -169,7 +169,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-847542-2026",
@@ -206,7 +206,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-848887-2026",
@@ -249,7 +249,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-837339-2026",
@@ -293,7 +293,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.445Z"
     },
     {
       "id": "ted-834943-2026",
@@ -338,7 +338,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-827258-2026",
@@ -381,7 +381,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-827337-2026",
@@ -418,7 +418,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-811480-2026",
@@ -459,7 +459,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-808959-2026",
@@ -497,7 +497,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-795888-2026",
@@ -534,7 +534,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-792233-2026",
@@ -572,7 +572,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-11T08:37:20.419Z"
+      "fetchedAt": "2026-12-12T08:26:46.446Z"
     },
     {
       "id": "ted-621129-2026",
@@ -611,7 +611,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-11T08:37:20.421Z"
+      "fetchedAt": "2026-12-12T08:26:46.448Z"
     }
   ]
 }
