@@ -503,3 +503,13 @@ test('M3-05 provides accessible initial loading, offline, empty, fatal-error and
  assert.match(appSource,/boot\(\)\.catch\(error=>/);
  assert.match(cssSource,/\.error-state\{border-color:var\(--danger\)/);
 });
+
+
+test('M3-06 first-run onboarding reuses local CPV and region preferences and persists completion',()=>{
+ assert.match(appSource,/data-onboarding="first-run"/);
+ assert.match(appSource,/data-action="onboardingRecommended"/);
+ assert.match(appSource,/data-action="onboardingCustom"/);
+ assert.match(appSource,/onboardingCompletedAt=now/);
+ assert.match(appSource,/Každý CPV kód musí obsahovat přesně 8 číslic/);
+ assert.match(cssSource,/\.onboarding-regions/);
+});
