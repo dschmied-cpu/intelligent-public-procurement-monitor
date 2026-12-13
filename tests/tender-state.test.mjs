@@ -134,6 +134,7 @@ test('workflow status, notes and checklist survive source re-imports',()=>{
  assert.equal(refreshed.workStatus,'Připravuji');
  assert.equal(refreshed.workNotes,'Čekám na rozpočet');
  assert.deepEqual(JSON.parse(JSON.stringify(refreshed.workChecklist)),{documents:true,pricing:true});
+ assert.equal(refreshed.userStateUpdatedAt,old.userStateUpdatedAt);
  const fresh=state.normalizeTender({id:'work-2'});
  assert.equal(fresh.workStatus,'Zajímá mě');
  assert.equal(fresh.workNotes,'');
