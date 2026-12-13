@@ -513,3 +513,8 @@ test('M3-06 first-run onboarding reuses local CPV and region preferences and per
  assert.match(appSource,/Každý CPV kód musí obsahovat přesně 8 číslic/);
  assert.match(cssSource,/\.onboarding-regions/);
 });
+
+
+test('settings and backup restore controls connect their visible labels',()=>{
+ for(const id of ['cpv','keywords','negative','minValue','maxValue','regions','theme','nenUrl','hlidarUrl','restore']) assert.match(appSource,new RegExp('for="'+id+'"'));
+});

@@ -578,3 +578,13 @@ test('first-run onboarding persists a custom region and CPV selection', async ({
   await page.locator('nav button[data-page="settings"]').click();
   await expect(page.locator('#cpv')).toHaveValue('77340000, 77310000');
 });
+
+
+test('settings and import form controls have programmatic labels', async ({ page }) => {
+  await page.goto('/');
+  for (const section of ['settings', 'data']) {
+    await page.locator(`nav button[data-page="${section}"]`).click();
+    const unlabeled = await page.locator('#app input:not([type="hidden"]):not([hidden]), #app select, #app textarea').evaluateAll(elements => elements.filter(element => !element.labels?.length && !element.getAttribute('aria-label') && !element.getAttribute('aria-labelledby')).map(element => element.id || element.tagName));
+    expect(unlabeled, `Unlabeled controls in ${section}`).toEqual([]);
+  }
+});
