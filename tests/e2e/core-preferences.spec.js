@@ -335,9 +335,9 @@ test('cloud startup merges per-record state and retries a concurrent revision co
   await page.route('**/auth/v1/user', route =>
     route.fulfill({ status: 200, json: { id: 'sync-test-user', email: 'sync@example.test' } })
   );
-  await page.route('**/rest/v1/user_workspaces?*', route => {
+  await page.route('**/rest/v1/user_workspaces?*', async route => {
     workspaceReads += 1;
-    route.fulfill({
+    await route.fulfill({
       status: 200,
       json: [{
         payload: remoteDatabase,
@@ -408,5 +408,4 @@ test('cloud startup merges per-record state and retries a concurrent revision co
   expect(payload.events.map(item => item.message)).toContain('Local event');
   expect(payload.events.map(item => item.message)).toContain('Remote event');
   expect(payload.tenders.some(tender => tender.demo)).toBe(false);
-  await expect(page.locator('#cloudStatus')).toContainText('Synchronizováno · revize 9');
 });

@@ -129,11 +129,12 @@ test('first appearance is stable and source changes are timestamped only when va
 });
  
 test('workflow status, notes and checklist survive source re-imports',()=>{
- const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
+ const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',createdAt:'2026-12-01T10:00:00.000Z',userStateUpdatedAt:'2026-12-12T10:00:00.000Z',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
  const refreshed=state.mergeImportedTender(old,{id:'work-1',title:'Sečení zeleně – aktualizace',sourceStatus:'Ověřená aktivní lhůta'});
  assert.equal(refreshed.workStatus,'Připravuji');
  assert.equal(refreshed.workNotes,'Čekám na rozpočet');
  assert.deepEqual(JSON.parse(JSON.stringify(refreshed.workChecklist)),{documents:true,pricing:true});
+ assert.equal(refreshed.userStateUpdatedAt,old.userStateUpdatedAt);
  const fresh=state.normalizeTender({id:'work-2'});
  assert.equal(fresh.workStatus,'Zajímá mě');
  assert.equal(fresh.workNotes,'');
@@ -178,8 +179,8 @@ test('workspace preserves local settings when remote timestamp is missing and un
  assert.deepEqual(Array.from(merged.events,item=>item.message),['remote','local','same']);
 });
 test('workspace equality ignores tender order and demo records',()=>{
- const local={tenders:[{id:'a',title:'A'},{id:'b',title:'B'},{id:'demo',demo:true}],savedFilters:[],settings:{},events:[]};
- const remote={tenders:[{id:'b',title:'B'},{id:'a',title:'A'},{id:'remote-demo',demo:true}],savedFilters:[],settings:{},events:[]};
+ const local={version:4,tenders:[{id:'a',title:'A'},{id:'b',title:'B'},{id:'demo',demo:true}],savedFilters:[],settings:{},events:[]};
+ const remote={version:4,tenders:[{id:'b',title:'B'},{id:'a',title:'A'},{id:'remote-demo',demo:true}],savedFilters:[],settings:{},events:[]};
  const merged=state.mergeWorkspace(local,remote);
  assert.deepEqual(Array.from(merged.tenders,item=>item.id),['a','b','demo']);
  assert.equal(state.workspaceContentEqual(local,merged),true);

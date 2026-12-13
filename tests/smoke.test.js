@@ -395,9 +395,12 @@ test('Supabase cloud sync uses authenticated per-user workspace and optimistic r
  assert.match(html,/SUPABASE_URL='https:\/\/frwzuqwcugghpiysxfbo\.supabase\.co'/);
  assert.match(html,/sb_publishable_/);
  assert.match(html,/sync_user_workspace/);
- assert.match(html,/p_expected_revision:cloudRevision/);
+ assert.match(html,/p_expected_revision:expectedRevision/);
+ assert.match(html,/mergeWorkspace\(db,remotePayload\)/);
+ assert.match(html,/for\(let attempt=1;attempt<=3;attempt\+\+\)/);
+ assert.match(html,/workspace_revision_conflict|conflict/i);
  assert.match(html,/cloudReady/);
- assert.match(html,/Místní evidence má neodeslané změny nebo byla převedena na nové schéma/);
+ assert.match(html,/Místní změny čekají na dokončení editace před sloučením s cloudem|Sloučení počká na dokončení editace/);
  assert.match(html,/cloudEnabled/);
  assert.match(html,/setInterval\(pollCloud,30000\)/);
  assert.match(html,/data-action=\"cloudPull\"/);
@@ -426,7 +429,8 @@ test('cloud restore creates a durable local backup before replacing local eviden
  assert.ok(pull.indexOf('backupBeforeCloudReplace')<pull.indexOf('cloudApplyingRemote=true'),'manual restore must back up before replacing local state');
  const poll=html.match(/async function pollCloud\(\)\{([\s\S]*?)\nfunction startCloudPolling/ )?.[1];
  assert.ok(poll,'pollCloud function must exist');
- assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('cloudApplyingRemote=true'),'automatic refresh must back up before replacing local state');
+ assert.ok(poll.indexOf('backupBeforeCloudReplace')<poll.indexOf('db=merged'),'automatic refresh must back up before persisting a merged workspace');
+ assert.match(poll,/mergeWorkspace\(db,remotePayload\)/);
 });
 
 test('re-import preserves user seen and manual archive state through the extracted domain module',async()=>{

@@ -118,6 +118,7 @@ async function cloudPush(showMessage=false){
     const backup=await backupBeforeCloudReplace('Před sloučením pracovního prostoru',latest?.revision||0);
     const previous=db;db=merged;
     if(!await persist({sync:false})){db=previous;throw new Error('Sloučená evidence se nepodařila bezpečně uložit. Záloha: '+backup)}
+    render();
    }
    const expectedRevision=Number(latest?.revision)||0;
    try{

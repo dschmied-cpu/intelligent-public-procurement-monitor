@@ -98,6 +98,7 @@
   merged.sourceSnapshot=sourceSnapshot;
   merged.firstSeenAt=old.firstSeenAt||old.createdAt||incoming.firstSeenAt||incoming.createdAt||new Date().toISOString();
   merged.lastChangedAt=sourceChanged?new Date().toISOString():(old.lastChangedAt||incoming.lastChangedAt||'');
+  merged.userStateUpdatedAt=old.userStateUpdatedAt||old.createdAt||old.firstSeenAt||incoming.userStateUpdatedAt||incoming.createdAt||incoming.firstSeenAt||'';
   merged.seen=Boolean(old.seen);
   const manualArchive=Boolean(old.archived)&&old.archiveReason!=='deadline_expired';
   if(manualArchive){
@@ -150,8 +151,8 @@
     else delete merged[field];
    }
    merged.userStateUpdatedAt=userWinner.userStateUpdatedAt||userWinner.createdAt||userWinner.firstSeenAt||'';
-   merged.createdAt=[left.createdAt,right.createdAt].filter(Boolean).sort()[0]||'';
-   merged.firstSeenAt=[left.firstSeenAt,right.firstSeenAt].filter(Boolean).sort()[0]||merged.createdAt;
+   const createdAt=[left.createdAt,right.createdAt].filter(Boolean).sort()[0];if(createdAt)merged.createdAt=createdAt;
+   merged.firstSeenAt=[left.firstSeenAt,right.firstSeenAt].filter(Boolean).sort()[0]||merged.createdAt||'';
    merged.status=statusFor(merged);
    mergedTenders.push(merged);
   }
