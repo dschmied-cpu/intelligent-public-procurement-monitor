@@ -516,3 +516,16 @@ test('keyboard users receive visible focus and dialog focus returns to the tende
   const tenderTarget = await page.locator('.tender-title').evaluate(element => getComputedStyle(element).minHeight);
   expect(parseFloat(tenderTarget)).toBeGreaterThanOrEqual(44);
 });
+
+
+test('offline state is announced while local tender records remain available', async ({ page, context }) => {
+  await page.goto('/');
+  await expect(page.locator('#connectionStatus')).toBeHidden();
+  await context.setOffline(true);
+  await expect(page.locator('#connectionStatus')).toBeVisible();
+  await expect(page.locator('#connectionStatus')).toContainText('Místní evidence zůstává dostupná');
+  await expect(page.locator('#status')).toContainText('offline');
+  await context.setOffline(false);
+  await expect(page.locator('#connectionStatus')).toBeHidden();
+  await expect(page.locator('#status')).toContainText('online');
+});

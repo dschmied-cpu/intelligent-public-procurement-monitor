@@ -219,3 +219,9 @@ button.tender-title{display:flex;align-items:center;min-height:44px;padding:4px 
 .work-check{min-height:44px}
 
 .dialog-close{width:44px;min-width:44px;height:44px;min-height:44px}
+
+
+/* M3-05: persistent, accessible connectivity feedback without blocking local work. */
+.connection-status{margin-top:7px;padding:8px 10px;border:1px solid #f0d7a4;border-radius:10px;background:#fff5df;color:#704b08;font-size:.76rem;line-height:1.4;font-weight:650}
+.connection-status[hidden]{display:none}
+body[data-theme=dark] .connection-status{background:#3a301b;border-color:#66552b;color:#f5ca67}

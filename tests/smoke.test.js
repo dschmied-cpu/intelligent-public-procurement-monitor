@@ -488,3 +488,12 @@ test('M3-04 provides accessible dialog naming, initial focus, focus restoration 
  assert.match(cssSource,/button\.tender-title\{display:flex;align-items:center;min-height:44px/);
  assert.match(cssSource,/\.dashboard-link\{min-height:44px\}/);
 });
+
+
+test('M3-05 announces offline limitations without disabling the local workspace',()=>{
+ assert.match(html,/id="connectionStatus" role="status" aria-live="polite" hidden/);
+ assert.match(appSource,/connection\.hidden=navigator\.onLine/);
+ assert.match(appSource,/Místní evidence zůstává dostupná; živé feedy a cloudová synchronizace vyžadují připojení/);
+ assert.match(appSource,/addEventListener\('online',updateStatus\);window\.addEventListener\('offline',updateStatus\)/);
+ assert.match(cssSource,/\.connection-status\[hidden\]\{display:none\}/);
+});
