@@ -269,3 +269,10 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('[data-action="deleteFilter"]').click();
   await expect(page.locator('#savedFilterSelect option')).toHaveCount(1);
 });
+
+
+test('settings show the pre-release application version until v1.0 release', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav button[data-page="settings"]').click();
+  await expect(page.locator('body')).toContainText('Verze aplikace: 0.9.x');
+});
