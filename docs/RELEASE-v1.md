@@ -52,7 +52,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [~] M3-04 Automatizované testy ověřují viditelný keyboard focus, pojmenování dialogu, počáteční a návratový focus, Escape, 44px dotykové plochy a programové popisky nastavení/importu; zbývá ruční VoiceOver a fyzické ověření bezpečných oblastí iOS.
 - [x] M3-05 Explicitní úvodní načítání, prázdné stavy evidence/archivu, offline banner, bezpečná chyba startu a blokování duplicitního načítání feedů; E2E Chromium/WebKit a produkční smoke test na main `06ca941` prošly.
 - [x] M3-06 První spuštění nabízí doporučené nastavení, vlastní výběr 14 krajů a CPV, bezpečné uložení a možnost přeskočení (PR #139; Node, 135 E2E a produkční smoke zelené).
-- [ ] M3-07 Dokončit ikony, splash/PWA instalaci a jemné funkční animace s respektováním reduced-motion.
+- [~] M3-07 Ikony/PWA: maskovatelná ikona je doplněna a přednačítána; reduced-motion je globálně respektováno (PR #144). Zbývá ověřit iOS instalaci/startovací obrazovku a dokončit případné jemné animace bez pohybu při reduced-motion.
 
 ## M4 – data (3 položky)
 - [ ] M4-01 ISVZ měsíční feed přes existující proxy; limit nejvýše 3 PR. Při nespolehlivosti zůstává v1.0 jednoklepnutý import a feed se odkládá.
