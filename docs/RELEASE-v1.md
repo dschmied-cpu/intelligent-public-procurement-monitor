@@ -51,7 +51,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone (přístupný nativní dialog, bezpečná oblast iOS, E2E Chromium/WebKit).
 - [~] M3-04 Automatizované testy ověřují viditelný keyboard focus, pojmenování dialogu, počáteční a návratový focus, Escape a 44px dotykové plochy; zbývá ruční VoiceOver a fyzické ověření bezpečných oblastí iOS.
 - [x] M3-05 Explicitní úvodní načítání, prázdné stavy evidence/archivu, offline banner, bezpečná chyba startu a blokování duplicitního načítání feedů; E2E Chromium/WebKit a produkční smoke test na main `06ca941` prošly.
-- [~] M3-06 První spuštění nabízí doporučené nastavení, vlastní výběr 14 krajů a CPV, bezpečné uložení a možnost přeskočení; čeká na CI a produkční smoke.
+- [x] M3-06 První spuštění nabízí doporučené nastavení, vlastní výběr 14 krajů a CPV, bezpečné uložení a možnost přeskočení (PR #139; Node, 135 E2E a produkční smoke zelené).
 - [ ] M3-07 Dokončit ikony, splash/PWA instalaci a jemné funkční animace s respektováním reduced-motion.
 
 ## M4 – data (3 položky)
