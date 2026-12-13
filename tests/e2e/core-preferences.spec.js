@@ -588,3 +588,46 @@ test('settings and import form controls have programmatic labels', async ({ page
     expect(unlabeled, `Unlabeled controls in ${section}`).toEqual([]);
   }
 });
+
+
+test('M3-01 semantic tokens maintain WCAG AA text contrast in light, dark and automatic themes', async ({ page }) => {
+  await page.goto('/');
+  const contrast = async (theme, colorScheme) => {
+    await page.emulateMedia({ colorScheme });
+    await page.locator('body').evaluate((body, value) => { body.dataset.theme = value; }, theme);
+    return page.locator('body').evaluate(body => {
+      const css = getComputedStyle(body);
+      const color = name => css.getPropertyValue(name).trim();
+      const luminance = value => {
+        const match = value.match(/^#([0-9a-f]{6})$/i);
+        if (!match) throw new Error('Unsupported token color: ' + value);
+        const channels = [0, 2, 4].map(index => parseInt(match[1].slice(index, index + 2), 16) / 255)
+          .map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+        return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
+      };
+      const ratio = (foreground, background) => {
+        const values = [luminance(color(foreground)), luminance(color(background))].sort((a, b) => b - a);
+        return Number(((values[0] + .05) / (values[1] + .05)).toFixed(2));
+      };
+      return {
+        body: ratio('--ink', '--bg'),
+        muted: ratio('--text-muted', '--bg'),
+        label: ratio('--text-label', '--bg'),
+        subtle: ratio('--surface-subtle-text', '--surface-subtle'),
+        primary: ratio('--primary-text', '--primary-bg'),
+        neutralBadge: ratio('--badge-neutral-text', '--badge-neutral-bg'),
+        goodBadge: ratio('--badge-good-text', '--badge-good-bg'),
+        warningBadge: ratio('--badge-warn-text', '--badge-warn-bg'),
+        dangerBadge: ratio('--badge-bad-text', '--badge-bad-bg'),
+        activeTab: ratio('--tab-active-text', '--tab-active-bg')
+      };
+    });
+  };
+
+  for (const [theme, scheme] of [['light', 'light'], ['dark', 'dark'], ['auto', 'light'], ['auto', 'dark']]) {
+    const ratios = await contrast(theme, scheme);
+    for (const [surface, value] of Object.entries(ratios)) {
+      expect(value, theme + '/' + scheme + ' ' + surface + ' contrast').toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
