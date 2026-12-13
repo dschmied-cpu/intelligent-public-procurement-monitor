@@ -409,3 +409,38 @@ test('cloud startup merges per-record state and retries a concurrent revision co
   expect(payload.events.map(item => item.message)).toContain('Remote event');
   expect(payload.tenders.some(tender => tender.demo)).toBe(false);
 });
+
+
+test('overview dashboard separates new, urgent, nearest-deadline and in-progress tenders', async ({ page }) => {
+  const dateInDays = days => {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toISOString().slice(0, 10);
+  };
+  const records = [
+    { id: 'dashboard-nearest', title: 'Dashboard – nejbližší termín', authority: 'Město Tábor', cpv: ['77310000'], location: 'Jihočeský kraj', deadline: dateInDays(1), url: 'https://example.test/dashboard-nearest' },
+    { id: 'dashboard-urgent', title: 'Dashboard – urgentní zakázka', authority: 'Město Písek', cpv: ['77310000'], location: 'Jihočeský kraj', deadline: dateInDays(5), url: 'https://example.test/dashboard-urgent' },
+    { id: 'dashboard-work', title: 'Dashboard – rozpracovaná zakázka', authority: 'Město Tábor', cpv: ['77340000'], location: 'Jihočeský kraj', deadline: dateInDays(20), url: 'https://example.test/dashboard-work' }
+  ];
+
+  await page.goto('/');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify(records));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: records[2].title }).click();
+  await page.locator('#workStatus').selectOption('Připravuji');
+  await page.getByRole('button', { name: 'Uložit pracovní stav' }).click();
+  await page.getByRole('button', { name: 'Zavřít okno' }).click();
+
+  await page.locator('nav button[data-page="overview"]').click();
+  await expect(page.locator('.dashboard-kpi')).toHaveCount(4);
+  await expect(page.locator('[data-dashboard-section="new"]')).toContainText(records[0].title);
+  await expect(page.locator('[data-dashboard-section="urgent"]')).toContainText(records[0].title);
+  await expect(page.locator('[data-dashboard-section="urgent"]')).toContainText(records[1].title);
+  await expect(page.locator('[data-dashboard-section="nearest"] .tender-title').first()).toHaveText(records[0].title);
+  await expect(page.locator('[data-dashboard-section="in-progress"]')).toContainText(records[2].title);
+  await expect(page.locator('[data-dashboard-section="in-progress"]')).not.toContainText(records[0].title);
+});

@@ -561,7 +561,7 @@ test('switching tabs returns the current view to the top while keeping the heade
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.evaluate(() => { document.querySelector('#app').style.minHeight = '1800px'; window.scrollTo(0, 900); });
-  await page.getByRole('button', { name: 'Zakázky' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('header.app-header')).toBeVisible();
 });
