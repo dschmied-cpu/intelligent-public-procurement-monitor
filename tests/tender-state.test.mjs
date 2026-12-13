@@ -150,7 +150,7 @@ test('workspace sync merges tenders by source freshness and per-record user-stat
   state.normalizeTender({id:'shared',title:'Novější zdrojový název',createdAt:'2026-12-01T10:00:00.000Z',lastChangedAt:'2026-12-13T10:00:00.000Z',workStatus:'Vyhráno',workNotes:'Cloudový stav',userStateUpdatedAt:'2026-12-11T10:00:00.000Z'})
  ];
  const merged=state.mergeWorkspaceTenders(local,remote);
- assert.deepEqual(merged.map(item=>item.id).sort(),['local-only','remote-only','shared']);
+ assert.deepEqual(Array.from(merged,item=>item.id).sort(),['local-only','remote-only','shared']);
  const shared=merged.find(item=>item.id==='shared');
  assert.equal(shared.title,'Novější zdrojový název');
  assert.equal(shared.workStatus,'Podáno');
