@@ -409,3 +409,31 @@ test('cloud startup merges per-record state and retries a concurrent revision co
   expect(payload.events.map(item => item.message)).toContain('Remote event');
   expect(payload.tenders.some(tender => tender.demo)).toBe(false);
 });
+
+
+test('overview shows tenders in preparation and submitted pipeline stages', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([{
+    id: 'overview-work-in-progress-1',
+    title: 'Příprava zakázky – sečení zeleně',
+    authority: 'Město Tábor',
+    cpv: ['77310000'],
+    location: 'Jihočeský kraj',
+    url: 'https://example.test/overview-work-in-progress-1'
+  }]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: 'Příprava zakázky – sečení zeleně' }).click();
+  await page.locator('#workStatus').selectOption('Připravuji');
+  await page.locator('[data-action="saveWorkState"]').click();
+  await page.locator('nav button[data-page="overview"]').click();
+
+  const workPanel = page.locator('#app section.panel').filter({
+    has: page.getByRole('heading', { name: 'Rozpracované zakázky' })
+  });
+  await expect(workPanel).toBeVisible();
+  await expect(workPanel.getByRole('button', { name: 'Příprava zakázky – sečení zeleně' })).toBeVisible();
+  await expect(workPanel.locator('article.tender-card')).toHaveCount(1);
+});
