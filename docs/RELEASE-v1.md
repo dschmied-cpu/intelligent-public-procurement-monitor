@@ -46,7 +46,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [ ] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, bez ručního porovnání celého datasetu.
 
 ## M3 – vzhled a ovládání (7 položek)
-- [ ] M3-01 Sjednotit design tokeny pro světlý/tmavý režim a kontrast.
+- [x] M3-01 Sjednotit design tokeny pro světlý/tmavý/automatický režim; automatické testy WCAG AA kontrastu a pokrytí tokenů (PR #142; main CI, Chromium/WebKit a produkční smoke zelené; Pages build i deployment úspěšně dokončeny).
 - [x] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky (PR #134; Node, Chromium/WebKit a produkční smoke zelené).
 - [x] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone (přístupný nativní dialog, bezpečná oblast iOS, E2E Chromium/WebKit).
 - [~] M3-04 Automatizované testy ověřují viditelný keyboard focus, pojmenování dialogu, počáteční a návratový focus, Escape, 44px dotykové plochy a programové popisky nastavení/importu; zbývá ruční VoiceOver a fyzické ověření bezpečných oblastí iOS.
