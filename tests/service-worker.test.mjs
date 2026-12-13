@@ -40,16 +40,17 @@ function createWorkerContext({ fetchImpl, cached = new Map() } = {}) {
   return { handlers, precached, cache };
 }
 
-test('service worker v11 precaches tender-state and shared ISVZ mapper modules', async () => {
+test('service worker v12 precaches tender-state and shared ISVZ mapper modules', async () => {
   const { handlers, precached } = createWorkerContext();
   let installPromise;
   handlers.get('install')({ waitUntil(promise) { installPromise = promise; } });
   await installPromise;
+  assert.ok(precached.some(url => url.endsWith('/icons/icon-maskable.svg')));
   assert.ok(precached.some(url => url.endsWith('/scripts/tender-state.js')));
   assert.ok(precached.some(url => url.endsWith('/src/app.js')));
   assert.ok(precached.some(url => url.endsWith('/css/app.css')));
   assert.ok(precached.some(url => url.endsWith('/scripts/isvz-tender-mapper.js')));
-  assert.ok(source.includes("const CACHE = 'ippm-shell-v11'"));
+  assert.ok(source.includes("const CACHE = 'ippm-shell-v12'"));
 });
 
 test('offline script request returns exact cached script or 503, never the HTML shell', async () => {

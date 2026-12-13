@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 const documentHtml = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const manifestSource = await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8');
+const maskableIconSource = await readFile(new URL('../icons/icon-maskable.svg', import.meta.url), 'utf8');
 const appSource = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
 const cssSource = await readFile(new URL('../css/app.css', import.meta.url), 'utf8');
 const html = documentHtml + '\n' + appSource + '\n' + cssSource;
@@ -106,7 +108,16 @@ test('CSP explicitly restricts every permitted origin and dangerous sink',()=>{
   "object-src 'none'"
  ]) assert.ok(policy.includes(directive),directive);
 });
-test('PWA manifest and service worker registration are present',()=>{
+test('PWA manifest declares an installable maskable icon',()=>{
+ const manifest=JSON.parse(manifestSource);
+ const maskable=manifest.icons.find(icon=>icon.src==='./icons/icon-maskable.svg');
+ assert.ok(maskable,'maskable icon must be declared in the manifest');
+ assert.equal(maskable.purpose,'maskable');
+ assert.equal(maskable.sizes,'any');
+ assert.match(maskableIconSource,/<svg[^>]+viewBox="0 0 180 180"/);
+ assert.match(maskableIconSource,/<rect[^>]+width="180"[^>]+height="180"/);
+ assert.match(maskableIconSource,/fill="#123c2b"/);
+ assert.match(maskableIconSource,/fill="#72cf91"/);
  assert.match(html,/manifest\.webmanifest/);
  assert.match(html,/serviceWorker\.register/);
 });
