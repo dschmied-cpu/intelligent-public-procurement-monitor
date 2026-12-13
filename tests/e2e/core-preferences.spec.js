@@ -269,3 +269,120 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('[data-action="deleteFilter"]').click();
   await expect(page.locator('#savedFilterSelect option')).toHaveCount(1);
 });
+
+test('cloud startup reconciles dirty local tenders with the latest per-record remote state', async ({ page }) => {
+  const localDatabase = {
+    version: 4,
+    settings: {},
+    savedFilters: [],
+    events: [],
+    tenders: [
+      {
+        id: 'sync-shared',
+        title: 'Starší zdrojový název',
+        createdAt: '2026-12-01T10:00:00.000Z',
+        firstSeenAt: '2026-12-01T10:00:00.000Z',
+        lastChangedAt: '2026-12-10T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-13T15:00:00.000Z',
+        workStatus: 'Připravuji',
+        workNotes: 'Poznámka z tohoto zařízení',
+        workChecklist: { documents: true },
+        seen: true
+      },
+      {
+        id: 'sync-local-only',
+        title: 'Místní zakázka',
+        createdAt: '2026-12-12T10:00:00.000Z',
+        firstSeenAt: '2026-12-12T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-12T10:00:00.000Z',
+        workStatus: 'Podáno'
+      }
+    ]
+  };
+  const remoteDatabase = {
+    version: 4,
+    settings: {},
+    savedFilters: [],
+    events: [],
+    tenders: [
+      {
+        id: 'sync-shared',
+        title: 'Novější zdrojový název',
+        createdAt: '2026-12-01T10:00:00.000Z',
+        firstSeenAt: '2026-12-01T10:00:00.000Z',
+        lastChangedAt: '2026-12-13T14:00:00.000Z',
+        userStateUpdatedAt: '2026-12-13T14:00:00.000Z',
+        workStatus: 'Vyhráno',
+        workNotes: 'Starší cloudová poznámka',
+        workChecklist: { pricing: true },
+        seen: false
+      },
+      {
+        id: 'sync-remote-only',
+        title: 'Cloudová zakázka',
+        createdAt: '2026-12-11T10:00:00.000Z',
+        firstSeenAt: '2026-12-11T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-11T10:00:00.000Z',
+        workStatus: 'Zajímá mě'
+      }
+    ]
+  };
+  let pushedPayload = null;
+  let pushCount = 0;
+
+  await page.route('**/auth/v1/user', route =>
+    route.fulfill({ status: 200, json: { id: 'sync-test-user', email: 'sync@example.test' } })
+  );
+  await page.route('**/rest/v1/user_workspaces?*', route =>
+    route.fulfill({
+      status: 200,
+      json: [{ payload: remoteDatabase, revision: 7, updated_at: '2026-12-13T14:00:00.000Z' }]
+    })
+  );
+  await page.route('**/rest/v1/rpc/sync_user_workspace', async route => {
+    const body = JSON.parse(route.request().postData() || '{}');
+    pushedPayload = body.p_payload;
+    pushCount += 1;
+    await route.fulfill({ status: 200, json: { revision: 8, updated_at: '2026-12-13T15:01:00.000Z' } });
+  });
+
+  await page.goto('/');
+  await page.evaluate(async database => {
+    localStorage.setItem('ippm_supabase_session_v1', JSON.stringify({
+      access_token: 'test-access-token',
+      refresh_token: 'test-refresh-token',
+      expires_at: 1893456000,
+      user: { email: 'sync@example.test' }
+    }));
+    localStorage.setItem('ippm_cloud_sync_enabled', 'true');
+    localStorage.setItem('ippm_cloud_dirty', 'true');
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.open('ippm-local', 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains('kv')) request.result.createObjectStore('kv');
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const transaction = db.transaction('kv', 'readwrite');
+        transaction.objectStore('kv').put(database, 'database');
+        transaction.oncomplete = () => { db.close(); resolve(); };
+        transaction.onerror = () => { db.close(); reject(transaction.error); };
+      };
+    });
+  }, localDatabase);
+
+  await page.reload();
+  await expect.poll(() => pushCount).toBe(1);
+  expect(pushedPayload.tenders.map(tender => tender.id).sort()).toEqual([
+    'sync-local-only',
+    'sync-remote-only',
+    'sync-shared'
+  ]);
+  const shared = pushedPayload.tenders.find(tender => tender.id === 'sync-shared');
+  expect(shared.title).toBe('Novější zdrojový název');
+  expect(shared.workStatus).toBe('Připravuji');
+  expect(shared.workNotes).toBe('Poznámka z tohoto zařízení');
+  expect(shared.workChecklist).toEqual({ documents: true });
+  expect(shared.seen).toBe(true);
+});
