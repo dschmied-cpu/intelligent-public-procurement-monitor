@@ -444,3 +444,43 @@ test('overview dashboard separates new, urgent, nearest-deadline and in-progress
   await expect(page.locator('[data-dashboard-section="in-progress"]')).toContainText(records[2].title);
   await expect(page.locator('[data-dashboard-section="in-progress"]')).not.toContainText(records[0].title);
 });
+
+
+test('tender detail opens as a full-width iPhone bottom sheet with an accessible close control', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const tender = {
+    id: 'detail-sheet-iphone-1',
+    title: 'Detail sheet – údržba zeleně v Táboře',
+    authority: 'Město Tábor',
+    description: 'Pravidelná údržba travních porostů.',
+    cpv: ['77310000'],
+    location: 'Jihočeský kraj',
+    url: 'https://example.test/detail-sheet-iphone-1'
+  };
+
+  await page.goto('/');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([tender]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await page.getByRole('button', { name: tender.title }).click();
+
+  const dialog = page.locator('dialog#modal.detail-sheet');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute('aria-labelledby', 'tender-detail-title');
+  await expect(dialog.locator('#tender-detail-title')).toHaveText(tender.title);
+  await expect(dialog.getByRole('button', { name: 'Zavřít okno' })).toBeVisible();
+
+  const geometry = await dialog.evaluate(element => {
+    const rect = element.getBoundingClientRect();
+    return { left: rect.left, right: rect.right, bottom: rect.bottom, height: rect.height, viewportWidth: innerWidth, viewportHeight: innerHeight };
+  });
+  expect(geometry.left).toBe(0);
+  expect(geometry.right).toBe(geometry.viewportWidth);
+  expect(Math.abs(geometry.bottom - geometry.viewportHeight)).toBeLessThanOrEqual(1);
+  expect(geometry.height).toBeLessThanOrEqual(geometry.viewportHeight * 0.91);
+
+  await dialog.getByRole('button', { name: 'Zavřít okno' }).click();
+  await expect(dialog).not.toBeVisible();
+});

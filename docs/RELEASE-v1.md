@@ -47,8 +47,8 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 
 ## M3 – vzhled a ovládání (7 položek)
 - [ ] M3-01 Sjednotit design tokeny pro světlý/tmavý režim a kontrast.
-- [ ] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky.
-- [ ] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone.
+- [x] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky (PR #134; Node, Chromium/WebKit a produkční smoke zelené).
+- [x] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone (přístupný nativní dialog, bezpečná oblast iOS, E2E Chromium/WebKit).
 - [ ] M3-04 Ověřit dotykové plochy, focus, klávesnici, VoiceOver a bezpečné oblasti iOS.
 - [ ] M3-05 Prázdné, chybové, načítací a offline stavy.
 - [ ] M3-06 První spuštění: onboarding výběru krajů a CPV s možností pozdější změny.

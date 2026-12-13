@@ -197,3 +197,14 @@ body[data-theme=dark] .dashboard-kpi,body[data-theme=auto] .dashboard-kpi{backgr
 @media(max-width:700px){.dashboard-intro{align-items:flex-start;flex-direction:column}.dashboard-intro-actions{width:100%}.dashboard-intro-actions button{flex:1}.dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-kpi{padding:13px}.dashboard-section-head{align-items:flex-start}.dashboard-section-head h2{font-size:1.02rem}}
 @media(max-width:360px){.dashboard-section-head{flex-direction:column}.dashboard-link{width:100%}}
 @media(prefers-reduced-motion:reduce){.dashboard-intro-actions button,.dashboard-link{transition:none}}
+
+
+/* M3-03: tender details use a native, accessible mobile bottom sheet. */
+dialog#modal.detail-sheet .dialog-actions{position:sticky;top:-8px;z-index:3;display:flex;justify-content:flex-end;align-items:center;min-height:44px;margin:-8px -2px 8px;padding:4px 0;background:linear-gradient(to bottom,var(--panel) 82%,transparent)}
+dialog#modal.detail-sheet .dialog-actions::before{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:38px;height:4px;border-radius:99px;background:var(--muted);opacity:.45}
+dialog#modal.detail-sheet .dialog-close{position:relative;z-index:1;min-width:44px;min-height:44px;font-size:1.35rem;line-height:1}
+@media(max-width:600px){
+ dialog#modal.detail-sheet{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:min(90dvh,900px);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain;scroll-behavior:auto}
+ dialog#modal.detail-sheet::backdrop{background:rgba(7,18,11,.48)}
+}
+@media(prefers-reduced-motion:reduce){dialog#modal.detail-sheet{scroll-behavior:auto}}
