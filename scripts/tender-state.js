@@ -54,6 +54,7 @@
   t.workChecklist=t.workChecklist&&typeof t.workChecklist==='object'&&!Array.isArray(t.workChecklist)?{...t.workChecklist}:{};
   t.firstSeenAt=String(t.firstSeenAt||t.createdAt||'');
   t.lastChangedAt=String(t.lastChangedAt||'');
+  t.userStateUpdatedAt=String(t.userStateUpdatedAt||t.createdAt||t.firstSeenAt||'');
   t.status=statusFor(t);
   return t;
  }
@@ -97,6 +98,7 @@
   merged.sourceSnapshot=sourceSnapshot;
   merged.firstSeenAt=old.firstSeenAt||old.createdAt||incoming.firstSeenAt||incoming.createdAt||new Date().toISOString();
   merged.lastChangedAt=sourceChanged?new Date().toISOString():(old.lastChangedAt||incoming.lastChangedAt||'');
+  merged.userStateUpdatedAt=old.userStateUpdatedAt||old.createdAt||old.firstSeenAt||incoming.userStateUpdatedAt||incoming.createdAt||incoming.firstSeenAt||'';
   merged.seen=Boolean(old.seen);
   const manualArchive=Boolean(old.archived)&&old.archiveReason!=='deadline_expired';
   if(manualArchive){
@@ -109,6 +111,93 @@
   merged.status=statusFor(merged);
   return merged;
  }
+
+ function timestamp(value){const parsed=Date.parse(String(value||''));return Number.isFinite(parsed)?parsed:0}
+ function stableValue(value){
+  if(Array.isArray(value))return value.map(stableValue);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.keys(value).sort().map(key=>[key,stableValue(value[key])]));
+  return value;
+ }
+ function stableText(value){return JSON.stringify(stableValue(value))}
+ function newerRecord(local,remote,field){
+  const localTime=timestamp(local?.[field]),remoteTime=timestamp(remote?.[field]);
+  if(remoteTime>localTime)return remote;
+  if(localTime>remoteTime)return local;
+  return stableText(remote)>stableText(local)?remote:local;
+ }
+ const WORKSPACE_USER_FIELDS=Object.freeze(['seen','archived','archiveReason','archivedAt','workStatus','workNotes','workChecklist','userOverrides','verificationStatus','manualRestoredDeadline']);
+ function mergeWorkspace(localInput,remoteInput){
+  const local=localInput&&typeof localInput==='object'?localInput:{};
+  const remote=remoteInput&&typeof remoteInput==='object'?remoteInput:{};
+  const localTenders=Array.isArray(local.tenders)?local.tenders:[];
+  const remoteTenders=Array.isArray(remote.tenders)?remote.tenders:[];
+  const localById=new Map(),remoteById=new Map();
+  for(const tender of localTenders){if(tender?.demo)continue;const key=String(tender?.id||'');if(key&&!localById.has(key))localById.set(key,normalizeTender(tender))}
+  for(const tender of remoteTenders){if(tender?.demo)continue;const key=String(tender?.id||'');if(key&&!remoteById.has(key))remoteById.set(key,normalizeTender(tender))}
+  const mergedTenders=[],seenIds=new Set();
+  for(const raw of localTenders){
+   if(raw?.demo){mergedTenders.push({...raw});continue}
+   const key=String(raw?.id||'');
+   if(!key){mergedTenders.push(normalizeTender(raw));continue}
+   if(seenIds.has(key))continue;
+   seenIds.add(key);
+   const left=localById.get(key),right=remoteById.get(key);
+   if(!right){mergedTenders.push({...left});continue}
+   const sourceWinner=newerRecord(left,right,'lastChangedAt');
+   const userWinner=newerRecord(left,right,'userStateUpdatedAt');
+   const merged={...sourceWinner};
+   for(const field of WORKSPACE_USER_FIELDS){
+    if(Object.prototype.hasOwnProperty.call(userWinner,field))merged[field]=userWinner[field];
+    else delete merged[field];
+   }
+   merged.userStateUpdatedAt=userWinner.userStateUpdatedAt||userWinner.createdAt||userWinner.firstSeenAt||'';
+   const createdAt=[left.createdAt,right.createdAt].filter(Boolean).sort()[0];if(createdAt)merged.createdAt=createdAt;
+   merged.firstSeenAt=[left.firstSeenAt,right.firstSeenAt].filter(Boolean).sort()[0]||merged.createdAt||'';
+   merged.status=statusFor(merged);
+   mergedTenders.push(merged);
+  }
+  for(const raw of remoteTenders){
+   if(raw?.demo)continue;
+   const key=String(raw?.id||'');
+   if(!key){mergedTenders.push(normalizeTender(raw));continue}
+   if(!seenIds.has(key)){seenIds.add(key);mergedTenders.push({...remoteById.get(key)})}
+  }
+  const localFilters=Array.isArray(local.savedFilters)?local.savedFilters:[];
+  const remoteFilters=Array.isArray(remote.savedFilters)?remote.savedFilters:[];
+  const filterMap=new Map(),filterOrder=[];
+  for(const [source,items] of [['local',localFilters],['remote',remoteFilters]]){
+   items.forEach((item,index)=>{
+    const key=String(item?.id||''),mapKey=key||source+'-legacy-'+index;
+    if(!filterMap.has(mapKey)){filterMap.set(mapKey,{...item});filterOrder.push(mapKey)}
+    else filterMap.set(mapKey,{...newerRecord(filterMap.get(mapKey),item,'updatedAt')});
+   });
+  }
+  const filters=filterOrder.map(key=>filterMap.get(key));
+  const localSettings=local.settings&&typeof local.settings==='object'?local.settings:{};
+  const remoteSettings=remote.settings&&typeof remote.settings==='object'?remote.settings:{};
+  let settings=localSettings,settingsUpdatedAt=local.settingsUpdatedAt||'';
+  if(remote.settingsUpdatedAt&&(!local.settingsUpdatedAt||timestamp(remote.settingsUpdatedAt)>timestamp(local.settingsUpdatedAt))){
+   settings=remoteSettings;settingsUpdatedAt=remote.settingsUpdatedAt;
+  }
+  const events=[],eventKeys=new Set();
+  for(const event of [...(Array.isArray(local.events)?local.events:[]),...(Array.isArray(remote.events)?remote.events:[])]){
+   const key=[event?.at||'',event?.type||'',event?.message||''].join('\u001f');
+   if(eventKeys.has(key))continue;
+   eventKeys.add(key);events.push({...event});
+  }
+  events.sort((a,b)=>timestamp(b.at)-timestamp(a.at)||[a.type,a.message].join('|').localeCompare([b.type,b.message].join('|')));
+  return {...local,version:Math.max(Number(local.version)||0,Number(remote.version)||0,SCHEMA_VERSION),tenders:mergedTenders,savedFilters:filters,settings:{...settings},settingsUpdatedAt,events:events.slice(0,100)};
+ }
+ function workspaceContentEqual(leftInput,rightInput){
+  const canonical=db=>{
+   const tenders=(Array.isArray(db.tenders)?db.tenders:[]).filter(item=>!item?.demo).map(item=>normalizeTender(item)).sort((a,b)=>String(a.id||'').localeCompare(String(b.id||'')));
+   const filters=(Array.isArray(db.savedFilters)?db.savedFilters:[]).slice().sort((a,b)=>String(a.id||'').localeCompare(String(b.id||'')));
+   const events=(Array.isArray(db.events)?db.events:[]).slice().sort((a,b)=>[a.at,a.type,a.message].join('|').localeCompare([b.at,b.type,b.message].join('|')));
+   return stableText({version:db.version,tenders,savedFilters:filters,settings:db.settings||{},settingsUpdatedAt:db.settingsUpdatedAt||'',events});
+  };
+  return canonical(leftInput||{})===canonical(rightInput||{});
+ }
+
  function applyUserEdits(oldInput,editedInput){
   const old=oldInput?normalizeTender(oldInput):null;
   const edited=normalizeTender(editedInput);
@@ -122,6 +211,7 @@
   }
   edited.userOverrides=overrides;
   edited.sourceSnapshot=snapshot;
+  edited.userStateUpdatedAt=new Date().toISOString();
   edited.seen=Boolean(old?.seen??edited.seen);
   edited.createdAt=old?.createdAt||edited.createdAt||new Date().toISOString();
   edited.status=statusFor(edited);
@@ -129,6 +219,6 @@
  }
  root.IPPMTenderState=Object.freeze({
   SCHEMA_VERSION,USER_FIELDS,
-  normalizeTender,migrateDatabase,mergeImportedTender,applyUserEdits,statusFor
+  normalizeTender,migrateDatabase,mergeImportedTender,mergeWorkspace,workspaceContentEqual,applyUserEdits,statusFor
  });
 })(window);

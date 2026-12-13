@@ -276,3 +276,136 @@ test('settings show the pre-release application version until v1.0 release', asy
   await page.locator('nav button[data-page="settings"]').click();
   await expect(page.locator('body')).toContainText('Verze aplikace: 0.9.x');
 });
+
+
+test('cloud startup merges per-record state and retries a concurrent revision conflict', async ({ page }) => {
+  const localDatabase = {
+    version: 4,
+    settings: { theme: 'light' },
+    settingsUpdatedAt: '2026-12-10T10:00:00.000Z',
+    savedFilters: [{ id: 'local-filter', name: 'Local filtr', updatedAt: '2026-12-11T10:00:00.000Z' }],
+    events: [{ at: '2026-12-12T10:00:00.000Z', type: 'local', message: 'Local event' }],
+    tenders: [
+      {
+        id: 'sync-shared',
+        title: 'Starší zdrojový název',
+        lastChangedAt: '2026-12-10T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-13T15:00:00.000Z',
+        workStatus: 'Připravuji',
+        workNotes: 'Poznámka z tohoto zařízení'
+      },
+      {
+        id: 'sync-local-only',
+        title: 'Místní zakázka',
+        lastChangedAt: '2026-12-12T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-12T10:00:00.000Z'
+      },
+      { id: 'local-demo', title: 'Lokální demo', demo: true }
+    ]
+  };
+  const remoteDatabase = {
+    version: 4,
+    settings: { theme: 'dark' },
+    settingsUpdatedAt: '2026-12-13T14:00:00.000Z',
+    savedFilters: [
+      { id: 'remote-filter', name: 'Cloud filtr', updatedAt: '2026-12-12T10:00:00.000Z' }
+    ],
+    events: [{ at: '2026-12-12T10:00:00.000Z', type: 'remote', message: 'Remote event' }],
+    tenders: [
+      {
+        id: 'sync-shared',
+        title: 'Novější zdrojový název',
+        lastChangedAt: '2026-12-13T14:00:00.000Z',
+        userStateUpdatedAt: '2026-12-13T14:00:00.000Z',
+        workStatus: 'Vyhráno',
+        workNotes: 'Starší cloudová poznámka'
+      },
+      {
+        id: 'sync-remote-only',
+        title: 'Cloudová zakázka',
+        lastChangedAt: '2026-12-11T10:00:00.000Z',
+        userStateUpdatedAt: '2026-12-11T10:00:00.000Z'
+      },
+      { id: 'remote-demo', title: 'Cloud demo', demo: true }
+    ]
+  };
+  let workspaceReads = 0;
+  const rpcPayloads = [];
+
+  await page.route('**/auth/v1/user', route =>
+    route.fulfill({ status: 200, json: { id: 'sync-test-user', email: 'sync@example.test' } })
+  );
+  await page.route('**/rest/v1/user_workspaces?*', async route => {
+    workspaceReads += 1;
+    await route.fulfill({
+      status: 200,
+      json: [{
+        payload: remoteDatabase,
+        revision: workspaceReads >= 4 ? 8 : 7,
+        updated_at: '2026-12-13T14:00:00.000Z'
+      }]
+    });
+  });
+  await page.route('**/rest/v1/rpc/sync_user_workspace', async route => {
+    const body = route.request().postDataJSON();
+    rpcPayloads.push(body);
+    if (rpcPayloads.length === 1) {
+      await route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        body: JSON.stringify({ code: '40001', message: 'workspace_revision_conflict' })
+      });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      json: { revision: 9, updated_at: '2026-12-13T15:02:00.000Z' }
+    });
+  });
+
+  await page.goto('/');
+  await page.evaluate(async database => {
+    localStorage.setItem('ippm_supabase_session_v1', JSON.stringify({
+      access_token: 'test-access-token',
+      refresh_token: 'test-refresh-token',
+      expires_at: 1893456000,
+      user: { email: 'sync@example.test' }
+    }));
+    localStorage.setItem('ippm_cloud_sync_enabled', 'true');
+    localStorage.setItem('ippm_cloud_dirty', 'true');
+    await new Promise((resolve, reject) => {
+      const request = indexedDB.open('ippm-local', 1);
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains('kv')) request.result.createObjectStore('kv');
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const databaseHandle = request.result;
+        const transaction = databaseHandle.transaction('kv', 'readwrite');
+        transaction.objectStore('kv').put(database, 'database');
+        transaction.oncomplete = () => { databaseHandle.close(); resolve(); };
+        transaction.onerror = () => { databaseHandle.close(); reject(transaction.error); };
+      };
+    });
+  }, localDatabase);
+
+  await page.reload();
+  await expect.poll(() => rpcPayloads.length).toBe(2);
+  expect(rpcPayloads[0].p_expected_revision).toBe(7);
+  expect(rpcPayloads[1].p_expected_revision).toBe(8);
+  const payload = rpcPayloads[1].p_payload;
+  expect(payload.tenders.map(tender => tender.id)).toEqual([
+    'sync-shared',
+    'sync-local-only',
+    'sync-remote-only'
+  ]);
+  const shared = payload.tenders[0];
+  expect(shared.title).toBe('Novější zdrojový název');
+  expect(shared.workStatus).toBe('Připravuji');
+  expect(shared.workNotes).toBe('Poznámka z tohoto zařízení');
+  expect(payload.settings.theme).toBe('dark');
+  expect(payload.savedFilters.map(item => item.id)).toEqual(['local-filter', 'remote-filter']);
+  expect(payload.events.map(item => item.message)).toContain('Local event');
+  expect(payload.events.map(item => item.message)).toContain('Remote event');
+  expect(payload.tenders.some(tender => tender.demo)).toBe(false);
+});

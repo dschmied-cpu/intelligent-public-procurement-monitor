@@ -129,12 +129,67 @@ test('first appearance is stable and source changes are timestamped only when va
 });
  
 test('workflow status, notes and checklist survive source re-imports',()=>{
- const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
+ const old=state.normalizeTender({id:'work-1',title:'Sečení zeleně',createdAt:'2026-12-01T10:00:00.000Z',userStateUpdatedAt:'2026-12-12T10:00:00.000Z',workStatus:'Připravuji',workNotes:'Čekám na rozpočet',workChecklist:{documents:true,pricing:true}});
  const refreshed=state.mergeImportedTender(old,{id:'work-1',title:'Sečení zeleně – aktualizace',sourceStatus:'Ověřená aktivní lhůta'});
  assert.equal(refreshed.workStatus,'Připravuji');
  assert.equal(refreshed.workNotes,'Čekám na rozpočet');
  assert.deepEqual(JSON.parse(JSON.stringify(refreshed.workChecklist)),{documents:true,pricing:true});
+ assert.equal(refreshed.userStateUpdatedAt,old.userStateUpdatedAt);
  const fresh=state.normalizeTender({id:'work-2'});
  assert.equal(fresh.workStatus,'Zajímá mě');
  assert.equal(fresh.workNotes,'');
+});
+
+test('workspace merge keeps both devices records and separates source from user-state freshness',()=>{
+ const local={version:4,tenders:[
+  {id:'shared',title:'Local old source',lastChangedAt:'2026-12-10T10:00:00Z',userStateUpdatedAt:'2026-12-13T15:00:00Z',workStatus:'Připravuji',workNotes:'Local note'},
+  {id:'local-only',title:'Local only',lastChangedAt:'2026-12-12T10:00:00Z'}
+ ]};
+ const remote={version:4,tenders:[
+  {id:'shared',title:'Remote newer source',lastChangedAt:'2026-12-13T14:00:00Z',userStateUpdatedAt:'2026-12-13T14:00:00Z',workStatus:'Vyhráno',workNotes:'Remote note'},
+  {id:'remote-only',title:'Remote only',lastChangedAt:'2026-12-11T10:00:00Z'}
+ ]};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.deepEqual(Array.from(merged.tenders,t=>t.id),['shared','local-only','remote-only']);
+ assert.equal(merged.tenders[0].title,'Remote newer source');
+ assert.equal(merged.tenders[0].workStatus,'Připravuji');
+ assert.equal(merged.tenders[0].workNotes,'Local note');
+});
+test('workspace merge keeps newer user state independently of source freshness',()=>{
+ const local={tenders:[{id:'one',title:'Local source',lastChangedAt:'2026-12-13T14:00:00Z',userStateUpdatedAt:'2026-12-12T10:00:00Z',workStatus:'Připravuji'}]};
+ const remote={tenders:[{id:'one',title:'Older remote source',lastChangedAt:'2026-12-10T10:00:00Z',userStateUpdatedAt:'2026-12-13T15:00:00Z',workStatus:'Vyhráno'}]};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.equal(merged.tenders[0].title,'Local source');
+ assert.equal(merged.tenders[0].workStatus,'Vyhráno');
+});
+test('workspace merges saved filters by id and settings by settingsUpdatedAt',()=>{
+ const local={savedFilters:[{id:'same',name:'Old',updatedAt:'2026-12-10T10:00:00Z'},{id:'local',name:'Local',updatedAt:'2026-12-11T10:00:00Z'}],settings:{theme:'light'},settingsUpdatedAt:'2026-12-10T10:00:00Z'};
+ const remote={savedFilters:[{id:'same',name:'New',updatedAt:'2026-12-12T10:00:00Z'},{id:'remote',name:'Remote',updatedAt:'2026-12-11T10:00:00Z'}],settings:{theme:'dark'},settingsUpdatedAt:'2026-12-13T10:00:00Z'};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.deepEqual(Array.from(merged.savedFilters,item=>item.id),['same','local','remote']);
+ assert.equal(merged.savedFilters[0].name,'New');
+ assert.equal(merged.settings.theme,'dark');
+ assert.equal(merged.settingsUpdatedAt,remote.settingsUpdatedAt);
+});
+test('workspace preserves local settings when remote timestamp is missing and unions events',()=>{
+ const local={settings:{theme:'light'},settingsUpdatedAt:'2026-12-10T10:00:00Z',events:[{at:'2026-12-10T10:00:00Z',type:'a',message:'same'},{at:'2026-12-11T10:00:00Z',type:'b',message:'local'}]};
+ const remote={settings:{theme:'dark'},events:[{at:'2026-12-10T10:00:00Z',type:'a',message:'same'},{at:'2026-12-12T10:00:00Z',type:'c',message:'remote'}]};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.equal(merged.settings.theme,'light');
+ assert.deepEqual(Array.from(merged.events,item=>item.message),['remote','local','same']);
+});
+test('workspace equality ignores tender order and demo records',()=>{
+ const local={version:4,tenders:[{id:'a',title:'A'},{id:'b',title:'B'},{id:'demo',demo:true}],savedFilters:[],settings:{},events:[]};
+ const remote={version:4,tenders:[{id:'b',title:'B'},{id:'a',title:'A'},{id:'remote-demo',demo:true}],savedFilters:[],settings:{},events:[]};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.deepEqual(Array.from(merged.tenders,item=>item.id),['a','b','demo']);
+ assert.equal(state.workspaceContentEqual(local,merged),true);
+ assert.equal(merged.tenders.some(item=>item.id==='remote-demo'),false);
+});
+test('workspace event union is deduplicated and bounded to 100 newest entries',()=>{
+ const local={events:Array.from({length:80},(_,i)=>({at:new Date(Date.UTC(2026,0,1,0,i)).toISOString(),type:'local',message:String(i)}))};
+ const remote={events:Array.from({length:80},(_,i)=>({at:new Date(Date.UTC(2026,0,1,0,i+40)).toISOString(),type:'remote',message:String(i)}))};
+ const merged=state.mergeWorkspace(local,remote);
+ assert.equal(merged.events.length,100);
+ assert.equal(new Set(merged.events.map(e=>[e.at,e.type,e.message].join('|'))).size,100);
 });
