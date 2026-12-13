@@ -528,3 +528,11 @@ test('M3-01 defines semantic color tokens for light, dark and automatic themes',
  assert.match(cssSource,/:where\(button,a,input,select,textarea,\[tabindex\]\):focus-visible\{outline:3px solid var\(--focus-ring\)/);
  assert.match(cssSource,/\.badge\.good\{background:var\(--badge-good-bg\);color:var\(--badge-good-text\);border-color:var\(--badge-good-border\)\}/);
 });
+
+
+test('M3-07 disables all animation, transitions and smooth scrolling for reduced-motion users',()=>{
+ assert.ok(cssSource.includes('@media (prefers-reduced-motion: reduce)'));
+ assert.match(cssSource,/animation: none !important;/);
+ assert.match(cssSource,/scroll-behavior: auto !important;/);
+ assert.match(cssSource,/transition: none !important;/);
+});
