@@ -25,7 +25,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 ## M0 – úklid (3 položky)
 - [x] M0-01 Uzavřít PR #114 bez sloučení s vysvětlením; žádné volání Hlídače ani spotřeba kvóty.
 - [x] M0-02 Zmrazit mimo v1.0: ISVZ roční archiv, diagnostiky, benchmarky a NEN XML. Stávající schválené dokumenty ISVZ ponechat beze změn.
-- [x] M0-03 Verze aplikace 1.0.0 a datum sestavení jsou zobrazeny v Nastavení → O aplikaci; CI, produkční smoke a iPhone akceptace úspěšně dokončeny.
+- [x] M0-03 Verze aplikace 0.9.x a datum sestavení jsou zobrazeny v Nastavení → O aplikaci; verze 1.0.0 se nastaví až při vydání.
 
 ## M1 – stabilní jádro (8 položek)
 - [x] M1-01 Přesunout aplikační inline JavaScript do src/app.js bez změny chování.
@@ -38,10 +38,10 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M1-08 Zachovat migraci uživatelských dat v4 a samostatné sourceStatus/verificationStatus; regresní testy již existují, při refaktoru musí zůstat zelené.
 
 ## M2 – pracovní nástroj (6 položek)
-- [ ] M2-01 Pipeline: Zajímá mě → Připravuji → Podáno → Vyhráno/Prohráno/Nezájem.
-- [ ] M2-02 Poznámky a uživatelský checklist u zakázky.
-- [ ] M2-03 Vysvětlení „Proč X/100“ s rozpisem dílčích faktorů.
-- [ ] M2-04 Uložené filtry.
+- [x] M2-01 Pipeline: Zajímá mě → Připravuji → Podáno → Vyhráno/Prohráno/Nezájem.
+- [x] M2-02 Poznámky a uživatelský checklist u zakázky.
+- [x] M2-03 Vysvětlení „Proč X/100“ s rozpisem dílčích faktorů.
+- [x] M2-04 Uložené filtry.
 - [ ] M2-05 Nové a změněné od poslední návštěvy přes firstSeenAt/lastVisitedAt.
 - [ ] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, bez ručního porovnání celého datasetu.
 
