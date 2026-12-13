@@ -4,6 +4,7 @@ const targets = [
   { path: '/manifest.webmanifest', kind: 'manifest' },
   { path: '/sw.js', kind: 'worker' },
   { path: '/icons/icon.svg', kind: 'svg' },
+  { path: '/icons/icon-maskable.svg', kind: 'maskable-svg' },
   { path: '/icons/apple-touch-icon.png', kind: 'png' },
   { path: '/data/live-tenders.json', kind: 'feed' },
   { path: '/data/ted-tenders.json', kind: 'feed' },
@@ -51,17 +52,21 @@ for (const target of targets) {
       const manifest = JSON.parse(body);
       if (!manifest.name || !manifest.start_url ||
           !manifest.icons?.some(icon => icon.src === './icons/icon.svg') ||
-          !manifest.icons?.some(icon => icon.src === './icons/apple-touch-icon.png')) {
+          !manifest.icons?.some(icon => icon.src === './icons/apple-touch-icon.png') ||
+          !manifest.icons?.some(icon => icon.src === './icons/icon-maskable.svg' && icon.purpose === 'maskable')) {
         throw new Error('Production PWA manifest is incomplete.');
       }
     }
     if (target.kind === 'worker' &&
-        (!body.includes('ippm-shell-v11') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes('X-IPPM-Offline'))) {
+        (!body.includes('ippm-shell-v12') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes("'./icons/icon-maskable.svg'") || !body.includes('X-IPPM-Offline'))) {
       throw new Error('Production service worker is missing expected runtime handlers.');
     }
-    if (target.kind === 'svg' &&
+    if ((target.kind === 'svg' || target.kind === 'maskable-svg') &&
         (!body.includes('<svg') || !body.includes('viewBox="0 0 180 180"'))) {
       throw new Error('Production SVG application icon is invalid.');
+    }
+    if (target.kind === 'maskable-svg' && !body.includes('#123c2b')) {
+      throw new Error('Production maskable PWA icon is missing its expected full-bleed background.');
     }
     if (target.kind === 'health') {
       const health = JSON.parse(body);
