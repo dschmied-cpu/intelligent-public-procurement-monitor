@@ -488,3 +488,18 @@ test('M3-04 provides accessible dialog naming, initial focus, focus restoration 
  assert.match(cssSource,/button\.tender-title\{display:flex;align-items:center;min-height:44px/);
  assert.match(cssSource,/\.dashboard-link\{min-height:44px\}/);
 });
+
+
+test('M3-05 provides accessible initial loading, offline, empty, fatal-error and feed-loading states',()=>{
+ assert.match(documentHtml,/id="networkStatus" role="status" aria-live="polite" hidden/);
+ assert.match(documentHtml,/class="loading-state" role="status" aria-live="polite"/);
+ assert.match(appSource,/data-empty-state="overview"/);
+ assert.match(appSource,/data-empty-state="tenders"/);
+ assert.match(appSource,/data-empty-state="archive"/);
+ assert.match(appSource,/Offline režim · zobrazuji uložená data/);
+ assert.match(appSource,/function setFeedLoading\(action,loading,label\)/);
+ assert.match(appSource,/finally\{liveFeedLoading=false;setFeedLoading/);
+ assert.match(appSource,/finally\{tedFeedLoading=false;setFeedLoading/);
+ assert.match(appSource,/boot\(\)\.catch\(error=>/);
+ assert.match(cssSource,/\.error-state\{border-color:var\(--danger\)/);
+});

@@ -50,7 +50,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky (PR #134; Node, Chromium/WebKit a produkční smoke zelené).
 - [x] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone (přístupný nativní dialog, bezpečná oblast iOS, E2E Chromium/WebKit).
 - [~] M3-04 Automatizované testy ověřují viditelný keyboard focus, pojmenování dialogu, počáteční a návratový focus, Escape a 44px dotykové plochy; zbývá ruční VoiceOver a fyzické ověření bezpečných oblastí iOS.
-- [ ] M3-05 Prázdné, chybové, načítací a offline stavy.
+- [~] M3-05 Explicitní úvodní načítání, prázdné stavy evidence/archivu, offline banner, bezpečná chyba startu a blokování duplicitního načítání feedů; automatické E2E pokrývá prázdné/offline stavy a chybu HTTP 503 (čeká na CI a produkční smoke).
 - [ ] M3-06 První spuštění: onboarding výběru krajů a CPV s možností pozdější změny.
 - [ ] M3-07 Dokončit ikony, splash/PWA instalaci a jemné funkční animace s respektováním reduced-motion.
 
