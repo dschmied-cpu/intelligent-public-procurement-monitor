@@ -50,8 +50,8 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M3-02 Přehled: nové, urgentní, nejbližší termíny a rozpracované zakázky (PR #134; Node, Chromium/WebKit a produkční smoke zelené).
 - [x] M3-03 Detail zakázky jako spodní sheet vhodný pro iPhone (přístupný nativní dialog, bezpečná oblast iOS, E2E Chromium/WebKit).
 - [~] M3-04 Automatizované testy ověřují viditelný keyboard focus, pojmenování dialogu, počáteční a návratový focus, Escape a 44px dotykové plochy; zbývá ruční VoiceOver a fyzické ověření bezpečných oblastí iOS.
-- [~] M3-05 Explicitní úvodní načítání, prázdné stavy evidence/archivu, offline banner, bezpečná chyba startu a blokování duplicitního načítání feedů; automatické E2E pokrývá prázdné/offline stavy a chybu HTTP 503 (čeká na CI a produkční smoke).
-- [ ] M3-06 První spuštění: onboarding výběru krajů a CPV s možností pozdější změny.
+- [x] M3-05 Explicitní úvodní načítání, prázdné stavy evidence/archivu, offline banner, bezpečná chyba startu a blokování duplicitního načítání feedů (PR #138; Node, 129 E2E a produkční smoke zelené).
+- [~] M3-06 První spuštění nabízí výběr 8 CPV kódů a 14 krajů; stávající doporučené volby jsou předvybrané a výběr lze později upravit v Nastavení (čeká na CI a produkční smoke).
 - [ ] M3-07 Dokončit ikony, splash/PWA instalaci a jemné funkční animace s respektováním reduced-motion.
 
 ## M4 – data (3 položky)

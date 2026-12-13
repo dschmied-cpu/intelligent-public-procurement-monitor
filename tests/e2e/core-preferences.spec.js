@@ -550,3 +550,25 @@ test('feed loading disables duplicate requests and exposes a readable error stat
   await expect(button).toBeEnabled();
   await expect(button).not.toHaveAttribute('aria-busy', 'true');
 });
+
+
+test('first-run onboarding saves CPV and regions and remains editable from settings', async ({ page }) => {
+  await page.goto('/');
+  const panel = page.locator('#onboardingPanel');
+  await expect(panel).toBeVisible();
+  await expect(panel.getByRole('heading', { name: 'Nastavte monitoring zakázek' })).toBeVisible();
+  expect(await panel.locator('[data-onboard-cpv]').count()).toBe(8);
+  expect(await panel.locator('[data-onboard-cpv]:checked').count()).toBe(8);
+  expect(await panel.locator('[data-onboard-region]:checked').count()).toBe(4);
+  await panel.locator('[data-onboard-cpv]').first().uncheck();
+  await panel.locator('[data-onboard-region][value="Praha"]').check();
+  await panel.getByRole('button', { name: 'Uložit výběr' }).click();
+  await expect(panel).toBeHidden();
+  await page.reload();
+  await expect(panel).toBeHidden();
+  await page.locator('nav button[data-page="settings"]').click();
+  await page.getByRole('button', { name: 'Upravit výběr krajů a CPV' }).click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('[data-onboard-cpv]').first()).not.toBeChecked();
+  await expect(panel.locator('[data-onboard-region][value="Praha"]')).toBeChecked();
+});

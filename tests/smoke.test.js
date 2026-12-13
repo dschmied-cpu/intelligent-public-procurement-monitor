@@ -503,3 +503,15 @@ test('M3-05 provides accessible initial loading, offline, empty, fatal-error and
  assert.match(appSource,/boot\(\)\.catch\(error=>/);
  assert.match(cssSource,/\.error-state\{border-color:var\(--danger\)/);
 });
+
+
+test('M3-06 first-run onboarding preserves defaults and allows later CPV/region edits',()=>{
+ assert.match(appSource,/onboardingCompleted:false/);
+ assert.match(appSource,/function onboardingPanel\(\)/);
+ assert.match(appSource,/data-onboard-cpv/);
+ assert.match(appSource,/data-onboard-region/);
+ assert.match(appSource,/function saveOnboarding\(useDefaults=false\)/);
+ assert.match(appSource,/data-action="editOnboarding"/);
+ assert.match(appSource,/hasStoredDatabase&&!hasStoredOnboardingFlag/);
+ assert.match(cssSource,/\.onboarding-grid\{display:grid;grid-template-columns:1fr 1fr/);
+});

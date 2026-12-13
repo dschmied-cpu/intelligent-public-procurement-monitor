@@ -234,3 +234,17 @@ button.tender-title{display:flex;align-items:center;min-height:44px;padding:4px 
 .error-state{border-color:var(--danger);border-left:4px solid var(--danger)}
 #networkStatus[data-state="offline"]{color:#ffe0a6;font-weight:750}
 button[aria-busy="true"]{cursor:progress;opacity:.82}
+
+
+/* M3-06: compact first-run CPV and region selection. */
+.onboarding-panel{margin-bottom:18px}
+.onboarding-panel>h2{margin:4px 0 8px}
+.onboarding-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.onboarding-panel fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px}
+.onboarding-panel legend{padding:0 6px;font-weight:750}
+.onboarding-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.onboarding-choice{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border-radius:8px;background:var(--panel);overflow-wrap:anywhere}
+.onboarding-choice input{width:19px;height:19px;flex:0 0 auto;accent-color:var(--accent)}
+.onboarding-panel .toolbar{margin-top:12px}
+#onboardingError{color:var(--danger);min-height:1.2em;margin:8px 0 0}
+@media(max-width:640px){.onboarding-grid{grid-template-columns:1fr}.onboarding-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
