@@ -208,3 +208,14 @@ dialog#modal.detail-sheet .dialog-close{position:relative;z-index:1;min-width:44
  dialog#modal.detail-sheet::backdrop{background:rgba(7,18,11,.48)}
 }
 @media(prefers-reduced-motion:reduce){dialog#modal.detail-sheet{scroll-behavior:auto}}
+
+
+/* M3-04: consistent keyboard focus, accessible dialog return focus and 44px targets. */
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #176b46;outline-offset:3px;box-shadow:0 0 0 2px var(--panel)}
+body[data-theme=dark] :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline-color:#a7f3c1;box-shadow:0 0 0 2px var(--panel)}
+@media(prefers-color-scheme:dark){body[data-theme=auto] :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline-color:#a7f3c1;box-shadow:0 0 0 2px var(--panel)}}
+button.tender-title{display:flex;align-items:center;min-height:44px;padding:4px 0}
+.dashboard-link{min-height:44px}
+.work-check{min-height:44px}
+
+.dialog-close{width:44px;min-width:44px;height:44px;min-height:44px}

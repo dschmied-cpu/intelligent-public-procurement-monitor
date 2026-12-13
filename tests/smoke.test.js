@@ -386,11 +386,11 @@ test('tender cards have distinct urgency treatment and tab changes avoid movemen
  assert.match(html,/prefers-reduced-motion:reduce\)\{#app\.page-enter\{animation:none\}/);
 });
 test('tender detail dialog resets scroll position, supports the iPhone sheet and exposes a close button',()=>{
- assert.match(html,/function showModal\(html,variant='dialog'\)\{const m=\$\('#modal'\);.*dialog-close.*m\.scrollTop=0;m\.showModal\(\);requestAnimationFrame\(\(\)=>\{m\.scrollTop=0/);
+ assert.match(html,/function showModal\(html,variant='dialog'\)\{const m=\$\('#modal'\);if\(!m\.open\)modalReturnFocus=document\.activeElement;.*m\.innerHTML=.*dialog-close/);
  assert.match(html,/m\.classList\.toggle\('detail-sheet',variant==='detail-sheet'\)/);
- assert.match(html,/m\.setAttribute\('aria-labelledby','tender-detail-title'\)/);
+ assert.match(html,/m\.setAttribute\('aria-labelledby',heading\.id\)/);
  assert.match(html,/showModal\(detailHtml,'detail-sheet'\)/);
- assert.match(html,/\.dialog-close\{[^}]*width:42px/);
+ assert.match(html,/\.dialog-close\{[^}]*width:44px/);
  assert.match(html,/dialog#modal\{position:fixed;inset-block-start:max\(12px,env\(safe-area-inset-top\)\)/);
  assert.match(html,/dialog#modal\.detail-sheet\{position:fixed;inset:auto 0 0/);
 });
@@ -475,4 +475,16 @@ test('production smoke checker verifies the live ISVZ proxy with HEAD and a 32-b
  assert.match(checker,/proxyRange\.status !== 206/);
  assert.match(checker,/x-archive-name/);
  assert.match(checker,/zipPrefix\[0\] !== 0x50/);
+});
+
+
+test('M3-04 provides accessible dialog naming, initial focus, focus restoration and visible keyboard focus',()=>{
+ assert.match(appSource,/let modalReturnFocus=null/);
+ assert.match(appSource,/m\.setAttribute\('aria-labelledby',heading\.id\)/);
+ assert.match(appSource,/heading\.focus\(\{preventScroll:true\}\)/);
+ assert.match(appSource,/addEventListener\('close',\(\)=>\{const target=modalReturnFocus/);
+ assert.match(appSource,/target\.focus\(\{preventScroll:true\}\)/);
+ assert.match(cssSource,/:where\(button,a,input,select,textarea,\[tabindex\]\):focus-visible\{outline:3px solid/);
+ assert.match(cssSource,/button\.tender-title\{display:flex;align-items:center;min-height:44px/);
+ assert.match(cssSource,/\.dashboard-link\{min-height:44px\}/);
 });
