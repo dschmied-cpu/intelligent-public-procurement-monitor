@@ -484,3 +484,35 @@ test('tender detail opens as a full-width iPhone bottom sheet with an accessible
   await dialog.getByRole('button', { name: 'Zavřít okno' }).click();
   await expect(dialog).not.toBeVisible();
 });
+
+
+test('keyboard users receive visible focus and dialog focus returns to the tender trigger', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const tender = { id: 'a11y-focus-1', title: 'Přístupnost – údržba zeleně v Táboře', authority: 'Město Tábor', cpv: ['77310000'], location: 'Jihočeský kraj', url: 'https://example.test/a11y-focus-1' };
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const firstFocus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, outlineStyle: getComputedStyle(document.activeElement).outlineStyle, outlineWidth: getComputedStyle(document.activeElement).outlineWidth }));
+  expect(firstFocus.tag).toBe('BUTTON');
+  expect(firstFocus.outlineStyle).toBe('solid');
+  expect(firstFocus.outlineWidth).toBe('3px');
+  await page.locator('nav button[data-page="data"]').click();
+  await page.locator('#paste').fill(JSON.stringify([tender]));
+  await page.locator('[data-action="preview"]').click();
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="tenders"]').click();
+  const trigger = page.getByRole('button', { name: tender.title });
+  await trigger.focus();
+  await trigger.click();
+  const dialog = page.locator('dialog#modal');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute('aria-labelledby', 'tender-detail-title');
+  await expect(page.locator('#tender-detail-title')).toBeFocused();
+  const closeSize = await dialog.getByRole('button', { name: 'Zavřít okno' }).evaluate(element => { const rect = element.getBoundingClientRect(); return { width: rect.width, height: rect.height }; });
+  expect(closeSize.width).toBeGreaterThanOrEqual(44);
+  expect(closeSize.height).toBeGreaterThanOrEqual(44);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(trigger).toBeFocused();
+  const tenderTarget = await page.locator('.tender-title').evaluate(element => getComputedStyle(element).minHeight);
+  expect(parseFloat(tenderTarget)).toBeGreaterThanOrEqual(44);
+});
