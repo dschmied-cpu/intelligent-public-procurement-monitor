@@ -550,3 +550,31 @@ test('feed loading disables duplicate requests and exposes a readable error stat
   await expect(button).toBeEnabled();
   await expect(button).not.toHaveAttribute('aria-busy', 'true');
 });
+
+
+test('first-run onboarding saves the recommended setup and stays dismissed after reload', async ({ page }) => {
+  await page.goto('/');
+  const onboarding = page.locator('[data-onboarding="first-run"]');
+  await expect(onboarding).toBeVisible();
+  await expect(onboarding.getByRole('heading', { name: 'Nastavte si monitoring zakázek' })).toBeVisible();
+  await onboarding.getByRole('button', { name: 'Začít s doporučeným nastavením' }).click();
+  await expect(onboarding).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-onboarding="first-run"]')).toHaveCount(0);
+});
+
+test('first-run onboarding persists a custom region and CPV selection', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('[data-onboarding="first-run"] summary').click();
+  await page.locator('[data-onboarding-region][value="Jihočeský kraj"]').uncheck();
+  await page.locator('[data-onboarding-region][value="Jihomoravský kraj"]').check();
+  await page.locator('#onboardingCpv').fill('77340000, 77310000');
+  await page.locator('[data-action="onboardingCustom"]').click();
+  await expect(page.locator('[data-onboarding="first-run"]')).toHaveCount(0);
+  await page.locator('nav button[data-page="settings"]').click();
+  await expect(page.locator('#cpv')).toHaveValue('77340000, 77310000');
+  await expect(page.locator('#regions')).toHaveValue(/Jihomoravský kraj/);
+  await page.reload();
+  await page.locator('nav button[data-page="settings"]').click();
+  await expect(page.locator('#cpv')).toHaveValue('77340000, 77310000');
+});
