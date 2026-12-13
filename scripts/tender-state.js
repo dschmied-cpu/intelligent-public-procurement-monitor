@@ -98,6 +98,7 @@
   merged.sourceSnapshot=sourceSnapshot;
   merged.firstSeenAt=old.firstSeenAt||old.createdAt||incoming.firstSeenAt||incoming.createdAt||new Date().toISOString();
   merged.lastChangedAt=sourceChanged?new Date().toISOString():(old.lastChangedAt||incoming.lastChangedAt||'');
+  merged.userStateUpdatedAt=old.userStateUpdatedAt||old.createdAt||incoming.userStateUpdatedAt||incoming.createdAt||'';
   merged.seen=Boolean(old.seen);
   const manualArchive=Boolean(old.archived)&&old.archiveReason!=='deadline_expired';
   if(manualArchive){
