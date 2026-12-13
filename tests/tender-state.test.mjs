@@ -138,3 +138,21 @@ test('workflow status, notes and checklist survive source re-imports',()=>{
  assert.equal(fresh.workStatus,'Zajímá mě');
  assert.equal(fresh.workNotes,'');
 });
+
+test('workspace sync merges tenders by source freshness and per-record user-state timestamp',()=>{
+ const local=[
+  state.normalizeTender({id:'local-only',title:'Místní záznam',createdAt:'2026-12-10T10:00:00.000Z',workStatus:'Připravuji',workNotes:'Místní poznámka',userStateUpdatedAt:'2026-12-12T10:00:00.000Z'}),
+  state.normalizeTender({id:'shared',title:'Starší název',createdAt:'2026-12-01T10:00:00.000Z',lastChangedAt:'2026-12-10T10:00:00.000Z',workStatus:'Podáno',workNotes:'Lokální stav',userStateUpdatedAt:'2026-12-12T10:00:00.000Z'})
+ ];
+ const remote=[
+  state.normalizeTender({id:'remote-only',title:'Cloudový záznam',createdAt:'2026-12-11T10:00:00.000Z',workStatus:'Zajímá mě'}),
+  state.normalizeTender({id:'shared',title:'Novější zdrojový název',createdAt:'2026-12-01T10:00:00.000Z',lastChangedAt:'2026-12-13T10:00:00.000Z',workStatus:'Vyhráno',workNotes:'Cloudový stav',userStateUpdatedAt:'2026-12-11T10:00:00.000Z'})
+ ];
+ const merged=state.mergeWorkspaceTenders(local,remote);
+ assert.deepEqual(merged.map(item=>item.id).sort(),['local-only','remote-only','shared']);
+ const shared=merged.find(item=>item.id==='shared');
+ assert.equal(shared.title,'Novější zdrojový název');
+ assert.equal(shared.workStatus,'Podáno');
+ assert.equal(shared.workNotes,'Lokální stav');
+ assert.equal(shared.firstSeenAt,'2026-12-01T10:00:00.000Z');
+});
