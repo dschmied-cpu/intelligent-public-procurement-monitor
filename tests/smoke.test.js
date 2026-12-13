@@ -518,3 +518,13 @@ test('M3-06 first-run onboarding reuses local CPV and region preferences and per
 test('settings and backup restore controls connect their visible labels',()=>{
  for(const id of ['cpv','keywords','negative','minValue','maxValue','regions','theme','nenUrl','hlidarUrl','restore']) assert.match(appSource,new RegExp('for="'+id+'"'));
 });
+
+
+test('M3-01 defines semantic color tokens for light, dark and automatic themes',()=>{
+ for(const token of ['--text-muted','--text-label','--surface-subtle','--surface-subtle-text','--control-bg','--control-border','--focus-ring','--primary-bg','--primary-text','--badge-neutral-bg','--badge-good-text','--badge-warn-text','--badge-bad-text','--tab-active-bg','--tab-active-text','--priority-normal-bg','--priority-soon-bg','--priority-urgent-bg','--priority-expired-bg']) assert.ok(cssSource.includes(token),'missing design token '+token);
+ assert.match(cssSource,/body\[data-theme="dark"\]\{[\s\S]*?--text-muted:#b7c5bb/);
+ assert.match(cssSource,/@media\(prefers-color-scheme:dark\)\{\s*body\[data-theme="auto"\]\{/);
+ assert.match(cssSource,/body\[data-page\] \.tabs button\[data-page\]\[aria-current="page"\]\{background:var\(--tab-active-bg\);color:var\(--tab-active-text\)\}/);
+ assert.match(cssSource,/:where\(button,a,input,select,textarea,\[tabindex\]\):focus-visible\{outline:3px solid var\(--focus-ring\)/);
+ assert.match(cssSource,/\.badge\.good\{background:var\(--badge-good-bg\);color:var\(--badge-good-text\);border-color:var\(--badge-good-border\)\}/);
+});

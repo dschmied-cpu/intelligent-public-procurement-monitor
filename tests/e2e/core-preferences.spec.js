@@ -599,9 +599,10 @@ test('M3-01 semantic tokens maintain WCAG AA text contrast in light, dark and au
       const css = getComputedStyle(body);
       const color = name => css.getPropertyValue(name).trim();
       const luminance = value => {
-        const match = value.match(/^#([0-9a-f]{6})$/i);
+        const match = value.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
         if (!match) throw new Error('Unsupported token color: ' + value);
-        const channels = [0, 2, 4].map(index => parseInt(match[1].slice(index, index + 2), 16) / 255)
+        const hex = match[1].length === 3 ? match[1].split('').map(channel => channel + channel).join('') : match[1];
+        const channels = [0, 2, 4].map(index => parseInt(hex.slice(index, index + 2), 16) / 255)
           .map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
         return .2126 * channels[0] + .7152 * channels[1] + .0722 * channels[2];
       };
