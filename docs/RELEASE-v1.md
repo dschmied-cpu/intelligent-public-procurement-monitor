@@ -42,7 +42,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M2-02 Poznámky a uživatelský checklist u zakázky.
 - [x] M2-03 Vysvětlení „Proč X/100“ s rozpisem dílčích faktorů.
 - [x] M2-04 Uložené filtry.
-- [ ] M2-05 Nové a změněné od poslední návštěvy přes firstSeenAt/lastVisitedAt.
+- [x] M2-05 Nové a změněné od poslední návštěvy přes firstSeenAt/lastVisitedAt (E2E ověřuje nový záznam, označení jako viděný, změnu zdroje a inbox; Chromium/WebKit CI zelené).
 - [ ] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, bez ručního porovnání celého datasetu.
 
 ## M3 – vzhled a ovládání (7 položek)
