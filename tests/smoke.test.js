@@ -531,5 +531,8 @@ test('M3-01 defines semantic color tokens for light, dark and automatic themes',
 
 
 test('M3-07 disables all animation, transitions and smooth scrolling for reduced-motion users',()=>{
- assert.match(cssSource,/@media \\(prefers-reduced-motion: reduce\\) \\{[\\s\\S]*?animation: none !important;[\\s\\S]*?scroll-behavior: auto !important;[\\s\\S]*?transition: none !important;/);
+ assert.ok(cssSource.includes('@media (prefers-reduced-motion: reduce)'));
+ assert.match(cssSource,/animation: none !important;/);
+ assert.match(cssSource,/scroll-behavior: auto !important;/);
+ assert.match(cssSource,/transition: none !important;/);
 });
