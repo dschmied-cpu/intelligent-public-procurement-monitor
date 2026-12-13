@@ -342,3 +342,14 @@ body[data-theme="dark"] .tender-card[data-priority="expired"]{background:linear-
  body[data-theme="auto"] .tender-card[data-priority="urgent"]{background:linear-gradient(112deg,var(--priority-urgent-bg) 0%,var(--panel) 72%);border-left-color:var(--priority-urgent-border)}
  body[data-theme="auto"] .tender-card[data-priority="expired"]{background:linear-gradient(112deg,var(--priority-expired-bg) 0%,var(--panel) 72%);border-left-color:var(--priority-expired-border)}
 }
+
+/* Honor the operating system motion preference across every component. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
