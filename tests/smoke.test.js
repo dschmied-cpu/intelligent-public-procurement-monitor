@@ -385,10 +385,14 @@ test('tender cards have distinct urgency treatment and tab changes avoid movemen
  assert.match(html,/function setPage\(p\).*render\(\);window\.scrollTo\(0,0\);\}/);
  assert.match(html,/prefers-reduced-motion:reduce\)\{#app\.page-enter\{animation:none\}/);
 });
-test('tender detail dialog resets scroll position, respects iPhone safe areas and exposes a close button',()=>{
- assert.match(html,/function showModal\(html\)\{const m=\$\('#modal'\);m\.innerHTML=.*dialog-close.*m\.scrollTop=0;m\.showModal\(\);requestAnimationFrame\(\(\)=>\{m\.scrollTop=0/);
+test('tender detail dialog resets scroll position, supports the iPhone sheet and exposes a close button',()=>{
+ assert.match(html,/function showModal\(html,variant='dialog'\)\{const m=\$\('#modal'\);.*dialog-close.*m\.scrollTop=0;m\.showModal\(\);requestAnimationFrame\(\(\)=>\{m\.scrollTop=0/);
+ assert.match(html,/m\.classList\.toggle\('detail-sheet',variant==='detail-sheet'\)/);
+ assert.match(html,/m\.setAttribute\('aria-labelledby','tender-detail-title'\)/);
+ assert.match(html,/showModal\(detailHtml,'detail-sheet'\)/);
  assert.match(html,/\.dialog-close\{[^}]*width:42px/);
  assert.match(html,/dialog#modal\{position:fixed;inset-block-start:max\(12px,env\(safe-area-inset-top\)\)/);
+ assert.match(html,/dialog#modal\.detail-sheet\{position:fixed;inset:auto 0 0/);
 });
 
 test('Supabase cloud sync uses authenticated per-user workspace and optimistic revision control',()=>{
