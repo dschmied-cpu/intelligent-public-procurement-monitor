@@ -516,3 +516,37 @@ test('keyboard users receive visible focus and dialog focus returns to the tende
   const tenderTarget = await page.locator('.tender-title').evaluate(element => getComputedStyle(element).minHeight);
   expect(parseFloat(tenderTarget)).toBeGreaterThanOrEqual(44);
 });
+
+
+test('empty states and offline status are explicit and actionable', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('[data-empty-state="overview"]')).toBeVisible();
+  await expect(page.locator('[data-empty-state="overview"]')).toContainText('Evidence je zatím prázdná');
+  await expect(page.locator('[data-empty-state="overview"]').getByRole('button', { name: 'Importovat zakázky' })).toBeVisible();
+  await page.locator('nav button[data-page="tenders"]').click();
+  await expect(page.locator('[data-empty-state="tenders"]')).toBeVisible();
+  await page.locator('nav button[data-page="archive"]').click();
+  await expect(page.locator('[data-empty-state="archive"]')).toBeVisible();
+  await page.context().setOffline(true);
+  await expect(page.locator('#networkStatus')).toBeVisible();
+  await expect(page.locator('#networkStatus')).toContainText('Offline režim');
+  await page.context().setOffline(false);
+  await expect(page.locator('#networkStatus')).toBeHidden();
+});
+
+test('feed loading disables duplicate requests and exposes a readable error state', async ({ page }) => {
+  await page.goto('/');
+  await page.route('**/data/live-tenders.json', async route => {
+    await new Promise(resolve => setTimeout(resolve, 250));
+    await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'temporary outage' }) });
+  });
+  await page.locator('nav button[data-page="data"]').click();
+  const button = page.locator('[data-action="loadLive"]');
+  await button.click();
+  await expect(button).toBeDisabled();
+  await expect(button).toHaveAttribute('aria-busy', 'true');
+  await expect(page.locator('#liveStatus')).toContainText('Načítám aktuální datový feed');
+  await expect(page.locator('#liveStatus')).toContainText('Načtení se nezdařilo: HTTP 503');
+  await expect(button).toBeEnabled();
+  await expect(button).not.toHaveAttribute('aria-busy', 'true');
+});

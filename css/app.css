@@ -219,3 +219,18 @@ button.tender-title{display:flex;align-items:center;min-height:44px;padding:4px 
 .work-check{min-height:44px}
 
 .dialog-close{width:44px;min-width:44px;height:44px;min-height:44px}
+
+
+/* M3-05: explicit loading, empty, error and offline states. */
+.loading-state{margin:18px 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--muted);text-align:center}
+.loading-state::before{content:"";display:block;width:24px;height:24px;margin:0 auto 10px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:ippm-loading-spin .8s linear infinite}
+@keyframes ippm-loading-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.loading-state::before{animation:none;border-top-color:var(--accent)}}
+.empty-state{margin:14px 0;padding:20px;border:1px dashed var(--line);border-radius:15px;background:color-mix(in srgb,var(--panel) 94%,var(--accent) 6%)}
+.empty-state h2,.empty-state h3{margin:0 0 7px;color:var(--ink)}
+.empty-state p{margin:0 0 12px;color:var(--muted)}
+.empty-state .toolbar{gap:8px}
+.empty-state button{min-height:44px}
+.error-state{border-color:var(--danger);border-left:4px solid var(--danger)}
+#networkStatus[data-state="offline"]{color:#ffe0a6;font-weight:750}
+button[aria-busy="true"]{cursor:progress;opacity:.82}
