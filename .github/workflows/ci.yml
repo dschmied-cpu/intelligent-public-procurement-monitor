@@ -11,6 +11,38 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  visual-baseline-bootstrap:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Generate and commit missing visual baselines
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ -f tests/e2e/visual-baseline.spec.js-snapshots/overview-chromium-linux.png ]; then
+            echo "Visual baselines already exist; nothing to generate."
+            exit 0
+          fi
+          npx playwright test tests/e2e/visual-baseline.spec.js --update-snapshots --project=chromium --project=webkit
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/e2e/visual-baseline.spec.js-snapshots
+          git diff --cached --check
+          git commit -m "test: add Chromium and WebKit visual baselines"
+          TOKEN="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $TOKEN" push origin "HEAD:${GITHUB_HEAD_REF}"
   node:
     runs-on: ubuntu-latest
     steps:
@@ -26,13 +58,22 @@ jobs:
       - run: python3 -m py_compile scripts/inspect-isvz-archive.py
       - run: npm test
   browsers:
+    needs: visual-baseline-bootstrap
+    if: always() && (needs.visual-baseline-bootstrap.result == 'success' || needs.visual-baseline-bootstrap.result == 'skipped')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - name: Merge current main into same-repository PR checkout
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git fetch origin main
+          git merge --no-edit origin/main
       - name: Install Playwright browsers and system dependencies (retry transient apt failures)
         shell: bash
         run: |
