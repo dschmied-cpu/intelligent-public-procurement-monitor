@@ -228,7 +228,7 @@ button.tender-title{display:flex;align-items:center;min-height:44px;padding:4px 
 @media(prefers-reduced-motion:reduce){.loading-state::before{animation:none;border-top-color:var(--accent)}}
 .empty-state{margin:14px 0;padding:20px;border:1px dashed var(--line);border-radius:15px;background:color-mix(in srgb,var(--panel) 94%,var(--accent) 6%)}
 .empty-state h2,.empty-state h3{margin:0 0 7px;color:var(--ink)}
-.empty-state p{margin:0 0 12px;color:var(--muted)}
+.empty-state p{margin:0 0 12px;color:var(--text-muted)}
 .empty-state .toolbar{gap:8px}
 .empty-state button{min-height:44px}
 .error-state{border-color:var(--danger);border-left:4px solid var(--danger)}
