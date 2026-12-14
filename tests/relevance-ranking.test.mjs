@@ -27,6 +27,7 @@ test('broad CPV-only TED matches rank below tenders with direct green-maintenanc
     keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
     negative: [], minValue: 50000, maxValue: 50000000, regions: []
   };
+  // Keep the fixture's normalization identical to the production scorer.
   const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const score = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency','scoreCache', `${breakdown}; ${source}; return score;`)(
     { settings }, norm, () => '', () => '', () => 99, new Map()
@@ -84,4 +85,50 @@ test('negative keywords still apply after splitting title and description signal
   const baseline = makeScore(base)(tender);
   const penalized = makeScore({...base,negative:['stavební práce']})(tender);
   assert.equal(baseline - penalized, 45);
+});
+
+
+test('relevance score returns hand-calculated fixed values for four representative tenders', async () => {
+  const html = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+  const breakdown = extractFunction(html, 'scoreBreakdown');
+  const settings = {
+    cpv: ['77310000','77300000','77340000','77211600','77314000','77312000','77211400','77211500'],
+    keywords: ['sečení trávy','kosení','údržba zeleně','správa zeleně','vegetační údržba','travní porosty','údržba příkopů','silniční vegetace','údržba parků','zahradnické práce','ošetření stromů','arboristika','prořezávání dřevin','kácení','náletové dřeviny','mulčování','výsadba zeleně','veřejná zeleň','údržba krajiny','péče o krajinu'],
+    negative: [], minValue: 50000, maxValue: 50000000, regions: []
+  };
+  const norm = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const breakdownFor = new Function('db','norm','tenderLocationText','effectiveTenderDeadline','urgency', `${breakdown}; return scoreBreakdown;`)(
+    { settings }, norm, () => '', () => '', () => 99
+  );
+  const samples = [
+    {
+      name: 'přesné CPV, název, popis a hodnota',
+      tender: { title:'Sečení trávy', description:'Údržba zeleně', cpv:['77310000'], authority:'Město Tábor', valueCzk:250000, url:'https://example.test' },
+      expectedRaw: 74,
+      expectedTotal: 74
+    },
+    {
+      name: 'příbuzné CPV a jediná shoda v popisu',
+      tender: { title:'Zakázka', description:'Sečení trávy', cpv:['77310999'], authority:'Město Tábor', url:'https://example.test' },
+      expectedRaw: 11,
+      expectedTotal: 11
+    },
+    {
+      name: 'bez CPV, jedna shoda v názvu a dvě v popisu',
+      tender: { title:'Kosení', description:'Údržba zeleně a péče o krajinu', authority:'Město Tábor', url:'https://example.test' },
+      expectedRaw: 24,
+      expectedTotal: 24
+    },
+    {
+      name: 'široký zelený CPV bez textové shody',
+      tender: { title:'Zakázka', description:'Běžné stavební práce', cpv:['77319999'], authority:'Město Tábor', url:'https://example.test' },
+      expectedRaw: -18,
+      expectedTotal: 0
+    }
+  ];
+  for (const sample of samples) {
+    const result = breakdownFor(sample.tender);
+    assert.equal(result.raw, sample.expectedRaw, sample.name + ' raw score');
+    assert.equal(result.total, sample.expectedTotal, sample.name + ' clamped score');
+  }
 });

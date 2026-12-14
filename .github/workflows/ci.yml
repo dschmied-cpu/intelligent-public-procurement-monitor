@@ -48,6 +48,26 @@ jobs:
           echo "Playwright browser/dependency installation failed after 3 attempts."
           exit 1
       - run: npm run test:e2e
+      - name: Lighthouse audit of the production PWA (mobile)
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          CHROME_PATH="$(node -e "import('@playwright/test').then(({chromium}) => process.stdout.write(chromium.executablePath()))")"
+          npx --yes lighthouse@12.8.2 https://dschmied-cpu.github.io/intelligent-public-procurement-monitor/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/ippm-lighthouse.json --quiet
+          node --input-type=module -e 'import { readFileSync } from "node:fs"; const report=JSON.parse(readFileSync("/tmp/ippm-lighthouse.json","utf8")); for (const id of ["performance","accessibility","best-practices","seo"]) { const score=report.categories[id]?.score; if (typeof score !== "number") throw new Error("Missing Lighthouse category: "+id); console.log("LIGHTHOUSE "+id+": "+Math.round(score*100)+"/100"); } console.log("LIGHTHOUSE pwa: n/a (PWA is not a scored category in Lighthouse 12; installability is checked separately).");'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ippm-production-lighthouse-report
+          path: /tmp/ippm-lighthouse.json
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ippm-playwright-failure-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 14
 
 
   isvz-connectivity-diagnostic:

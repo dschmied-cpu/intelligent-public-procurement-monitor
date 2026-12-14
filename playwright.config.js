@@ -4,7 +4,8 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   timeout: 30000,
-  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure', serviceWorkers: 'block' },
+  retries: process.env.CI ? 1 : 0,
+  use: { baseURL: 'http://127.0.0.1:4173', trace: 'on-first-retry', serviceWorkers: 'block' },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
