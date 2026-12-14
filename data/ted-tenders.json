@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-13T08:41:12.042Z",
+  "fetchedAt": "2026-12-14T09:13:35.305Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260616",
+    "publicationDateFrom": "20260617",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,47 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 14,
+  "count": 15,
   "reportedTotal": 84,
-  "excludedExpiredCount": 70,
+  "excludedExpiredCount": 69,
   "records": [
+    {
+      "id": "ted-865958-2026",
+      "title": "Česko – Služby při údržbě pozemků – Údržba veřejné zeleně a související práce na pozemcích ve správě Městského obvodu Ústí nad Labem - Severní Terasa 2027-2031",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2026-12-14",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Statutární město Ústí nad Labem",
+      "description": "Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa\n\nPředmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Jana Zajíce, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Extravilán, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Severní Terasa, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Stříbrníky, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Dobětice",
+      "cpv": [
+        "77314000"
+      ],
+      "valueCzk": null,
+      "estimatedValue": null,
+      "estimatedCurrency": "Neuvedena",
+      "valueType": "missing_or_ambiguous",
+      "deadline": "2026-12-14",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ042",
+        "CZE"
+      ],
+      "buyerCity": "Ústí nad Labem",
+      "url": "https://ted.europa.eu/en/notice/-/detail/865958-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-14",
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
+    },
     {
       "id": "ted-859504-2026",
       "title": "Česko – Stavební práce – Revitalizace sadu Svobody ve Zlíně",
@@ -75,7 +112,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-13T08:41:12.038Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-859711-2026",
@@ -122,7 +159,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-13T08:41:12.038Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-855430-2026",
@@ -169,7 +206,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-13T08:41:12.038Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-847542-2026",
@@ -206,7 +243,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-13T08:41:12.038Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-848887-2026",
@@ -249,7 +286,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-837339-2026",
@@ -293,7 +330,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-834943-2026",
@@ -338,7 +375,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-827258-2026",
@@ -381,7 +418,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.302Z"
     },
     {
       "id": "ted-827337-2026",
@@ -418,7 +455,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.303Z"
     },
     {
       "id": "ted-811480-2026",
@@ -459,7 +496,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.303Z"
     },
     {
       "id": "ted-808959-2026",
@@ -497,7 +534,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.303Z"
     },
     {
       "id": "ted-795888-2026",
@@ -534,7 +571,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.303Z"
     },
     {
       "id": "ted-792233-2026",
@@ -572,7 +609,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-13T08:41:12.039Z"
+      "fetchedAt": "2026-12-14T09:13:35.303Z"
     },
     {
       "id": "ted-621129-2026",
@@ -611,7 +648,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-13T08:41:12.041Z"
+      "fetchedAt": "2026-12-14T09:13:35.304Z"
     }
   ]
 }
