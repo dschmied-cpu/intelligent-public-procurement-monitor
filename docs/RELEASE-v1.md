@@ -62,7 +62,7 @@ Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po au
 ## M5 – vydání (5 položek)
 - [x] M5-01 README obsahuje českou iPhone-first uživatelskou příručku: první spuštění, denní práce, import, cloud, zálohy, export, offline režim a řešení potíží.
 - [x] M5-02 CHANGELOG založen a obsahuje změny v přípravě v1.0; datum vydání zůstává prázdné do uzavření release gate.
-- [ ] M5-03 axe-core bez kritických a závažných přístupnostních chyb.
+- [x] M5-03 axe-core: automatické kontroly WCAG 2.1 A/AA na přehledu, nastavení a importu; bez kritických/závažných nálezů (PR #151; PR CI a main Node/Chromium/WebKit CI zelené).
 - [ ] M5-04 Ověřit Lighthouse Performance, Accessibility, Best Practices a SEO (cílově alespoň 90 v dostupných kategoriích); samostatně ověřit PWA instalovatelnost, manifest, service worker, offline režim a zálohu/obnovu na čistém profilu bez ztráty dat.
 - [ ] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu a iPhone akceptaci.
 

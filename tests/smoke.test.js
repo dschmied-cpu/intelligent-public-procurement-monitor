@@ -549,9 +549,9 @@ test('M3-07 disables all animation, transitions and smooth scrolling for reduced
 });
 
 
-test('production smoke checker validates the v12 service worker and maskable PWA icon',async()=>{
+test('production smoke checker validates the v13 service worker and maskable PWA icon',async()=>{
  const checker=await readFile(new URL('../scripts/production-smoke.mjs',import.meta.url),'utf8');
- assert.match(checker,/ippm-shell-v12/);
+ assert.match(checker,/ippm-shell-v13/);
  assert.match(checker,/\.\/icons\/icon-maskable\.svg/);
  assert.match(checker,/purpose === 'maskable'/);
  assert.match(checker,/target\.kind === 'maskable-svg'/);
