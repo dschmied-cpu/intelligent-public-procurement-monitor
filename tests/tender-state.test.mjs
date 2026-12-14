@@ -193,3 +193,38 @@ test('workspace event union is deduplicated and bounded to 100 newest entries',(
  assert.equal(merged.events.length,100);
  assert.equal(new Set(merged.events.map(e=>[e.at,e.type,e.message].join('|'))).size,100);
 });
+
+
+test('workspace merge receives a remote saved-filter tombstone and preserves it on a later push',()=>{
+ const deletedAt='2026-12-14T10:00:00.000Z';
+ const staleFilter={id:'filter-deleted-on-a',name:'Smazaný filtr',updatedAt:'2026-12-13T10:00:00.000Z'};
+ const deviceA={version:4,savedFilters:[],savedFilterDeletedIds:{'filter-deleted-on-a':deletedAt}};
+ const deviceB={version:4,savedFilters:[staleFilter],savedFilterDeletedIds:{}};
+ const afterSyncOnB=state.mergeWorkspace(deviceB,deviceA);
+ assert.deepEqual(Array.from(afterSyncOnB.savedFilters,item=>item.id),[]);
+ assert.equal(afterSyncOnB.savedFilterDeletedIds['filter-deleted-on-a'],deletedAt);
+ const afterLaterPush=state.mergeWorkspace(afterSyncOnB,{version:4,savedFilters:[staleFilter],savedFilterDeletedIds:{}});
+ assert.deepEqual(Array.from(afterLaterPush.savedFilters,item=>item.id),[]);
+ assert.equal(afterLaterPush.savedFilterDeletedIds['filter-deleted-on-a'],deletedAt);
+});
+
+test('workspace merge applies the winning userOverrides to the visible tender fields',()=>{
+ const changedByA={
+  id:'manual-override-sync',title:'Ručně upravený název',deadline:'2027-01-31',cpv:['77310000','77340000'],
+  lastChangedAt:'2026-12-13T10:00:00.000Z',
+  userStateUpdatedAt:'2026-12-14T09:00:00.000Z',
+  userOverrides:{title:'Ručně upravený název',deadline:'2027-01-31',cpv:['77310000','77340000']}
+ };
+ const staleOnB={
+  id:'manual-override-sync',title:'Původní zdrojový název',deadline:'2027-01-15',cpv:['77310000'],
+  lastChangedAt:'2026-12-13T10:00:00.000Z',
+  userStateUpdatedAt:'2026-12-13T08:00:00.000Z',
+  userOverrides:{}
+ };
+ const merged=state.mergeWorkspace({tenders:[staleOnB]},{tenders:[changedByA]});
+ const tender=merged.tenders[0];
+ assert.equal(tender.title,'Ručně upravený název');
+ assert.equal(tender.deadline,'2027-01-31');
+ assert.deepEqual(Array.from(tender.cpv),['77310000','77340000']);
+ assert.equal(tender.userOverrides.title,'Ručně upravený název');
+});

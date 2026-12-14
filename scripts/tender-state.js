@@ -150,6 +150,11 @@
     if(Object.prototype.hasOwnProperty.call(userWinner,field))merged[field]=userWinner[field];
     else delete merged[field];
    }
+   const winningOverrides=userWinner.userOverrides&&typeof userWinner.userOverrides==='object'?{...userWinner.userOverrides}:{};
+   merged.userOverrides=winningOverrides;
+   for(const field of USER_FIELDS){
+    if(Object.prototype.hasOwnProperty.call(winningOverrides,field))merged[field]=winningOverrides[field];
+   }
    merged.userStateUpdatedAt=userWinner.userStateUpdatedAt||userWinner.createdAt||userWinner.firstSeenAt||'';
    const createdAt=[left.createdAt,right.createdAt].filter(Boolean).sort()[0];if(createdAt)merged.createdAt=createdAt;
    merged.firstSeenAt=[left.firstSeenAt,right.firstSeenAt].filter(Boolean).sort()[0]||merged.createdAt||'';
@@ -172,7 +177,16 @@
     else filterMap.set(mapKey,{...newerRecord(filterMap.get(mapKey),item,'updatedAt')});
    });
   }
-  const filters=filterOrder.map(key=>filterMap.get(key));
+  const localDeleted=local.savedFilterDeletedIds&&typeof local.savedFilterDeletedIds==='object'?local.savedFilterDeletedIds:{};
+  const remoteDeleted=remote.savedFilterDeletedIds&&typeof remote.savedFilterDeletedIds==='object'?remote.savedFilterDeletedIds:{};
+  const savedFilterDeletedIds={...localDeleted};
+  for(const [id,deletedAt] of Object.entries(remoteDeleted)){
+   if(!savedFilterDeletedIds[id]||timestamp(deletedAt)>timestamp(savedFilterDeletedIds[id]))savedFilterDeletedIds[id]=String(deletedAt||'');
+  }
+  const filters=filterOrder.map(key=>filterMap.get(key)).filter(item=>{
+   const deletedAt=savedFilterDeletedIds[String(item?.id||'')];
+   return !deletedAt||timestamp(item?.updatedAt)>timestamp(deletedAt);
+  });
   const localSettings=local.settings&&typeof local.settings==='object'?local.settings:{};
   const remoteSettings=remote.settings&&typeof remote.settings==='object'?remote.settings:{};
   let settings=localSettings,settingsUpdatedAt=local.settingsUpdatedAt||'';
@@ -186,14 +200,14 @@
    eventKeys.add(key);events.push({...event});
   }
   events.sort((a,b)=>timestamp(b.at)-timestamp(a.at)||[a.type,a.message].join('|').localeCompare([b.type,b.message].join('|')));
-  return {...local,version:Math.max(Number(local.version)||0,Number(remote.version)||0,SCHEMA_VERSION),tenders:mergedTenders,savedFilters:filters,settings:{...settings},settingsUpdatedAt,events:events.slice(0,100)};
+  return {...local,version:Math.max(Number(local.version)||0,Number(remote.version)||0,SCHEMA_VERSION),tenders:mergedTenders,savedFilters:filters,savedFilterDeletedIds,settings:{...settings},settingsUpdatedAt,events:events.slice(0,100)};
  }
  function workspaceContentEqual(leftInput,rightInput){
   const canonical=db=>{
    const tenders=(Array.isArray(db.tenders)?db.tenders:[]).filter(item=>!item?.demo).map(item=>normalizeTender(item)).sort((a,b)=>String(a.id||'').localeCompare(String(b.id||'')));
    const filters=(Array.isArray(db.savedFilters)?db.savedFilters:[]).slice().sort((a,b)=>String(a.id||'').localeCompare(String(b.id||'')));
    const events=(Array.isArray(db.events)?db.events:[]).slice().sort((a,b)=>[a.at,a.type,a.message].join('|').localeCompare([b.at,b.type,b.message].join('|')));
-   return stableText({version:db.version,tenders,savedFilters:filters,settings:db.settings||{},settingsUpdatedAt:db.settingsUpdatedAt||'',events});
+   return stableText({version:db.version,tenders,savedFilters:filters,savedFilterDeletedIds:db.savedFilterDeletedIds||{},settings:db.settings||{},settingsUpdatedAt:db.settingsUpdatedAt||'',events});
   };
   return canonical(leftInput||{})===canonical(rightInput||{});
  }

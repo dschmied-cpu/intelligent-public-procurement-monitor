@@ -265,9 +265,22 @@ test('saved tender filters persist and restore search, region and sort', async (
   await expect(page.locator('#tenderResults article')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Sečení trávy – Tábor' })).toBeVisible();
   await page.locator('#savedFilterSelect').selectOption({ label: 'Jihočeské sečení' });
+  const deletedFilterId = await page.locator('#savedFilterSelect').inputValue();
   page.once('dialog', dialog => dialog.accept());
   await page.locator('[data-action="deleteFilter"]').click();
   await expect(page.locator('#savedFilterSelect option')).toHaveCount(1);
+  const deletionState = await page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const handle = request.result;
+      const read = handle.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => { resolve(read.result || {}); handle.close(); };
+      read.onerror = () => { reject(read.error); handle.close(); };
+    };
+  }));
+  expect(deletionState.savedFilters.some(item => item.id === deletedFilterId)).toBe(false);
+  expect(deletionState.savedFilterDeletedIds[deletedFilterId]).toBeTruthy();
 });
 
 
@@ -631,4 +644,177 @@ test('M3-01 semantic tokens maintain WCAG AA text contrast in light, dark and au
       expect(value, theme + '/' + scheme + ' ' + surface + ' contrast').toBeGreaterThanOrEqual(4.5);
     }
   }
+});
+
+
+test('an open device adopts a new cloud revision on its regular poll without duplicating tenders', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-12-14T10:00:00.000Z') });
+  const settings = {
+    cpv: ['77310000', '77300000', '77340000', '77211600', '77314000', '77312000', '77211400', '77211500'],
+    keywords: ['sečení trávy', 'kosení', 'údržba zeleně', 'správa zeleně', 'vegetační údržba', 'travní porosty', 'údržba příkopů', 'silniční vegetace', 'údržba parků', 'zahradnické práce', 'ošetření stromů', 'arboristika', 'prořezávání dřevin', 'kácení', 'náletové dřeviny', 'mulčování', 'výsadba zeleně', 'veřejná zeleň', 'údržba krajiny', 'péče o krajinu'],
+    negative: [],
+    minValue: 50000,
+    maxValue: 50000000,
+    regions: ['Jihočeský', 'Středočeský', 'Plzeňský', 'Vysočina'],
+    theme: 'light',
+    nenUrl: 'https://nen.nipez.cz/verejne-zakazky',
+    hlidarUrl: 'https://www.hlidacstatu.cz/verejnezakazky'
+  };
+  const tenderOnDeviceB = {
+    id: 'poll-shared-tender',
+    title: 'Původní název na zařízení B',
+    deadline: '2027-01-15',
+    cpv: ['77310000'],
+    lastChangedAt: '2026-12-13T10:00:00.000Z',
+    userStateUpdatedAt: '2026-12-13T09:00:00.000Z',
+    userOverrides: {},
+    workStatus: 'Zajímá mě',
+    workNotes: '',
+    workChecklist: {}
+  };
+  let remotePayload = {
+    version: 4,
+    settings,
+    settingsUpdatedAt: '2026-12-13T10:00:00.000Z',
+    savedFilters: [{ id: 'poll-deleted-filter', name: 'Filtr smazaný na A', updatedAt: '2026-12-13T10:00:00.000Z' }],
+    savedFilterDeletedIds: {},
+    events: [],
+    tenders: [tenderOnDeviceB]
+  };
+  let revision = 10;
+  let workspaceReads = 0;
+  let rpcWrites = 0;
+
+  await page.route('**/auth/v1/user', route =>
+    route.fulfill({ status: 200, json: { id: 'sync-poll-user', email: 'poll@example.test' } })
+  );
+  await page.route('**/rest/v1/user_workspaces?*', async route => {
+    workspaceReads += 1;
+    await route.fulfill({
+      status: 200,
+      json: [{ payload: remotePayload, revision, updated_at: '2026-12-14T10:00:00.000Z' }]
+    });
+  });
+  await page.route('**/rest/v1/rpc/sync_user_workspace', async route => {
+    rpcWrites += 1;
+    const body = JSON.parse(route.request().postData() || '{}');
+    remotePayload = body.p_payload;
+    revision += 1;
+    await route.fulfill({ status: 200, json: { revision, updated_at: '2026-12-14T10:01:00.000Z' } });
+  });
+
+  await page.goto('/');
+  await page.evaluate(async ({ tender, settings }) => {
+    localStorage.setItem('ippm_supabase_session_v1', JSON.stringify({
+      access_token: 'poll-access-token',
+      refresh_token: 'poll-refresh-token',
+      expires_at: 1893456000,
+      user: { email: 'poll@example.test' }
+    }));
+    localStorage.setItem('ippm_cloud_sync_enabled', 'true');
+    localStorage.removeItem('ippm_cloud_dirty');
+    const request = indexedDB.open('ippm-local', 1);
+    await new Promise((resolve, reject) => {
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains('kv')) request.result.createObjectStore('kv');
+      };
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const handle = request.result;
+        const transaction = handle.transaction('kv', 'readwrite');
+        transaction.objectStore('kv').put({
+          version: 4,
+          settings,
+          settingsUpdatedAt: '2026-12-13T10:00:00.000Z',
+          savedFilters: [{ id: 'poll-deleted-filter', name: 'Filtr smazaný na A', updatedAt: '2026-12-13T10:00:00.000Z' }],
+          savedFilterDeletedIds: {},
+          events: [],
+          tenders: [tender]
+        }, 'database');
+        transaction.oncomplete = () => { handle.close(); resolve(); };
+        transaction.onerror = () => { handle.close(); reject(transaction.error); };
+      };
+    });
+  }, { tender: tenderOnDeviceB, settings });
+
+  await page.reload();
+  await expect.poll(() => workspaceReads).toBeGreaterThanOrEqual(2);
+  expect(rpcWrites).toBe(0);
+
+  const tenderFromDeviceA = {
+    ...tenderOnDeviceB,
+    title: 'Ručně upravený název na zařízení A',
+    deadline: '2027-01-31',
+    cpv: ['77310000', '77340000'],
+    userStateUpdatedAt: '2026-12-14T10:01:00.000Z',
+    userOverrides: {
+      title: 'Ručně upravený název na zařízení A',
+      deadline: '2027-01-31',
+      cpv: ['77310000', '77340000']
+    },
+    workStatus: 'Připravuji',
+    workNotes: 'Poznámka uložená na zařízení A',
+    workChecklist: { documents: true }
+  };
+  await page.evaluate(async ({ tender, settings }) => {
+    const response = await fetch('https://frwzuqwcugghpiysxfbo.supabase.co/rest/v1/rpc/sync_user_workspace', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({
+        p_payload: {
+          version: 4,
+          settings,
+          settingsUpdatedAt: '2026-12-13T10:00:00.000Z',
+          savedFilters: [],
+          savedFilterDeletedIds: { 'poll-deleted-filter': '2026-12-14T10:01:00.000Z' },
+          events: [],
+          tenders: [tender]
+        },
+        p_expected_revision: 10
+      })
+    });
+  }, { tender: tenderFromDeviceA, settings });
+  const writesAfterDeviceA = rpcWrites;
+
+  await page.clock.runFor(30_000);
+  await expect.poll(() => workspaceReads).toBeGreaterThan(2);
+  const readLocalDatabase = () => page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const handle = request.result;
+      const read = handle.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => { resolve(read.result || {}); handle.close(); };
+      read.onerror = () => { reject(read.error); handle.close(); };
+    };
+  }));
+  await expect.poll(async () => (await readLocalDatabase()).tenders.filter(item => item.id === 'poll-shared-tender').length).toBe(1);
+  let localAfterPoll = await readLocalDatabase();
+  let adopted = localAfterPoll.tenders.find(item => item.id === 'poll-shared-tender');
+  expect(adopted.title).toBe('Ručně upravený název na zařízení A');
+  expect(adopted.deadline).toBe('2027-01-31');
+  expect(adopted.cpv).toEqual(['77310000', '77340000']);
+  expect(adopted.userOverrides.title).toBe('Ručně upravený název na zařízení A');
+  expect(adopted.workNotes).toBe('Poznámka uložená na zařízení A');
+  expect(adopted.workStatus).toBe('Připravuji');
+  expect(adopted.workChecklist.documents).toBe(true);
+  expect(localAfterPoll.savedFilters.some(item => item.id === 'poll-deleted-filter')).toBe(false);
+  expect(localAfterPoll.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
+
+  await page.locator('nav button[data-page="settings"]').click();
+  await page.locator('#theme').selectOption('dark');
+  await page.locator('[data-action="saveSettings"]').click();
+  await expect.poll(() => rpcWrites).toBeGreaterThan(writesAfterDeviceA);
+  expect(remotePayload.savedFilters.some(item => item.id === 'poll-deleted-filter')).toBe(false);
+  expect(remotePayload.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
+
+  const writesAfterDeviceB = rpcWrites;
+  expect(remotePayload.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
+  const readsAfterDeviceB = workspaceReads;
+  await page.clock.runFor(30_000);
+  await expect.poll(() => workspaceReads).toBeGreaterThan(readsAfterDeviceB);
+  await expect.poll(async () => (await readLocalDatabase()).tenders.filter(item => item.id === 'poll-shared-tender').length).toBe(1);
+  expect(rpcWrites).toBe(writesAfterDeviceB);
+  expect(remotePayload.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
 });
