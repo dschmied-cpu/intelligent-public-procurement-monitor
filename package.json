@@ -1,6 +1,6 @@
 {
   "name": "intelligent-public-procurement-monitor",
-  "version": "1.0.0",
+  "version": "0.9.9",
   "private": true,
   "type": "module",
   "scripts": {
