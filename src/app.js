@@ -557,7 +557,7 @@ function feedQualitySummary(records){
  const withLocation=records.filter(t=>Boolean(tenderLocationText(t))).length;
  return 'Kvalita údajů: lhůta pro nabídku ověřena '+verifiedDeadlines+'/'+count+' · lhůta pro nabídku chybí/neověřena '+missingDeadlines+'/'+count+' · lhůta pro účast '+participationDeadlines+'/'+count+' · DNS '+dps+'/'+count+' · odhadovaná hodnota '+withPrice+'/'+count+' · lokalita '+withLocation+'/'+count;
 }
-function resolveMonitoringSourceStatus(k,s,e,n=Date.now()){let l=k==='isvz'&&e?Date.parse(e.at):NaN,t=isNaN(l)?Date.parse(s.lastSuccessAt||''):l,a=isNaN(t)?null:Math.max(0,(n-t)/36e5),state=k==='isvz'&&!isNaN(l)?'manual':s.state||'unknown';if(a!=null&&s.freshnessHours>0&&a>s.freshnessHours)state='stale';else if(!['isvz','hlidac'].includes(k)&&s.outcome!=='success'&&a!=null)state='degraded';return {state,ageHours:a,timestamp:t}}
+function resolveMonitoringSourceStatus(k,s,e,n=Date.now()){let l=e?Date.parse(e.at):NaN,t=isNaN(l)?Date.parse(s.lastSuccessAt||''):l,a=isNaN(t)?null:Math.max(0,(n-t)/36e5),state=k==='isvz'&&!isNaN(l)?'manual':s.state||'unknown';if(a!=null&&s.freshnessHours>0&&a>s.freshnessHours)state='stale';else if(!['isvz','hlidac'].includes(k)&&s.outcome!=='success'&&a!=null)state='degraded';return {state,ageHours:a,timestamp:t}}
 async function loadMonitoringHealth(){
  const target=$('#monitoringHealth');if(!target)return;
  try{
