@@ -766,7 +766,8 @@ test('JSON backup restores tenders into a clean browser profile and survives rel
   await dialog.getByRole('button', { name: 'Uložit zakázku' }).click();
   await expect(dialog).not.toBeVisible();
 
-  await page.locator('nav button[data-page="settings"]').click();
+  await page.locator('nav button[data-page="data"]').click();
+  await expect(page.getByRole('heading', { name: 'Export a záloha' })).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
   await page.locator('[data-action="backup"]').click();
   const download = await downloadPromise;
@@ -782,7 +783,8 @@ test('JSON backup restores tenders into a clean browser profile and survives rel
   try {
     const cleanPage = await cleanContext.newPage();
     await cleanPage.goto('/');
-    await cleanPage.locator('nav button[data-page="settings"]').click();
+    await cleanPage.locator('nav button[data-page="data"]').click();
+    await expect(cleanPage.getByRole('heading', { name: 'Export a záloha' })).toBeVisible();
     cleanPage.on('dialog', dialogEvent => dialogEvent.accept());
     await cleanPage.locator('#restore').setInputFiles({
       name: 'ippm-clean-profile-backup.json',
