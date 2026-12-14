@@ -57,7 +57,7 @@ Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po au
 ## M4 – data (3 položky)
 - [ ] M4-01 ISVZ měsíční feed přes existující proxy; limit nejvýše 3 PR. Při nespolehlivosti zůstává v1.0 jednoklepnutý import a feed se odkládá.
 - [~] M4-02 Export ICS z UI existuje a stahuje `ippm-terminy.ics` s celodenními událostmi (`DTSTART;VALUE=DATE`). Soubor `data/deadlines.ics` ani automatický odběr kalendáře v aplikaci neexistují; zbývá ověřit praktický import a chování aktualizací v iPhone Kalendáři.
-- [~] M4-03 Přehled stavu zdrojů existuje; ověřit přesnost, stáří dat, chybové stavy a srozumitelnost v UI.
+- [x] M4-03 Přehled stavu zdrojů: přesné stáří ručního ISVZ importu a pozastaveného Hlídače, včetně zastaralých/ neplatných časových údajů; regresní testy, Node, Chromium/WebKit a produkční Smoke po sloučení PR #155 zelené.
 
 ## M5 – vydání (5 položek)
 - [x] M5-01 README obsahuje českou iPhone-first uživatelskou příručku: první spuštění, denní práce, import, cloud, zálohy, export, offline režim a řešení potíží.
