@@ -52,13 +52,15 @@ for (const target of targets) {
       const manifest = JSON.parse(body);
       if (!manifest.name || !manifest.start_url ||
           !manifest.icons?.some(icon => icon.src === './icons/icon.svg') ||
+          !manifest.icons?.some(icon => icon.src === './icons/icon-192.png' && icon.sizes === '192x192') ||
+          !manifest.icons?.some(icon => icon.src === './icons/icon-512.png' && icon.sizes === '512x512') ||
           !manifest.icons?.some(icon => icon.src === './icons/apple-touch-icon.png') ||
           !manifest.icons?.some(icon => icon.src === './icons/icon-maskable.svg' && icon.purpose === 'maskable')) {
         throw new Error('Production PWA manifest is incomplete.');
       }
     }
     if (target.kind === 'worker' &&
-        (!body.includes('ippm-shell-v12') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes("'./icons/icon-maskable.svg'") || !body.includes('X-IPPM-Offline'))) {
+        (!body.includes('ippm-shell-v13') || !body.includes("addEventListener('fetch'") || !body.includes("'./scripts/tender-state.js'") || !body.includes("'./scripts/isvz-tender-mapper.js'") || !body.includes("'./src/app.js'") || !body.includes("'./css/app.css'") || !body.includes("'./icons/icon-maskable.svg'") || !body.includes('X-IPPM-Offline'))) {
       throw new Error('Production service worker is missing expected runtime handlers.');
     }
     if ((target.kind === 'svg' || target.kind === 'maskable-svg') &&
