@@ -1,7 +1,7 @@
 # IPPM v1.0 – release checklist
 
 Jediný zdroj pravdy pro rozsah, stav a akceptaci vydání v1.0.
-Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatickém ověření; uživatelské chování na iPhonu potvrzuje uživatel na konci milníku.
+Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po automatickém ověření; dokumentační položky po obsahové kontrole; uživatelské chování na iPhonu potvrzuje uživatel na konci milníku.
 
 ## Pevné hranice
 - Žádná ztráta uživatelských dat: záloha, migrace a regresní testy před změnou datového modelu.
@@ -43,7 +43,7 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [x] M2-03 Vysvětlení „Proč X/100“ s rozpisem dílčích faktorů.
 - [x] M2-04 Uložené filtry.
 - [x] M2-05 Nové a změněné od poslední návštěvy přes firstSeenAt/lastVisitedAt (E2E ověřuje nový záznam, označení jako viděný, změnu zdroje a inbox; Chromium/WebKit CI zelené).
-- [ ] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, bez ručního porovnání celého datasetu.
+- [x] M2-06 Synchronizace uživatelského stavu po jednotlivých záznamech, včetně zachování ručních úprav, tombstones a konvergence zařízení; regresní testy, Chromium/WebKit CI, produkční smoke a fyzický test dvou iPhonů potvrzen uživatelem (PR #147).
 
 ## M3 – vzhled a ovládání (7 položek)
 - [x] M3-01 Sjednotit design tokeny pro světlý/tmavý/automatický režim; automatické testy WCAG AA kontrastu a pokrytí tokenů (PR #142; main CI, Chromium/WebKit a produkční smoke zelené; Pages build i deployment úspěšně dokončeny).
@@ -60,10 +60,10 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - [~] M4-03 Přehled stavu zdrojů existuje; ověřit přesnost, stáří dat, chybové stavy a srozumitelnost v UI.
 
 ## M5 – vydání (5 položek)
-- [ ] M5-01 README jako úplná uživatelská příručka v češtině.
+- [x] M5-01 README obsahuje českou iPhone-first uživatelskou příručku: první spuštění, denní práce, import, cloud, zálohy, export, offline režim a řešení potíží.
 - [ ] M5-02 CHANGELOG se změnami v1.0.
 - [ ] M5-03 axe-core bez kritických a závažných přístupnostních chyb.
-- [ ] M5-04 Lighthouse PWA skóre alespoň 90; otestovat zálohu a obnovu na čistém profilu bez ztráty dat.
+- [ ] M5-04 Ověřit Lighthouse Performance, Accessibility, Best Practices a SEO (cílově alespoň 90 v dostupných kategoriích); samostatně ověřit PWA instalovatelnost, manifest, service worker, offline režim a zálohu/obnovu na čistém profilu bez ztráty dat.
 - [ ] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu a iPhone akceptaci.
 
 ## Zmrazený backlog po v1.0
@@ -76,5 +76,6 @@ Aktualizovat při každém sloučeném PR. Položka je HOTOVO pouze po automatic
 - Krok 0: HOTOVO.
 - M0: HOTOVO – zelené CI, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
 - M1: HOTOVO – zelené CI, Chromium/WebKit, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
-- M2–M5: nehotovo / čeká na předchozí milníky.
+- M2: HOTOVO – CI, Chromium/WebKit, produkční smoke a fyzická synchronizace dvou iPhonů potvrzena.
+- M3–M5: nehotovo / čeká na zbývající ověření.
 - Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
