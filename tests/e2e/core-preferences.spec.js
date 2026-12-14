@@ -777,7 +777,8 @@ test('an open device adopts a new cloud revision on its regular poll without dup
   }, { tender: tenderFromDeviceA, settings });
   const writesAfterDeviceA = rpcWrites;
 
-  await page.clock.fastForward(30_000);
+  await page.clock.runFor(30_000);
+  await expect.poll(() => workspaceReads).toBeGreaterThan(2);
   const readLocalDatabase = () => page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open('ippm-local', 1);
     request.onerror = () => reject(request.error);
@@ -810,7 +811,9 @@ test('an open device adopts a new cloud revision on its regular poll without dup
 
   const writesAfterDeviceB = rpcWrites;
   expect(remotePayload.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
-  await page.clock.fastForward(30_000);
+  const readsAfterDeviceB = workspaceReads;
+  await page.clock.runFor(30_000);
+  await expect.poll(() => workspaceReads).toBeGreaterThan(readsAfterDeviceB);
   await expect.poll(async () => (await readLocalDatabase()).tenders.filter(item => item.id === 'poll-shared-tender').length).toBe(1);
   expect(rpcWrites).toBe(writesAfterDeviceB);
   expect(remotePayload.savedFilterDeletedIds['poll-deleted-filter']).toBe('2026-12-14T10:01:00.000Z');
