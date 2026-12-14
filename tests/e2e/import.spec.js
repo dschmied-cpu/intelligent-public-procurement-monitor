@@ -807,3 +807,194 @@ test('JSON backup restores tenders into a clean browser profile and survives rel
     await cleanContext.close();
   }
 });
+
+
+test('JSON restore preserves work fields on a clean profile and merges newer cloud records instead of replacing them', async ({ page }) => {
+  await openImport(page);
+  await page.getByRole('button', { name: '+ Ručně přidat', exact: true }).click();
+  const dialog = page.locator('#modal');
+  await dialog.locator('[name="title"]').fill('E2E – úplná obnova pracovní zakázky');
+  await dialog.locator('[name="authority"]').fill('Město Tábor');
+  await dialog.locator('[name="description"]').fill('Test obnovy všech pracovních polí');
+  await dialog.locator('[name="cpv"]').fill('77310000');
+  await dialog.getByRole('button', { name: 'Uložit zakázku' }).click();
+
+  const backupRecordId = await page.evaluate(async () => {
+    const database = await new Promise((resolve, reject) => {
+      const request = indexedDB.open('ippm-local', 1);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+    try {
+      const snapshot = await new Promise((resolve, reject) => {
+        const request = database.transaction('kv').objectStore('kv').get('database');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      const tender = snapshot.tenders.find(item => item.title === 'E2E – úplná obnova pracovní zakázky');
+      if (!tender) throw new Error('Created tender was not persisted');
+      tender.workStatus = 'Připravuji';
+      tender.workNotes = 'Ověřit rozpočet a termín s technikem.';
+      tender.workChecklist = { documents: true, conditions: false, pricing: true, submission: false };
+      tender.archived = true;
+      tender.archiveReason = 'manual';
+      tender.archivedAt = '2026-12-13T10:00:00.000Z';
+      tender.userStateUpdatedAt = '2026-12-13T10:00:00.000Z';
+      await new Promise((resolve, reject) => {
+        const tx = database.transaction('kv', 'readwrite');
+        tx.objectStore('kv').put(snapshot, 'database');
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+      return tender.id;
+    } finally {
+      database.close();
+    }
+  });
+  await page.reload();
+  await page.locator('nav button[data-page="data"]').click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('[data-action="backup"]').click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backupBuffer = await readFile(backupPath);
+  const parsedBackup = JSON.parse(backupBuffer.toString('utf8'));
+  expect(parsedBackup.tenders.some(tender => tender.id === backupRecordId)).toBeTruthy();
+
+  const browser = page.context().browser();
+  const cleanContext = await browser.newContext();
+  try {
+    const cleanPage = await cleanContext.newPage();
+    let pushedPayload;
+    const cloudPayload = {
+      version: 4,
+      tenders: [{
+        id: 'cloud-newer-record',
+        title: 'Novější cloudový záznam',
+        authority: 'Krajský úřad',
+        description: 'Data vytvořená po exportu zálohy',
+        cpv: ['77310000'],
+        lastChangedAt: '2099-12-14T10:00:00.000Z',
+        userStateUpdatedAt: '2099-12-14T10:00:00.000Z',
+        workStatus: 'Vyhráno',
+        workNotes: 'Novější cloudová poznámka',
+        workChecklist: { documents: true, conditions: true, pricing: true, submission: true }
+      }],
+      savedFilters: [],
+      savedFilterDeletedIds: {},
+      settings: {},
+      settingsUpdatedAt: '2099-12-14T10:00:00.000Z',
+      events: []
+    };
+    await cleanPage.route('**/auth/v1/**', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        access_token: 'test-access-token',
+        refresh_token: 'test-refresh-token',
+        token_type: 'bearer',
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: { id: '00000000-0000-4000-8000-000000000001', email: 'restore@example.test' }
+      })
+    }));
+    await cleanPage.route('**/rest/v1/user_workspaces**', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ payload: cloudPayload, revision: 7, updated_at: '2099-12-14T10:00:00.000Z' }])
+    }));
+    await cleanPage.route('**/rest/v1/rpc/sync_user_workspace', async route => {
+      pushedPayload = route.request().postDataJSON().p_payload;
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify([{ revision: 8, updated_at: '2099-12-14T10:01:00.000Z' }])
+      });
+    });
+
+    await cleanPage.goto('/');
+    await cleanPage.locator('nav button[data-page="data"]').click();
+    cleanPage.on('dialog', dialogEvent => dialogEvent.accept());
+    await cleanPage.locator('#restore').setInputFiles({
+      name: 'ippm-clean-profile-backup.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await expect.poll(async () => cleanPage.evaluate(async () => {
+      const database = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('ippm-local', 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        return await new Promise((resolve, reject) => {
+          const request = database.transaction('kv').objectStore('kv').get('database');
+          request.onsuccess = () => resolve(request.result?.tenders?.length || 0);
+          request.onerror = () => reject(request.error);
+        });
+      } finally { database.close(); }
+    })).toBe(1);
+
+    const restored = await cleanPage.evaluate(async () => {
+      const database = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('ippm-local', 1);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        return await new Promise((resolve, reject) => {
+          const request = database.transaction('kv').objectStore('kv').get('database');
+          request.onsuccess = () => resolve(request.result.tenders[0]);
+          request.onerror = () => reject(request.error);
+        });
+      } finally { database.close(); }
+    });
+    expect(restored.id).toBe(backupRecordId);
+    expect(restored.title).toBe('E2E – úplná obnova pracovní zakázky');
+    expect(restored.workStatus).toBe('Připravuji');
+    expect(restored.workNotes).toBe('Ověřit rozpočet a termín s technikem.');
+    expect(restored.workChecklist).toEqual({ documents: true, conditions: false, pricing: true, submission: false });
+    expect(restored.archived).toBe(true);
+    expect(restored.archiveReason).toBe('manual');
+
+    await cleanPage.locator('nav button[data-page="settings"]').click();
+    await cleanPage.locator('#cloudEmail').fill('restore@example.test');
+    await cleanPage.locator('#cloudPassword').fill('test-password-123');
+    await cleanPage.getByRole('button', { name: 'Přihlásit', exact: true }).click();
+    await expect(cleanPage.locator('[data-action="cloudEnable"]')).toBeVisible();
+    await cleanPage.locator('[data-action="cloudEnable"]').click();
+    await expect(cleanPage.locator('#cloudStatus')).toContainText('Synchronizováno · revize 8');
+    expect(pushedPayload.tenders.some(tender => tender.id === backupRecordId)).toBeTruthy();
+    expect(pushedPayload.tenders.some(tender => tender.id === 'cloud-newer-record' && tender.title === 'Novější cloudový záznam')).toBeTruthy();
+  } finally {
+    await cleanContext.close();
+  }
+});
+
+
+test('ICS export is a one-time downloadable calendar file with all-day deadline events', async ({ page }) => {
+  await openImport(page);
+  await preview(page, JSON.stringify([{
+    title: 'E2E – jednorázový export ICS',
+    authority: 'Město Tábor',
+    deadline: '2027-01-15',
+    cpv: ['77310000'],
+    url: 'https://example.test/ics'
+  }]));
+  await page.getByRole('button', { name: 'Potvrdit import' }).click();
+  await page.locator('nav button[data-page="data"]').click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('[data-action="ics"]').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('ippm-terminy.ics');
+  const path = await download.path();
+  expect(path).toBeTruthy();
+  const calendar = await readFile(path, 'utf8');
+  expect(calendar).toContain('BEGIN:VCALENDAR');
+  expect(calendar).toContain('BEGIN:VEVENT');
+  expect(calendar).toContain('DTSTART;VALUE=DATE:20270115');
+  expect(calendar).toContain('SUMMARY:E2E – jednorázový export ICS');
+  expect(calendar).toContain('END:VCALENDAR');
+});

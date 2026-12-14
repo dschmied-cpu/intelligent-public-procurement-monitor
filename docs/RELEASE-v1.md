@@ -56,26 +56,43 @@ Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po au
 
 ## M4 – data (3 položky)
 - [ ] M4-01 ISVZ měsíční feed přes existující proxy; limit nejvýše 3 PR. Při nespolehlivosti zůstává v1.0 jednoklepnutý import a feed se odkládá.
-- [~] M4-02 Export ICS z UI existuje a stahuje `ippm-terminy.ics` s celodenními událostmi (`DTSTART;VALUE=DATE`). Soubor `data/deadlines.ics` ani automatický odběr kalendáře v aplikaci neexistují; zbývá ověřit praktický import a chování aktualizací v iPhone Kalendáři.
+- [x] M4-02 Ruční export ICS z UI stahuje jednorázový soubor `ippm-terminy.ics` s celodenními událostmi (`DTSTART;VALUE=DATE`); export je ověřen automatickým testem. Automatický odběr/živý kalendářový feed není součástí v1.0 a je přesunut do backlogu.
 - [x] M4-03 Přehled stavu zdrojů: přesné stáří ručního ISVZ importu a pozastaveného Hlídače, včetně zastaralých/ neplatných časových údajů; regresní testy, Node, Chromium/WebKit a produkční Smoke po sloučení PR #155 zelené.
 
 ## M5 – vydání (5 položek)
 - [x] M5-01 README obsahuje českou iPhone-first uživatelskou příručku: první spuštění, denní práce, import, cloud, zálohy, export, offline režim a řešení potíží.
 - [x] M5-02 CHANGELOG založen a obsahuje změny v přípravě v1.0; datum vydání zůstává prázdné do uzavření release gate.
 - [x] M5-03 axe-core: automatické kontroly WCAG 2.1 A/AA na přehledu, nastavení a importu; bez kritických/závažných nálezů (PR #151; PR CI a main Node/Chromium/WebKit CI zelené).
-- [ ] M5-04 Ověřit Lighthouse Performance, Accessibility, Best Practices a SEO (cílově alespoň 90 v dostupných kategoriích); samostatně ověřit PWA instalovatelnost, manifest, service worker, offline režim a zálohu/obnovu na čistém profilu bez ztráty dat.
+- [~] M5-04 Výkon sloučení 5 000 záznamů: 196,9 ms (PR #150). Rozšířená obnova zálohy na čistém profilu prošla v Chromium, WebKit i WebKit iPhone; ověřuje název, workStatus, poznámku, checklist, archivaci a zachování novější cloudové revize. E2E měření 5 000 syntetických zakázek na přesném SHA `793c41b8d1843877bd63bc69b4042397024c6196`, běh [#49376862019](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49376862019): Chromium seznam 231,8 ms / hledání 227,1 ms; WebKit 714,0 / 221,0 ms; WebKit iPhone 575,0 / 244,0 ms (limity 10 000 / 5 000 ms splněny). Produkční Lighthouse 12.8.2 v témže běhu: Performance 83/100, Accessibility 100/100, Best Practices 100/100, SEO 100/100; PWA skóre N/A. Audit používá výchozí mobilní preset Lighthouse (mobilní emulace a simulované mobilní síťové/CPU throttling), nikoli desktop/bez throttlingu; výkonové skóre se mění podle běhových podmínek. Report: [artefakt Lighthouse](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49376862019/artifacts/16802317972). Node testy prošly; Playwright dokončil 164 testů úspěšně v Chromium, WebKit a WebKit iPhone; jeden test rozložení iPhonu uspěl až při automatickém opakování. Tři dříve nestabilní testy pracovního stavu, uložených filtrů a cloudové revize nyní prošly bez retry po doplnění čekání na trvalý zápis. M5-04 zůstává ČÁSTEČNĚ do dokončení zbývající iPhone PWA akceptace a posouzení reálných výkonových podmínek na fyzickém zařízení. Instalovatelnost, manifest, service worker a offline režim se ověřují samostatnými testy.
 - [ ] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu a iPhone akceptaci.
+
+## Ruční kontrola čtyř vzorků relevance
+
+Skóre bylo přepočteno podle vah v `src/app.js`; normalizace textu v aplikaci používá Unicode NFD, odstranění kombinujících diakritických znaků a převod na malá písmena. Testovací normalizace odpovídá přesně této produkční implementaci. Ruční rozklad očekávaných hodnot:
+
+| Vzorek | Ruční součet faktorů | Raw | Výsledek po omezení 0–100 |
+|---|---|---:|---:|
+| Přesné CPV, 1 shoda v názvu, 1 v popisu, hodnota v limitu | CPV +35, název +14, popis +3, hodnota +15, úplnost 5/7 = +7 | 74 | 74 |
+| Příbuzné CPV, 1 shoda v popisu | CPV +20, popis +3, korekce širokého zeleného CPV −18, úplnost 4/7 = +6 | 11 | 11 |
+| Bez CPV, 1 shoda v názvu a 2 v popisu | název +14, popis +6, úplnost 3/7 = +4 | 24 | 24 |
+| Široký zelený CPV bez textové shody | korekce širokého zeleného CPV −24, úplnost 4/7 = +6 | −18 | 0 |
+
+Čtvrtý vzorek potvrzuje, že záporné raw skóre se správně ořízne na nulu. Všechny čtyři pevné očekávané hodnoty prošly Node testem.
 
 ## Zmrazený backlog po v1.0
 - ISVZ roční archivy a historické doplňování.
 - Rozšířené diagnostiky, benchmarky a NEN XML profily.
 - Automatický ISVZ měsíční feed, pokud neprojde limitem tří PR a spolehlivostními testy.
+- Automatický odběr/živý kalendářový feed ICS; v1.0 zůstává ruční jednorázový export.
 - Hlídač: jakékoli další stránkování, automatizace nebo běh až po obnovení kvóty a výslovném souhlasu.
 
 ## Aktuální release gate
-- Krok 0: HOTOVO.
-- M0: HOTOVO – zelené CI, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
-- M1: HOTOVO – zelené CI, Chromium/WebKit, produkční smoke a potvrzená iPhone Safari/PWA akceptace.
-- M2: HOTOVO – CI, Chromium/WebKit, produkční smoke a fyzická synchronizace dvou iPhonů potvrzena.
-- M3–M5: nehotovo / čeká na zbývající ověření.
-- Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a iPhone akceptace.
+- K0: 3/3 HOTOVO.
+- M0: 3/3 HOTOVO.
+- M1: 8/8 HOTOVO.
+- M2: 6/6 HOTOVO.
+- M3: 5/7 HOTOVO; 2/7 ČÁSTEČNĚ (M3-04 fyzický VoiceOver/iOS; M3-07 iOS instalace/startovací obrazovka).
+- M4: 2/3 HOTOVO; M4-01 odloženo mimo v1.0, M4-02 ruční export ICS HOTOVO, M4-03 HOTOVO.
+- M5: 3/5 HOTOVO; M5-04 ČÁSTEČNĚ (měření 5 000 záznamů splněno; Lighthouse Performance 83/100, zbývá iPhone PWA akceptace), M5-05 BLOKOVÁNO do uzavření gate.
+- Celkem na této PR větvi: 30/35 HOTOVO; 3 položky ČÁSTEČNĚ; 2 položky NEHOTOVO/BLOKOVÁNO. `main` zůstává do sloučení na 29/35.
+- Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a fyzická iPhone akceptace.

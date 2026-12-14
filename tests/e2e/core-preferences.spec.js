@@ -95,8 +95,28 @@ test('tender work pipeline, notes and checklist persist after reload', async ({ 
   await page.locator('[data-work-check="documents"]').check();
   await page.locator('[data-work-check="pricing"]').check();
   await page.getByRole('button', { name: 'Uložit pracovní stav' }).click();
-  await expect(page.locator('#workStatus')).toHaveValue('Připravuji');
-  await expect(page.locator('#workNotes')).toHaveValue('Vyžádat cenovou nabídku od subdodavatele.');
+  await expect.poll(() => page.evaluate(() => new Promise((resolve, reject) => {
+    const request = indexedDB.open('ippm-local', 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const database = request.result;
+      const read = database.transaction('kv').objectStore('kv').get('database');
+      read.onsuccess = () => {
+        const tender = read.result?.tenders?.find(item => item.id === 'workflow-tender-1');
+        resolve({
+          workStatus: tender?.workStatus,
+          workNotes: tender?.workNotes,
+          workChecklist: tender?.workChecklist
+        });
+        database.close();
+      };
+      read.onerror = () => { reject(read.error); database.close(); };
+    };
+  }))).toEqual({
+    workStatus: 'Připravuji',
+    workNotes: 'Vyžádat cenovou nabídku od subdodavatele.',
+    workChecklist: { documents: true, conditions: false, pricing: true, submission: false }
+  });
   await page.reload();
   await page.locator('nav button[data-page="tenders"]').click();
   await page.getByRole('button', { name: 'Pracovní test – údržba zeleně' }).click();
@@ -241,6 +261,7 @@ test('saved tender filters persist and restore search, region and sort', async (
   await page.locator('#savedFilterName').fill('Jihočeské sečení');
   await page.getByRole('button', { name: 'Uložit filtr' }).click();
   await expect(page.locator('#savedFilterSelect option').filter({ hasText: 'Jihočeské sečení' })).toHaveCount(1);
+  await expect(page.locator('#notice')).toContainText('Filtr „Jihočeské sečení“ byl uložen.');
   await page.reload();
   const persistedFilters = await page.evaluate(() => new Promise((resolve, reject) => {
     const request = indexedDB.open('ippm-local', 1);
@@ -789,7 +810,7 @@ test('an open device adopts a new cloud revision on its regular poll without dup
       read.onerror = () => { reject(read.error); handle.close(); };
     };
   }));
-  await expect.poll(async () => (await readLocalDatabase()).tenders.filter(item => item.id === 'poll-shared-tender').length).toBe(1);
+  await expect.poll(async () => (await readLocalDatabase()).tenders.find(item => item.id === 'poll-shared-tender')?.title).toBe('Ručně upravený název na zařízení A');
   let localAfterPoll = await readLocalDatabase();
   let adopted = localAfterPoll.tenders.find(item => item.id === 'poll-shared-tender');
   expect(adopted.title).toBe('Ručně upravený název na zařízení A');
