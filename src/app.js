@@ -557,6 +557,17 @@ function feedQualitySummary(records){
  const withLocation=records.filter(t=>Boolean(tenderLocationText(t))).length;
  return 'Kvalita údajů: lhůta pro nabídku ověřena '+verifiedDeadlines+'/'+count+' · lhůta pro nabídku chybí/neověřena '+missingDeadlines+'/'+count+' · lhůta pro účast '+participationDeadlines+'/'+count+' · DNS '+dps+'/'+count+' · odhadovaná hodnota '+withPrice+'/'+count+' · lokalita '+withLocation+'/'+count;
 }
+function resolveMonitoringSourceStatus(key,source,localIsvzImport,now=Date.now()){
+ const localTimestamp=key==='isvz'&&localIsvzImport?Date.parse(localIsvzImport.at||''):Number.NaN;
+ const sourceTimestamp=Date.parse(source.lastSuccessAt||'');
+ const timestamp=Number.isFinite(localTimestamp)?localTimestamp:Number.isFinite(sourceTimestamp)?sourceTimestamp:null;
+ const ageHours=timestamp==null?null:Math.max(0,(now-timestamp)/3600000);
+ let state=key==='isvz'&&Number.isFinite(localTimestamp)?'manual':source.state||'unknown';
+ const freshnessHours=Number(source.freshnessHours);
+ if(ageHours!=null&&Number.isFinite(freshnessHours)&&freshnessHours>0&&ageHours>freshnessHours)state='stale';
+ else if(!['isvz','hlidac'].includes(key)&&source.outcome!=='success'&&ageHours!=null)state='degraded';
+ return {state,ageHours,timestamp};
+}
 async function loadMonitoringHealth(){
  const target=$('#monitoringHealth');if(!target)return;
  try{
@@ -568,13 +579,12 @@ async function loadMonitoringHealth(){
   const labels={fresh:'AKTUÁLNÍ',degraded:'OMEZENÍ',stale:'ZASTARALÉ',unknown:'NEOVĚŘENO',manual:'RUČNÍ IMPORT',paused:'POZASTAVENO'};
   const rows=order.map(key=>{
    const source=health.sources[key];if(!source)return '';
-   const age=source.lastSuccessAt?Math.max(0,(Date.now()-Date.parse(source.lastSuccessAt))/3600000):null;
-   let state=source.state||'unknown';
-   if(!['isvz','hlidac'].includes(key)&&age!=null&&age>Number(source.freshnessHours||0))state='stale';
-   else if(!['isvz','hlidac'].includes(key)&&source.outcome!=='success'&&age!=null)state='degraded';
-   const cls=state==='fresh'?'good':state==='stale'?'bad':'warn';
    const localIsvzImport=key==='isvz'?(db.events||[]).filter(event=>event.type==='isvz-import').sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0))[0]:null;
-   const last=localIsvzImport?'ruční import '+new Date(localIsvzImport.at).toLocaleString('cs-CZ'):source.lastSuccessAt?new Date(source.lastSuccessAt).toLocaleString('cs-CZ'):'bez úspěšného automatického běhu';
+   const status=resolveMonitoringSourceStatus(key,source,localIsvzImport);
+   const age=status.ageHours;
+   const state=status.state;
+   const cls=state==='fresh'?'good':state==='stale'?'bad':'warn';
+   const last=status.timestamp!=null?(localIsvzImport&&Number.isFinite(Date.parse(localIsvzImport.at||''))?'ruční import ':'')+new Date(status.timestamp).toLocaleString('cs-CZ'):'bez úspěšného automatického běhu';
    const attempt=source.lastAttemptAt?new Date(source.lastAttemptAt).toLocaleString('cs-CZ'):'automatický pokus dosud neproběhl';
    const importCounts=String(localIsvzImport?.message||'').match(/ISVZ:\s*(\d+) nových,\s*(\d+) aktualizovaných;\s*(\d+) duplicit/);
    const countValue=localIsvzImport&&importCounts?Number(importCounts[1])+Number(importCounts[2]):Number(source.recordCount)||0;
