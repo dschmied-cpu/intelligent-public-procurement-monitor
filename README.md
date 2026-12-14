@@ -3,12 +3,12 @@
 Česká, mobilně orientovaná PWA pro lokální evidenci a vyhodnocování veřejných zakázek se zaměřením na sečení, údržbu zeleně, silniční vegetaci, arboristiku a péči o krajinu.
 
 ## Co aplikace umí
-- Jednosouborové uživatelské rozhraní v `index.html`, bez frameworků a CDN.
+- Mobilní PWA s odděleným aplikačním JavaScriptem v `src/` a styly v `css/`; bez externích frameworků a CDN.
 - Lokální databáze IndexedDB s fallbackem do localStorage; volitelná cloudová synchronizace vlastního pracovního prostoru přes Supabase.
 - Ruční zadávání, editace, označení jako viděné, archivace, samostatný přehled archivu a obnovení zakázky z archivu.
 - Import JSON, CSV, XML a strukturovaného textu s náhledem před uložením.
 - Import ISVZ ZIP archivu streamovaně přes Web Worker, po dávkách; limit 512 MB pro ZIP a 1 GB pro rozbalený JSON. Ověřené mapování schématu 2.10.2: kořenové `data[]` → `verejna_zakazka` → `casti_verejne_zakazky` / `zadavaci_postup_pro_cast`. Importují se pouze části s CPV prefixy 7730, 7731, 7734 a 7721; identita části se zachovává podle `identifikator_NIPEZ`. ZIP64 a šifrované archivy nejsou podporovány.
-- Deduplikace podle názvu, zadavatele a termínu.
+- Opakovaný import páruje záznamy podle identifikátorů zdrojů a identity části zakázky; u ISVZ se zachovává identifikátor NIPEZ. Před potvrzením importu aplikace ukazuje počty nových a aktualizovaných záznamů.
 - Relevance 0–100 podle CPV, klíčových a vylučujících slov, hodnoty a termínu; samostatná jistota vyplněnosti dat.
 - Přehled termínů, urgentní zakázky, vyhledávání a řazení.
 - Export JSON, CSV, ICS a tisk do PDF. CSV používá UTF-8 BOM, české názvy sloupců, středník a normalizaci mezer; zachovává zdrojovou hodnotu, měnu, oba typy lhůt a identifikátor ISVZ. Tisk vytváří samostatný dokument pouze se zakázkami.
@@ -18,8 +18,49 @@
 - Offline shell přes service worker a manifest; instalace PWA vyžaduje HTTPS.
 - Autotest základních logických funkcí v UI.
 
-## Spuštění
-Otevřete `index.html` lokálně pro základní vyzkoušení. Pro trvalé úložiště, service worker a instalaci na iPhone publikujte repozitář přes GitHub Pages nebo jiný HTTPS hosting. Na iPhonu otevřete HTTPS adresu v Safari → Sdílet → Přidat na plochu.
+## Praktický návod pro iPhone
+
+### 1. První spuštění
+1. Otevřete [IPPM](https://dschmied-cpu.github.io/intelligent-public-procurement-monitor/) v Safari na iPhonu.
+2. Pro instalaci klepněte na **Sdílet → Přidat na plochu**. Aplikaci pak spouštějte ikonou IPPM; instalace vyžaduje HTTPS.
+3. V úvodním nastavení vyberte kraje a CPV, které chcete sledovat. Doporučené nastavení lze upravit nebo přeskočit.
+4. V Nastavení zkontrolujte vzhled a případně doplňte vlastní klíčová slova a cenové limity.
+
+### 2. Běžná práce se zakázkami
+- Na přehledu otevřete zakázku klepnutím na její řádek/kartu. V detailu vždy ověřte zadavatele, CPV, termín, hodnotu a původní odkaz.
+- Skóre 0–100 je orientační relevance, nikoli právní posouzení. Chybějící údaje nejsou odhadovány.
+- Zakázku zařaďte do pracovního stavu **Zajímá mě → Připravuji → Podáno → Vyhráno / Prohráno / Nezájem**.
+- Do detailu doplňte vlastní poznámky a odškrtávejte pracovní checklist. Uživatelské úpravy jsou oddělené od údajů dodaných zdrojem.
+- Používejte hledání, řazení, krajské filtry a uložené filtry. Archivované zakázky najdete v Archivu; lze je obnovit.
+
+### 3. Import dat
+1. Otevřete **Import**.
+2. Pro aktuální veřejná data použijte tlačítko **Načíst a importovat poslední dostupný ISVZ archiv**. Nechte aplikaci otevřenou, dokud importní worker nedokončí zpracování.
+3. Případně vyberte soubor JSON, CSV, XML nebo podporovaný ZIP z aplikace Soubory a zkontrolujte náhled před potvrzením importu.
+4. Živé feedy Hlídače a TED se načítají výslovným klepnutím. Samotné načtení feedu neznamená automatické přidání všech záznamů do vaší evidence.
+5. Při opakovaném importu se záznamy párují a aktualizují; před potvrzením vždy zkontrolujte počet nových a aktualizovaných položek.
+
+### 4. Cloud synchronizace mezi iPhony
+1. Na prvním zařízení otevřete **Nastavení → Cloud synchronizace**, přihlaste se nebo vytvořte účet a zvolte **Zapnout / nahrát tuto evidenci**.
+2. Na druhém iPhonu otevřete stejnou HTTPS aplikaci, přihlaste se stejným účtem a zvolte **Stáhnout cloud**, pokud je cloudová evidence již vytvořena.
+3. Po zapnutí synchronizace aplikace průběžně kontroluje cloudovou revizi a změny odesílá při dostupném připojení. Synchronizace slučuje zakázky z obou zařízení a zachovává jejich ruční úpravy i pracovní stav. Mazací značky se týkají uložených filtrů, nikoli zakázek; jednotlivé zakázky se nemažou, ale archivují. Opakované sloučení je idempotentní.
+4. Před cloudovým sloučením, které mění místní evidenci, a před ručním načtením cloudové verze aplikace vytváří místní zálohu. Přesto před zapnutím cloudu doporučujeme samostatně exportovat JSON.
+5. Po změně na jednom zařízení nechte aplikaci otevřenou a online; na druhém ověřte, že se změna propsala. Nepoužívejte cloud na sdíleném zařízení a po použití se odhlaste.
+
+### 5. Záloha, obnova a export
+- V části **Import / Záloha** vytvořte JSON zálohu a uložte ji do aplikace Soubory nebo na bezpečné místo. JSON může obsahovat obchodní a pracovní informace.
+- Obnovu provádějte přes import záložního JSON. Před potvrzením zkontrolujte náhled a cílové zařízení.
+- CSV slouží pro tabulkové zpracování. Export ICS stáhne soubor `ippm-terminy.ics` s celodenními událostmi pro zakázky s platným datem lhůty; nejde o automaticky synchronizovaný odběr kalendáře. Tisk/PDF vytvoří přehled zakázek.
+- Zálohu pravidelně aktualizujte, zejména před importem velkého archivu, obnovou cloudu nebo změnou zařízení.
+
+### 6. Offline režim a řešení potíží
+- Po prvním načtení online může service worker zpřístupnit aplikační shell offline. Aktualizace feedů a cloudová synchronizace vyžadují připojení.
+- Pokud se aplikace po nasazení chová jako starší verze, zavřete ji, znovu otevřete v Safari a obnovte stránku; při instalované PWA ji ukončete a spusťte znovu.
+- Pokud cloud hlásí chybu, nemažte místní data. Zkontrolujte připojení a přihlášení; ověřte, zda druhé zařízení používá stejný účet. Při konfliktu nebo chybě zachovejte JSON zálohu a poznamenejte si chybovou hlášku.
+- Pokud se import zastaví, nechte aplikaci otevřenou a zkontrolujte stav importu. U velkých ZIP archivů může zpracování trvat déle; nepouštějte souběžně druhý import.
+- Termíny, stav řízení, CPV, cenu a zadávací podmínky vždy ověřte na původním profilu zadavatele.
+
+Pro trvalé úložiště, service worker a instalaci je nutné HTTPS publikování. Lokální otevření souboru `index.html` slouží pouze k základnímu vyzkoušení a neposkytuje plnohodnotné prostředí PWA.
 
 ## Data a soukromí
 Zakázky a nastavení se primárně ukládají lokálně v IndexedDB (s fallbackem do localStorage). Volitelná cloudová synchronizace pracovního prostoru používá Supabase Auth a tabulku chráněnou Row Level Security; každý přihlášený uživatel smí číst a měnit pouze vlastní řádek. Veřejná aplikace obsahuje pouze publishable klíč, nikdy `service_role` ani tajný API token. Přístupové a obnovovací tokeny přihlášené relace jsou uloženy v lokálním úložišti prohlížeče; synchronizaci proto nezapínejte na sdíleném zařízení a po použití se odhlaste. JSON záloha může obsahovat obchodní informace, proto ji bezpečně uchovávejte. Cloudová synchronizace je volitelná a její skutečné přihlášení i přenos mezi dvěma fyzickými zařízeními je nutné ověřit s vlastním účtem.
@@ -90,4 +131,4 @@ V repozitáři otevřete Settings → Pages → Build and deployment → Deploy 
 - V aplikaci otevřete Nastavení → Cloud synchronizace, přihlaste se e-mailem a heslem a výslovně zvolte „Zapnout / nahrát tuto evidenci“. Na druhém zařízení se přihlaste stejným účtem a zvolte „Stáhnout cloud“; později se změny načítají automaticky v intervalu 30 sekund.
 - První cloudové nahrání může obsahovat lokální zakázky, poznámky, nastavení a historii událostí. Nepovolujte synchronizaci na sdíleném zařízení. Heslo se neukládá; obnovovací token relace je uložen v místním úložišti prohlížeče.
 - E-mailové potvrzení nových účtů závisí na nastavení Auth projektu. Pokud je vyžadováno, potvrďte e-mail před přihlášením.
-- Supabase Realtime není zatím použit; změny se zjišťují bezpečným dotazem na revizi každých 30 sekund. Offline změny se uchovají lokálně a znovu se odešlou po připojení; při konfliktu je nutné načíst/porovnat cloud ručně.
+- Supabase Realtime není zatím použit; změny se zjišťují bezpečným dotazem na revizi. Offline změny se uchovají lokálně a znovu se odešlou po připojení. Sloučení pracovního prostoru zachovává záznamy z obou zařízení a ruční uživatelské úpravy; mazací značky se používají pro uložené filtry, ne pro zakázky, které lze archivovat a obnovit. Opakované sloučení je idempotentní. Před přepsáním lokální evidence se ukládá záloha. Pokud synchronizace selže, lokální evidence zůstává zachována.
