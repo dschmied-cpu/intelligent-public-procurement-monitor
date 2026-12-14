@@ -55,13 +55,55 @@ jobs:
           done
           echo "Playwright browser/dependency installation failed after 3 attempts."
           exit 1
-      - run: npm run test:e2e
+      - name: Run Playwright E2E tests and capture retry data
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/ippm-playwright-report.json
+        run: npm run test:e2e -- --reporter=list,json
+      - name: Summarize Playwright retries
+        if: always()
+        shell: bash
+        run: |
+          if [ ! -f /tmp/ippm-playwright-report.json ]; then
+            echo "## Playwright retry summary" >> "$GITHUB_STEP_SUMMARY"
+            echo "Retry count: unavailable (Playwright JSON report was not produced)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node --input-type=module <<'NODE'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          const report = JSON.parse(readFileSync('/tmp/ippm-playwright-report.json', 'utf8'));
+          let retryCount = 0;
+          const retried = [];
+          function visit(suites = []) {
+            for (const suite of suites) {
+              for (const spec of suite.specs ?? []) {
+                for (const test of spec.tests ?? []) {
+                  const retries = (test.results ?? []).filter(result => Number(result.retry ?? 0) > 0);
+                  retryCount += retries.length;
+                  if (retries.length) retried.push(spec.title);
+                }
+              }
+              visit(suite.suites ?? []);
+            }
+          }
+          visit(report.suites ?? []);
+          const unique = [...new Set(retried)];
+          const summary = [
+            '## Playwright retry summary',
+            '',
+            `- Test retry count: **${retryCount}**`,
+            `- Tests requiring retry: ${unique.length ? unique.join('; ') : 'none'}`,
+            retryCount ? '- Classification: at least one test is **unstable**; a retry-pass is not accepted as HOTOVO.' : '- Classification: no test retries in this run.',
+            ''
+          ].join('\n');
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
+          process.stdout.write(summary);
+          NODE
       - name: Lighthouse audit of the production PWA (mobile)
         if: always() && !cancelled()
         shell: bash
         run: |
           CHROME_PATH="$(node -e "import('@playwright/test').then(({chromium}) => process.stdout.write(chromium.executablePath()))")"
-          npx --yes lighthouse@12.8.2 https://dschmied-cpu.github.io/intelligent-public-procurement-monitor/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/ippm-lighthouse.json --quiet
+          npx --yes lighthouse@12.8.2 https://dschmied-cpu.github.io/intelligent-public-procurement-monitor/ --chrome-path="$CHROME_PATH" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --form-factor=mobile --throttling-method=simulate --throttling.cpuSlowdownMultiplier=4 --throttling.rttMs=150 --throttling.throughputKbps=1638.4 --screenEmulation.mobile=true --screenEmulation.width=412 --screenEmulation.height=823 --screenEmulation.deviceScaleFactor=1.75 --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=/tmp/ippm-lighthouse.json --quiet
           node --input-type=module -e 'import { readFileSync } from "node:fs"; const report=JSON.parse(readFileSync("/tmp/ippm-lighthouse.json","utf8")); for (const id of ["performance","accessibility","best-practices","seo"]) { const score=report.categories[id]?.score; if (typeof score !== "number") throw new Error("Missing Lighthouse category: "+id); console.log("LIGHTHOUSE "+id+": "+Math.round(score*100)+"/100"); } console.log("LIGHTHOUSE pwa: n/a (PWA is not a scored category in Lighthouse 12; installability is checked separately).");'
       - uses: actions/upload-artifact@v4
         if: always()
