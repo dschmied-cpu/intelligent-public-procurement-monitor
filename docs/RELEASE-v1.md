@@ -54,8 +54,7 @@ Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po au
 - [x] M3-06 První spuštění nabízí doporučené nastavení, vlastní výběr 14 krajů a CPV, bezpečné uložení a možnost přeskočení (PR #139; Node, 135 E2E a produkční smoke zelené).
 - [x] M3-07 Ikony/PWA: maskovatelná ikona je doplněna a přednačítána; reduced-motion je globálně respektováno (PR #144). Uživatel na iPhonu 14 Pro potvrdil instalaci přes Safari → Sdílet → Přidat na plochu a bezproblémové spuštění z ikony.
 
-## M4 – data (3 položky)
-- [ ] M4-01 ISVZ měsíční feed přes existující proxy; limit nejvýše 3 PR. Při nespolehlivosti zůstává v1.0 jednoklepnutý import a feed se odkládá.
+## M4 – data (2 položky v rozsahu v1.0)
 - [x] M4-02 Ruční export ICS z UI stahuje jednorázový soubor `ippm-terminy.ics` s celodenními událostmi (`DTSTART;VALUE=DATE`); export je ověřen automatickým testem. Automatický odběr/živý kalendářový feed není součástí v1.0 a je přesunut do backlogu.
 - [x] M4-03 Přehled stavu zdrojů: přesné stáří ručního ISVZ importu a pozastaveného Hlídače, včetně zastaralých/ neplatných časových údajů; regresní testy, Node, Chromium/WebKit a produkční Smoke po sloučení PR #155 zelené.
 
@@ -64,7 +63,7 @@ Aktualizovat při každém sloučeném PR. Technické položky jsou HOTOVO po au
 - [x] M5-02 CHANGELOG založen a obsahuje změny v přípravě v1.0; datum vydání zůstává prázdné do uzavření release gate.
 - [x] M5-03 axe-core: automatické kontroly WCAG 2.1 A/AA na přehledu, nastavení a importu; bez kritických/závažných nálezů (PR #151; PR CI a main Node/Chromium/WebKit CI zelené).
 - [~] M5-04 Výkon sloučení 5 000 záznamů: 196,9 ms (PR #150). Rozšířená obnova zálohy na čistém profilu ověřuje název, workStatus, poznámku, checklist, archivaci a zachování novější cloudové revize; Playwright dokončil 167/167 testů v Chromium, WebKit a WebKit iPhone emulaci v běhu [#49400555477](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49400555477). Výsledky iPhone emulace nejsou měřením fyzického zařízení. **Metodika Lighthouse pro M5-04:** Lighthouse 12.8.2, produkční URL, mobilní preset, simulované mobilní throttling (CPU 4×, RTT 150 ms, propustnost 1 638,4 kbit/s), rozlišení 412 × 823 a device scale factor 1,75; vždy tři dokončené běhy na totožném aplikačním SHA a shodné konfiguraci. Uvádí se medián tří Performance skóre, nikoli nejlepší běh. Do získání tří opakování na jednom SHA není platný agregovaný výsledek M5-04 stanoven. Historická jednotlivá měření (různé SHA, proto nejsou vzájemně agregovatelná): 99/100 — SHA `efb1567eb1c563621ad17b77f3a34c7a2b3b26dc`, běh [#49368790793](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49368790793), test retry 0; 83/100 — SHA `793c41b8d1843877bd63bc69b4042397024c6196`, běh [#49376862019](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49376862019), test retry 1 (jeden flaky test); 96/100 — SHA `179b53c8e4acaf3d4d9d2c4d878f5fff6b863779`, běh [#49400555477](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49400555477), test retry 0. Uvedené retry jsou opakování testů Playwright; opakování instalace systémových závislostí se do nich nepočítá. Přehledy běhů musí vždy uvádět počet test retry; test, který uspěje až po retry, je nestabilní, zakládá se k němu issue a nesmí být započten jako HOTOVO. Lighthouse 96/100 z běhu #49400555477 je historická hodnota, nikoli přijatý medián. Report: [artefakt Lighthouse](https://github.com/dschmied-cpu/intelligent-public-procurement-monitor/actions/runs/49400555477/artifacts/16811144439). Lighthouse 12 nehodnotí kategorii PWA (N/A). M5-04 zůstává ČÁSTEČNĚ do získání mediánu tří měření na stejném SHA a posouzení reálných výkonových podmínek na fyzickém iPhonu.
-- [ ] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu a iPhone akceptaci.
+- [>] M5-05 Vytvořit tag v1.0.0 a GitHub Release až po splnění checklistu, třech měřeních M5-04, sloučení PR #160 a výslovném schválení vlastníka.
 
 ## Ruční kontrola čtyř vzorků relevance
 
@@ -80,6 +79,7 @@ Tento ruční rozklad ověřuje regresi vah implementovaných v kódu, nikoli sp
 Čtvrtý vzorek potvrzuje, že záporné raw skóre se správně ořízne na nulu. Všechny čtyři pevné očekávané hodnoty prošly Node testem.
 
 ## Zmrazený backlog po v1.0
+- **M4-01 ISVZ měsíční feed:** odloženo do backlogu v1.1 rozhodnutím vlastníka dne 14. 12. 2026; mimo rozsah v1.0 a neblokuje vydání.
 - ISVZ roční archivy a historické doplňování.
 - Rozšířené diagnostiky, benchmarky a NEN XML profily.
 - Automatický ISVZ měsíční feed, pokud neprojde limitem tří PR a spolehlivostními testy.
@@ -92,7 +92,7 @@ Tento ruční rozklad ověřuje regresi vah implementovaných v kódu, nikoli sp
 - M1: 8/8 HOTOVO.
 - M2: 6/6 HOTOVO.
 - M3: 7/7 HOTOVO; fyzická akceptace VoiceOver, bezpečné oblasti iOS, instalace PWA a spuštění z ikony potvrzena uživatelem na iPhonu 14 Pro.
-- M4: 2/3 HOTOVO; M4-01 odloženo mimo v1.0, M4-02 ruční export ICS HOTOVO, M4-03 HOTOVO.
+- M4: 2/2 HOTOVO; M4-01 je rozhodnutím vlastníka mimo rozsah v1.0 a přesunuto do backlogu v1.1.
 - M5: 3/5 HOTOVO; M5-04 ČÁSTEČNĚ (měření 5 000 záznamů a fyzická iPhone PWA akceptace splněny; zbývá posoudit reálné výkonové podmínky na zařízení), M5-05 BLOKOVÁNO do uzavření gate.
-- Celkem na `main`: 32/35 HOTOVO; 1 položka ČÁSTEČNĚ; 2 položky NEHOTOVO/BLOKOVÁNO. PR větev tento stav pouze navrhuje.
+- Celkem na `main`: 32/34 HOTOVO; 1 položka ČÁSTEČNĚ; 1 položka BLOKOVÁNO (M5-05). PR větev tento stav pouze navrhuje.
 - Vydání v1.0.0: ZAKÁZÁNO, dokud nejsou splněny všechny povinné položky a fyzická iPhone akceptace.
