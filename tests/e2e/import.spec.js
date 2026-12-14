@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { deflateRawSync } from 'node:zlib';
 import { test, expect } from '@playwright/test';
 
@@ -750,4 +751,57 @@ test('external app assets load under strict CSP without browser violations', asy
   expect(csp).toContain("script-src 'self'");
   expect(csp).toContain("style-src 'self'");
   expect(csp).not.toContain('unsafe-inline');
+});
+
+
+test('JSON backup restores tenders into a clean browser profile and survives reload', async ({ page }) => {
+  await openImport(page);
+  await page.getByRole('button', { name: '+ Ručně přidat', exact: true }).click();
+  const dialog = page.locator('#modal');
+  await expect(dialog.getByRole('heading', { name: 'Nová zakázka' })).toBeVisible();
+  await dialog.locator('[name="title"]').fill('E2E – obnova zálohy v čistém profilu');
+  await dialog.locator('[name="authority"]').fill('Město Tábor');
+  await dialog.locator('[name="description"]').fill('Regresní kontrola exportu a obnovy JSON');
+  await dialog.locator('[name="cpv"]').fill('77310000');
+  await dialog.getByRole('button', { name: 'Uložit zakázku' }).click();
+  await expect(dialog).not.toBeVisible();
+
+  await page.locator('nav button[data-page="settings"]').click();
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('[data-action="backup"]').click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(/^ippm-zaloha-.*\.json$/);
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backupBuffer = await readFile(backupPath);
+  const parsedBackup = JSON.parse(backupBuffer.toString('utf8'));
+  expect(parsedBackup.tenders.some(tender => tender.title === 'E2E – obnova zálohy v čistém profilu')).toBeTruthy();
+
+  const browser = page.context().browser();
+  const cleanContext = await browser.newContext();
+  try {
+    const cleanPage = await cleanContext.newPage();
+    await cleanPage.goto('/');
+    await cleanPage.locator('nav button[data-page="settings"]').click();
+    cleanPage.on('dialog', dialogEvent => dialogEvent.accept());
+    await cleanPage.locator('#restore').setInputFiles({
+      name: 'ippm-clean-profile-backup.json',
+      mimeType: 'application/json',
+      buffer: backupBuffer
+    });
+    await cleanPage.locator('nav button[data-page="tenders"]').click();
+    const restoredTender = cleanPage.getByRole('button', {
+      name: 'E2E – obnova zálohy v čistém profilu',
+      exact: true
+    });
+    await expect(restoredTender).toBeVisible();
+    await cleanPage.reload();
+    await cleanPage.locator('nav button[data-page="tenders"]').click();
+    await expect(cleanPage.getByRole('button', {
+      name: 'E2E – obnova zálohy v čistém profilu',
+      exact: true
+    })).toBeVisible();
+  } finally {
+    await cleanContext.close();
+  }
 });
