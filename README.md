@@ -50,7 +50,7 @@
 ### 5. Záloha, obnova a export
 - V části **Import / Záloha** vytvořte JSON zálohu a uložte ji do aplikace Soubory nebo na bezpečné místo. JSON může obsahovat obchodní a pracovní informace.
 - Obnovu provádějte přes import záložního JSON. Před potvrzením zkontrolujte náhled a cílové zařízení.
-- CSV slouží pro tabulkové zpracování. Export ICS stáhne soubor `ippm-terminy.ics` s celodenními událostmi pro zakázky s platným datem lhůty; nejde o automaticky synchronizovaný odběr kalendáře. Tisk/PDF vytvoří přehled zakázek.
+- CSV slouží pro tabulkové zpracování. Export ICS stáhne soubor `ippm-terminy.ics` s celodenními událostmi pro zakázky s platným datem lhůty; nejde o automaticky synchronizovaný odběr kalendáře. Export je jednorázový snímek evidence v okamžiku stažení. Tisk/PDF vytvoří přehled zakázek.
 - Zálohu pravidelně aktualizujte, zejména před importem velkého archivu, obnovou cloudu nebo změnou zařízení.
 
 ### 6. Offline režim a řešení potíží
