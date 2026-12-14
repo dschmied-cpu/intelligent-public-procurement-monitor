@@ -18,7 +18,7 @@
 - Offline shell přes service worker a manifest; instalace PWA vyžaduje HTTPS.
 - Autotest základních logických funkcí v UI.
 
-## Rychlý návod pro iPhone
+## Praktický návod pro iPhone
 
 ### 1. První spuštění
 1. Otevřete [IPPM](https://dschmied-cpu.github.io/intelligent-public-procurement-monitor/) v Safari na iPhonu.
