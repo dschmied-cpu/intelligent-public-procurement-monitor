@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
 import { PAGE_SIZE, resolvePageCount } from '../scripts/tender-pagination.mjs';
 
 test('pagination uses one page for zero or up to 50 results', () => {
@@ -142,9 +143,29 @@ test('ISVZ Edge Function streams only the fixed official monthly ZIP and support
 });
 
 
+test('source freshness uses local ISVZ imports and marks paused Hlídač data stale', async () => {
+  const app = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
+  const helper = app.match(/function resolveMonitoringSourceStatus\([\s\S]*?(?=async function loadMonitoringHealth)/)?.[0];
+  assert.ok(helper, 'production source-status resolver must exist');
+  const resolve = vm.runInNewContext(helper + '\nresolveMonitoringSourceStatus');
+  const now = Date.parse('2026-12-14T12:00:00Z');
+  const paused = { state: 'paused', freshnessHours: 2160, lastSuccessAt: '2026-12-01T12:00:00Z' };
+  assert.equal(resolve('hlidac', paused, null, now).state, 'paused');
+  assert.equal(resolve('hlidac', { ...paused, lastSuccessAt: '2026-09-01T12:00:00Z' }, null, now).state, 'stale');
+  const recentImport = { at: '2026-12-13T12:00:00Z', message: 'ISVZ: 2 nových' };
+  const manual = resolve('isvz', { state: 'manual', freshnessHours: 1080 }, recentImport, now);
+  assert.equal(manual.state, 'manual');
+  assert.equal(manual.ageHours, 24);
+  const oldImport = resolve('isvz', { state: 'manual', freshnessHours: 1080 }, { at: '2026-10-20T12:00:00Z' }, now);
+  assert.equal(oldImport.state, 'stale');
+  const invalid = resolve('isvz', { state: 'manual', freshnessHours: 1080 }, { at: 'not-a-date' }, now);
+  assert.equal(Number.isNaN(invalid.timestamp), true);
+  assert.equal(invalid.ageHours, null);
+});
+
 test('ISVZ health card reports the latest local import count without claiming automatic sync', async () => {
   const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
-  assert.match(app,/filter\(event=>event\.type==='isvz-import'\)\.sort/);
+  assert.match(app,/find\(event=>event\.type==='isvz-import'\)/);
   assert.match(app,/ISVZ:\\s\*\(\\d\+\) nových/);
   assert.match(app,/lokálně importovaných/);
   assert.match(app,/Automatická synchronizace ISVZ není aktivní/);

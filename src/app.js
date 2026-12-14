@@ -557,6 +557,7 @@ function feedQualitySummary(records){
  const withLocation=records.filter(t=>Boolean(tenderLocationText(t))).length;
  return 'Kvalita údajů: lhůta pro nabídku ověřena '+verifiedDeadlines+'/'+count+' · lhůta pro nabídku chybí/neověřena '+missingDeadlines+'/'+count+' · lhůta pro účast '+participationDeadlines+'/'+count+' · DNS '+dps+'/'+count+' · odhadovaná hodnota '+withPrice+'/'+count+' · lokalita '+withLocation+'/'+count;
 }
+function resolveMonitoringSourceStatus(key,s,e,n=Date.now()){let l=e?Date.parse(e.at):NaN,t=isNaN(l)?Date.parse(s.lastSuccessAt||''):l,a=isNaN(t)?null:Math.max(0,(n-t)/36e5),state=key==='isvz'&&!isNaN(l)?'manual':s.state||'unknown';if(a!=null&&s.freshnessHours>0&&a>s.freshnessHours)state='stale';else if(!['isvz','hlidac'].includes(key)&&s.outcome!=='success'&&a!=null)state='degraded';return {state,ageHours:a,timestamp:t}}
 async function loadMonitoringHealth(){
  const target=$('#monitoringHealth');if(!target)return;
  try{
@@ -568,21 +569,17 @@ async function loadMonitoringHealth(){
   const labels={fresh:'AKTUÁLNÍ',degraded:'OMEZENÍ',stale:'ZASTARALÉ',unknown:'NEOVĚŘENO',manual:'RUČNÍ IMPORT',paused:'POZASTAVENO'};
   const rows=order.map(key=>{
    const source=health.sources[key];if(!source)return '';
-   const age=source.lastSuccessAt?Math.max(0,(Date.now()-Date.parse(source.lastSuccessAt))/3600000):null;
-   let state=source.state||'unknown';
-   if(!['isvz','hlidac'].includes(key)&&age!=null&&age>Number(source.freshnessHours||0))state='stale';
-   else if(!['isvz','hlidac'].includes(key)&&source.outcome!=='success'&&age!=null)state='degraded';
-   const cls=state==='fresh'?'good':state==='stale'?'bad':'warn';
-   const localIsvzImport=key==='isvz'?(db.events||[]).filter(event=>event.type==='isvz-import').sort((a,b)=>Date.parse(b.at||0)-Date.parse(a.at||0))[0]:null;
-   const last=localIsvzImport?'ruční import '+new Date(localIsvzImport.at).toLocaleString('cs-CZ'):source.lastSuccessAt?new Date(source.lastSuccessAt).toLocaleString('cs-CZ'):'bez úspěšného automatického běhu';
+   const imp=key==='isvz'?(db.events||[]).find(event=>event.type==='isvz-import'):null;
+   const status=resolveMonitoringSourceStatus(key,source,imp),age=status.ageHours,state=status.state;
+   const last=isNaN(status.timestamp)?'bez úspěšného automatického běhu':(imp&&!isNaN(Date.parse(imp.at))?'ruční import ':'')+new Date(status.timestamp).toLocaleString('cs-CZ');
    const attempt=source.lastAttemptAt?new Date(source.lastAttemptAt).toLocaleString('cs-CZ'):'automatický pokus dosud neproběhl';
-   const importCounts=String(localIsvzImport?.message||'').match(/ISVZ:\s*(\d+) nových,\s*(\d+) aktualizovaných;\s*(\d+) duplicit/);
-   const countValue=localIsvzImport&&importCounts?Number(importCounts[1])+Number(importCounts[2]):Number(source.recordCount)||0;
+   const importCounts=String(imp?.message||'').match(/ISVZ:\s*(\d+) nových,\s*(\d+) aktualizovaných;\s*(\d+) duplicit/);
+   const countValue=imp&&importCounts?Number(importCounts[1])+Number(importCounts[2]):Number(source.recordCount)||0;
    const count=Number.isFinite(countValue)?countValue.toLocaleString('cs-CZ'):'—';
-   const countLabel=localIsvzImport?' lokálně importovaných':' ';
-   const message=localIsvzImport?'Poslední import je uložen pouze v této lokální evidenci. Automatická synchronizace ISVZ není aktivní.':source.message||'';
+   const countLabel=imp?' lokálně importovaných':' ';
+   const message=imp?'Poslední import je uložen pouze v této lokální evidenci. Automatická synchronizace ISVZ není aktivní.':source.message||'';
    const run=source.workflowRunUrl?'<a href="'+esc(source.workflowRunUrl)+'" target="_blank" rel="noopener noreferrer">Poslední běh</a>':'';
-   return '<div class="panel source-status-panel"><div class="row"><strong>'+esc(source.label||key)+'</strong><span class="badge '+cls+'">'+labels[state]+'</span></div><div class="small muted">Poslední úspěšná data: '+esc(last)+' · '+count+countLabel+' záznamů'+(age!=null?' · stáří '+Math.floor(age)+' h':'')+'</div><div class="small muted">Poslední pokus: '+esc(attempt)+'</div><div class="small muted">'+esc(message)+' '+run+'</div></div>';
+   return '<div class="panel source-status-panel"><div class="row"><strong>'+esc(source.label||key)+'</strong><span class="badge '+(state==='fresh'?'good':state==='stale'?'bad':'warn')+'">'+labels[state]+'</span></div><div class="small muted">Poslední úspěšná data: '+esc(last)+' · '+count+countLabel+' záznamů'+(age!=null?' · stáří '+Math.floor(age)+' h':'')+'</div><div class="small muted">Poslední pokus: '+esc(attempt)+'</div><div class="small muted">'+esc(message)+' '+run+'</div></div>';
   }).join('');
   target.innerHTML=rows||'Stav zdrojů není dostupný.';
  }catch(error){target.textContent='Stav monitoringu se nepodařilo načíst: '+error.message}
