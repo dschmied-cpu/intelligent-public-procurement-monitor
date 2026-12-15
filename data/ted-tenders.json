@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-14T09:13:35.305Z",
+  "fetchedAt": "2026-12-15T08:45:03.239Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260617",
+    "publicationDateFrom": "20260618",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,47 +29,10 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 15,
-  "reportedTotal": 84,
-  "excludedExpiredCount": 69,
+  "count": 12,
+  "reportedTotal": 80,
+  "excludedExpiredCount": 68,
   "records": [
-    {
-      "id": "ted-865958-2026",
-      "title": "Česko – Služby při údržbě pozemků – Údržba veřejné zeleně a související práce na pozemcích ve správě Městského obvodu Ústí nad Labem - Severní Terasa 2027-2031",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-14",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Statutární město Ústí nad Labem",
-      "description": "Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa\n\nPředmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Jana Zajíce, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Extravilán, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Severní Terasa, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Stříbrníky, Předmětem veřejné zakázky je údržba veřejné zeleně a úklid v Městském obvodě Ústí nad Labem - Severní Terasa v lokalitě Dobětice",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": null,
-      "estimatedValue": null,
-      "estimatedCurrency": "Neuvedena",
-      "valueType": "missing_or_ambiguous",
-      "deadline": "2026-12-14",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ042",
-        "CZE"
-      ],
-      "buyerCity": "Ústí nad Labem",
-      "url": "https://ted.europa.eu/en/notice/-/detail/865958-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-14",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
-    },
     {
       "id": "ted-859504-2026",
       "title": "Česko – Stavební práce – Revitalizace sadu Svobody ve Zlíně",
@@ -112,7 +75,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-859711-2026",
@@ -159,7 +122,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-855430-2026",
@@ -206,7 +169,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-847542-2026",
@@ -243,50 +206,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
-    },
-    {
-      "id": "ted-848887-2026",
-      "title": "Česko – Výstavba mostů – Napojení silnice II/312 na D35 MÚK Vysoké Mýto – západ – I. a II. etapa",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-14",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Správa a údržba silnic Pardubického kraje",
-      "description": "Předmět Veřejné zakázky se pro účely věcného, cenového a smluvního členění skládá z Plnění A a Plnění B. Dodavatel je povinen podat jedinou nabídku na obě plnění. Výsledkem řízení bude výběr jediného dodavatele a uzavření dvou vzájemně souvisejících smluv. Předmětem Plnění A je novostavba pozemní komunikace propojující stávající silnici II/312 s nově budovanou dálnicí D35. V rámci veřejné zakázky bude realizována výstavba nové pozemní komunikace, provedení přeložek stávajících komunikací II. a III. třídy, místních a účelových komunikací a přeložky stávající cyklostezky. Součástí stavby je také nová okružní křižovatka, realizace propustků, výstavba nových mostních objektů přeložka vodovodu, kanalizace, plynovodu a telekomunikačních sítí a realizace veřejného osvětlení. Součástí je také zajištění nezbytného dopravně-inženýrského opatření a náhradní výsadby. Předmětem Plnění B je SO 002 – následná péče o zeleň. Na tuto část Veřejné zakázky uzavře Zadavatel s vybraným dodavatelem samostatnou smlouvu. Zadavatel uzavře s vybraným dodavatelem samostatnou smlouvu na Plnění A a samostatnou smlouvu pro Plnění B. Podáním nabídky dodavatel přijímá závazek v případě svého výběru uzavřít obě výše uvedené smlouvy. Podrobný popis předmětu Plnění A je uveden v Technické specifikaci, Výkresech, Formulářích a Smluvních podmínkách, které tvoří přílohu této zadávací dokumentace. Podrobný popis předmětu Plnění B je uveden ve Smlouvě o poskytování služeb – následná péče, Projektové dokumentaci a Soupisu prací, které tvoří přílohu této zadávací dokumentace. Projektová dokumentace a Soupis prací jsou společné pro Plnění A a Plnění B. Pro každou ze zakázek se použije relevantní část těchto dokumentů.",
-      "cpv": [
-        "45221110",
-        "45231000",
-        "45233120",
-        "45233142",
-        "45233290",
-        "45316100",
-        "77310000"
-      ],
-      "valueCzk": 698348666.15,
-      "estimatedValue": 698348666.15,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-14",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ053",
-        "CZE"
-      ],
-      "buyerCity": "Pardubice - Doubravice",
-      "url": "https://ted.europa.eu/en/notice/-/detail/848887-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-837339-2026",
@@ -330,7 +250,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-834943-2026",
@@ -375,7 +295,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-827258-2026",
@@ -418,7 +338,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-14T09:13:35.302Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-827337-2026",
@@ -455,7 +375,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-14T09:13:35.303Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-811480-2026",
@@ -496,7 +416,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-14T09:13:35.303Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-808959-2026",
@@ -534,7 +454,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-14T09:13:35.303Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-795888-2026",
@@ -571,45 +491,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-14T09:13:35.303Z"
-    },
-    {
-      "id": "ted-792233-2026",
-      "title": "Česko – Služby v oblasti lesnictví – Těžební práce harvestorovou technologií a související činnosti 2027 včetně likvidace klestu",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-14",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Lesní správa Lány",
-      "description": "Předmětem plnění veřejné zakázky je řádné poskytování služeb, spočívajících v těžebních pracích, ve zpracování nahodilých těžeb, v provedení výchovných zásahů, včetně sortimentace, přibližování a vyvážení dříví na odvozní místo. Provádění těžebních prací harvestorovou technologií v mýtních a předmýtních porostech na vyznačených plochách jednotlivých lesnických úseků Objednatele. Jedná se o komplexní výrobu dříví na OM. Dříví bude roztříděno a uloženo do měřitelných hrání o stejné výšce dle požadavků Objednatele. Součástí výroby je vyvezení a zpracování nebo jiná likvidace klestu.",
-      "cpv": [
-        "77200000",
-        "77210000"
-      ],
-      "valueCzk": 4800000,
-      "estimatedValue": 4800000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-14",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ020",
-        "CZE"
-      ],
-      "buyerCity": "Lány",
-      "url": "https://ted.europa.eu/en/notice/-/detail/792233-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-13",
-      "fetchedAt": "2026-12-14T09:13:35.303Z"
+      "fetchedAt": "2026-12-15T08:45:03.237Z"
     },
     {
       "id": "ted-621129-2026",
@@ -648,7 +530,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-14T09:13:35.304Z"
+      "fetchedAt": "2026-12-15T08:45:03.239Z"
     }
   ]
 }
