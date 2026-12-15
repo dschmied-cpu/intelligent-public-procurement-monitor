@@ -1,8 +1,8 @@
 # Changelog
 
-Všechny významné změny projektu IPPM jsou zaznamenávány zde. Datum vydání v1.0.0 bude doplněno až po splnění release checklistu.
+Všechny významné změny projektu IPPM jsou zaznamenávány zde. Datum připraveného vydání v1.0.0: 15. 12. 2026. Publikace vydání proběhne až po sloučení PR, zeleném Production Smoke a Pages na přesném merge SHA a výslovném souhlasu vlastníka.
 
-## Unreleased – příprava v1.0
+## 1.0.0 – 15. 12. 2026
 
 ### Přidáno
 - Český praktický návod pro iPhone: první spuštění, práce se zakázkami, import, cloud, zálohy, export a offline režim.
@@ -14,7 +14,7 @@ Všechny významné změny projektu IPPM jsou zaznamenávány zde. Datum vydán�
 - README opravuje popis architektury a párování importovaných záznamů; rozlišuje archivaci zakázek od odstranění uložených filtrů.
 - ICS je popsán jako jednorázový export celodenních událostí do souboru, nikoli jako automatický odběr kalendáře.
 - Popis release gate rozlišuje Lighthouse kategorie od samostatné PWA instalovatelnosti a offline ověření.
-- M4-02 zůstává částečně ověřený: exportní funkce existuje, ale odběr a aktualizace v iPhone Kalendáři nebyly potvrzeny.
+- M4-02: ruční jednorázový ICS export celodenních událostí je ověřen automatickým testem; automatický odběr kalendáře není součástí v1.0.
 
 ### Ověření
 - PR #147: Node testy a Playwright Chromium/WebKit.
@@ -22,5 +22,5 @@ Všechny významné změny projektu IPPM jsou zaznamenávány zde. Datum vydán�
 - Fyzická synchronizace dvou iPhonů potvrzena uživatelem dne 14. 12. 2026.
 
 ### Poznámky
-- Toto není vydání v1.0.0. Verze aplikace zůstává v řadě 0.9.x až do uzavření všech povinných bodů release checklistu.
+- Vydání v1.0.0 je připraveno k publikaci; tag ani GitHub Release se nevytváří před sloučením PR, post-merge kontrolami a výslovným souhlasem vlastníka.
 - Automatický běh Hlídače zůstává pozastaven; kvóta se bez výslovného souhlasu nespotřebovává.
