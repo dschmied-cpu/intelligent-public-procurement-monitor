@@ -305,10 +305,10 @@ test('saved tender filters persist and restore search, region and sort', async (
 });
 
 
-test('settings show the pre-release application version until v1.0 release', async ({ page }) => {
+test('settings show the v1.0.0 application version', async ({ page }) => {
   await page.goto('/');
   await page.locator('nav button[data-page="settings"]').click();
-  await expect(page.locator('body')).toContainText('Verze aplikace: 0.9.x');
+  await expect(page.locator('body')).toContainText('Verze aplikace: 1.0.0');
 });
 
 

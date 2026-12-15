@@ -727,7 +727,7 @@ test('settings show the application version and build date', async ({ page }) =>
   const about = page.locator('#app').getByRole('heading', { name: 'O aplikaci' });
   await expect(about).toBeVisible();
   const panel = about.locator('xpath=..');
-  await expect(panel).toContainText('Verze aplikace: 0.9.x');
+  await expect(panel).toContainText('Verze aplikace: 1.0.0');
   await expect(panel).toContainText('Datum sestavení:');
   await expect(panel).not.toContainText('Invalid Date');
 });
