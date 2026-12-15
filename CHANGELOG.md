@@ -22,5 +22,6 @@ Všechny významné změny projektu IPPM jsou zaznamenávány zde. Datum připra
 - Fyzická synchronizace dvou iPhonů potvrzena uživatelem dne 14. 12. 2026.
 
 ### Poznámky
-- Vydání v1.0.0 je připraveno k publikaci; tag ani GitHub Release se nevytváří před sloučením PR, post-merge kontrolami a výslovným souhlasem vlastníka.
-- Automatický běh Hlídače zůstává pozastaven; kvóta se bez výslovného souhlasu nespotřebovává.
+- Vydání v1.0.0 bylo publikováno 15. 12. 2026; tag `v1.0.0` a GitHub Release jsou dostupné v repozitáři.
+- Automatický běh Hlídače zůstává pozastaven; bez výslovného souhlasu vlastníka se nespouští ani nespotřebovává kvóta.
+- M4-01 – automatický ISVZ feed – je odložen do v1.1 a není součástí vydání v1.0.0.
