@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-15T08:45:03.239Z",
+  "fetchedAt": "2026-12-16T07:40:57.033Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260618",
+    "publicationDateFrom": "20260619",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,52 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 12,
-  "reportedTotal": 80,
+  "count": 13,
+  "reportedTotal": 81,
   "excludedExpiredCount": 68,
   "records": [
+    {
+      "id": "ted-871183-2026",
+      "title": "Česko – Zahradnické služby – Modrozelená infrastruktura – vegetační úpravy",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-22",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Sev.en Inntech a.s.",
+      "description": "Předmětem plnění zakázky je realizace vegetačních úprav a zahrnuje zejména: a) úpravy stávající zeleně, zejména pěstební zásahy do stávajících lesních a náletových porostů, probírky, uvolnění perspektivních dřevin a úpravy porostní skladby za účelem vytvoření otevřených travnatých ploch, b) likvidaci invazních druhů rostlin, zejména křídlatky, pajasanu žláznatého, trnovníku akátu a javoru jasanolistého, včetně souvisejících opatření a následné kontroly a regulace jejich výskytu, a to v rozsahu a technologickým postupem stanoveným projektovou dokumentací, c) výsadbu stromů a keřů, zahrnující zejména obnovu lesních porostů, zakládání keřových skupin, výsadbu ovocných a dalších stromů formou stromořadí, alejí, skupinových a solitérních výsadeb a doplnění doprovodné zeleně podél komunikací, d) ochranu nových výsadeb, zejména zřízení lesnických oplocenek, individuální ochrany stromů proti okusu zvěří, kotvení stromů a provedení dalších opatření potřebných k zajištění jejich řádného růstu, e) založení a obnovu travnatých ploch, zejména přípravu stanovišť, zatravnění vybraných dosud nezatravněných ploch a výsev travních nebo travobylinných směsí, f) dokončovací a rozvojovou péči o vegetační prvky, zahrnující zejména zálivku, odplevelování, doplňování mulče, opravy kotvení a ochranných prvků, výchovné řezy a další opatření nezbytná k zajištění řádného ujmutí a dalšího vývoje vysazených dřevin. Součástí předmětu plnění je rovněž příprava stanovišť, dodávka rostlinného materiálu a všech potřebných materiálů, provedení výsadeb a výsevů, likvidace invazních porostů a veškeré další související práce nezbytné k řádnému provedení vegetačních úprav. Dodavatel je dále povinen zajišťovat následnou rozvojovou péči o provedené výsadby po dobu 3 let ode dne následujícího po dni podpisu protokolu dle čl. VII odst. 11 Závazného textu návrhu smlouvy (příloha č. 3 zadávací dokumentace), a to v rozsahu, četnosti a za podmínek stanovených v tomto Závazném textu návrhu smlouvy. Podrobný rozsah přetouto textovou částí zadávací dokumentace a jejími přílohami, zejména: a) Projektovou dokumentací, která tvoří přílohu č. 1 zadávací dokumentace, b) Soupisem prací, dodávek a služeb s výkazem výměr, který tvoří přílohu č. 2 zadávací dokumentace, c) Závazným textem návrhu smlouvy, který tvoří přílohu č. 3 zadávací dokumentace.",
+      "cpv": [
+        "77300000",
+        "45112710",
+        "77310000",
+        "77312000",
+        "77315000",
+        "77211600"
+      ],
+      "valueCzk": 14055245,
+      "estimatedValue": 14055245,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-22",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ042",
+        "CZE"
+      ],
+      "buyerCity": "Most",
+      "url": "https://ted.europa.eu/en/notice/-/detail/871183-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-16",
+      "fetchedAt": "2026-12-16T07:40:57.026Z"
+    },
     {
       "id": "ted-859504-2026",
       "title": "Česko – Stavební práce – Revitalizace sadu Svobody ve Zlíně",
@@ -75,7 +117,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.027Z"
     },
     {
       "id": "ted-859711-2026",
@@ -122,7 +164,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.027Z"
     },
     {
       "id": "ted-855430-2026",
@@ -169,7 +211,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.027Z"
     },
     {
       "id": "ted-847542-2026",
@@ -206,7 +248,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.027Z"
     },
     {
       "id": "ted-837339-2026",
@@ -250,7 +292,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-834943-2026",
@@ -295,7 +337,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-827258-2026",
@@ -338,7 +380,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-827337-2026",
@@ -375,7 +417,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-811480-2026",
@@ -416,7 +458,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-808959-2026",
@@ -454,7 +496,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-795888-2026",
@@ -491,7 +533,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-15T08:45:03.237Z"
+      "fetchedAt": "2026-12-16T07:40:57.028Z"
     },
     {
       "id": "ted-621129-2026",
@@ -530,7 +572,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-15T08:45:03.239Z"
+      "fetchedAt": "2026-12-16T07:40:57.032Z"
     }
   ]
 }
