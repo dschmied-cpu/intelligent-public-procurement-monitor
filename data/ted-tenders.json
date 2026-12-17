@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-16T07:40:57.033Z",
+  "fetchedAt": "2026-12-17T07:41:39.847Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260619",
+    "publicationDateFrom": "20260620",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,102 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 13,
-  "reportedTotal": 81,
+  "count": 14,
+  "reportedTotal": 82,
   "excludedExpiredCount": 68,
   "records": [
+    {
+      "id": "ted-875463-2026",
+      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-12",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Město Valašské Meziříčí",
+      "description": "Předmětem veřejné zakázky je realizace akce „Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí“ dle dokumentace pro provádění stavby zpracované společností Atelier 99 s.r.o., se sídlem Purkyňova 71/99, 612 00 Brno, IČO: 02463245 a v rozsahu Soupisu stavebních prací, dodávek a služeb s výkazem výměr. Předmět veřejné zakázky je specifikován zejména následujícími stavebními a inženýrskými objekty: SO 101 Bytový dům SO 102 Odpadové hospodářství SO 150 Opěrná zeď SO 151 Příprava území, terénní úpravy SO 154,155 Sadové úpravy a Kácení dřevin IO 200 Komunikace a zpevněné plochy IO 201 Chodník v ulici U Skláren IO 301 Přípojka vodovodu IO 401 Přípojka jednotné kanalizace IO 500 Dešťová kanalizace IO 803 Elektromobilita IO 850 Veřejné osvětlení Vedlejší a ostatní náklady",
+      "cpv": [
+        "45000000",
+        "45233160",
+        "45316100",
+        "45112000",
+        "45432112",
+        "77300000",
+        "45454100"
+      ],
+      "valueCzk": 204217678,
+      "estimatedValue": 204217678,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-12",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ072",
+        "CZE"
+      ],
+      "buyerCity": "Valašské Meziříčí",
+      "url": "https://ted.europa.eu/en/notice/-/detail/875463-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-17",
+      "fetchedAt": "2026-12-17T07:41:39.842Z"
+    },
+    {
+      "id": "ted-876996-2026",
+      "title": "Česko – Environmentální služby – Dynamický nákupní systém na zajištění zákonných povinností v ochraně přírody",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "restricted",
+      "dpsUsage": [
+        "dps-list"
+      ],
+      "participationDeadline": "2027-02-01",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Středočeský kraj",
+      "description": "Předmětem této veřejné zakázky je zajištění poskytování služeb souvisejících s plněním zákonných povinností krajů a krajských úřadů při péči o zvláště chráněná území, smluvně chráněná území, evropsky významné lokality a ptačí oblasti, lokality výskytu zvláště chráněných druhů a při zajišťování dalších činností uložených krajům a krajským úřadům zákonem č. 114/1992 Sb., o ochraně přírody a krajiny, ve znění pozdějších předpisů.\n\nProvádění zemních prací např. zhotovení (obnova) tůní, likvidace orobincového porostu, odbahnění vodních ploch, vytváření struh, přehrážek, zemních valů apod. ve zvláště chráněných území, smluvně chráněných území, lokalitách soustavy Natura 2000 a dalších územích kde je Kraj/krajský úřad povinen zajistit zákonné činnosti., Likvidace/potlačení invazních druhů ve smyslu zákona o ochraně přírody a krajiny č. 114/1992 Sb., v účinném znění a příslušného nařízení Evropského parlamentu č. 1143/2014 o prevenci a regulaci zavlékání či vysazování a šíření invazních nepůvodních druhů ve znění pozdějších předpisů v územní působnosti Krajského úřadu Středočeského kraje mimo zvláště chráněná, konkrétně likvidace invazních druhů rostlin a živočichů v souladu s právními předpisy., Zejména se bude jednat o kosení, pastvu, kácení a mýcení dřevin, značení průběhu hranic zvláště chráněných území a provádění managementových zásahů – např. kosení, pastvy, mozaikovité seče, obsekávání zvláště chráněných druhů, likvidace náletových dřevin, kácení, likvidace invazních druhů apod. Dále se bude jednat o značení ve zvláště chráněných území, smluvně chráněných území, lokalit soustavy Natura 2000 a dalších území kde je Kraj/krajský úřad povinen zajistit zákonné činnosti., Zejména se bude jednat o kosení, pastvu, kácení a mýcení dřevin, značení průběhu hranic zvláště chráněných území a provádění managementových zásahů – např. kosení, pastvy, mozaikovité seče, obsekávání zvláště chráněných druhů, likvidace náletových dřevin, kácení, likvidace invazních druhů apod. Dále se bude jednat o značení ve zvláště chráněných územích, smluvně chráněných územích, lokalit soustavy Natura 2000 a dalších území kde je Středočeský kraj (dále jen jako „Kraj“)/Krajský úřad Středočeského kraje (dále jen jako „krajský úřad“) povinen zajistit zákonné činnosti., Zpracování plánů péče o zvláště chráněná území, nově navrhovaná zvláště/ smluvně chráněná území, zpracování monitoringu/přírodovědných/inventarizačních průzkumů, regionálních akčních plánů a dalších odborných podkladů nutných pro výkon přenesené působnosti krajského orgánu ochrany přírody.",
+      "cpv": [
+        "90700000",
+        "77310000",
+        "90711500",
+        "71355000",
+        "90721100",
+        "90710000",
+        "77314000",
+        "45421150",
+        "45112000",
+        "45112700",
+        "45240000",
+        "77312000",
+        "90922000"
+      ],
+      "valueCzk": 335537190,
+      "estimatedValue": 335537190,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ020",
+        "CZE"
+      ],
+      "buyerCity": "Praha",
+      "url": "https://ted.europa.eu/en/notice/-/detail/876996-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Užší řízení – žádosti o účast do 2027-02-01",
+      "verificationStatus": "Neověřeno",
+      "status": "Užší řízení – žádosti o účast do 2027-02-01",
+      "publishedAt": "2026-12-17",
+      "fetchedAt": "2026-12-17T07:41:39.842Z"
+    },
     {
       "id": "ted-871183-2026",
       "title": "Česko – Zahradnické služby – Modrozelená infrastruktura – vegetační úpravy",
@@ -73,7 +165,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-16",
-      "fetchedAt": "2026-12-16T07:40:57.026Z"
+      "fetchedAt": "2026-12-17T07:41:39.842Z"
     },
     {
       "id": "ted-859504-2026",
@@ -117,7 +209,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-16T07:40:57.027Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-859711-2026",
@@ -164,7 +256,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-16T07:40:57.027Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-855430-2026",
@@ -211,7 +303,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-16T07:40:57.027Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-847542-2026",
@@ -248,7 +340,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-16T07:40:57.027Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-837339-2026",
@@ -292,7 +384,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-834943-2026",
@@ -337,50 +429,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
-    },
-    {
-      "id": "ted-827258-2026",
-      "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-30",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Město Valašské Meziříčí",
-      "description": "Předmětem veřejné zakázky je realizace akce „Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí“ dle dokumentace pro provádění stavby zpracované společností Atelier 99 s.r.o., se sídlem Purkyňova 71/99, 612 00 Brno, IČO: 02463245 a v rozsahu Soupisu stavebních prací, dodávek a služeb s výkazem výměr. Předmět veřejné zakázky je specifikován zejména následujícími stavebními a inženýrskými objekty: SO 101 Bytový dům SO 102 Odpadové hospodářství SO 150 Opěrná zeď SO 151 Příprava území, terénní úpravy SO 154,155 Sadové úpravy a Kácení dřevin IO 200 Komunikace a zpevněné plochy IO 201 Chodník v ulici U Skláren IO 301 Přípojka vodovodu IO 401 Přípojka jednotné kanalizace IO 500 Dešťová kanalizace IO 803 Elektromobilita IO 850 Veřejné osvětlení Vedlejší a ostatní náklady",
-      "cpv": [
-        "45000000",
-        "45233160",
-        "45316100",
-        "45112000",
-        "45432112",
-        "77300000",
-        "45454100"
-      ],
-      "valueCzk": 204217678,
-      "estimatedValue": 204217678,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-30",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ072",
-        "CZE"
-      ],
-      "buyerCity": "Valašské Meziříčí",
-      "url": "https://ted.europa.eu/en/notice/-/detail/827258-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-827337-2026",
@@ -417,7 +466,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.843Z"
     },
     {
       "id": "ted-811480-2026",
@@ -458,7 +507,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.844Z"
     },
     {
       "id": "ted-808959-2026",
@@ -496,7 +545,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.844Z"
     },
     {
       "id": "ted-795888-2026",
@@ -533,7 +582,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-16T07:40:57.028Z"
+      "fetchedAt": "2026-12-17T07:41:39.844Z"
     },
     {
       "id": "ted-621129-2026",
@@ -572,7 +621,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-16T07:40:57.032Z"
+      "fetchedAt": "2026-12-17T07:41:39.846Z"
     }
   ]
 }
