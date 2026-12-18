@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-17T07:41:39.847Z",
+  "fetchedAt": "2026-12-18T07:44:22.632Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260620",
+    "publicationDateFrom": "20260621",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,124 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 14,
-  "reportedTotal": 82,
+  "count": 16,
+  "reportedTotal": 84,
   "excludedExpiredCount": 68,
   "records": [
+    {
+      "id": "ted-882370-2026",
+      "title": "Česko – Služby v oblasti lesnictví – Pěstební práce – prořezávky na LS Potštát v letech 2027 - 2029",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-22",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Vojenské lesy a statky ČR, s.p.",
+      "description": "Předmětem VZ je provedení výchovných zásahů v porostech do 40 let (prořezávky) jako závazné ustanovení lesních hospodářských plánů, včetně rozčlenění porostu linkami, a to podle aktuálních potřeb organizační jednotky zadavatele Lipník nad Bečvou - LS Potštát.",
+      "cpv": [
+        "77200000",
+        "77211500"
+      ],
+      "valueCzk": 16000000,
+      "estimatedValue": 16000000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-01-22",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ071",
+        "CZE"
+      ],
+      "buyerCity": "Praha",
+      "url": "https://ted.europa.eu/en/notice/-/detail/882370-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-18",
+      "fetchedAt": "2026-12-18T07:44:22.626Z"
+    },
+    {
+      "id": "ted-883556-2026",
+      "title": "Česko – Zahradnické služby – Údržba zeleně, zahradních a květinových ploch a související arboristické služby na území statutárního města Kladna - II",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "restricted",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-22",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Statutární město Kladno",
+      "description": "Předmětem plnění veřejné zakázky jsou služby spočívající v zajištění údržby zeleně - travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever (lokalita Kladno – Sever I = Kladno – Švermov; lokalita Kladno – Sever II = Kladno – Vrapice a Dubí u Kladna), údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna, to vše v rozsahu a v souladu se zadávacími podmínkami této veřejné zakázky. Předmět plnění veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.\n\nPředmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever I (Kladno – Švermov). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna. Jedná se o služby spojené s údržbou, obnovou a péčí o rostliny v mobilních a závěsných nádobách, v květinových koších a věžích včetně instalace tematického aranžmá, manipulace a deponie nádob a věží mimo sezónu. Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever II (Kladno – Vrapice, Dubí u Kladna). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.",
+      "cpv": [
+        "77300000",
+        "77310000"
+      ],
+      "valueCzk": 21000000,
+      "estimatedValue": 21000000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ020",
+        "CZE"
+      ],
+      "buyerCity": "Kladno",
+      "url": "https://ted.europa.eu/en/notice/-/detail/883556-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Užší řízení – žádosti o účast do 2027-01-22",
+      "verificationStatus": "Neověřeno",
+      "status": "Užší řízení – žádosti o účast do 2027-01-22",
+      "publishedAt": "2026-12-18",
+      "fetchedAt": "2026-12-18T07:44:22.627Z"
+    },
+    {
+      "id": "ted-882055-2026",
+      "title": "Česko – Zahradnické služby – Údržba zeleně, zahradních a květinových ploch a související arboristické služby na území statutárního města Kladna - I",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "restricted",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-22",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Statutární město Kladno",
+      "description": "Předmětem plnění veřejné zakázky jsou služby spočívající v zajištění údržby parků na území města Kladna, v rozsahu a v souladu se zadávacími podmínkami veřejné zakázky. Předmět plnění je blíže vymezen v zadávací dokumentaci a jejích přílohách.\n\nPředmětem plnění je zajištění biologických a ekologických funkcí přírodě blízkému ekosystému, jenž je tvořen lučními porosty s nižší intenzitou sečí, prosluněnými stráněmi, značnou plochou keřových porostů a nezpevněnou cestní sítí., Předmětem plnění je zajištění údržby parkové plochy – travnatých ploch, keřových skupin a dřevin včetně jejich výsadby., Předmětem plnění je zajištění údržby a funkčnosti zeleně a cestní sítě na parkové ploše Lesík., Předmětem plnění je zajištění údržby parkových ploch – travnatých ploch, keřových skupin, květinových záhonů vč. jejich výsadby a dřevin., Předmětem plnění je zajištění údržby a funkčnosti zeleně a cestní sítě na parkové ploše nám. Jana Masaryka.",
+      "cpv": [
+        "77300000",
+        "77310000"
+      ],
+      "valueCzk": 17330000,
+      "estimatedValue": 17330000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ020",
+        "CZE"
+      ],
+      "buyerCity": "Kladno",
+      "url": "https://ted.europa.eu/en/notice/-/detail/882055-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Užší řízení – žádosti o účast do 2027-01-22",
+      "verificationStatus": "Neověřeno",
+      "status": "Užší řízení – žádosti o účast do 2027-01-22",
+      "publishedAt": "2026-12-18",
+      "fetchedAt": "2026-12-18T07:44:22.627Z"
+    },
     {
       "id": "ted-875463-2026",
       "title": "Česko – Stavební práce – Stavební úpravy budovy Zašovská 100 (K1), Valašské Meziříčí",
@@ -74,7 +188,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-17",
-      "fetchedAt": "2026-12-17T07:41:39.842Z"
+      "fetchedAt": "2026-12-18T07:44:22.627Z"
     },
     {
       "id": "ted-876996-2026",
@@ -123,7 +237,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2027-02-01",
       "publishedAt": "2026-12-17",
-      "fetchedAt": "2026-12-17T07:41:39.842Z"
+      "fetchedAt": "2026-12-18T07:44:22.627Z"
     },
     {
       "id": "ted-871183-2026",
@@ -165,7 +279,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-16",
-      "fetchedAt": "2026-12-17T07:41:39.842Z"
+      "fetchedAt": "2026-12-18T07:44:22.627Z"
     },
     {
       "id": "ted-859504-2026",
@@ -209,7 +323,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-859711-2026",
@@ -256,7 +370,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-855430-2026",
@@ -303,7 +417,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-847542-2026",
@@ -340,7 +454,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-837339-2026",
@@ -384,7 +498,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-834943-2026",
@@ -429,7 +543,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-01",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-827337-2026",
@@ -466,7 +580,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-17T07:41:39.843Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-811480-2026",
@@ -507,7 +621,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2026-12-21",
       "publishedAt": "2026-11-23",
-      "fetchedAt": "2026-12-17T07:41:39.844Z"
+      "fetchedAt": "2026-12-18T07:44:22.628Z"
     },
     {
       "id": "ted-808959-2026",
@@ -545,44 +659,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-17T07:41:39.844Z"
-    },
-    {
-      "id": "ted-795888-2026",
-      "title": "Česko – Služby při údržbě pozemků – LK RD Kosení travních porostů",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "open",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2026-12-17",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Ředitelství silnic a dálnic s. p.",
-      "description": "Kosení travních porostů na dálnici D10 a silnicích I. třídy, v Libereckém kraji, strojně a ručně. Zakázka je nezbytná pro zajištění řádné péče o silnice podle zákona č. 13/1997 Sb., o pozemních komunikacích. Kosení travních porostů na nezpevněných krajnicích, příkopech, středním dělícím pásu, mimoúrovňových křižovatkách a ostrůvcích je nutné z důvodu zajištění rozhledových poměrů a funkčnosti odvodnění.",
-      "cpv": [
-        "77314000"
-      ],
-      "valueCzk": 19700000,
-      "estimatedValue": 19700000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "2026-12-17",
-      "deadlineVerification": "verified_from_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ051",
-        "CZE"
-      ],
-      "buyerCity": "Praha",
-      "url": "https://ted.europa.eu/en/notice/-/detail/795888-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Aktivní dle TED scope ACTIVE",
-      "verificationStatus": "Neověřeno",
-      "status": "Aktivní dle TED scope ACTIVE",
-      "publishedAt": "2026-11-16",
-      "fetchedAt": "2026-12-17T07:41:39.844Z"
+      "fetchedAt": "2026-12-18T07:44:22.629Z"
     },
     {
       "id": "ted-621129-2026",
@@ -621,7 +698,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-17T07:41:39.846Z"
+      "fetchedAt": "2026-12-18T07:44:22.631Z"
     }
   ]
 }
