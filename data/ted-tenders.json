@@ -3,7 +3,7 @@
   "source": "TED Search API v3",
   "sourceScope": "ACTIVE – published TED notices; not a complete Czech procurement register",
   "license": "EU Publications Office – attribute TED as source and check notice-specific rights",
-  "fetchedAt": "2026-12-28T08:03:34.575Z",
+  "fetchedAt": "2026-12-29T07:54:58.243Z",
   "query": {
     "cpvPrefixes": [
       "7730",
@@ -21,7 +21,7 @@
       "qu-sy",
       "subco"
     ],
-    "publicationDateFrom": "20260701",
+    "publicationDateFrom": "20260702",
     "scope": "ACTIVE",
     "onlyLatestVersions": true,
     "pageSize": 250,
@@ -29,10 +29,56 @@
     "pagesFetched": 1,
     "maxPages": 100
   },
-  "count": 16,
-  "reportedTotal": 83,
+  "count": 17,
+  "reportedTotal": 84,
   "excludedExpiredCount": 67,
   "records": [
+    {
+      "id": "ted-907157-2026",
+      "title": "Česko – Stavební úpravy pro komunikace – Modrozelená infrastruktura – výstavba a opravy účelových komunikací a stezek",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "open",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-02-05",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Sev.en Inntech a.s.",
+      "description": "Předmětem plnění zakázky je realizace stavebních prací v lokalitě lomu ČSA, jejichž účelem je výstavba nových a oprava stávajících účelových a obslužných komunikací, vybudování turistických stezek a související infrastruktury. Navržené komunikace a stezky zajišťují dopravní obslužnost dotčeného území, prostupnost krajiny a podmínky pro jeho rekreační využití. Součástí plnění jsou zejména následující stavební objekty: • SO 101 – Přejezd báňské dráhy: výstavba nové účelové komunikace s asfaltovým povrchem, včetně nového jednokolejného úrovňového přejezdu báňské dráhy. Předmětem zakázky není odstranění tří nadbytečných kolejí báňské dráhy. Tyto práce zajistí Objednatel vlastními kapacitami nebo prostřednictvím jím určeného subjektu na základě samostatné dokumentace. Kolej, přes niž má být vybudován přejezd, zůstává zachována. Podmínky případného zachování některé z ostatních kolejí, včetně jejího provozu, a podmínky realizace SO 101 za této situace jsou upraveny v čl. V odst. 2 závazného textu návrhu smlouvy (příloha č. 3 zadávací dokumentace). • SO 102 – Nové obslužné komunikace: výstavba nových obslužných komunikací s povrchem z mechanicky zpevněného kameniva (MZK). • SO 103 – Odstavné plochy: vybudování nové odstavné plochy pro osobní vozidla, dodávky a obytné vozy. • SO 104 – Oprava stávajících obslužných komunikací: opravy stávajících polních a obslužných komunikací, zahrnující lokální i celoplošné opravy konstrukcí vozovek a obnovu vybraných úseků komunikací. • SO 105 – Oprava komunikací typu D2: stavební úpravy a opravy stávajících účelových komunikací, zejména s povrchem z mechanicky zpevněného kameniva, včetně souvisejících terénních úprav a údržby vybraných panelových úseků. Předmětem zakázky není odstranění koleje č. 25. Tyto práce zajistí Objednatel vlastními kapacitami nebo prostřednictvím jím určeného subjektu na základě samostatné dokumentace. Odstranění této koleje není podmínkou pro zahájení prací na SO 105.4 - Obslužná komunikace opravovaná – Báňský propoj; pro jejich zahájení se vyžaduje pouze protokolární potvrzení připravenosti dotčeného prostoru. Podrobnější podmínky jsou upraveny v čl. V odst. 2 písm. b) závazného textu návrhu smlouvy (příloha č. 3 zadávací dokumentace). • SO 106 – Turistické pěšiny: vybudování nových turistických pěšin se stabilizovaným povrchem. • SO 107 – Turistický povalový chodník: výstavba dřevěného povalového chodníku, včetně úseků vedených v podmáčeném terénu. • SO 110 – Rekonstrukce Čechova dvora: stavební práce spojené s rekonstrukcí objektu Čechova dvora. • SO 801 – Kácení stromů, asanace a úprava porostů: kácení stromů a související asanační práce a úpravy stávajících porostů v rozsahu vymezeném projektovou dokumentací. Součástí plnění jsou rovněž veškeré související přípravné, zemní, stavební a dokončovací práce nezbytné k řádnému provedení jednotlivých stavebních objektů. Podrobný rozsah předmětu zakázky, včetně technických podmínek, požadavků a parametrů plnění, je specifikován touto textovou částí zadávací dokumentace a jejími přílohami, zejména: a) Projektovou dokumentací, která tvoří přílohu č. 1 zadávací dokumentace, b) Rozhodnutím o povolení stavby vydaným Magistrátem města Most, odbor stavebního úřadu, č.j. R/2026/125403/8 ze dne 7.9.2026, které je součástí dokladové části projektové dokumentace, c) Rozhodnutím o povolení kácení dřevin vydaným Magistrátem města Most, odborem životního prostředí a mimořádných událostí, č.j. MmM/138555/2026/OŽPaMU/JB, ze dne 23.11.2026, které je součástí dokladové části projektové dokumentace d) Soupisem stavebních prací, dodávek a služeb s výkazem výměr, který tvoří přílohu č. 2 zadávací dokumentace a e) Závazným textem návrhu smlouvy, který tvoří přílohu č. 3 zadávací dokumentace",
+      "cpv": [
+        "45233100",
+        "45234140",
+        "45233226",
+        "45233120",
+        "45233142",
+        "45233161",
+        "45233160",
+        "45233200",
+        "45233290",
+        "77211400"
+      ],
+      "valueCzk": 51253382,
+      "estimatedValue": 51253382,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "2027-02-05",
+      "deadlineVerification": "verified_from_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ042",
+        "CZE"
+      ],
+      "buyerCity": "Most",
+      "url": "https://ted.europa.eu/en/notice/-/detail/907157-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Aktivní dle TED scope ACTIVE",
+      "verificationStatus": "Neověřeno",
+      "status": "Aktivní dle TED scope ACTIVE",
+      "publishedAt": "2026-12-29",
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
+    },
     {
       "id": "ted-893547-2026",
       "title": "Česko – Stavební práce – Revitalizace prostranství u smuteční obřadní síně v Novém Městě nad Metují II",
@@ -76,7 +122,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-22",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
     },
     {
       "id": "ted-892771-2026",
@@ -113,45 +159,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-22",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
-    },
-    {
-      "id": "ted-883556-2026",
-      "title": "Česko – Zahradnické služby – Údržba zeleně, zahradních a květinových ploch a související arboristické služby na území statutárního města Kladna - II",
-      "noticeType": "cn-standard",
-      "noticeSubtype": "16",
-      "procedureType": "restricted",
-      "dpsUsage": [
-        "none"
-      ],
-      "participationDeadline": "2027-01-22",
-      "participationDeadlineVerification": "verified_from_search_result",
-      "authority": "Statutární město Kladno",
-      "description": "Předmětem plnění veřejné zakázky jsou služby spočívající v zajištění údržby zeleně - travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever (lokalita Kladno – Sever I = Kladno – Švermov; lokalita Kladno – Sever II = Kladno – Vrapice a Dubí u Kladna), údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna, to vše v rozsahu a v souladu se zadávacími podmínkami této veřejné zakázky. Předmět plnění veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.\n\nPředmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever I (Kladno – Švermov). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna. Jedná se o služby spojené s údržbou, obnovou a péčí o rostliny v mobilních a závěsných nádobách, v květinových koších a věžích včetně instalace tematického aranžmá, manipulace a deponie nádob a věží mimo sezónu. Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever II (Kladno – Vrapice, Dubí u Kladna). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.",
-      "cpv": [
-        "77300000",
-        "77310000"
-      ],
-      "valueCzk": 21000000,
-      "estimatedValue": 21000000,
-      "estimatedCurrency": "CZK",
-      "valueType": "estimated",
-      "deadline": "",
-      "deadlineVerification": "missing_in_search_result",
-      "location": "",
-      "placeOfPerformance": [
-        "CZ020",
-        "CZE"
-      ],
-      "buyerCity": "Kladno",
-      "url": "https://ted.europa.eu/en/notice/-/detail/883556-2026",
-      "source": "TED – Tenders Electronic Daily",
-      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
-      "sourceStatus": "Užší řízení – žádosti o účast do 2027-01-22",
-      "verificationStatus": "Neověřeno",
-      "status": "Užší řízení – žádosti o účast do 2027-01-22",
-      "publishedAt": "2026-12-18",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
     },
     {
       "id": "ted-882370-2026",
@@ -189,7 +197,45 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-18",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
+    },
+    {
+      "id": "ted-883556-2026",
+      "title": "Česko – Zahradnické služby – Údržba zeleně, zahradních a květinových ploch a související arboristické služby na území statutárního města Kladna - II",
+      "noticeType": "cn-standard",
+      "noticeSubtype": "16",
+      "procedureType": "restricted",
+      "dpsUsage": [
+        "none"
+      ],
+      "participationDeadline": "2027-01-22",
+      "participationDeadlineVerification": "verified_from_search_result",
+      "authority": "Statutární město Kladno",
+      "description": "Předmětem plnění veřejné zakázky jsou služby spočívající v zajištění údržby zeleně - travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever (lokalita Kladno – Sever I = Kladno – Švermov; lokalita Kladno – Sever II = Kladno – Vrapice a Dubí u Kladna), údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna, to vše v rozsahu a v souladu se zadávacími podmínkami této veřejné zakázky. Předmět plnění veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.\n\nPředmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever I (Kladno – Švermov). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby mobilních nádob a květinových košů a věží na území statutárního města Kladna. Jedná se o služby spojené s údržbou, obnovou a péčí o rostliny v mobilních a závěsných nádobách, v květinových koších a věžích včetně instalace tematického aranžmá, manipulace a deponie nádob a věží mimo sezónu. Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách., Předmětem plnění je zajištění údržby zeleně travnatých ploch, keřových výsadeb a živých plotů, údržby dřevin a zajištění čistoty udržovaných ploch v lokalitě Kladno – Sever II (Kladno – Vrapice, Dubí u Kladna). Předmět plnění této části veřejné zakázky je blíže vymezen v zadávací dokumentaci a jejích přílohách.",
+      "cpv": [
+        "77300000",
+        "77310000"
+      ],
+      "valueCzk": 21000000,
+      "estimatedValue": 21000000,
+      "estimatedCurrency": "CZK",
+      "valueType": "estimated",
+      "deadline": "",
+      "deadlineVerification": "missing_in_search_result",
+      "location": "",
+      "placeOfPerformance": [
+        "CZ020",
+        "CZE"
+      ],
+      "buyerCity": "Kladno",
+      "url": "https://ted.europa.eu/en/notice/-/detail/883556-2026",
+      "source": "TED – Tenders Electronic Daily",
+      "sourceLicense": "EU Publications Office – reuse with source attribution; check notice-specific rights",
+      "sourceStatus": "Užší řízení – žádosti o účast do 2027-01-22",
+      "verificationStatus": "Neověřeno",
+      "status": "Užší řízení – žádosti o účast do 2027-01-22",
+      "publishedAt": "2026-12-18",
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
     },
     {
       "id": "ted-882055-2026",
@@ -227,7 +273,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2027-01-22",
       "publishedAt": "2026-12-18",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
     },
     {
       "id": "ted-875463-2026",
@@ -270,7 +316,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-17",
-      "fetchedAt": "2026-12-28T08:03:34.569Z"
+      "fetchedAt": "2026-12-29T07:54:58.240Z"
     },
     {
       "id": "ted-876996-2026",
@@ -319,7 +365,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2027-02-01",
       "publishedAt": "2026-12-17",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-871183-2026",
@@ -361,7 +407,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-16",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-859504-2026",
@@ -405,7 +451,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-859711-2026",
@@ -452,7 +498,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-10",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-855430-2026",
@@ -499,7 +545,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-09",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-847542-2026",
@@ -536,7 +582,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-07",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-837339-2026",
@@ -580,7 +626,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-12-02",
-      "fetchedAt": "2026-12-28T08:03:34.570Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-827337-2026",
@@ -617,7 +663,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-27",
-      "fetchedAt": "2026-12-28T08:03:34.571Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-808959-2026",
@@ -655,7 +701,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Aktivní dle TED scope ACTIVE",
       "publishedAt": "2026-11-20",
-      "fetchedAt": "2026-12-28T08:03:34.571Z"
+      "fetchedAt": "2026-12-29T07:54:58.241Z"
     },
     {
       "id": "ted-621129-2026",
@@ -694,7 +740,7 @@
       "verificationStatus": "Neověřeno",
       "status": "Užší řízení – žádosti o účast do 2031-12-31",
       "publishedAt": "2026-09-09",
-      "fetchedAt": "2026-12-28T08:03:34.574Z"
+      "fetchedAt": "2026-12-29T07:54:58.243Z"
     }
   ]
 }
